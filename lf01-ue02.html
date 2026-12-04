@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lernspiel LF01 UE02 – Sicherheits-Check &amp; Paletten-Inspektor (Speedbike GmbH)</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #e0ecfa;
+      --accent: #d97706;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.1);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .topbar {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand { font-size: 13px; opacity: 0.9; }
+    h1 { margin: 2px 0 0 0; font-size: 20px; }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .btn-restart {
+      background: #ffffff;
+      color: var(--primary);
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .btn-restart:hover { background: #e2e8f0; }
+
+    .progress-wrap { height: 10px; background: #e2e8f0; width: 100%; }
+    .progress-bar { height: 100%; width: 0%; background: #22c55e; transition: width 0.3s ease; }
+
+    .content { padding: 20px; }
+
+    .scenario-card {
+      background: var(--primary-light);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .visual-stage {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .choice-grid { grid-template-columns: 1fr; }
+    }
+
+    .choice-btn {
+      min-height: 54px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+      background: #ffffff;
+      color: var(--text);
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .choice-btn:hover:not(:disabled) { background: var(--primary-light); }
+    .choice-btn:disabled { cursor: default; opacity: 0.92; }
+    .choice-btn.is-ok { background: var(--ok-bg); border-color: var(--ok); color: #14532d; }
+    .choice-btn.is-err { background: var(--err-bg); border-color: var(--err); color: #7f1d1d; }
+
+    .primary-btn {
+      min-height: 48px;
+      padding: 12px 22px;
+      font-size: 16px;
+      font-weight: 700;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+
+    .primary-btn:hover { background: #2563eb; }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.ok { display: block; background: var(--ok-bg); color: #14532d; border: 1px solid #86efac; }
+    .feedback.err { display: block; background: var(--err-bg); color: #7f1d1d; border: 1px solid #fca5a5; }
+
+    .summary-card { text-align: center; padding: 20px 10px; }
+
+    .badge-rank {
+      display: inline-block;
+      background: #fef3c7;
+      border: 2px solid var(--accent);
+      color: #92400e;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <div class="brand">Speedbike GmbH · Ansbach · Lernfeld 01 / UE02</div>
+        <h1>Sicherheits-Check &amp; Paletten-Inspektor</h1>
+      </div>
+      <div class="stats">
+        <span class="stat-pill" id="stepPill">Station 1 / 12</span>
+        <span class="stat-pill">Punkte: <span id="scoreVal">0</span></span>
+        <button class="btn-restart" type="button" onclick="restartGame()">Neu starten</button>
+      </div>
+    </header>
+
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <main class="content" id="gameContainer"></main>
+  </div>
+
+  <script>
+    const SVG_SIGNS = {
+      warn: '<svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg"><polygon points="45,8 84,78 6,78" fill="#facc15" stroke="#111827" stroke-width="5"/><text x="45" y="65" font-size="36" font-weight="bold" text-anchor="middle" fill="#111827">!</text></svg>',
+      gebot: '<svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg"><circle cx="45" cy="45" r="38" fill="#2563eb"/><path d="M26 58 L26 40 L42 40 L52 50 L68 52 L68 60 L26 60 Z" fill="#ffffff"/></svg>',
+      verbot: '<svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg"><circle cx="45" cy="45" r="36" fill="#ffffff" stroke="#dc2626" stroke-width="9"/><line x1="20" y1="20" x2="70" y2="70" stroke="#dc2626" stroke-width="9"/></svg>',
+      rettung: '<svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="14" width="78" height="62" rx="5" fill="#16a34a"/><polygon points="24,45 48,45 48,30 70,45 48,60 48,45" fill="#ffffff"/></svg>',
+      brandschutz: '<svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="74" height="74" rx="5" fill="#dc2626"/><rect x="33" y="28" width="24" height="38" rx="4" fill="#ffffff"/><rect x="38" y="20" width="14" height="7" fill="#ffffff"/></svg>',
+      pallet_ok: '<svg width="190" height="84" viewBox="0 0 190 84" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="16" width="170" height="14" fill="#d97706" stroke="#78350f" stroke-width="2"/><rect x="14" y="30" width="26" height="24" fill="#b45309" stroke="#78350f" stroke-width="2"/><rect x="82" y="30" width="26" height="24" fill="#b45309" stroke="#78350f" stroke-width="2"/><rect x="150" y="30" width="26" height="24" fill="#b45309" stroke="#78350f" stroke-width="2"/><rect x="10" y="54" width="170" height="10" fill="#d97706" stroke="#78350f" stroke-width="2"/><text x="27" y="46" font-size="9" font-weight="bold" text-anchor="middle" fill="#fff">EPAL</text><text x="163" y="46" font-size="9" font-weight="bold" text-anchor="middle" fill="#fff">EUR</text></svg>',
+      pallet_bad: '<svg width="190" height="84" viewBox="0 0 190 84" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="16" width="90" height="14" fill="#d97706" stroke="#78350f" stroke-width="2"/><polygon points="104,16 178,24 176,34 102,28" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/><rect x="14" y="30" width="26" height="24" fill="#b45309" stroke="#78350f" stroke-width="2"/><rect x="82" y="30" width="26" height="24" fill="#b45309" stroke="#78350f" stroke-width="2"/><rect x="148" y="30" width="26" height="24" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4"/><rect x="10" y="54" width="170" height="10" fill="#d97706" stroke="#78350f" stroke-width="2"/><text x="161" y="46" font-size="11" font-weight="bold" text-anchor="middle" fill="#dc2626">FEHLT</text></svg>'
+    };
+
+    const ROUNDS = [
+      {
+        station: "Station 1: Entladung & Recht",
+        question: "Ein Lkw kommt ohne besondere Liefer-Klausel an Rampe 2. Wer muss laut Gesetz (§ 412 HGB) grundsätzlich die Ware entladen?",
+        visual: "",
+        options: [
+          "Der Absender (wenn kein Vertrag etwas anderes regelt)",
+          "Immer der Auszubildende vor Ort",
+          "Das Ordnungs-Amt der Stadt Ansbach",
+          "Die Berufs-Genossenschaft"
+        ],
+        correct: 0,
+        explain: "IHK-Klassiker! Laut § 412 Abs. 1 HGB ist grundsätzlich der Absender zuständig, sofern vertraglich nichts anderes vereinbart wurde."
+      },
+      {
+        station: "Station 1: Rampe sichern",
+        question: "Der Lkw steht an Rampe 2. Was prüft und macht Jonas als erstes vor dem Befahren der Lade-Brücke?",
+        visual: "",
+        options: [
+          "Er sichert den Lkw mit Unterleg-Keilen gegen Weg-Rollen.",
+          "Er öffnet alle Kartons direkt im Hof im Regen.",
+          "Er zieht zuerst seine Sicherheits-Schuhe aus.",
+          "Er schickt den Lkw-Fahrer sofort weg."
+        ],
+        correct: 0,
+        explain: "Richtig! Ohne Unterleg-Keile kann der Lkw beim Befahren mit dem Hub-Wagen von der Rampe rollen."
+      },
+      {
+        station: "Station 1: PSA-Kosten (IHK-Check)",
+        question: "Jonas braucht neue Sicherheits-Schuhe S3 für den Waren-Eingang. Wer bezahlt sie?",
+        visual: "",
+        options: [
+          "Die Speedbike GmbH (der Arbeitgeber) zahlt komplett.",
+          "Jonas bezahlt die Schuhe vom Azubi-Lohn.",
+          "Die Berufs-Genossenschaft überweist das Geld an Jonas.",
+          "Die Berufsschule zahlt die Sicherheits-Schuhe."
+        ],
+        correct: 0,
+        explain: "Genau! Der Arbeitgeber (Speedbike GmbH) muss die erforderliche PSA kostenlos bereitstellen."
+      },
+      {
+        station: "Station 1: PSA erkennen (IHK-Falle)",
+        question: "Welcher Gegenstand gehört NICHT zur Persönlichen Schutz-Ausrüstung (PSA)?",
+        visual: "",
+        options: [
+          "Ein Regal-Anfahr-Schutz am Hochregal",
+          "Eine gelbe Warn-Weste an Rampe 2",
+          "Schnittfeste Arbeits-Handschuhe",
+          "Sicherheits-Schuhe mit Stahl-Kappe"
+        ],
+        correct: 0,
+        explain: "Richtig! Ein Regal-Anfahr-Schutz schützt das Regal, wird aber nicht am Körper getragen. Deshalb ist er keine PSA."
+      },
+      {
+        station: "Station 2: Sicherheits-Zeichen",
+        question: "Dieses gelb-schwarze Dreieck hängt über der Einfahrt in Halle 1. Welche Zeichen-Art ist das?",
+        visual: SVG_SIGNS.warn,
+        options: [
+          "Warn-Zeichen (z. B. Warnung vor Flurförder-Zeugen)",
+          "Gebots-Zeichen",
+          "Verbots-Zeichen",
+          "Rettungs-Zeichen"
+        ],
+        correct: 0,
+        explain: "Gelbe Dreiecke mit schwarzem Rand sind immer Warn-Zeichen!"
+      },
+      {
+        station: "Station 2: Sicherheits-Zeichen",
+        question: "Am Tor zu Rampe 2 hängt dieser blaue Kreis. Was schreibt dieses Schild vor?",
+        visual: SVG_SIGNS.gebot,
+        options: [
+          "Gebots-Zeichen: Sicherheits-Schuhe tragen!",
+          "Verbots-Zeichen: Keine Schuhe tragen!",
+          "Brandschutz-Zeichen: Feuer-Löscher holen!",
+          "Rettungs-Zeichen: Not-Ausgang links!"
+        ],
+        correct: 0,
+        explain: "Blau und rund bedeutet immer ein Gebot (Pflicht): Du musst hier Sicherheits-Schuhe tragen."
+      },
+      {
+        station: "Station 2: Sicherheits-Zeichen",
+        question: "An der Lager-Tür klebt ein roter Kreis mit rotem Quer-Balken. Was bedeutet diese Form?",
+        visual: SVG_SIGNS.verbot,
+        options: [
+          "Verbots-Zeichen (z. B. Kein Zutritt für Unbefugte)",
+          "Warn-Zeichen",
+          "Gebots-Zeichen",
+          "Brandschutz-Zeichen"
+        ],
+        correct: 0,
+        explain: "Roter Kreis mit Balken = Verbots-Zeichen!"
+      },
+      {
+        station: "Station 2: Sicherheits-Zeichen",
+        question: "Welche Bedeutung hat dieses grüne Rechteck im Gang hinter der Waren-Annahme?",
+        visual: SVG_SIGNS.rettung,
+        options: [
+          "Rettungs-Zeichen: Flucht-Weg und Not-Ausgang",
+          "Brandschutz-Zeichen: Feuer-Löscher",
+          "Verbots-Zeichen: Stapler verboten",
+          "Gebots-Zeichen: Helm aufsetzen"
+        ],
+        correct: 0,
+        explain: "Grüne Rechtecke zeigen Rettungs-Wege, Not-Ausgänge oder Erste Hilfe an. Sie müssen immer frei bleiben!"
+      },
+      {
+        station: "Station 2: Sicherheits-Zeichen",
+        question: "Dieses rote Quadrat hängt an der Säule neben Tor 1. Wozu dient es?",
+        visual: SVG_SIGNS.brandschutz,
+        options: [
+          "Brandschutz-Zeichen: Standort eines Feuer-Löschers",
+          "Warn-Zeichen vor Gift-Stoffen",
+          "Rettungs-Zeichen für den Arzt",
+          "Gebots-Zeichen für Warn-Weste"
+        ],
+        correct: 0,
+        explain: "Rote Quadrate zeigen Feuer-Löscher, Brand-Melder oder Lösch-Schläuche an."
+      },
+      {
+        station: "Station 3: Paletten-Inspektor",
+        question: "Jonas prüft diese leere Euro-Palette (1,20 m x 0,80 m). Alle Bretter und Klötze sind ganz, EPAL und EUR sind sichtbar. Urteil?",
+        visual: SVG_SIGNS.pallet_ok,
+        options: [
+          "Tauschfähig! Darf 1:1 mit dem Fahrer getauscht werden.",
+          "Nicht tauschfähig! Sofort zersägen.",
+          "Nur Einweg-Palette, darf nie getauscht werden.",
+          "Darf nur im Freien als Abfall liegen."
+        ],
+        correct: 0,
+        explain: "Richtig! Eine Euro-Palette mit EPAL/EUR-Brandzeichen und ohne Schäden wird 1:1 getauscht."
+      },
+      {
+        station: "Station 3: Paletten-Inspektor",
+        question: "Bei dieser Palette fehlt ein Eck-Klotz und ein Brett ist schräg gebrochen. Wie entscheidet Jonas?",
+        visual: SVG_SIGNS.pallet_bad,
+        options: [
+          "Nicht tauschfähig! Auf dem Paletten-Schein als defekt notieren.",
+          "Trotzdem 1:1 tauschen, fällt schon nicht auf.",
+          "Ohne Schein auf den nächsten Kunden-Lkw laden.",
+          "Mit Klebe-Band reparieren und als neu verkaufen."
+        ],
+        correct: 0,
+        explain: "Genau! Fehlt ein Klotz oder ist ein Brett gebrochen, ist die Palette nicht tauschfähig und gefährdet das Regal."
+      },
+      {
+        station: "Station 3: Paletten-Saldo (IHK-Rechnung)",
+        question: "Ein Fahrer liefert 16 volle Euro-Paletten. 3 davon sind kaputt. Die Speedbike GmbH hat 20 heile leere Paletten. Wie viele tauscht Jonas?",
+        visual: "",
+        options: [
+          "Jonas tauscht genau 13 heile Euro-Paletten und notiert 3 defekte.",
+          "Jonas tauscht alle 16 Euro-Paletten sofort.",
+          "Jonas gibt dem Fahrer alle 20 leeren Paletten.",
+          "Jonas tauscht nur die 3 defekten Paletten."
+        ],
+        correct: 0,
+        explain: "Top! Nur unbeschädigte Paletten werden getauscht: 16 geliefert minus 3 defekte = 13 heile im Sofort-Tausch."
+      }
+    ];
+
+    let idx = 0;
+    let score = 0;
+    let answered = false;
+
+    const container = document.getElementById("gameContainer");
+    const stepPill = document.getElementById("stepPill");
+    const scoreEl = document.getElementById("scoreVal");
+    const progressEl = document.getElementById("progressBar");
+
+    function render() {
+      scoreEl.textContent = score;
+      if (idx >= ROUNDS.length) {
+        stepPill.textContent = "Auswertung";
+        progressEl.style.width = "100%";
+        const maxScore = ROUNDS.length * 10;
+        let rank = "Sicherheits-Neuling";
+        if (score >= 100) rank = "Sicherheits- & Paletten-Profi";
+        else if (score >= 70) rank = "Rampe-2-Fachkraft";
+
+        container.innerHTML = `
+          <div class="summary-card">
+            <h2>Sicherheits-Check abgeschlossen!</h2>
+            <p>Dein Ergebnis an Rampe 2 der <strong>Speedbike GmbH</strong>:</p>
+            <div style="font-size: 36px; font-weight: 800; color: var(--primary);">${score} / ${maxScore} Punkte</div>
+            <div class="badge-rank">${rank}</div>
+            <p style="max-width: 520px; margin: 12px auto;">
+              Ausbilder Tim lobt: „Du kennst jetzt § 412 HGB, alle Sicherheits-Zeichen und tauscht keine kaputten Paletten ein!“
+            </p>
+            <button class="primary-btn" type="button" onclick="restartGame()">Neu starten</button>
+          </div>
+        `;
+        return;
+      }
+
+      const r = ROUNDS[idx];
+      stepPill.textContent = "Station " + (idx + 1) + " / " + ROUNDS.length;
+      progressEl.style.width = Math.round(((idx + (answered ? 1 : 0)) / ROUNDS.length) * 100) + "%";
+
+      // Deterministische Rotation pro Frage für Abwechslung
+      const rot = idx % 4;
+      const rotated = r.options.map((_, i) => r.options[(i + rot) % 4]);
+      const newCorrect = (r.correct - rot + 4) % 4;
+
+      let html = `
+        <div class="scenario-card">
+          <strong>${r.station}</strong>
+          <div style="margin-top: 4px; font-size: 16px; font-weight: 700;">${r.question}</div>
+        </div>
+      `;
+
+      if (r.visual) {
+        html += `<div class="visual-stage">${r.visual}</div>`;
+      }
+
+      html += `<div class="choice-grid">`;
+      rotated.forEach((opt, i) => {
+        html += `<button class="choice-btn" type="button" onclick="pick(${i}, ${newCorrect})">${opt}</button>`;
+      });
+      html += `</div><div class="feedback" id="fbBox"></div><div id="nextArea"></div>`;
+      container.innerHTML = html;
+    }
+
+    window.pick = function(chosen, correctIdx) {
+      if (answered) return;
+      answered = true;
+      const r = ROUNDS[idx];
+      const btns = document.querySelectorAll(".choice-btn");
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correctIdx) b.classList.add("is-ok");
+        else if (i === chosen) b.classList.add("is-err");
+      });
+
+      const fb = document.getElementById("fbBox");
+      if (chosen === correctIdx) {
+        score += 10;
+        fb.className = "feedback ok";
+        fb.textContent = "+10 Punkte! " + r.explain;
+      } else {
+        fb.className = "feedback err";
+        fb.textContent = "Leider falsch! " + r.explain;
+      }
+      scoreEl.textContent = score;
+      progressEl.style.width = Math.round(((idx + 1) / ROUNDS.length) * 100) + "%";
+
+      const label = idx < ROUNDS.length - 1 ? "Nächste Station &rarr;" : "Zur Auswertung";
+      document.getElementById("nextArea").innerHTML = `<button class="primary-btn" type="button" onclick="nextRound()">${label}</button>`;
+    };
+
+    window.nextRound = function() {
+      idx++;
+      answered = false;
+      render();
+    };
+
+    window.restartGame = function() {
+      idx = 0;
+      score = 0;
+      answered = false;
+      render();
+    };
+
+    restartGame();
+  </script>
+</body>
+</html>

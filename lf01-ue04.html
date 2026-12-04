@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lernspiel LF01 UE04 – Reklamations-Notruf: Fall-Entscheider &amp; Fristen-Uhr (Speedbike GmbH)</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #e0ecfa;
+      --accent: #d97706;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.1);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .topbar {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand { font-size: 13px; opacity: 0.9; }
+    h1 { margin: 2px 0 0 0; font-size: 20px; }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .btn-restart {
+      background: #ffffff;
+      color: var(--primary);
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .btn-restart:hover { background: #e2e8f0; }
+
+    .progress-wrap { height: 10px; background: #e2e8f0; width: 100%; }
+    .progress-bar { height: 100%; width: 0%; background: #22c55e; transition: width 0.3s ease; }
+
+    .content { padding: 20px; }
+
+    .case-banner {
+      background: #fff5f5;
+      border: 1.5px solid #fecaca;
+      border-left: 5px solid #b91c1c;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-badge.step-b { background: var(--accent); }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 620px) {
+      .choice-grid { grid-template-columns: 1fr; }
+    }
+
+    .choice-btn {
+      min-height: 54px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+      background: #ffffff;
+      color: var(--text);
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .choice-btn:hover:not(:disabled) { background: var(--primary-light); }
+    .choice-btn:disabled { cursor: default; opacity: 0.92; }
+    .choice-btn.is-ok { background: var(--ok-bg); border-color: var(--ok); color: #14532d; }
+    .choice-btn.is-err { background: var(--err-bg); border-color: var(--err); color: #7f1d1d; }
+
+    .merksatz-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #fef3c7;
+      border-left: 5px solid var(--accent);
+      font-size: 14.5px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .merksatz-box.visible { display: block; }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback.ok { display: block; background: var(--ok-bg); color: #14532d; border: 1px solid #86efac; }
+    .feedback.err { display: block; background: var(--err-bg); color: #7f1d1d; border: 1px solid #fca5a5; }
+
+    .primary-btn {
+      min-height: 48px;
+      padding: 12px 22px;
+      font-size: 16px;
+      font-weight: 700;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+
+    .primary-btn:hover { background: #2563eb; }
+
+    .summary-card { text-align: center; padding: 20px 10px; }
+
+    .badge-rank {
+      display: inline-block;
+      background: #fef3c7;
+      border: 2px solid var(--accent);
+      color: #92400e;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <div class="brand">Speedbike GmbH · Ansbach · Lernfeld 01 / UE04</div>
+        <h1>Reklamations-Notruf: Fall-Entscheider &amp; Fristen-Uhr</h1>
+      </div>
+      <div class="stats">
+        <span class="stat-pill" id="casePill">Fall 1 / 10</span>
+        <span class="stat-pill">Punkte: <span id="scoreVal">0</span></span>
+        <button class="btn-restart" type="button" onclick="restartGame()">Neu starten</button>
+      </div>
+    </header>
+
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <main class="content" id="gameContainer"></main>
+  </div>
+
+  <script>
+    const CASES = [
+      {
+        title: "Notruf 1: Aufgerissener Karton auf dem Lkw",
+        story: "An Rampe 1 der Speedbike GmbH kippt beim Öffnen der Lkw-Tür eine Palette. Drei Helm-Kartons sind sichtbar aufgerissen.",
+        stepA_q: "Schritt A: Welche Störungs-Art und welcher Ansprechpartner liegen vor?",
+        stepA_opts: [
+          "Offener Transport-Schaden -> Fracht-Führer (Spedition)",
+          "Verdeckter Sach-Mangel -> Lieferant",
+          "Liefer-Verzug -> Kunde",
+          "Quantitäts-Mangel -> Berufs-Genossenschaft"
+        ],
+        stepA_ok: 0,
+        stepB_q: "Schritt B: Was muss Jonas jetzt als Sofort-Maßnahme tun?",
+        stepB_opts: [
+          "Sofort auf Fracht-Brief notieren + vom Fahrer gegenzeichnen lassen.",
+          "Erst in 7 Tagen eine E-Mail an den Lieferanten senden.",
+          "Ohne Vermerk unterschreiben und Helme normal einlagern.",
+          "Die kaputten Helme direkt in den Rest-Müll werfen."
+        ],
+        stepB_ok: 0,
+        merksatz: "IHK-Merksatz: Offene Transport-Schäden immer SOFORT auf dem Fracht-Brief vermerken und vom Fahrer unterschreiben lassen!"
+      },
+      {
+        title: "Notruf 2: Stapler-Abdruck erst nach 3 Tagen entdeckt",
+        story: "Am Montag, 05.10. nimmt Jonas 8 unbeschädigte Kartons mit Carbon-Lenkern an. Am Donnerstag, 08.10. öffnet er sie: Ein Gabel-Zinken hat 4 Lenker verbogen.",
+        stepA_q: "Schritt A: Wie ordnest du diesen Schaden genau ein?",
+        stepA_opts: [
+          "Verdeckter Transport-Schaden -> Spedition / Fracht-Führer",
+          "Offener Transport-Schaden -> Fahrer",
+          "Liefer-Verzug -> Einkauf",
+          "Gar kein Schaden, normale Nutzung"
+        ],
+        stepA_ok: 0,
+        stepB_q: "Schritt B: Bis wann gilt die gesetzliche Frist (§ 438 Abs. 2 HGB) ab Ablieferung (05.10.)?",
+        stepB_opts: [
+          "Binnen 7 Kalender-Tagen schriftlich (bis Montag, 12.10.).",
+          "Binnen 24 Monaten mündlich.",
+          "Nur 2 Arbeits-Tage (bis Mittwoch, 07.10.).",
+          "Die Frist läuft 14 Tage wie beim Online-Widerruf."
+        ],
+        stepB_ok: 0,
+        merksatz: "IHK-Merksatz: Verdeckte Transport-Schäden müssen binnen 7 Kalender-Tagen (§ 438 HGB) schriftlich beim Fracht-Führer gemeldet werden (Wochenenden zählen mit!)."
+      },
+      {
+        title: "Notruf 3: Falsche Reifen-Größe geliefert",
+        story: "Die Kartons sind äußerlich heil. Beim Öffnen findet Jonas 40 Rennrad-Reifen in 26 Zoll statt der bestellten 28 Zoll.",
+        stepA_q: "Schritt A: Welche Mängel-Art liegt nach IHK-Schema vor?",
+        stepA_opts: [
+          "Sach-Mangel in der Art (Identitäts-Mangel) -> Lieferant",
+          "Offener Transport-Schaden -> Spedition",
+          "Quantitäts-Mangel -> Lieferant",
+          "Zahlungs-Verzug -> Buchhaltung"
+        ],
+        stepA_ok: 0,
+        stepB_q: "Schritt B: Wann muss der Einkauf unter Kaufleuten (§ 377 HGB) den Mangel rügen?",
+        stepB_opts: [
+          "Unverzüglich nach Entdeckung + Reifen ins Sperr-Lager legen.",
+          "Erst bei der Inventur am Jahres-Ende.",
+          "Gar nicht, wir schneiden die Reifen kleiner.",
+          "In 2 Jahren nach Ablauf der Gewährleistung."
+        ],
+        stepB_ok: 0,
+        merksatz: "IHK-Merksatz: Falschlieferung = Art-Mangel. Unter Kaufleuten (§ 377 HGB) muss die Mängel-Rüge an den Lieferanten unverzüglich erfolgen!"
+      },
+      {
+        title: "Notruf 4: Zu wenige Klingeln im Karton",
+        story: "Bestellt waren 50 Fahrrad-Klingeln. Im unversehrten Original-Karton liegen aber nur 38 Stück.",
+        stepA_q: "Schritt A: Wie heißt diese Mängel-Art?",
+        stepA_opts: [
+          "Quantitäts-Mangel (Unter-Lieferung) -> Lieferant",
+          "Beschaffenheits-Mangel -> Spedition",
+          "Verdeckter Transport-Schaden -> Fahrer",
+          "Annahme-Verzug -> Kunde"
+        ],
+        stepA_ok: 0,
+        stepB_q: "Schritt B: Wie reagiert die Speedbike GmbH korrekt im Waren-Eingang?",
+        stepB_opts: [
+          "Nur 38 Stück einbuchen und fehlende 12 Stück unverzüglich beim Lieferanten rügen.",
+          "Alle 50 Stück einbuchen und auf Glück hoffen.",
+          "Den Lkw-Fahrer für die 12 fehlenden Klingeln bezahlen lassen.",
+          "Die 38 Klingeln ins Sperr-Lager stellen."
+        ],
+        stepB_ok: 0,
+        merksatz: "IHK-Merksatz: Zu wenig oder zu viel = Quantitäts-Mangel. Immer nur die tatsächlich gelieferte gute Menge als Zugang buchen!"
+      },
+      {
+        title: "Notruf 5: Lack platzt vom neuen E-Bike-Rahmen",
+        story: "Die Kartons waren unversehrt. Beim Auspacken löst sich der Lack an 5 E-Bike-Rahmen großflächig ab.",
+        stepA_q: "Schritt A: Welcher Mangel liegt vor?",
+        stepA_opts: [
+          "Sach-Mangel in der Beschaffenheit (Qualitäts-Mangel)",
+          "Quantitäts-Mangel",
+          "Offener Transport-Schaden",
+          "Liefer-Verzug"
+        ],
+        stepA_ok: 0,
+        stepB_q: "Schritt B: Welches Recht steht der Speedbike GmbH beim Lieferanten ZUERST zu?",
+        stepB_opts: [
+          "Recht auf Nacherfüllung (Ersatz-Lieferung oder Nachbesserung).",
+          "Sofortiger Anspruch auf Verzugs-Zinsen.",
+          "Sofortiges Behalten der Ware ohne jede Zahlung.",
+          "Klage beim Finanz-Amt Ansbach."
+        ],
+        stepB_ok: 0,
+        merksatz: "IHK-WiSo-Klassiker: Bei einem Sach-Mangel kommt immer zuerst das Recht auf Nacherfüllung (§ 439 BGB)!"
+      },
+      {
+        title: "Notruf 6: Aufbewahrung der defekten Rahmen",
+        story: "Die 5 Rahmen mit Lack-Schaden sollen reklamiert werden. Ein Praktikant will sie einfach in das Haupt-Regal legen.",
+        stepA_q: "Schritt A: Wohin bringt Jonas die fehlerhaften Rahmen sofort?",
+        stepA_opts: [
+          "In das Sperr-Lager (mit Sperr-Vermerk versehen).",
+          "In den Versand an einen Kunden.",
+          "Vor das Tor in den Regen.",
+          "Direkt in das Hoch-Regal zu den guten Rahmen."
+        ],
+        stepA_ok: 0,
+        stepB_q: "Schritt B: Warum gilt hier die Aufbewahrungs-Pflicht (§ 379 HGB)?",
+        stepB_opts: [
+          "Als Beweis für den Lieferanten & damit keine defekte Ware verkauft wird.",
+          "Damit das Lager schöner aussieht.",
+          "Weil im Sperr-Lager das Licht heller ist.",
+          "Damit die Inventur später länger dauert."
+        ],
+        stepB_ok: 0,
+        merksatz: "IHK-Merksatz: Beanstandete Ware ins Sperr-Lager (§ 379 HGB): Beweis-Sicherung + Schutz vor versehentlicher Einlagerung!"
+      },
+      {
+        title: "Notruf 7: Lieferant liefert 4 Tage zu spät",
+        story: "Ein Lieferant hat den festen Termin 10. Mai nicht eingehalten. Am 14. Mai fehlen die bestellten Fahrrad-Ketten immer noch.",
+        stepA_q: "Schritt A: Welche Leistungs-Störung liegt hier vor?",
+        stepA_opts: [
+          "Liefer-Verzug (Schuldner-Verzug des Lieferanten)",
+          "Annahme-Verzug",
+          "Zahlungs-Verzug",
+          "Verdeckter Transport-Schaden"
+        ],
+        stepA_ok: 0,
+        stepB_q: "Schritt B: Welche Folge droht der Speedbike GmbH durch die späte Lieferung?",
+        stepB_opts: [
+          "Die Fahrrad-Montage steht still oder Kunden erhalten ihre Räder zu spät.",
+          "Der Waren-Eingang spart dadurch Energie.",
+          "Die Ketten werden kostenlos für alle.",
+          "Die Gewährleistung verdoppelt sich auf 10 Jahre."
+        ],
+        stepB_ok: 0,
+        merksatz: "IHK-Merksatz: Verspätete Lieferung (Liefer-Verzug) gefährdet unsere eigene Produktion und Liefer-Fähigkeit."
+      },
+      {
+        title: "Notruf 8: Lkw steht 5 Tage zu früh auf dem Hof",
+        story: "Ein Lieferant bringt 25 Paletten Reifen eine Woche vor dem vereinbarten Termin. Rampe 1 ist noch voll.",
+        stepA_q: "Schritt A: Welches Problem entsteht für den Waren-Eingang durch verfrühte Lieferung?",
+        stepA_opts: [
+          "Platz-Mangel: Der Waren-Eingang und die Rampen werden blockiert.",
+          "Das ist immer ein Transport-Schaden.",
+          "Die Reifen sind nach 5 Tagen automatisch verdorben.",
+          "Es liegt ein Zahlungs-Verzug des Lkw-Fahrers vor."
+        ],
+        stepA_ok: 0,
+        stepB_q: "Schritt B: Was darf Jonas bei einer nicht vereinbarten, deutlich zu frühen Lieferung tun?",
+        stepB_opts: [
+          "Mit Ausbilder Tim klären: Bei Platz-Mangel die Annahme vorerst verweigern.",
+          "Die Paletten auf die öffentliche Straße stellen.",
+          "Sofort 25 Paletten im Flucht-Weg stapeln.",
+          "Den Fracht-Brief ohne Datum unterschreiben."
+        ],
+        stepB_ok: 0,
+        merksatz: "IHK-Merksatz: Zu frühe Lieferungen blockieren den Waren-Eingang und verstopfen den Platz für geplante Lieferungen!"
+      },
+      {
+        title: "Notruf 9: Gewährleistungs-Frist für E-Bike-Ladegeräte",
+        story: "Die Speedbike GmbH hat vor 14 Monaten neue Ladegeräte gekauft. Jetzt fällt bei einem Gerät das Netzteil wegen eines Fabrik-Fehlers aus.",
+        stepA_q: "Schritt A: Wie lange dauert die gesetzliche Gewährleistungs-Frist (Sach-Mangelhaftung) für Neuware nach BGB?",
+        stepA_opts: [
+          "24 Monate (2 Jahre) ab Übergabe (§ 438 BGB).",
+          "7 Kalender-Tage.",
+          "14 Tage Widerrufs-Frist.",
+          "Nur 6 Monate ab Bestellung."
+        ],
+        stepA_ok: 0,
+        stepB_q: "Schritt B: Sind wir nach 14 Monaten noch innerhalb der gesetzlichen Frist?",
+        stepB_opts: [
+          "Ja! 14 Monate liegen klar innerhalb der 24 Monate Gewährleistung.",
+          "Nein, nach 12 Monaten verfällt jedes Recht.",
+          "Nur wenn die Spedition zustimmt.",
+          "Nein, die Frist beträgt immer 7 Tage."
+        ],
+        stepB_ok: 0,
+        merksatz: "IHK-WiSo-Merksatz: Gesetzliche Gewährleistung (Sachmangel-Haftung) für Neuware = 24 Monate. Nicht verwechseln mit 14 Tagen Online-Widerruf!"
+      },
+      {
+        title: "Notruf 10: Über-Lieferung ohne Bestellung",
+        story: "Bestellt hat Speedbike 10 Montage-Ständer. Auf der Palette stehen aber 15 Montage-Ständer.",
+        stepA_q: "Schritt A: Wie wird eine Über-Lieferung fachlich eingeordnet?",
+        stepA_opts: [
+          "Quantitäts-Mangel (zu viel geliefert)",
+          "Offener Transport-Schaden",
+          "Art-Mangel",
+          "Liefer-Verzug"
+        ],
+        stepA_ok: 0,
+        stepB_q: "Schritt B: Wie geht Jonas mit den 5 zu viel gelieferten Montage-Ständern um?",
+        stepB_opts: [
+          "10 Stk. normal buchen; 5 überzählige ins Sperr-Lager & mit Einkauf/Lieferant klären.",
+          "Alle 15 Stk. heimlich als Geschenk behalten.",
+          "5 Stk. auf dem Parkplatz verschenken.",
+          "Die komplette Palette sofort in den Müll werfen."
+        ],
+        stepB_ok: 0,
+        merksatz: "IHK-Merksatz: Auch eine Über-Lieferung ist ein Quantitäts-Mangel! Überzählige Ware nicht einfach normal einbuchen, sondern klären."
+      }
+    ];
+
+    let idx = 0;
+    let subStep = "A";
+    let score = 0;
+    let stepAAnswered = false;
+    let stepBAnswered = false;
+
+    const container = document.getElementById("gameContainer");
+    const casePill = document.getElementById("casePill");
+    const scoreEl = document.getElementById("scoreVal");
+    const progressEl = document.getElementById("progressBar");
+
+    function render() {
+      scoreEl.textContent = score;
+      if (idx >= CASES.length) {
+        casePill.textContent = "Auswertung";
+        progressEl.style.width = "100%";
+        const maxScore = CASES.length * 20;
+        let rank = "Reklamations-Einsteiger";
+        if (score >= 170) rank = "IHK-Fristen- & Reklamations-Ass";
+        else if (score >= 120) rank = "Sicherer Fall-Entscheider";
+
+        container.innerHTML = `
+          <div class="summary-card">
+            <h2>Alle 10 Reklamations-Notrufe gelöst!</h2>
+            <p>Dein Ergebnis im Waren-Eingang der <strong>Speedbike GmbH</strong>:</p>
+            <div style="font-size: 36px; font-weight: 800; color: var(--primary);">${score} / ${maxScore} Punkte</div>
+            <div class="badge-rank">${rank}</div>
+            <p style="max-width: 540px; margin: 12px auto;">
+              Ausbilder Tim sagt: „Du trennst Transport-Schäden und Sach-Mängel sauber, kennst 7 Tage (§ 438 HGB), unverzüglich (§ 377 HGB) und 24 Monate BGB!“
+            </p>
+            <button class="primary-btn" type="button" onclick="restartGame()">Neu starten</button>
+          </div>
+        `;
+        return;
+      }
+
+      const c = CASES[idx];
+      casePill.textContent = "Fall " + (idx + 1) + " / " + CASES.length;
+      progressEl.style.width = Math.round(((idx + (stepBAnswered ? 1 : 0)) / CASES.length) * 100) + "%";
+
+      const opts = subStep === "A" ? c.stepA_opts : c.stepB_opts;
+      const correctOrig = subStep === "A" ? c.stepA_ok : c.stepB_ok;
+      const rot = (idx + (subStep === "B" ? 2 : 0)) % 4;
+      const rotated = opts.map((_, i) => opts[(i + rot) % 4]);
+      const newCorrect = (correctOrig - rot + 4) % 4;
+
+      let html = `
+        <div class="case-banner">
+          <strong style="font-size: 16.5px; color: #991b1b;">${c.title}</strong>
+          <p style="margin: 6px 0 0 0;">${c.story}</p>
+        </div>
+        <div>
+          <span class="step-badge ${subStep === 'B' ? 'step-b' : ''}">
+            ${subStep === 'A' ? c.stepA_q : c.stepB_q}
+          </span>
+        </div>
+        <div class="choice-grid">
+      `;
+
+      rotated.forEach((opt, i) => {
+        html += `<button class="choice-btn" type="button" onclick="pickStep(${i}, ${newCorrect})">${opt}</button>`;
+      });
+
+      html += `</div><div class="feedback" id="fbBox"></div>`;
+      html += `<div class="merksatz-box" id="merkBox">${c.merksatz}</div>`;
+      html += `<div id="nextArea"></div>`;
+      container.innerHTML = html;
+    }
+
+    window.pickStep = function(chosen, correctIdx) {
+      if (subStep === "A" && stepAAnswered) return;
+      if (subStep === "B" && stepBAnswered) return;
+
+      const btns = document.querySelectorAll(".choice-btn");
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correctIdx) b.classList.add("is-ok");
+        else if (i === chosen) b.classList.add("is-err");
+      });
+
+      const isOk = chosen === correctIdx;
+      const fb = document.getElementById("fbBox");
+      if (isOk) {
+        score += 10;
+        fb.className = "feedback ok";
+        fb.textContent = "+10 Punkte! Genau richtig entschieden.";
+      } else {
+        fb.className = "feedback err";
+        fb.textContent = "Falsch! Die grün markierte Lösung ist richtig.";
+      }
+      scoreEl.textContent = score;
+
+      if (subStep === "A") {
+        stepAAnswered = true;
+        document.getElementById("nextArea").innerHTML = `<button class="primary-btn" type="button" onclick="goStepB()">Weiter zu Schritt B (Maßnahme &amp; Frist) &rarr;</button>`;
+      } else {
+        stepBAnswered = true;
+        progressEl.style.width = Math.round(((idx + 1) / CASES.length) * 100) + "%";
+        document.getElementById("merkBox").classList.add("visible");
+        const label = idx < CASES.length - 1 ? "Nächster Notruf &rarr;" : "Zur Auswertung";
+        document.getElementById("nextArea").innerHTML = `<button class="primary-btn" type="button" onclick="nextCase()">${label}</button>`;
+      }
+    };
+
+    window.goStepB = function() {
+      subStep = "B";
+      render();
+    };
+
+    window.nextCase = function() {
+      idx++;
+      subStep = "A";
+      stepAAnswered = false;
+      stepBAnswered = false;
+      render();
+    };
+
+    window.restartGame = function() {
+      idx = 0;
+      subStep = "A";
+      score = 0;
+      stepAAnswered = false;
+      stepBAnswered = false;
+      render();
+    };
+
+    restartGame();
+  </script>
+</body>
+</html>

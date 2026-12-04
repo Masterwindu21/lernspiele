@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lernspiel LF01 UE01 – Rampe 1: Prozess-Sortierer &amp; Beleg-Detektiv (Speedbike GmbH)</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #e0ecfa;
+      --accent: #d97706;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.1);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .topbar {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 13px;
+      opacity: 0.9;
+      margin-bottom: 2px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .btn-restart {
+      background: #ffffff;
+      color: var(--primary);
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .btn-restart:hover { background: #e2e8f0; }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      width: 100%;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #22c55e;
+      transition: width 0.3s ease;
+    }
+
+    .content { padding: 20px; }
+
+    .intro-banner {
+      background: var(--primary-light);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .step-item.selected {
+      border-color: var(--accent);
+      background: #fffbeb;
+    }
+
+    .step-item.correct-slot {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    .step-item.wrong-slot {
+      border-color: var(--err);
+      background: var(--err-bg);
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      flex: 1;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .step-controls {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .move-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    .move-btn:hover { background: #e2e8f0; }
+
+    .beleg-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 680px) {
+      .beleg-compare { grid-template-columns: 1fr; }
+    }
+
+    .beleg-box {
+      border: 2px solid #94a3b8;
+      border-radius: 8px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+
+    .beleg-box h3 {
+      margin: 0 0 8px 0;
+      font-size: 15px;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    .beleg-row {
+      padding: 6px 8px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      font-size: 14px;
+    }
+
+    .beleg-row.highlight {
+      border-color: var(--accent);
+      background: #fef3c7;
+      font-weight: 600;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 620px) {
+      .choice-grid { grid-template-columns: 1fr; }
+    }
+
+    .choice-btn {
+      min-height: 52px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+      background: #ffffff;
+      color: var(--text);
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    .choice-btn:disabled { cursor: default; opacity: 0.92; }
+    .choice-btn.is-ok { background: var(--ok-bg); border-color: var(--ok); color: #14532d; }
+    .choice-btn.is-err { background: var(--err-bg); border-color: var(--err); color: #7f1d1d; }
+
+    .primary-btn {
+      min-height: 48px;
+      padding: 12px 22px;
+      font-size: 16px;
+      font-weight: 700;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .primary-btn:hover { background: #2563eb; }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.ok { display: block; background: var(--ok-bg); color: #14532d; border: 1px solid #86efac; }
+    .feedback.err { display: block; background: var(--err-bg); color: #7f1d1d; border: 1px solid #fca5a5; }
+
+    .summary-card {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .badge-rank {
+      display: inline-block;
+      background: #fef3c7;
+      border: 2px solid var(--accent);
+      color: #92400e;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <div class="brand">Speedbike GmbH · Ansbach · Lernfeld 01 / UE01</div>
+        <h1>Rampe 1: Prozess-Sortierer &amp; Beleg-Detektiv</h1>
+      </div>
+      <div class="stats">
+        <span class="stat-pill" id="phaseLabel">Runde 1 von 2</span>
+        <span class="stat-pill">Punkte: <span id="scoreVal">0</span></span>
+        <button class="btn-restart" type="button" onclick="restartGame()">Neu starten</button>
+      </div>
+    </header>
+
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+    <main class="content" id="gameContainer"></main>
+  </div>
+
+  <script>
+    const CORRECT_STEPS = [
+      "1. Liefer-Schein und Fracht-Brief vom Lkw-Fahrer annehmen.",
+      "2. Empfänger-Adresse (Speedbike GmbH) und Liefer-Termin prüfen.",
+      "3. Paletten zählen und Kartons von außen auf Schäden prüfen.",
+      "4. Fracht-Brief unterschreiben (bei Schäden genauen Vermerk eintragen).",
+      "5. Ware entladen, Paletten tauschen und Fahrer verabschieden.",
+      "6. Kartons im Prüf-Feld öffnen, Artikel zählen und im LVS buchen."
+    ];
+
+    const BELEG_CASES = [
+      {
+        title: "Fall 1 von 6: Adresse auf dem Fracht-Brief prüfen",
+        story: "Ein Fahrer steht an Rampe 1 und zeigt Jonas diesen Fracht-Brief.",
+        soll: [
+          "Empfänger: Speedbike GmbH",
+          "Straße: Kanalstr. 12",
+          "Ort: 91522 Ansbach",
+          "Liefer-Tag: Heute"
+        ],
+        ist: [
+          "Empfänger: Bike-Center Nord GmbH",
+          "Straße: Hauptstr. 44",
+          "Ort: 90402 Nürnberg",
+          "Liefer-Tag: Heute"
+        ],
+        options: [
+          "Falsche Empfänger-Adresse: Nicht abladen, Fahrer weiterschicken!",
+          "Trotzdem schnell abladen und morgen zurücksenden.",
+          "Kein Problem: Liefer-Tag stimmt, das reicht für die Annahme.",
+          "Fracht-Brief sofort ohne Prüfung unterschreiben."
+        ],
+        correct: 0,
+        explain: "Richtig! Zuerst prüft Jonas immer die Empfänger-Adresse. Diese Sendung gehört nach Nürnberg, nicht zur Speedbike GmbH."
+      },
+      {
+        title: "Fall 2 von 6: Fahrrad-Reifen kontrollieren",
+        story: "Jonas vergleicht unsere Bestellung mit dem Liefer-Schein der Firma Rad-Werk.",
+        soll: [
+          "Pos. 1: Art.-Nr. 2080",
+          "Artikel: Rennrad-Reifen 28 Zoll",
+          "Bestell-Menge: 40 Stück",
+          "Empfänger: Speedbike GmbH"
+        ],
+        ist: [
+          "Pos. 1: Art.-Nr. 2082",
+          "Artikel: Rennrad-Reifen 26 Zoll",
+          "Liefer-Menge: 40 Stück",
+          "Empfänger: Speedbike GmbH"
+        ],
+        options: [
+          "Falsch-Lieferung: Artikel-Nummer und Reifen-Größe (26 statt 28 Zoll) weichen ab.",
+          "Alles in Ordnung: Die Stück-Zahl 40 stimmt exakt.",
+          "Unter-Lieferung: Es fehlen 10 Reifen im Paket.",
+          "Es fehlt der CMR-Fracht-Brief für den Versand in Ansbach."
+        ],
+        correct: 0,
+        explain: "Genau hingeschaut! Die Stück-Zahl 40 stimmt zwar, aber 26 Zoll und Art.-Nr. 2082 sind ein typischer IHK-Abgleich-Fehler."
+      },
+      {
+        title: "Fall 3 von 6: Brems-Beläge zählen",
+        story: "Die Palette trägt 10 kleine Kartons. Jonas prüft die Liefer-Menge.",
+        soll: [
+          "Pos. 2: Art.-Nr. 3055",
+          "Artikel: E-Bike-Brems-Belag",
+          "Bestell-Menge: 50 Stück",
+          "Empfänger: Speedbike GmbH"
+        ],
+        ist: [
+          "Pos. 2: Art.-Nr. 3055",
+          "Artikel: E-Bike-Brems-Belag",
+          "Liefer-Menge: 35 Stück",
+          "Empfänger: Speedbike GmbH"
+        ],
+        options: [
+          "Unter-Lieferung (Fehl-Menge): Es fehlen 15 Brems-Beläge!",
+          "Über-Lieferung: Wir haben 15 Brems-Beläge zu viel bekommen.",
+          "Falsch-Lieferung: Der Artikel passt gar nicht zur Bestellung.",
+          "Alles perfekt: 35 Stück werden als 50 Stück eingebucht."
+        ],
+        correct: 0,
+        explain: "Richtig! Soll 50 Stück, Ist 35 Stück. Jonas meldet die Fehl-Menge von 15 Stück und bucht nur 35 Stück ein."
+      },
+      {
+        title: "Fall 4 von 6: Äußerer Zustand an der Rampe",
+        story: "Beim Zählen auf der Lade-Fläche sieht Jonas eine eingedrückte, nasse Ecke am Helm-Karton.",
+        soll: [
+          "Pos. 3: Art.-Nr. 1040",
+          "Artikel: Fahrrad-Helm City M",
+          "Bestell-Menge: 30 Stück (3 Kartons)",
+          "Zustand: unbeschädigt, trocken"
+        ],
+        ist: [
+          "Pos. 3: Art.-Nr. 1040",
+          "Artikel: Fahrrad-Helm City M",
+          "Liefer-Menge: 30 Stück (3 Kartons)",
+          "Hinweis: 1 Karton aufgerissen & nass!"
+        ],
+        options: [
+          "Schaden sofort auf dem Fracht-Brief vermerken + Fahrer gegenzeichnen lassen.",
+          "Erst unterschreiben und den Schaden nächste Woche telefonisch melden.",
+          "Die nassen Helme sofort in das normale Regal einräumen.",
+          "Dem Fahrer Trink-Geld geben und nichts aufschreiben."
+        ],
+        correct: 0,
+        explain: "Perfekt! Offene Schäden müssen noch in Anwesenheit des Fahrers auf dem Fracht-Brief vermerkt und gegengezeichnet werden."
+      },
+      {
+        title: "Fall 5 von 6: Auslandslieferung aus Frankreich",
+        story: "Ein Sattel-Zug aus Lyon (Frankreich) bringt neue Gravelbike-Rahmen nach Ansbach.",
+        soll: [
+          "Absender: Velo Lyon (Frankreich)",
+          "Empfänger: Speedbike GmbH (Deutschland)",
+          "Transport: Grenz-überschreitend (Lkw)",
+          "Pflicht-Frachtpapier: CMR-Fracht-Brief"
+        ],
+        ist: [
+          "Absender: Velo Lyon (Frankreich)",
+          "Empfänger: Speedbike GmbH (Deutschland)",
+          "Transport: Grenz-überschreitend (Lkw)",
+          "Mitgeführt: Nur ein Paket-Zettel ohne CMR"
+        ],
+        options: [
+          "Bei Auslands-Lkw-Fahrten fehlt der vorgeschriebene CMR-Fracht-Brief.",
+          "Kein Fehler: Der CMR-Fracht-Brief gilt nur für Schiffe.",
+          "Es fehlt der Einkaufs-Preis auf dem Liefer-Schein.",
+          "Die Lieferung muss sofort zurück nach Frankreich geschickt werden."
+        ],
+        correct: 0,
+        explain: "Stimmt! Im grenzüberschreitenden Lkw-Güterverkehr gehört der internationale CMR-Fracht-Brief dazu."
+      },
+      {
+        title: "Fall 6 von 6: Alles prüfen und freigeben",
+        story: "Die letzte Lieferung des Tages kommt von Fahrrad-Teile Süd aus München.",
+        soll: [
+          "Pos. 4: Art.-Nr. 4010",
+          "Artikel: Montage-Ständer Alu",
+          "Bestell-Menge: 10 Stück",
+          "Empfänger: Speedbike GmbH, Ansbach"
+        ],
+        ist: [
+          "Pos. 4: Art.-Nr. 4010",
+          "Artikel: Montage-Ständer Alu",
+          "Liefer-Menge: 10 Stück (heile Kartons)",
+          "Empfänger: Speedbike GmbH, Ansbach"
+        ],
+        options: [
+          "Alles in Ordnung: Quittieren, entladen und im Waren-Eingangs-Schein buchen.",
+          "Reklamation schreiben, weil die Einkaufs-Preise auf dem Liefer-Schein fehlen.",
+          "Annahme verweigern, weil der Fahrer aus München kommt.",
+          "Die 10 Montage-Ständer direkt in das Sperr-Lager stellen."
+        ],
+        correct: 0,
+        explain: "Klasse! Adresse, Artikel-Nummer, Menge und Zustand stimmen. Auf einem Liefer-Schein stehen normal keine Preise."
+      }
+    ];
+
+    let score = 0;
+    let phase = 1; // 1 = Sortierer, 2 = Beleg-Detektiv, 3 = Ende
+    let currentOrder = [];
+    let selectedIndex = null;
+    let phase1Solved = false;
+    let caseIndex = 0;
+    let caseAnswered = false;
+
+    const container = document.getElementById("gameContainer");
+    const scoreEl = document.getElementById("scoreVal");
+    const phaseLabelEl = document.getElementById("phaseLabel");
+    const progressEl = document.getElementById("progressBar");
+
+    function shuffleOrder() {
+      currentOrder = [2, 0, 5, 1, 4, 3];
+    }
+
+    function updateHeader() {
+      scoreEl.textContent = score;
+      if (phase === 1) {
+        phaseLabelEl.textContent = "Runde 1: Prozess-Sortierer";
+        progressEl.style.width = phase1Solved ? "14%" : "5%";
+      } else if (phase === 2) {
+        phaseLabelEl.textContent = "Runde 2: Fall " + (caseIndex + 1) + " / " + BELEG_CASES.length;
+        const pct = Math.round(((1 + caseIndex + (caseAnswered ? 1 : 0)) / (1 + BELEG_CASES.length)) * 100);
+        progressEl.style.width = pct + "%";
+      } else {
+        phaseLabelEl.textContent = "Auswertung";
+        progressEl.style.width = "100%";
+      }
+    }
+
+    function renderPhase1() {
+      updateHeader();
+      let html = `
+        <div class="intro-banner">
+          <strong>Auftrag für Azubi Jonas (Runde 1):</strong> Bringe die 6 Schritte der Waren-Annahme bei der <strong>Speedbike GmbH</strong> in die richtige Reihenfolge! Tippe einen Schritt an und verschiebe ihn mit <strong>&uarr; / &darr;</strong> oder tausche zwei Schritte durch Antippen.
+        </div>
+        <div class="step-list" id="stepList">
+      `;
+
+      currentOrder.forEach((stepIdx, pos) => {
+        const cleanText = CORRECT_STEPS[stepIdx].replace(/^\d+\.\s*/, "");
+        let cls = "step-item";
+        if (selectedIndex === pos) cls += " selected";
+        if (phase1Solved) {
+          cls += stepIdx === pos ? " correct-slot" : " wrong-slot";
+        }
+        html += `
+          <div class="${cls}" onclick="tapStep(${pos})">
+            <div class="step-num">${pos + 1}</div>
+            <div class="step-text">${cleanText}</div>
+            <div class="step-controls" onclick="event.stopPropagation()">
+              <button class="move-btn" type="button" aria-label="Nach oben" onclick="moveStep(${pos}, -1)">&uarr;</button>
+              <button class="move-btn" type="button" aria-label="Nach unten" onclick="moveStep(${pos}, 1)">&darr;</button>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+      if (!phase1Solved) {
+        html += `<button class="primary-btn" type="button" onclick="checkPhase1()">Reihenfolge prüfen</button>`;
+      } else {
+        html += `<button class="primary-btn" type="button" onclick="startPhase2()">Weiter zu Runde 2: Beleg-Detektiv &rarr;</button>`;
+      }
+      html += `<div class="feedback" id="p1Feedback"></div>`;
+      container.innerHTML = html;
+    }
+
+    window.tapStep = function(pos) {
+      if (phase1Solved) return;
+      if (selectedIndex === null) {
+        selectedIndex = pos;
+      } else if (selectedIndex === pos) {
+        selectedIndex = null;
+      } else {
+        const tmp = currentOrder[selectedIndex];
+        currentOrder[selectedIndex] = currentOrder[pos];
+        currentOrder[pos] = tmp;
+        selectedIndex = null;
+      }
+      renderPhase1();
+    };
+
+    window.moveStep = function(pos, delta) {
+      if (phase1Solved) return;
+      const target = pos + delta;
+      if (target < 0 || target >= currentOrder.length) return;
+      const tmp = currentOrder[pos];
+      currentOrder[pos] = currentOrder[target];
+      currentOrder[target] = tmp;
+      selectedIndex = null;
+      renderPhase1();
+    };
+
+    window.checkPhase1 = function() {
+      let correctCount = 0;
+      for (let i = 0; i < currentOrder.length; i++) {
+        if (currentOrder[i] === i) correctCount++;
+      }
+      if (correctCount === 6) {
+        phase1Solved = true;
+        score += 60;
+        renderPhase1();
+        const fb = document.getElementById("p1Feedback");
+        fb.className = "feedback ok";
+        fb.textContent = "Super! Alle 6 Schritte stehen in der exakten Reihenfolge (+60 Punkte).";
+      } else {
+        const fb = document.getElementById("p1Feedback");
+        renderPhase1();
+        const fb2 = document.getElementById("p1Feedback");
+        fb2.className = "feedback err";
+        fb2.textContent = `Es stimmen schon ${correctCount} von 6 Schritten. Tipp: Erst Papiere & Adresse prüfen, vor dem Entladen quittieren, ganz am Ende im Prüf-Feld zählen!`;
+      }
+    };
+
+    window.startPhase2 = function() {
+      phase = 2;
+      caseIndex = 0;
+      caseAnswered = false;
+      renderPhase2();
+    };
+
+    function renderPhase2() {
+      updateHeader();
+      const c = BELEG_CASES[caseIndex];
+      let html = `
+        <div class="intro-banner">
+          <strong>${c.title}</strong><br>${c.story}
+        </div>
+        <div class="beleg-compare">
+          <div class="beleg-box">
+            <h3>SOLL: Speedbike Bestellung</h3>
+            ${c.soll.map(r => `<div class="beleg-row">${r}</div>`).join("")}
+          </div>
+          <div class="beleg-box">
+            <h3>IST: Gelieferter Beleg / Zustand</h3>
+            ${c.ist.map(r => `<div class="beleg-row highlight">${r}</div>`).join("")}
+          </div>
+        </div>
+        <div><strong>Welche Feststellung und Reaktion ist richtig?</strong></div>
+        <div class="choice-grid">
+      `;
+
+      c.options.forEach((opt, idx) => {
+        html += `<button class="choice-btn" type="button" id="opt_${idx}" onclick="answerCase(${idx})">${opt}</button>`;
+      });
+
+      html += `</div><div class="feedback" id="p2Feedback"></div>`;
+      html += `<div id="nextWrap"></div>`;
+      container.innerHTML = html;
+    }
+
+    window.answerCase = function(chosen) {
+      if (caseAnswered) return;
+      caseAnswered = true;
+      const c = BELEG_CASES[caseIndex];
+      const buttons = document.querySelectorAll(".choice-btn");
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === c.correct) b.classList.add("is-ok");
+        else if (idx === chosen) b.classList.add("is-err");
+      });
+
+      const fb = document.getElementById("p2Feedback");
+      if (chosen === c.correct) {
+        score += 10;
+        fb.className = "feedback ok";
+        fb.textContent = "+10 Punkte! " + c.explain;
+      } else {
+        fb.className = "feedback err";
+        fb.textContent = "Nicht ganz! " + c.explain;
+      }
+      updateHeader();
+
+      const nextWrap = document.getElementById("nextWrap");
+      if (caseIndex < BELEG_CASES.length - 1) {
+        nextWrap.innerHTML = `<button class="primary-btn" type="button" onclick="nextCase()">Nächster Fall &rarr;</button>`;
+      } else {
+        nextWrap.innerHTML = `<button class="primary-btn" type="button" onclick="showSummary()">Endergebnis anzeigen</button>`;
+      }
+    };
+
+    window.nextCase = function() {
+      caseIndex++;
+      caseAnswered = false;
+      renderPhase2();
+    };
+
+    window.showSummary = function() {
+      phase = 3;
+      updateHeader();
+      const maxScore = 60 + BELEG_CASES.length * 10;
+      let rank = "Waren-Eingangs-Starter";
+      if (score >= 100) rank = "IHK-Rampe-Profi";
+      else if (score >= 70) rank = "Beleg-Experte bei Speedbike";
+
+      container.innerHTML = `
+        <div class="summary-card">
+          <h2>Schicht an Rampe 1 beendet!</h2>
+          <p>Du hast bei der <strong>Speedbike GmbH</strong> folgende Punktzahl erreicht:</p>
+          <div style="font-size: 36px; font-weight: 800; color: var(--primary);">${score} / ${maxScore} Punkte</div>
+          <div class="badge-rank">${rank}</div>
+          <p style="max-width: 520px; margin: 12px auto;">
+            Ausbilder Tim sagt: „Du prüfst zuerst die Adresse, erkennst versteckte Abweichungen in den Belegen und unterschreibst niemals blind!“
+          </p>
+          <button class="primary-btn" type="button" onclick="restartGame()">Neu starten</button>
+        </div>
+      `;
+    };
+
+    window.restartGame = function() {
+      score = 0;
+      phase = 1;
+      phase1Solved = false;
+      selectedIndex = null;
+      caseIndex = 0;
+      caseAnswered = false;
+      shuffleOrder();
+      renderPhase1();
+    };
+
+    restartGame();
+  </script>
+</body>
+</html>

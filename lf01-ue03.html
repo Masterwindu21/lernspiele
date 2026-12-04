@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lernspiel LF01 UE03 – Speedbike Wareneingangs-Scanner &amp; Prüf-Labor (Speedbike GmbH)</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #e0ecfa;
+      --accent: #d97706;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.1);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .topbar {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand { font-size: 13px; opacity: 0.9; }
+    h1 { margin: 2px 0 0 0; font-size: 20px; }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .btn-restart {
+      background: #ffffff;
+      color: var(--primary);
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .btn-restart:hover { background: #e2e8f0; }
+
+    .progress-wrap { height: 10px; background: #e2e8f0; width: 100%; }
+    .progress-bar { height: 100%; width: 0%; background: #22c55e; transition: width 0.3s ease; }
+
+    .content { padding: 20px; }
+
+    .lab-card {
+      background: var(--primary-light);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .scanner-stage {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .scan-box {
+      background: #ffffff;
+      color: #0f172a;
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      margin-top: 8px;
+      border: 2px solid #38bdf8;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .choice-grid { grid-template-columns: 1fr; }
+    }
+
+    .choice-btn {
+      min-height: 54px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+      background: #ffffff;
+      color: var(--text);
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .choice-btn:hover:not(:disabled) { background: var(--primary-light); }
+    .choice-btn:disabled { cursor: default; opacity: 0.92; }
+    .choice-btn.is-ok { background: var(--ok-bg); border-color: var(--ok); color: #14532d; }
+    .choice-btn.is-err { background: var(--err-bg); border-color: var(--err); color: #7f1d1d; }
+
+    .sort-item-box {
+      background: #fffbeb;
+      border: 2px dashed var(--accent);
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .basket-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .basket-grid { grid-template-columns: 1fr; }
+    }
+
+    .basket-btn {
+      min-height: 68px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      border: 2px solid var(--primary);
+      background: #f8fafc;
+      border-radius: 10px;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    .basket-btn:hover:not(:disabled) { background: var(--primary-light); }
+    .basket-btn.is-ok { background: var(--ok-bg); border-color: var(--ok); color: #14532d; }
+    .basket-btn.is-err { background: var(--err-bg); border-color: var(--err); color: #7f1d1d; }
+
+    .calc-input-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .calc-input {
+      font-size: 18px;
+      padding: 10px 12px;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      width: 170px;
+      font-weight: 700;
+    }
+
+    .primary-btn {
+      min-height: 48px;
+      padding: 12px 22px;
+      font-size: 16px;
+      font-weight: 700;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .primary-btn:hover { background: #2563eb; }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.ok { display: block; background: var(--ok-bg); color: #14532d; border: 1px solid #86efac; }
+    .feedback.err { display: block; background: var(--err-bg); color: #7f1d1d; border: 1px solid #fca5a5; }
+
+    .summary-card { text-align: center; padding: 20px 10px; }
+
+    .badge-rank {
+      display: inline-block;
+      background: #fef3c7;
+      border: 2px solid var(--accent);
+      color: #92400e;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <div class="brand">Speedbike GmbH · Ansbach · Lernfeld 01 / UE03</div>
+        <h1>Wareneingangs-Scanner &amp; Prüf-Labor</h1>
+      </div>
+      <div class="stats">
+        <span class="stat-pill" id="roundPill">Runde 1 / 3</span>
+        <span class="stat-pill">Punkte: <span id="scoreVal">0</span></span>
+        <button class="btn-restart" type="button" onclick="restartGame()">Neu starten</button>
+      </div>
+    </header>
+
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <main class="content" id="gameContainer"></main>
+  </div>
+
+  <script>
+    const BARCODE_SVG = `
+      <div class="scan-box">
+        <svg width="190" height="68" viewBox="0 0 190 68" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="6" width="3" height="40" fill="#0f172a"/>
+          <rect x="18" y="6" width="2" height="40" fill="#0f172a"/>
+          <rect x="25" y="6" width="5" height="34" fill="#0f172a"/>
+          <rect x="34" y="6" width="2" height="34" fill="#0f172a"/>
+          <rect x="41" y="6" width="4" height="34" fill="#0f172a"/>
+          <rect x="49" y="6" width="3" height="34" fill="#0f172a"/>
+          <rect x="57" y="6" width="2" height="34" fill="#0f172a"/>
+          <rect x="64" y="6" width="5" height="34" fill="#0f172a"/>
+          <rect x="74" y="6" width="2" height="34" fill="#0f172a"/>
+          <rect x="81" y="6" width="4" height="34" fill="#0f172a"/>
+          <rect x="91" y="6" width="2" height="40" fill="#0f172a"/>
+          <rect x="95" y="6" width="2" height="40" fill="#0f172a"/>
+          <rect x="103" y="6" width="4" height="34" fill="#0f172a"/>
+          <rect x="112" y="6" width="3" height="34" fill="#0f172a"/>
+          <rect x="120" y="6" width="2" height="34" fill="#0f172a"/>
+          <rect x="128" y="6" width="5" height="34" fill="#0f172a"/>
+          <rect x="139" y="6" width="2" height="34" fill="#0f172a"/>
+          <rect x="147" y="6" width="4" height="34" fill="#0f172a"/>
+          <rect x="156" y="6" width="5" height="34" fill="#dc2626"/>
+          <rect x="167" y="6" width="2" height="40" fill="#0f172a"/>
+          <rect x="172" y="6" width="3" height="40" fill="#0f172a"/>
+          <text x="10" y="59" font-size="11" font-family="monospace" fill="#0f172a">4 012345 67890</text>
+          <text x="155" y="59" font-size="12" font-weight="bold" font-family="monospace" fill="#dc2626">4</text>
+        </svg>
+      </div>
+    `;
+
+    const TASKS = [
+      // Runde 1: Scanner & Prüfmittel (4 Aufgaben)
+      {
+        type: "mc",
+        round: "Runde 1: Scanner & Prüf-Mittel",
+        prompt: "Jonas scannt am Karton einen GTIN-13-Code. Die letzte Ziffer ist rot markiert (hier 4). Wozu dient diese Prüf-Ziffer?",
+        hasBarcode: true,
+        options: [
+          "Sie erkennt Scan- und Tipp-Fehler beim Erfassen.",
+          "Sie zeigt den Einkaufs-Preis der Helme an.",
+          "Sie nennt die Regal-Reihe in Halle 1.",
+          "Sie zeigt das Ablauf-Datum des Akkus an."
+        ],
+        correct: 0,
+        explain: "Genau! Die 13. Ziffer ist eine mathematische Prüf-Ziffer gegen Scan- und Eingabe-Fehler."
+      },
+      {
+        type: "mc",
+        round: "Runde 1: Scanner & Prüf-Mittel",
+        prompt: "Ausbilder Tim fragt: „Stimmt unser Lager-Bestand durch den Hand-Scanner (MDE) jetzt immer zu 100 % ohne Zählen?“",
+        hasBarcode: false,
+        options: [
+          "Nein! Der Scanner spart Zeit & Tipp-Fehler, ersetzt aber keine Kontrolle.",
+          "Ja! Mit einem Scanner passieren nie wieder Fehler oder Diebstähle.",
+          "Ja! Der Scanner zählt auch verschlossene Schrauben im Karton.",
+          "Nein! Scanner funktionieren nur bei Lebens-Mitteln."
+        ],
+        correct: 0,
+        explain: "IHK-Falle gelöst! Scanner vermeiden Erfassungs-Fehler, aber Fehl-Mengen oder Diebstahl bleiben möglich."
+      },
+      {
+        type: "mc",
+        round: "Runde 1: Scanner & Prüf-Mittel",
+        prompt: "Auf Rampe 1 stehen 3.000 kleine Brems-Schrauben im Beutel. Welches Prüf-Mittel nutzt Jonas zur schnellen Stück-Zahl?",
+        hasBarcode: false,
+        options: [
+          "Die Zähl-Waage",
+          "Den Mess-Schieber",
+          "Das Fieber-Thermometer",
+          "Den Zoll-Stock"
+        ],
+        correct: 0,
+        explain: "Richtig! Die Zähl-Waage ermittelt über das Einzel-Gewicht blitzschnell die Stück-Zahl."
+      },
+      {
+        type: "mc",
+        round: "Runde 1: Buchführung (GoB)",
+        prompt: "Jonas hat sich auf dem Waren-Eingangs-Schein aus Papier verschrieben. Wie korrigiert er die Zahl nach GoB richtig?",
+        hasBarcode: false,
+        options: [
+          "Sauber durchstreichen, richtige Zahl daneben + Datum & Kürzel.",
+          "Dick mit Tipp-Ex übermalen.",
+          "Mit dem Radier-Gummi wegradieren.",
+          "Das Blatt einfach zerreissen und nichts buchen."
+        ],
+        correct: 0,
+        explain: "Nach GoB bleiben Korrekturen immer nachvollziehbar — niemals Tipp-Ex oder Radier-Gummi nutzen!"
+      },
+
+      // Runde 2: Schnell-Sortierer (6 Fälle -> 4 Körbe)
+      {
+        type: "sort",
+        round: "Runde 2: Prüf-Sortierer",
+        item: "Jonas wiegt eine Kiste Schrauben nach, um die genaue Stück-Zahl zu prüfen.",
+        options: ["Quantitäts-Prüfung", "Qualitäts-Prüfung", "Offener Mangel", "Verdeckter Mangel"],
+        correct: 0,
+        explain: "Stück-Zahl, Gewicht und Maße gehören immer zur Quantitäts-Prüfung (Menge)."
+      },
+      {
+        type: "sort",
+        round: "Runde 2: Prüf-Sortierer",
+        item: "Jonas misst mit dem Mess-Schieber, ob eine Sattel-Stütze exakt 27,2 mm dick ist.",
+        options: ["Quantitäts-Prüfung", "Qualitäts-Prüfung", "Offener Mangel", "Verdeckter Mangel"],
+        correct: 1,
+        explain: "Beschaffenheit, Maßhaltigkeit, Funktion und Aussehen gehören zur Qualitäts-Prüfung."
+      },
+      {
+        type: "sort",
+        round: "Runde 2: Prüf-Sortierer",
+        item: "Schon bei der Übergabe am Lkw sieht Jonas: Ein Helm-Karton ist komplett nass und eingedrückt.",
+        options: ["Quantitäts-Prüfung", "Qualitäts-Prüfung", "Offener Mangel", "Verdeckter Mangel"],
+        correct: 2,
+        explain: "Schäden, die bei der Übergabe sofort äußerlich sichtbar sind, heißen offene Mängel."
+      },
+      {
+        type: "sort",
+        round: "Runde 2: Prüf-Sortierer",
+        item: "Der Karton sieht außen heil aus. Erst 2 Tage später beim Auspacken sieht Jonas einen Riss im E-Bike-Akku.",
+        options: ["Quantitäts-Prüfung", "Qualitäts-Prüfung", "Offener Mangel", "Verdeckter Mangel"],
+        correct: 3,
+        explain: "Schäden, die erst nach dem Öffnen der Verpackung sichtbar werden, sind verdeckte Mängel."
+      },
+      {
+        type: "sort",
+        round: "Runde 2: Prüf-Sortierer",
+        item: "Jonas entnimmt von 5.000 Speichen-Nippeln nur 100 Stück zur Kontrolle. Wie prüft er die Menge?",
+        options: ["Quantitäts-Prüfung", "Qualitäts-Prüfung", "Offener Mangel", "Verdeckter Mangel"],
+        correct: 0,
+        explain: "Auch eine Stichproben-Zählung prüft die Menge -> Quantitäts-Prüfung!"
+      },
+      {
+        type: "sort",
+        round: "Runde 2: Prüf-Sortierer",
+        item: "Jonas testet bei 5 neuen Fahrrad-Lampen, ob die LED-Schalter sauber klicken und leuchten.",
+        options: ["Quantitäts-Prüfung", "Qualitäts-Prüfung", "Offener Mangel", "Verdeckter Mangel"],
+        correct: 1,
+        explain: "Eine Funktions-Prüfung gehört immer zur Qualitäts-Prüfung."
+      },
+
+      // Runde 3: Gewichte & Buchungs-Challenge (4 Aufgaben)
+      {
+        type: "calc",
+        round: "Runde 3: Gewichts- & Buchungs-Labor",
+        prompt: "Rechne aus: Auf einer Euro-Palette (Tara 22 kg) liegen 200 Brems-Beläge zu je 150 g (Netto). Wie groß ist das Netto-Gewicht der Brems-Beläge in kg?",
+        unit: "kg",
+        answer: 30,
+        explain: "200 x 150 g = 30.000 g. Geteilt durch 1.000 = 30 kg Netto-Gewicht!"
+      },
+      {
+        type: "calc",
+        round: "Runde 3: Gewichts- & Buchungs-Labor",
+        prompt: "Wie groß ist das Brutto-Gewicht derselben Lieferung (30 kg Netto-Ware + 22 kg Euro-Palette + 3 kg Schachteln)? Gib das Ergebnis in kg ein.",
+        unit: "kg",
+        answer: 55,
+        explain: "Brutto = Netto + Tara = 30 kg + 22 kg + 3 kg = 55 kg!"
+      },
+      {
+        type: "calc",
+        round: "Runde 3: Gewichts- & Buchungs-Labor",
+        prompt: "Eine große Lieferung der Speedbike GmbH wiegt insgesamt 2.400 kg Brutto. Wie viele Tonnen (t) sind das? (Komma als Punkt oder Komma eingeben)",
+        unit: "t",
+        answer: 2.4,
+        explain: "2.400 kg : 1.000 = 2,4 t!"
+      },
+      {
+        type: "mc",
+        round: "Runde 3: Buchungs-Abschluss",
+        prompt: "Von 120 gelieferten Fahrrad-Helmen sind 12 Stück beschädigt. Wie viele Helme bucht Jonas im Waren-Eingangs-Schein als regulären Lager-Zugang?",
+        hasBarcode: false,
+        options: [
+          "Nur 108 unbeschädigte Helme (die 12 defekten kommen ins Sperr-Lager).",
+          "Alle 120 Helme als guten Bestand einbuchen.",
+          "Nur die 12 defekten Helme im Regal einbuchen.",
+          "Gar keine Helme einbuchen."
+        ],
+        correct: 0,
+        explain: "Perfekt! In den regulären Bestand bucht man immer nur einwandfreie, bestellte Ware (120 - 12 = 108 Helme)."
+      }
+    ];
+
+    let idx = 0;
+    let score = 0;
+    let answered = false;
+
+    const container = document.getElementById("gameContainer");
+    const roundPill = document.getElementById("roundPill");
+    const scoreEl = document.getElementById("scoreVal");
+    const progressEl = document.getElementById("progressBar");
+
+    function render() {
+      scoreEl.textContent = score;
+      if (idx >= TASKS.length) {
+        roundPill.textContent = "Auswertung";
+        progressEl.style.width = "100%";
+        const maxScore = TASKS.length * 10;
+        let rank = "Prüf-Feld-Lehrling";
+        if (score >= 120) rank = "Master of Brutto, Tara & GTIN";
+        else if (score >= 80) rank = "Sicherer Waren-Prüfer";
+
+        container.innerHTML = `
+          <div class="summary-card">
+            <h2>Prüf-Schicht im Labor beendet!</h2>
+            <p>Dein Ergebnis bei der <strong>Speedbike GmbH</strong>:</p>
+            <div style="font-size: 36px; font-weight: 800; color: var(--primary);">${score} / ${maxScore} Punkte</div>
+            <div class="badge-rank">${rank}</div>
+            <p style="max-width: 520px; margin: 12px auto;">
+              Ausbilder Tim sagt: „Du rechnest Netto, Tara und Brutto sauber um, kennst die GTIN-Prüfziffer und buchst nach GoB!“
+            </p>
+            <button class="primary-btn" type="button" onclick="restartGame()">Neu starten</button>
+          </div>
+        `;
+        return;
+      }
+
+      const t = TASKS[idx];
+      roundPill.textContent = "Aufgabe " + (idx + 1) + " / " + TASKS.length;
+      progressEl.style.width = Math.round(((idx + (answered ? 1 : 0)) / TASKS.length) * 100) + "%";
+
+      let html = `<div class="lab-card"><strong>${t.round}</strong>`;
+
+      if (t.type === "mc") {
+        html += `<div style="margin-top:4px; font-size:16px; font-weight:700;">${t.prompt}</div></div>`;
+        if (t.hasBarcode) {
+          html += `<div class="scanner-stage"><div>Hand-Scanner aktiv &mdash; Etikett wird gelesen:</div>${BARCODE_SVG}</div>`;
+        }
+        const rot = idx % 4;
+        const rotated = t.options.map((_, i) => t.options[(i + rot) % 4]);
+        const newCorrect = (t.correct - rot + 4) % 4;
+        html += `<div class="choice-grid">`;
+        rotated.forEach((opt, i) => {
+          html += `<button class="choice-btn" type="button" onclick="pickMC(${i}, ${newCorrect})">${opt}</button>`;
+        });
+        html += `</div>`;
+      } else if (t.type === "sort") {
+        html += `<div style="margin-top:4px;">Ordne diese Situation dem passenden Fach-Bereich zu!</div></div>`;
+        html += `<div class="sort-item-box">${t.item}</div>`;
+        html += `<div class="basket-grid">`;
+        t.options.forEach((opt, i) => {
+          html += `<button class="basket-btn" type="button" onclick="pickSort(${i}, ${t.correct})">${opt}</button>`;
+        });
+        html += `</div>`;
+      } else if (t.type === "calc") {
+        html += `<div style="margin-top:4px; font-size:16px; font-weight:700;">${t.prompt}</div></div>`;
+        html += `
+          <div class="calc-input-row">
+            <input class="calc-input" id="calcField" type="text" inputmode="decimal" placeholder="Zahl eingeben">
+            <span style="font-size:18px; font-weight:700;">${t.unit}</span>
+            <button class="primary-btn" style="margin-top:0;" id="calcSubmitBtn" type="button" onclick="checkCalc()">Prüfen</button>
+          </div>
+        `;
+      }
+
+      html += `<div class="feedback" id="fbBox"></div><div id="nextArea"></div>`;
+      container.innerHTML = html;
+    }
+
+    function finishStep(isOk, msg) {
+      const fb = document.getElementById("fbBox");
+      if (isOk) {
+        score += 10;
+        fb.className = "feedback ok";
+        fb.textContent = "+10 Punkte! " + msg;
+      } else {
+        fb.className = "feedback err";
+        fb.textContent = "Nicht ganz! " + msg;
+      }
+      scoreEl.textContent = score;
+      progressEl.style.width = Math.round(((idx + 1) / TASKS.length) * 100) + "%";
+      const label = idx < TASKS.length - 1 ? "Nächste Aufgabe &rarr;" : "Zur Auswertung";
+      document.getElementById("nextArea").innerHTML = `<button class="primary-btn" type="button" onclick="nextTask()">${label}</button>`;
+    }
+
+    window.pickMC = function(chosen, correctIdx) {
+      if (answered) return;
+      answered = true;
+      const btns = document.querySelectorAll(".choice-btn");
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correctIdx) b.classList.add("is-ok");
+        else if (i === chosen) b.classList.add("is-err");
+      });
+      finishStep(chosen === correctIdx, TASKS[idx].explain);
+    };
+
+    window.pickSort = function(chosen, correctIdx) {
+      if (answered) return;
+      answered = true;
+      const btns = document.querySelectorAll(".basket-btn");
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correctIdx) b.classList.add("is-ok");
+        else if (i === chosen) b.classList.add("is-err");
+      });
+      finishStep(chosen === correctIdx, TASKS[idx].explain);
+    };
+
+    window.checkCalc = function() {
+      if (answered) return;
+      const raw = document.getElementById("calcField").value.trim().replace(",", ".");
+      const val = parseFloat(raw);
+      if (Number.isNaN(val)) {
+        const fb = document.getElementById("fbBox");
+        fb.className = "feedback err";
+        fb.textContent = "Bitte gib zuerst eine Zahl ein (z. B. 30 oder 2,4).";
+        return;
+      }
+      answered = true;
+      document.getElementById("calcField").disabled = true;
+      document.getElementById("calcSubmitBtn").disabled = true;
+      const isOk = Math.abs(val - TASKS[idx].answer) < 0.01;
+      finishStep(isOk, TASKS[idx].explain);
+    };
+
+    window.nextTask = function() {
+      idx++;
+      answered = false;
+      render();
+    };
+
+    window.restartGame = function() {
+      idx = 0;
+      score = 0;
+      answered = false;
+      render();
+    };
+
+    restartGame();
+  </script>
+</body>
+</html>
