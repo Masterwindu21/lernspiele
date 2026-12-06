@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lernspiel LF02 UE03 – Traglast-Waage &amp; Raum-Checker (Speedbike GmbH)</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #e0ecfa;
+      --accent: #d97706;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 14px;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .app {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.1);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .topbar {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 15px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand { font-size: 13px; opacity: 0.9; margin-bottom: 2px; }
+    h1 { margin: 0; font-size: 20px; line-height: 1.25; }
+
+    .stats { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .btn-restart {
+      background: #ffffff;
+      color: var(--primary);
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .phase-bar { display: flex; background: #f8fafc; border-bottom: 1px solid var(--border); }
+
+    .phase-tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .phase-tab.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-bottom: 3px solid var(--primary);
+    }
+
+    .phase-tab.done { color: var(--ok); }
+    .content { padding: 18px; }
+
+    .check-card {
+      background: #f8fafc;
+      border: 1.5px solid #bfdbfe;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .check-card h2 { margin: 0 0 6px 0; font-size: 17px; color: var(--primary); }
+    .check-card p { margin: 0 0 10px 0; font-size: 15px; }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 8px;
+    }
+
+    .spec-pill {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13.5px;
+    }
+
+    .spec-pill strong { display: block; color: var(--primary); font-size: 12px; }
+
+    .meter-wrap {
+      margin-top: 10px;
+      display: none;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .meter-wrap.show { display: block; }
+
+    .bar-bg {
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 4px 0 8px 0;
+    }
+
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-btn {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      min-height: 52px;
+    }
+
+    .choice-btn:hover:not(:disabled) { border-color: var(--primary); background: #f8fafc; }
+    .choice-btn.ok { border-color: var(--ok); background: var(--ok-bg); color: #14532d; }
+    .choice-btn.err { border-color: var(--err); background: var(--err-bg); color: #7f1d1d; }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); border: 1px solid #86efac; color: #14532d; }
+    .feedback.err { background: var(--err-bg); border: 1px solid #fca5a5; color: #7f1d1d; }
+
+    .next-row { margin-top: 14px; display: flex; justify-content: flex-end; }
+
+    .btn-next {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      min-height: 44px;
+      display: none;
+    }
+
+    .btn-next.show { display: inline-block; }
+
+    .summary-box { text-align: center; padding: 20px 10px; }
+    .summary-score { font-size: 36px; font-weight: 800; color: var(--primary); margin: 8px 0; }
+    .summary-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 46px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div>
+        <div class="brand">Speedbike GmbH &middot; LF02 / UE03</div>
+        <h1>Traglast-Waage &amp; Raum-Checker</h1>
+      </div>
+      <div class="stats">
+        <div class="stat-pill" id="progressPill">Check 1 / 8</div>
+        <div class="stat-pill" id="scorePill">Punkte: 0 / 80</div>
+        <button class="btn-restart" type="button" id="restartBtn">Neu starten</button>
+      </div>
+    </div>
+
+    <div class="phase-bar">
+      <div class="phase-tab active" id="tab1">Teil 1: Traglast-Waage mit Tara (4 Checks)</div>
+      <div class="phase-tab" id="tab2">Teil 2: Volumen, Stapel-Druck &amp; Nutzung (4 Checks)</div>
+    </div>
+
+    <div class="content" id="gameContainer"></div>
+  </div>
+
+  <script>
+    const checks = [
+      {
+        phase: 1,
+        title: "Traglast-Check 1: Brutto-Gewicht einer Palette",
+        text: "Auf einer Euro-Palette (Eigen-Gewicht 22 kg) liegen 20 Kartons Brems-Beläge à 24 kg. Wie hoch ist die Gesamt-Last fürs Regal?",
+        specs: [
+          { label: "Ware auf Palette", val: "20 Kartons &times; 24 kg" },
+          { label: "Paletten-Tara", val: "22 kg (EPAL)" },
+          { label: "Regal-Prüfgröße", val: "Brutto-Gewicht" }
+        ],
+        options: [
+          "480 kg (Palette weggelassen)",
+          "502 kg (480 kg Ware + 22 kg Palette)",
+          "458 kg (Ware minus Palette)",
+          "524 kg"
+        ],
+        correct: 1,
+        meter: { label: "Paletten-Anteil an 600 kg Max-Last", pct: 84, color: "#15803d" },
+        explain: "Richtig! Immer das Brutto-Gewicht rechnen: (20 × 24 kg) + 22 kg = 502 kg."
+      },
+      {
+        phase: 1,
+        title: "Traglast-Check 2: Fach-Last im Paletten-Regal",
+        text: "Ein Regal-Fach trägt maximal 1.200 kg. Jonas möchte 2 Paletten à 572 kg Brutto in dieses Fach schieben. Geht das?",
+        specs: [
+          { label: "Max. Fach-Last", val: "1.200 kg" },
+          { label: "1 Palette (Brutto)", val: "572 kg" },
+          { label: "Anzahl im Fach", val: "2 Paletten" }
+        ],
+        options: [
+          "Ja! 2 × 572 kg = 1.144 kg (56 kg frei)",
+          "Nein! Es fehlen 40 kg Tragkraft",
+          "Ja! Beide zusammen wiegen nur 600 kg",
+          "Nur ohne Palette (Tara zählt im Fach nicht)"
+        ],
+        correct: 0,
+        meter: { label: "Fach-Auslastung: 1.144 / 1.200 kg (95 %)", pct: 95, color: "#15803d" },
+        explain: "Genau! 1.144 kg liegt unter 1.200 kg. Die einzelne Fach-Last ist eingehalten."
+      },
+      {
+        phase: 1,
+        title: "Traglast-Check 3: Die klassische IHK-Feldlast-Falle!",
+        text: "Dasselbe Regal hat 3 Ebenen (je 1.144 kg, also je Fach ok!). Auf dem Schild steht: max. Feld-Last = 3.000 kg. Darf Tim alle 3 Ebenen so füllen?",
+        specs: [
+          { label: "Belastung je Ebene", val: "1.144 kg (ok)" },
+          { label: "Anzahl Ebenen", val: "3 Ebenen" },
+          { label: "Max. Feld-Last", val: "3.000 kg" }
+        ],
+        options: [
+          "Ja! Jede einzelne Ebene ist unter 1.200 kg",
+          "Ja! 3 × 1.144 kg = 2.832 kg",
+          "Nein! 3.432 kg > 3.000 kg (432 kg Überlast!)",
+          "Unklar, weil nur der Stapler-Fahrer entscheidet"
+        ],
+        correct: 2,
+        meter: { label: "Feld-Auslastung: 3.432 / 3.000 kg (114 % ÜBERLAST!)", pct: 100, color: "#b91c1c" },
+        explain: "IHK-Falle erkannt! Obwohl die Fach-Last passt, reißt die Summe (3.432 kg) die Feld-Last von 3.000 kg!"
+      },
+      {
+        phase: 1,
+        title: "Traglast-Check 4: Sicht-Schaden am Regal-Ständer",
+        text: "Beim Einlagern stößt ein Kollege mit der Gabel hart gegen den Regal-Ständer. Der Stahl ist sichtbar verbogen. Was macht Jonas sofort?",
+        specs: [
+          { label: "Befund", val: "Ständer verbogen" },
+          { label: "Risiko", val: "Einsturz-Gefahr" },
+          { label: "Pflicht", val: "Arbeits-Sicherheit" }
+        ],
+        options: [
+          "Mit einem Hammer selbst wieder gerade klopfen",
+          "Lauter Musik aufdrehen und normal weiterfahren",
+          "Nur halb so schwere Kartons oben rauflegen",
+          "Bereich sofort sperren & Ausbilder Tim melden"
+        ],
+        correct: 3,
+        meter: { label: "Sicherheits-Stufe: SOFORT SPERREN", pct: 100, color: "#b91c1c" },
+        explain: "Korrekt! Verbogene Regal-Ständer verlieren sofort ihre Traglast -> sperren und melden!"
+      },
+      {
+        phase: 2,
+        title: "Raum-Check 5: Volumen mit cm-zu-m-Falle",
+        text: "Ein Ersatzteil-Karton ist 80 cm lang, 50 cm breit und 40 cm hoch. Wie groß ist sein Volumen in m³?",
+        specs: [
+          { label: "Länge", val: "80 cm (= 0,80 m)" },
+          { label: "Breite", val: "50 cm (= 0,50 m)" },
+          { label: "Höhe", val: "40 cm (= 0,40 m)" }
+        ],
+        options: [
+          "1,60 m³",
+          "0,16 m³",
+          "160,00 m³",
+          "0,80 m³"
+        ],
+        correct: 1,
+        meter: { label: "Rechenweg: 0,80 × 0,50 × 0,40 = 0,16 m³", pct: 60, color: "#15803d" },
+        explain: "Sehr gut! Immer zuerst Zentimeter durch 100 teilen: 0,80 m × 0,50 m × 0,40 m = 0,16 m³."
+      },
+      {
+        phase: 2,
+        title: "Raum-Check 6: Stapel-Druck auf den Hallen-Boden",
+        text: "Eine schwere Euro-Palette (Fläche 0,96 m²) drückt mit 480 kg auf den Boden. Wie groß ist der Stapel-Druck (kg/m²)?",
+        specs: [
+          { label: "Brutto-Gewicht", val: "480 kg" },
+          { label: "Stand-Fläche", val: "1,20 × 0,80 = 0,96 m²" },
+          { label: "Formel", val: "Gewicht ÷ Fläche" }
+        ],
+        options: [
+          "500 kg/m²",
+          "460,8 kg/m²",
+          "250 kg/m²",
+          "960 kg/m²"
+        ],
+        correct: 0,
+        meter: { label: "Stapel-Druck = 480 ÷ 0,96 = 500 kg/m²", pct: 75, color: "#15803d" },
+        explain: "Top! 480 kg ÷ 0,96 m² = 500 kg/m²."
+      },
+      {
+        phase: 2,
+        title: "Raum-Check 7: Flächen-Nutzungsgrad Halle 2",
+        text: "Halle 2 ist 20 m lang und 15 m breit. Davon sind 180 m² mit Paletten belegt. Berechne den Flächen-Nutzungsgrad!",
+        specs: [
+          { label: "Hallen-Maße", val: "20 m &times; 15 m" },
+          { label: "Belegte Fläche", val: "180 m²" },
+          { label: "Formel", val: "(Belegt &divide; Gesamt) &times; 100" }
+        ],
+        options: [
+          "45,0 %",
+          "75,0 %",
+          "60,0 %",
+          "30,0 %"
+        ],
+        correct: 2,
+        meter: { label: "Flächen-Nutzungsgrad: 180 / 300 m² = 60,0 %", pct: 60, color: "#15803d" },
+        explain: "Genau! Gesamtfläche = 20 × 15 = 300 m². (180 ÷ 300) × 100 = 60,0 %."
+      },
+      {
+        phase: 2,
+        title: "Raum-Check 8: Lkw-Laderaum mit Prozent-Anteil",
+        text: "Ein Lkw-Auflieger (12,0 m × 2,4 m × 2,5 m = 72 m³) ist zu 80 % mit Kartons gefüllt. Wie viele m³ sind beladen?",
+        specs: [
+          { label: "Gesamt-Volumen", val: "72,0 m³" },
+          { label: "Auslastung", val: "80 %" },
+          { label: "Rechnung", val: "72,0 &times; 0,80" }
+        ],
+        options: [
+          "60,0 m³",
+          "72,0 m³",
+          "48,0 m³",
+          "57,6 m³"
+        ],
+        correct: 3,
+        meter: { label: "Laderaum-Auslastung: 57,6 / 72,0 m³ (80 %)", pct: 80, color: "#15803d" },
+        explain: "Volltreffer! 72,0 m³ × 80 ÷ 100 = 57,6 m³."
+      }
+    ];
+
+    let idx = 0;
+    let score = 0;
+    let answered = false;
+
+    const container = document.getElementById("gameContainer");
+    const progressPill = document.getElementById("progressPill");
+    const scorePill = document.getElementById("scorePill");
+    const tab1 = document.getElementById("tab1");
+    const tab2 = document.getElementById("tab2");
+
+    function renderCheck() {
+      if (idx >= checks.length) {
+        renderSummary();
+        return;
+      }
+
+      answered = false;
+      const c = checks[idx];
+      progressPill.textContent = `Check ${idx + 1} / ${checks.length}`;
+      scorePill.textContent = `Punkte: ${score} / ${checks.length * 10}`;
+      tab1.className = "phase-tab" + (c.phase === 1 ? " active" : " done");
+      tab2.className = "phase-tab" + (c.phase === 2 ? " active" : "");
+
+      const specsHtml = c.specs
+        .map((s) => `<div class="spec-pill"><strong>${s.label}</strong>${s.val}</div>`)
+        .join("");
+
+      const optsHtml = c.options
+        .map((o, i) => `<button class="choice-btn" type="button" data-i="${i}">${o}</button>`)
+        .join("");
+
+      container.innerHTML = `
+        <div class="check-card">
+          <h2>${c.title}</h2>
+          <p>${c.text}</p>
+          <div class="spec-grid">${specsHtml}</div>
+          <div class="meter-wrap" id="meterBox">
+            <div style="font-size:13px;font-weight:700;">${c.meter.label}</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${c.meter.pct}%;background:${c.meter.color};"></div></div>
+          </div>
+        </div>
+        <div class="options-grid">${optsHtml}</div>
+        <div class="feedback" id="fbBox"></div>
+        <div class="next-row">
+          <button class="btn-next" type="button" id="nextBtn">${idx + 1 < checks.length ? "Nächster Check &rarr;" : "Ergebnis anzeigen"}</button>
+        </div>
+      `;
+
+      document.querySelectorAll(".choice-btn").forEach((b) => {
+        b.addEventListener("click", () => handleAnswer(Number(b.dataset.i)));
+      });
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        idx += 1;
+        renderCheck();
+      });
+    }
+
+    function handleAnswer(pick) {
+      if (answered) return;
+      answered = true;
+      const c = checks[idx];
+      const btns = document.querySelectorAll(".choice-btn");
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === c.correct) b.classList.add("ok");
+        if (i === pick && i !== c.correct) b.classList.add("err");
+      });
+
+      document.getElementById("meterBox").classList.add("show");
+      const fb = document.getElementById("fbBox");
+      if (pick === c.correct) {
+        score += 10;
+        fb.className = "feedback show ok";
+        fb.innerHTML = `<strong>Richtig! (+10 Punkte)</strong> ${c.explain}`;
+      } else {
+        fb.className = "feedback show err";
+        fb.innerHTML = `<strong>Leider daneben.</strong> ${c.explain}`;
+      }
+      scorePill.textContent = `Punkte: ${score} / ${checks.length * 10}`;
+      document.getElementById("nextBtn").classList.add("show");
+    }
+
+    function renderSummary() {
+      tab1.className = "phase-tab done";
+      tab2.className = "phase-tab done";
+      progressPill.textContent = "Fertig!";
+      const maxScore = checks.length * 10;
+      const msg = score >= 60
+        ? "Ausgezeichnet! Du rechnest mit Tara, erkennst Feld-Last-Fallen und beherrschst m³- und %-Formeln."
+        : "Guter Anfang! Denk immer an die 22 kg Paletten-Tara und teile Zentimeter vor dem Multiplizieren durch 100.";
+
+      container.innerHTML = `
+        <div class="summary-box">
+          <h2>Prüfung abgeschlossen – Speedbike GmbH Halle 2</h2>
+          <div class="summary-score">${score} / ${maxScore} Punkte</div>
+          <p>${msg}</p>
+          <button class="summary-btn" type="button" id="endRestartBtn">Nochmal spielen</button>
+        </div>
+      `;
+      document.getElementById("endRestartBtn").addEventListener("click", restart);
+    }
+
+    function restart() {
+      idx = 0;
+      score = 0;
+      renderCheck();
+    }
+
+    document.getElementById("restartBtn").addEventListener("click", restart);
+    renderCheck();
+  </script>
+</body>
+</html>
