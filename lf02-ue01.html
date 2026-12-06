@@ -3,549 +3,1432 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lernspiel LF02 UE01 – Lager-Architekt &amp; Kosten-Duell (Speedbike GmbH)</title>
+  <title>Lager-Architekt &amp; Kosten-Duell (LF02 UE01)</title>
   <style>
-    :root {
-      --primary: #1e3a5f;
-      --primary-light: #e0ecfa;
-      --accent: #d97706;
-      --ok: #15803d;
-      --ok-bg: #dcfce7;
-      --err: #b91c1c;
-      --err-bg: #fee2e2;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --border: #cbd5e1;
-      --text: #0f172a;
-    }
 
-    * { box-sizing: border-box; }
+:root {
+  --bg: #eef4fb;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --text: #0f172a;
+  --muted: #334155;
+  --primary: #0f4c81;
+  --primary-dark: #09355c;
+  --accent: #f59e0b;
+  --border: #94a3b8;
+  --ok-bg: #ecfdf5;
+  --ok-border: #15803d;
+  --ok-text: #14532d;
+  --err-bg: #fef2f2;
+  --err-border: #b91c1c;
+  --err-text: #7f1d1d;
+  --tip-bg: #eff6ff;
+  --tip-border: #1d4ed8;
+  --tip-text: #1e3a8a;
+  --radius: 14px;
+}
 
-    body {
-      margin: 0;
-      padding: 14px;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-    }
+html {
+  font-size: 16px;
+}
 
-    .app {
-      max-width: 900px;
-      margin: 0 auto;
-      background: var(--card);
-      border-radius: 14px;
-      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.1);
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
+* {
+  box-sizing: border-box;
+}
 
-    .topbar {
-      background: var(--primary);
-      color: #ffffff;
-      padding: 15px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+}
 
-    .brand { font-size: 13px; opacity: 0.9; margin-bottom: 2px; }
-    h1 { margin: 0; font-size: 20px; line-height: 1.25; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
-    .stats { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 9999;
+  background: #f59e0b;
+  color: #0f172a;
+  font-weight: 800;
+  padding: 0.75rem 1.2rem;
+  border-radius: 0 0 10px 0;
+  text-decoration: none;
+  border: 3px solid #0f172a;
+}
 
-    .stat-pill {
-      background: rgba(255, 255, 255, 0.16);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
-    }
+.skip-link:focus {
+  left: 0;
+  outline: none;
+}
 
-    .btn-restart {
-      background: #ffffff;
-      color: var(--primary);
-      border: none;
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      min-height: 44px;
-    }
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
 
-    .btn-restart:hover { background: #e2e8f0; }
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
 
-    .phase-bar {
-      display: flex;
-      background: #f8fafc;
-      border-bottom: 1px solid var(--border);
-    }
+.game-shell,
+.card-shell {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
 
-    .phase-tab {
-      flex: 1;
-      padding: 10px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 14px;
-      color: #64748b;
-    }
+.topbar {
+  background: linear-gradient(135deg, #0f4c81, #1e3a8a);
+  color: #ffffff;
+  padding: 0.95rem 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
 
-    .phase-tab.active {
-      background: var(--primary-light);
-      color: var(--primary);
-      border-bottom: 3px solid var(--primary);
-    }
+.topbar-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
 
-    .phase-tab.done { color: var(--ok); }
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #fde68a;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  min-height: 36px;
+}
 
-    .content { padding: 18px; }
+.home-link[hidden] {
+  display: none !important;
+}
 
-    .scenario-card {
-      background: #f8fafc;
-      border: 1.5px solid #bfdbfe;
-      border-left: 5px solid var(--primary);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-    }
+.sub {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #dbeafe;
+  font-weight: 700;
+}
 
-    .tag-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 6px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--primary);
-    }
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
 
-    .badge {
-      background: var(--primary);
-      color: #ffffff;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11.5px;
-    }
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
 
-    .scenario-title {
-      font-size: 17px;
-      font-weight: 700;
-      margin: 0 0 6px 0;
-      color: var(--primary);
-    }
+.pill {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  padding: 0.4rem 0.78rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
 
-    .scenario-text { margin: 0; font-size: 15px; }
+/* UDL & Diklusion Toolbar */
+.udl-bar {
+  background: #f1f5f9;
+  border-bottom: 2px solid #cbd5e1;
+  padding: 0.6rem 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
 
-    .offers-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 10px;
-    }
+.udl-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
 
-    .offer-box {
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 14px;
-    }
+.udl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 48px;
+  padding: 0.45rem 0.8rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #64748b;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
 
-    .offer-box strong { color: var(--primary); display: block; margin-bottom: 3px; }
+.udl-btn:hover:not(:disabled) {
+  background: #e2e8f0;
+}
 
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-    }
+.udl-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
-    .choice-btn {
-      background: #ffffff;
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--text);
-      text-align: left;
-      cursor: pointer;
-      min-height: 52px;
-      transition: transform 0.1s, border-color 0.15s, background 0.15s;
-    }
+.udl-btn[aria-pressed="true"] {
+  background: #0f4c81;
+  color: #ffffff;
+  border-color: #0f4c81;
+}
 
-    .choice-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: #f8fafc;
-      transform: translateY(-1px);
-    }
+.udl-scale-badge {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0f172a;
+  padding: 0 0.25rem;
+}
 
-    .choice-btn.ok {
-      border-color: var(--ok);
-      background: var(--ok-bg);
-      color: #14532d;
-    }
+.mode-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
 
-    .choice-btn.err {
-      border-color: var(--err);
-      background: var(--err-bg);
-      color: #7f1d1d;
-    }
+.mode-btn[aria-pressed="true"] {
+  background: #14532d;
+  color: #ffffff;
+  border-color: #14532d;
+}
 
-    .feedback {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-size: 14.5px;
-      display: none;
-    }
+.mode-btn.exam-btn[aria-pressed="true"] {
+  background: #7c2d12;
+  color: #ffffff;
+  border-color: #7c2d12;
+}
 
-    .feedback.show { display: block; }
-    .feedback.ok { background: var(--ok-bg); border: 1px solid #86efac; color: #14532d; }
-    .feedback.err { background: var(--err-bg); border: 1px solid #fca5a5; color: #7f1d1d; }
+/* Progressbar */
+.progress-wrap {
+  height: 10px;
+  background: #cbd5e1;
+  width: 100%;
+}
 
-    .next-row {
-      margin-top: 14px;
-      display: flex;
-      justify-content: flex-end;
-    }
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0f4c81, #16a34a);
+  transition: width 0.3s ease;
+}
 
-    .btn-next {
-      background: var(--primary);
-      color: #ffffff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-      min-height: 44px;
-      display: none;
-    }
+.content {
+  padding: 1.25rem 1.35rem 1.5rem;
+}
 
-    .btn-next.show { display: inline-block; }
+.content:focus {
+  outline: none;
+}
 
-    .summary-box {
-      text-align: center;
-      padding: 20px 10px;
-    }
+/* Reusable semantic cards & buttons */
+.badge {
+  display: inline-block;
+  background: #dbeafe;
+  color: #0f4c81;
+  border: 1.5px solid #93c5fd;
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 0.25rem 0.68rem;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
 
-    .summary-score {
-      font-size: 36px;
-      font-weight: 800;
-      color: var(--primary);
-      margin: 8px 0;
-    }
+.story-box {
+  background: var(--surface-alt);
+  border-left: 5px solid var(--primary);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.95rem;
+  color: var(--text);
+  font-size: 1rem;
+}
 
-    .summary-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 12px 22px;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      min-height: 46px;
-      margin-top: 12px;
-    }
+.question {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0 0 0.85rem;
+  color: var(--text);
+}
 
-    @media (max-width: 600px) {
-      .offers-grid { grid-template-columns: 1fr; }
-    }
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin-top: 0.75rem;
+}
+
+.option-btn,
+.btn-primary,
+.btn-secondary,
+.btn-tip,
+.refl-btn {
+  font-family: inherit;
+  min-height: 48px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.98rem;
+  transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: left;
+  padding: 0.75rem 0.95rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #94a3b8;
+}
+
+.option-btn:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.option-btn:disabled {
+  cursor: default;
+}
+
+.opt-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 7px;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-size: 0.86rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.opt-state {
+  margin-left: auto;
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.option-btn.is-correct,
+.feedback.is-correct,
+.slot-btn.is-correct,
+.step-row.is-correct {
+  background: var(--ok-bg) !important;
+  border: 3px solid var(--ok-border) !important;
+  color: var(--ok-text) !important;
+}
+
+.option-btn.is-wrong,
+.feedback.is-wrong,
+.slot-btn.is-wrong,
+.step-row.is-wrong {
+  background: var(--err-bg) !important;
+  border: 3px dashed var(--err-border) !important;
+  color: var(--err-text) !important;
+}
+
+.feedback {
+  margin-top: 0.95rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  border: 2px solid #94a3b8;
+  background: #f8fafc;
+}
+
+.feedback-head {
+  font-weight: 800;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.tip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.7rem 0;
+}
+
+.btn-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.95rem;
+  background: var(--tip-bg);
+  color: var(--tip-text);
+  border: 2px solid var(--tip-border);
+}
+
+.btn-tip:hover:not(:disabled) {
+  background: #dbeafe;
+}
+
+.tip-box {
+  background: var(--tip-bg);
+  color: var(--tip-text);
+  border: 2px solid var(--tip-border);
+  border-left-width: 6px;
+  border-radius: 10px;
+  padding: 0.75rem 0.95rem;
+  margin: 0.55rem 0 0.85rem;
+  font-weight: 600;
+}
+
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 1rem;
+  align-items: center;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.25rem;
+  background: var(--primary);
+  color: #ffffff;
+  border: 2px solid var(--primary-dark);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.1rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #475569;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+/* SVG / Diagram Containers stay bright even in High Contrast */
+.visual-stage,
+.scan-box,
+.case-svg,
+.svg-panel,
+.svg-frame {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Diklusion Self-Reflection Widget */
+.reflection-card {
+  margin-top: 1.15rem;
+  background: #f8fafc;
+  border: 2px solid #64748b;
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  text-align: left;
+}
+
+.reflection-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+
+.reflection-btns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-top: 0.65rem;
+}
+
+.refl-btn {
+  padding: 0.7rem 0.9rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #64748b;
+  text-align: left;
+}
+
+.refl-btn[aria-pressed="true"] {
+  background: #dbeafe;
+  border: 3px solid var(--primary);
+  color: #0f172a;
+}
+
+.refl-reply {
+  margin-top: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  background: #ffffff;
+  border-left: 5px solid var(--primary);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.shortcut-hint {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed #cbd5e1;
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+/* LRS / Reading-Aid Mode (.udl-reading) */
+html.udl-reading body {
+  line-height: 1.75;
+  letter-spacing: 0.04em;
+  word-spacing: 0.14em;
+}
+
+html.udl-reading .story-box,
+html.udl-reading .question,
+html.udl-reading .feedback,
+html.udl-reading .tip-box,
+html.udl-reading .merksatz,
+html.udl-reading .reflection-card,
+html.udl-reading p {
+  line-height: 1.78;
+  letter-spacing: 0.04em;
+  word-spacing: 0.14em;
+  max-width: 66ch;
+}
+
+/* High-Contrast AAA Mode (.udl-contrast) */
+html.udl-contrast body {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.udl-contrast .game-shell,
+html.udl-contrast .card-shell,
+html.udl-contrast .card,
+html.udl-contrast .intro-card,
+html.udl-contrast .case-card,
+html.udl-contrast .reflection-card,
+html.udl-contrast .summary,
+html.udl-contrast .doc-box,
+html.udl-contrast .doc-card,
+html.udl-contrast .meter-card {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: none !important;
+}
+
+html.udl-contrast .topbar {
+  background: #000000 !important;
+  border-bottom: 3px solid #ffe600 !important;
+}
+
+html.udl-contrast .sub,
+html.udl-contrast .home-link,
+html.udl-contrast .reflection-card h3 {
+  color: #ffe600 !important;
+}
+
+html.udl-contrast .pill {
+  background: #111111 !important;
+  border: 2px solid #ffe600 !important;
+  color: #ffe600 !important;
+}
+
+html.udl-contrast .udl-bar {
+  background: #111111 !important;
+  border-bottom: 2px solid #ffffff !important;
+}
+
+html.udl-contrast .udl-scale-badge,
+html.udl-contrast .shortcut-hint {
+  color: #ffffff !important;
+}
+
+html.udl-contrast .udl-btn,
+html.udl-contrast .option-btn,
+html.udl-contrast .btn-secondary,
+html.udl-contrast .btn-tip,
+html.udl-contrast .refl-btn,
+html.udl-contrast .step-btn,
+html.udl-contrast .slot-btn.free {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+html.udl-contrast .udl-btn[aria-pressed="true"],
+html.udl-contrast .btn-primary,
+html.udl-contrast .refl-btn[aria-pressed="true"] {
+  background: #ffe600 !important;
+  color: #000000 !important;
+  border: 2px solid #ffe600 !important;
+}
+
+html.udl-contrast .opt-key {
+  background: #ffe600 !important;
+  color: #000000 !important;
+}
+
+html.udl-contrast .story-box,
+html.udl-contrast .tip-box,
+html.udl-contrast .refl-reply,
+html.udl-contrast .merksatz,
+html.udl-contrast .badge {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border-color: #ffe600 !important;
+}
+
+html.udl-contrast .story-box {
+  border: 2px solid #ffe600 !important;
+  border-left-width: 6px !important;
+}
+
+html.udl-contrast .progress-wrap {
+  background: #222222 !important;
+  border-bottom: 1px solid #ffffff;
+}
+
+html.udl-contrast .progress-bar {
+  background: #ffe600 !important;
+}
+
+html.udl-contrast .option-btn.is-correct,
+html.udl-contrast .feedback.is-correct,
+html.udl-contrast .slot-btn.is-correct,
+html.udl-contrast .step-row.is-correct {
+  background: #002b12 !important;
+  color: #ffffff !important;
+  border: 3px solid #00ff66 !important;
+}
+
+html.udl-contrast .option-btn.is-wrong,
+html.udl-contrast .feedback.is-wrong,
+html.udl-contrast .slot-btn.is-wrong,
+html.udl-contrast .step-row.is-wrong {
+  background: #330000 !important;
+  color: #ffffff !important;
+  border: 3px dashed #ff8080 !important;
+}
+
+html.udl-contrast input,
+html.udl-contrast select {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffe600 !important;
+}
+
+/* Keep SVG canvases white with bold borders so dark symbols & GHS stay readable */
+html.udl-contrast .visual-stage,
+html.udl-contrast .scan-box,
+html.udl-contrast .case-svg,
+html.udl-contrast .svg-panel,
+html.udl-contrast .svg-frame {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 3px solid #ffe600 !important;
+}
+
+html.udl-contrast *:focus-visible {
+  outline: 4px solid #ffe600 !important;
+  outline-offset: 2px;
+}
+
+@media (prefers-contrast: more) {
+  .game-shell,
+  .card-shell,
+  .option-btn,
+  .udl-btn {
+    border-width: 2.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 0.5rem;
+  }
+  .content {
+    padding: 0.95rem;
+  }
+  .udl-bar {
+    padding: 0.55rem 0.75rem;
+  }
+}
+
+
+.phase-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+.phase-pill {
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.88rem;
+  background: #e2e8f0;
+  color: #1e293b;
+  border: 2px solid #94a3b8;
+}
+.phase-pill.active {
+  background: #dbeafe;
+  color: #0f4c81;
+  border-color: #0f4c81;
+}
+html.udl-contrast .phase-pill {
+  background: #111111;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+html.udl-contrast .phase-pill.active {
+  background: #ffe600;
+  color: #000000;
+  border-color: #ffe600;
+}
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  margin: 0.75rem 0 0.95rem;
+}
+.offer-box {
+  background: #f8fafc;
+  border: 2px solid #94a3b8;
+  border-radius: 12px;
+  padding: 0.8rem 0.95rem;
+  font-size: 0.96rem;
+}
+.offer-box strong {
+  display: block;
+  color: #0f4c81;
+  margin-bottom: 0.25rem;
+}
+html.udl-contrast .offer-box {
+  background: #000000;
+  border-color: #ffe600;
+  color: #ffffff;
+}
+html.udl-contrast .offer-box strong {
+  color: #ffe600;
+}
+
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#gameContainer">Direkt zum Lernspiel springen</a>
   <div class="app">
-    <div class="topbar">
-      <div>
-        <div class="brand">Speedbike GmbH &middot; LF02 / UE01</div>
-        <h1>Lager-Architekt &amp; Kosten-Duell</h1>
+    <div class="game-shell">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <a id="homeLink" class="home-link" href="ausbildung/" hidden>&larr; Alle Lernspiele (Ausbildung)</a>
+          <div class="sub">Speedbike GmbH · LF02 – UE01</div>
+          <h1 class="title">Lager-Architekt &amp;amp; Kosten-Duell</h1>
+        </div>
+        <div class="stats" aria-label="Spiel-Stand">
+          <span class="pill" id="roundPill">Runde 1/10</span><span class="pill" id="scorePill">Punkte: 0</span>
+        </div>
+      </header>
+
+      <nav class="udl-bar" aria-label="Barrierefreiheit und Lernhilfen">
+        <div class="udl-group" role="group" aria-label="Anzeige und Vorlesen">
+          <button type="button" class="udl-btn" id="udlFontDownBtn" aria-label="Schrift verkleinern">A&minus;</button>
+          <span class="udl-scale-badge" id="udlFontBadge" aria-live="polite">100 %</span>
+          <button type="button" class="udl-btn" id="udlFontUpBtn" aria-label="Schrift vergrößern">A+</button>
+          <button type="button" class="udl-btn" id="udlContrastBtn" aria-pressed="false">&#9680; Kontrast</button>
+          <button type="button" class="udl-btn" id="udlReadingBtn" aria-pressed="false">&#8596; Lese-Abstand</button>
+          <button type="button" class="udl-btn" id="udlReadBtn" aria-pressed="false" title="Vorlesen starten oder stoppen (Taste V)">&#128266; Vorlesen</button>
+          <button type="button" class="udl-btn" id="udlAutoReadBtn" aria-pressed="false" title="Neue Aufgaben automatisch vorlesen">Auto-Vorlesen</button>
+        </div>
+      <div class="udl-group mode-switch" role="group" aria-label="Lern-Modus wählen">
+        <button type="button" class="udl-btn mode-btn" id="udlModePracticeBtn" aria-pressed="true" title="Mit Tipp-Hilfe und zweitem Versuch">&#127793; Übungs-Modus</button>
+        <button type="button" class="udl-btn mode-btn exam-btn" id="udlModeExamBtn" aria-pressed="false" title="Ohne Tipp und mit direkter Bewertung">&#127919; IHK-Check</button>
       </div>
-      <div class="stats">
-        <div class="stat-pill" id="progressPill">Runde 1 / 10</div>
-        <div class="stat-pill" id="scorePill">Punkte: 0 / 100</div>
-        <button class="btn-restart" type="button" id="restartBtn">Neu starten</button>
-      </div>
+      </nav>
+
+    <div class="progress-wrap" id="progressWrap" role="progressbar" aria-label="Spielfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="progress-bar" id="progressBar"></div>
     </div>
 
-    <div class="phase-bar">
-      <div class="phase-tab active" id="tab1">Teil 1: Lager-Architekt (6 Fälle)</div>
-      <div class="phase-tab" id="tab2">Teil 2: Kosten-Duell Eigen vs. Fremd (4 Fälle)</div>
+      <main class="content" id="gameContainer" tabindex="-1"></main>
     </div>
-
-    <div class="content" id="gameContainer"></div>
   </div>
-
+  <div id="srAnnounce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <script>
-    const roundCases = [
-      {
-        phase: 1,
-        badge: "Lager-Funktion",
-        title: "Fall 1: Puffer für die Fahrrad-Montage",
-        text: "Bei der Speedbike GmbH liegen immer 400 Brems-Scheiben auf Reserve bereit. So steht die Montage auch bei Liefer-Verzug nicht still.",
-        options: [
-          "Sicherungs-Funktion",
-          "Veredelungs-Funktion",
-          "Umformungs-Funktion",
-          "Spekulations-Funktion"
-        ],
-        correct: 0,
-        explain: "Richtig! Die Sicherungs-Funktion schützt den Betrieb vor Liefer-Engpässen."
-      },
-      {
-        phase: 1,
-        badge: "Lager-Funktion",
-        title: "Fall 2: Großes Fass wird zu kleinen Flaschen",
-        text: "Jonas erhält 50-Liter-Fässer mit Ketten-Öl. Im Lager füllt er das Öl in handliche 100-ml-Flaschen für den Verkauf um.",
-        options: [
-          "Spekulations-Funktion",
-          "Umformungs-Funktion",
-          "Ausgleichs-Funktion",
-          "Sicherungs-Funktion"
-        ],
-        correct: 1,
-        explain: "Genau! Bei der Umformungs-Funktion ändert das Lager Pack-Größe oder Gebinde."
-      },
-      {
-        phase: 1,
-        badge: "Lager-Funktion",
-        title: "Fall 3: Günstiger Mengen-Kauf vor Preisanstieg",
-        text: "Ein Hersteller senkt vorübergehend die Preise für Rennrad-Schläuche. Der Einkauf ordert extra 2.000 Stück auf Vorrat.",
-        options: [
-          "Veredelungs-Funktion",
-          "Sicherungs-Funktion",
-          "Spekulations-Funktion",
-          "Entsorgungs-Funktion"
-        ],
-        correct: 2,
-        explain: "Stark! Niedrige Preise auf Vorrat nutzen ist typisch für die Spekulations-Funktion."
-      },
-      {
-        phase: 1,
-        badge: "Lager-Bauweise",
-        title: "Fall 4: E-Bike-Bordcomputer sicher lagern",
-        text: "Neue E-Bike-Displays sind teuer und empfindlich gegen Regen, Frost und Diebstahl. Wo lagert Jonas sie?",
-        options: [
-          "Im offenen Frei-Lager am Zaun",
-          "Unter einem offenen Schlepp-Dach",
-          "Im Zelt ohne Schloss",
-          "Im geschlossenen Lager (Halle)"
-        ],
-        correct: 3,
-        explain: "Korrekt! Nässe- und Diebstahl-Schutz bietet nur eine geschlossene Lager-Halle."
-      },
-      {
-        phase: 1,
-        badge: "Lager-Bauweise",
-        title: "Fall 5: Imprägnierte Holz-Paletten stapeln",
-        text: "Leere Paletten brauchen nur Schutz vor direktem Regen von oben, sollen aber rundum gut durchlüftet bleiben.",
-        options: [
-          "Halboffenes Lager (mit Dach)",
-          "Tiefkühl-Spezial-Lager",
-          "Geschlossener Sicherheits-Tresor",
-          "Ohne Dach in einer Pfütze"
-        ],
-        correct: 0,
-        explain: "Richtig! Ein halboffenes Lager schützt vor Regen und lässt frische Luft durch."
-      },
-      {
-        phase: 1,
-        badge: "Lager-Standort & System",
-        title: "Fall 6: Ruhende Regale gegen Strom-Ausfall",
-        text: "Tim will ein einfaches System mit geringen Kauf-Kosten, bei dem Mitarbeitende auch ohne Strom jederzeit an jede Palette kommen.",
-        options: [
-          "Vollautomatisches Turm-Regal",
-          "Statische Lagerung (Paletten-Regal)",
-          "Fremd-Lager im Ausland",
-          "Dynamisches Förderband-Lager"
-        ],
-        correct: 1,
-        explain: "Genau! Statische Lagerung ist günstig in der Anschaffung und kaum störungsanfällig."
-      },
-      {
-        phase: 2,
-        badge: "IHK Kosten-Duell",
-        title: "Duell 1: Kurzer Engpass (2 Monate, 80 Paletten)",
-        text: "Rechne beide Angebote sauber aus und wähle die günstigere Lösung für die Speedbike GmbH:",
-        offerA: "Fremd-Lager: 9,00 € je Palette und Monat (keine Grundgebühr).",
-        offerB: "Eigen-Zelt: 1.200,00 € Aufbau (1x) + 450,00 € je Monat.",
-        options: [
-          "Angebot A spart 660,00 € (1.440 € vs. 2.100 €)",
-          "Angebot B spart 660,00 € (2.100 € vs. 1.440 €)",
-          "Angebot A spart 200,00 € (1.600 € vs. 1.800 €)",
-          "Beide kosten gleich viel (1.800,00 €)"
-        ],
-        correct: 0,
-        explain: "Top gerechnet! Angebot A: 80 × 9 × 2 = 1.440 €. Angebot B: 1.200 + 2 × 450 = 2.100 €. Angebot A spart 660 €!"
-      },
-      {
-        phase: 2,
-        badge: "IHK Kosten-Duell",
-        title: "Duell 2: Lange Saison (4 Monate, 120 Paletten)",
-        text: "Vergleiche erneut Fremd-Lager und eigenes Lager-Zelt für das große Frühjahrs-Geschäft:",
-        offerA: "Fremd-Lager: 8,50 € je Palette und Monat.",
-        offerB: "Eigen-Zelt: 1.800,00 € Aufbau (1x) + 480,00 € je Monat.",
-        options: [
-          "Angebot A ist um 360,00 € günstiger",
-          "Angebot B ist um 360,00 € günstiger",
-          "Angebot B kostet 4.800,00 € und verliert",
-          "Angebot A kostet genau 3.200,00 €"
-        ],
-        correct: 1,
-        explain: "Perfekt! A: 120 × 8,50 × 4 = 4.080 €. B: 1.800 + 4 × 480 = 3.720 €. Eigen-Zelt spart 360 €!"
-      },
-      {
-        phase: 2,
-        badge: "Standort-Strategie",
-        title: "Duell 3: Zentral-Lager vs. Dezentrale Lager",
-        text: "Die Geschäftsführung will doppelte Miete sparen und den Gesamt-Bestand einfacher überblicken. Welches System passt?",
-        offerA: "Zentral-Lager in Ansbach: alle Bestände unter einem Dach.",
-        offerB: "5 kleine dezentrale Lager in ganz Deutschland.",
-        options: [
-          "Dezentrale Lager, weil Personal überall günstiger ist",
-          "Dezentrale Lager, weil Gebäude dort gratis sind",
-          "Zentral-Lager: spart Bau-/Personal-Kosten & gibt Übersicht",
-          "Kein Lager: Lieferanten liefern einzeln ans Privat-Haus"
-        ],
-        correct: 2,
-        explain: "Richtig! Ein Zentral-Lager senkt Gebäude- und Personal-Kosten und erleichtert die Übersicht."
-      },
-      {
-        phase: 2,
-        badge: "IHK Rechts-Check",
-        title: "Duell 4: Haftung beim Fremd-Lager (§§ 467 ff. HGB)",
-        text: "Die Speedbike GmbH lagert 100 Räder bei einer fremden Logistik-Firma gegen Gebühr ein. Wer haftet für ordentliche Aufbewahrung?",
-        offerA: "Vertrag: Lager-Geschäft nach Handels-Gesetzbuch (HGB).",
-        offerB: "Schaden entsteht während der Lager-Zeit durch Nässe.",
-        options: [
-          "Immer Azubi Jonas privat mit seinem Gehalt",
-          "Niemand – im Fremd-Lager gilt null Verantwortung",
-          "Die örtliche Berufs-Schule in Ansbach",
-          "Der Lager-Halter nach §§ 467 ff. HGB"
-        ],
-        correct: 3,
-        explain: "Exakt! Im HGB (§§ 467 ff.) trägt der fremde Lager-Halter die Sorgfalts-Pflicht für das Lagergut."
+
+(function () {
+  var PREF_KEY = "speedbike_udl_prefs";
+  var SCALES = [1, 1.18, 1.35];
+  var SCALE_LABELS = ["100 %", "118 %", "135 %"];
+
+  function defaultPrefs() {
+    return {
+      fontScale: 1,
+      highContrast: false,
+      readingAid: false,
+      autoRead: false,
+      mode: "practice"
+    };
+  }
+
+  function loadPrefs() {
+    try {
+      var raw = window.localStorage.getItem(PREF_KEY);
+      if (!raw) return defaultPrefs();
+      var parsed = JSON.parse(raw);
+      var base = defaultPrefs();
+      if (parsed && SCALES.indexOf(Number(parsed.fontScale)) !== -1) {
+        base.fontScale = Number(parsed.fontScale);
       }
-    ];
+      base.highContrast = Boolean(parsed && parsed.highContrast);
+      base.readingAid = Boolean(parsed && parsed.readingAid);
+      base.autoRead = Boolean(parsed && parsed.autoRead);
+      base.mode = parsed && parsed.mode === "exam" ? "exam" : "practice";
+      return base;
+    } catch (err) {
+      return defaultPrefs();
+    }
+  }
 
-    let idx = 0;
-    let score = 0;
-    let answered = false;
+  function savePrefs(p) {
+    try {
+      window.localStorage.setItem(PREF_KEY, JSON.stringify(p));
+    } catch (err) {
+      /* Offline/Private-Mode ohne localStorage ignorieren */
+    }
+  }
 
-    const container = document.getElementById("gameContainer");
-    const progressPill = document.getElementById("progressPill");
-    const scorePill = document.getElementById("scorePill");
-    const tab1 = document.getElementById("tab1");
-    const tab2 = document.getElementById("tab2");
+  var prefs = loadPrefs();
+  var isSpeaking = false;
 
-    function renderRound() {
-      if (idx >= roundCases.length) {
-        renderEnd();
+  function updateReadBtnState(active) {
+    isSpeaking = Boolean(active);
+    var btn = document.getElementById("udlReadBtn");
+    if (btn) {
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.innerHTML = active ? "&#9209; Stopp" : "&#128266; Vorlesen";
+    }
+  }
+
+  function stopSpeech() {
+    try {
+      if ("speechSynthesis" in window && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    } catch (err) {
+      /* Fallback ohne Speech API */
+    }
+    updateReadBtnState(false);
+  }
+
+  function speakText(text) {
+    if (!text) return;
+    try {
+      if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+        announce("Vorlesen wird von diesem Browser leider nicht unterstützt.");
         return;
       }
+      window.speechSynthesis.cancel();
+      var clean = String(text).replace(/\s+/g, " ").trim();
+      if (!clean) return;
+      var utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = "de-DE";
+      utter.rate = 0.96;
+      utter.onstart = function () { updateReadBtnState(true); };
+      utter.onend = function () { updateReadBtnState(false); };
+      utter.onerror = function () { updateReadBtnState(false); };
+      updateReadBtnState(true);
+      window.speechSynthesis.speak(utter);
+    } catch (err) {
+      updateReadBtnState(false);
+    }
+  }
 
-      answered = false;
-      const item = roundCases[idx];
-      progressPill.textContent = `Runde ${idx + 1} / ${roundCases.length}`;
-      scorePill.textContent = `Punkte: ${score} / ${roundCases.length * 10}`;
+  function extractReadableMainText() {
+    var target = document.getElementById("gameContainer") || document.getElementById("mainContent") || document.querySelector("main");
+    if (!target) return "";
+    var clone = target.cloneNode(true);
+    var skipNodes = clone.querySelectorAll(".shortcut-hint, script, style");
+    for (var i = 0; i < skipNodes.length; i++) {
+      if (skipNodes[i].parentNode) skipNodes[i].parentNode.removeChild(skipNodes[i]);
+    }
+    return clone.textContent || "";
+  }
 
-      tab1.className = "phase-tab" + (item.phase === 1 ? " active" : " done");
-      tab2.className = "phase-tab" + (item.phase === 2 ? " active" : "");
+  function announce(msg) {
+    var box = document.getElementById("srAnnounce");
+    if (!box) return;
+    box.textContent = "";
+    window.setTimeout(function () {
+      box.textContent = String(msg || "");
+    }, 30);
+  }
 
-      let offersHtml = "";
-      if (item.offerA) {
-        offersHtml = `
-          <div class="offers-grid">
-            <div class="offer-box"><strong>Option A</strong>${item.offerA}</div>
-            <div class="offer-box"><strong>Option B</strong>${item.offerB}</div>
-          </div>
-        `;
+  function applyPrefs() {
+    var idx = SCALES.indexOf(prefs.fontScale);
+    if (idx === -1) idx = 0;
+    document.documentElement.style.fontSize = (16 * SCALES[idx]) + "px";
+    document.documentElement.classList.toggle("udl-contrast", prefs.highContrast);
+    document.documentElement.classList.toggle("udl-reading", prefs.readingAid);
+
+    var badge = document.getElementById("udlFontBadge");
+    if (badge) badge.textContent = SCALE_LABELS[idx];
+
+    var downBtn = document.getElementById("udlFontDownBtn");
+    var upBtn = document.getElementById("udlFontUpBtn");
+    if (downBtn) downBtn.disabled = idx === 0;
+    if (upBtn) upBtn.disabled = idx === SCALES.length - 1;
+
+    var contrastBtn = document.getElementById("udlContrastBtn");
+    if (contrastBtn) contrastBtn.setAttribute("aria-pressed", prefs.highContrast ? "true" : "false");
+
+    var readingBtn = document.getElementById("udlReadingBtn");
+    if (readingBtn) readingBtn.setAttribute("aria-pressed", prefs.readingAid ? "true" : "false");
+
+    var autoBtn = document.getElementById("udlAutoReadBtn");
+    if (autoBtn) autoBtn.setAttribute("aria-pressed", prefs.autoRead ? "true" : "false");
+
+    var pracBtn = document.getElementById("udlModePracticeBtn");
+    var examBtn = document.getElementById("udlModeExamBtn");
+    if (pracBtn) pracBtn.setAttribute("aria-pressed", prefs.mode === "practice" ? "true" : "false");
+    if (examBtn) examBtn.setAttribute("aria-pressed", prefs.mode === "exam" ? "true" : "false");
+  }
+
+  function setProgress(pct) {
+    var clean = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+    var bar = document.getElementById("progressBar");
+    if (bar) bar.style.width = clean + "%";
+    var wrap = document.getElementById("progressWrap");
+    if (wrap) wrap.setAttribute("aria-valuenow", String(clean));
+  }
+
+  function renderReflectionHtml() {
+    return (
+      '<section class="reflection-card" aria-labelledby="reflHeading">' +
+        '<h3 id="reflHeading">&#129504; Selbst-Check: Wie sicher fühlst du dich jetzt?</h3>' +
+        '<p style="margin:0;font-size:0.95rem;">Schätze dich selbst ein (wird nicht gespeichert):</p>' +
+        '<div class="reflection-btns">' +
+          '<button type="button" class="refl-btn" data-refl="good" aria-pressed="false">&#128522; Das sitzt richtig gut!</button>' +
+          '<button type="button" class="refl-btn" data-refl="mid" aria-pressed="false">&#128578; Geht schon &ndash; noch etwas Übung</button>' +
+          '<button type="button" class="refl-btn" data-refl="help" aria-pressed="false">&#129300; Ich brauche noch Unterstützung</button>' +
+        '</div>' +
+        '<div id="reflReply" class="refl-reply" hidden aria-live="polite"></div>' +
+      '</section>'
+    );
+  }
+
+  function bindReflection(container) {
+    if (!container) return;
+    var btns = container.querySelectorAll(".refl-btn");
+    var reply = container.querySelector("#reflReply");
+    var messages = {
+      good: "Stark! Du bist super vorbereitet. Im IHK-Check ohne Tipp kannst du dein Wissen gleich testen.",
+      mid: "Super Einschätzung! Wiederhole gern deine unsicheren Aufgaben oder nutze den Übungs-Modus mit Tipps.",
+      help: "Ganz normal! Schau dir die Tipps im Übungs-Modus in Ruhe an und frag bei Bedarf direkt nach."
+    };
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function () {
+        var choice = this.getAttribute("data-refl");
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].setAttribute("aria-pressed", btns[j] === this ? "true" : "false");
+        }
+        if (reply) {
+          reply.hidden = false;
+          reply.textContent = messages[choice] || "";
+        }
+        announce(messages[choice] || "");
+      });
+    }
+  }
+
+  function autoSpeakIfEnabled(customText) {
+    stopSpeech();
+    if (!prefs.autoRead) return;
+    window.setTimeout(function () {
+      speakText(customText || extractReadableMainText());
+    }, 80);
+  }
+
+  function init() {
+    applyPrefs();
+
+    var homeLink = document.getElementById("homeLink");
+    if (homeLink && window.location && /^https?:/i.test(window.location.protocol)) {
+      homeLink.hidden = false;
+    }
+
+    var downBtn = document.getElementById("udlFontDownBtn");
+    if (downBtn) {
+      downBtn.addEventListener("click", function () {
+        var idx = SCALES.indexOf(prefs.fontScale);
+        if (idx > 0) {
+          prefs.fontScale = SCALES[idx - 1];
+          savePrefs(prefs);
+          applyPrefs();
+          announce("Schriftgröße " + SCALE_LABELS[idx - 1]);
+        }
+      });
+    }
+
+    var upBtn = document.getElementById("udlFontUpBtn");
+    if (upBtn) {
+      upBtn.addEventListener("click", function () {
+        var idx = SCALES.indexOf(prefs.fontScale);
+        if (idx < SCALES.length - 1) {
+          prefs.fontScale = SCALES[idx + 1];
+          savePrefs(prefs);
+          applyPrefs();
+          announce("Schriftgröße " + SCALE_LABELS[idx + 1]);
+        }
+      });
+    }
+
+    var contrastBtn = document.getElementById("udlContrastBtn");
+    if (contrastBtn) {
+      contrastBtn.addEventListener("click", function () {
+        prefs.highContrast = !prefs.highContrast;
+        savePrefs(prefs);
+        applyPrefs();
+        announce(prefs.highContrast ? "Hoher Kontrast aktiviert" : "Hoher Kontrast deaktiviert");
+      });
+    }
+
+    var readingBtn = document.getElementById("udlReadingBtn");
+    if (readingBtn) {
+      readingBtn.addEventListener("click", function () {
+        prefs.readingAid = !prefs.readingAid;
+        savePrefs(prefs);
+        applyPrefs();
+        announce(prefs.readingAid ? "Lese-Abstand vergrößert" : "Standard-Abstand aktiviert");
+      });
+    }
+
+    var readBtn = document.getElementById("udlReadBtn");
+    if (readBtn) {
+      readBtn.addEventListener("click", function () {
+        if (isSpeaking) {
+          stopSpeech();
+        } else {
+          speakText(extractReadableMainText());
+        }
+      });
+    }
+
+    var autoBtn = document.getElementById("udlAutoReadBtn");
+    if (autoBtn) {
+      autoBtn.addEventListener("click", function () {
+        prefs.autoRead = !prefs.autoRead;
+        savePrefs(prefs);
+        applyPrefs();
+        announce(prefs.autoRead ? "Auto-Vorlesen eingeschaltet" : "Auto-Vorlesen ausgeschaltet");
+        if (prefs.autoRead) {
+          speakText(extractReadableMainText());
+        } else {
+          stopSpeech();
+        }
+      });
+    }
+
+    function setMode(newMode) {
+      if (prefs.mode === newMode) return;
+      prefs.mode = newMode;
+      savePrefs(prefs);
+      applyPrefs();
+      announce(newMode === "practice" ? "Übungs-Modus aktiviert" : "IHK-Check aktiviert");
+      if (typeof window.onUdlModeChange === "function") {
+        window.onUdlModeChange(newMode);
       }
-
-      const btns = item.options
-        .map((opt, i) => `<button class="choice-btn" type="button" data-idx="${i}">${opt}</button>`)
-        .join("");
-
-      container.innerHTML = `
-        <div class="scenario-card">
-          <div class="tag-row"><span class="badge">${item.badge}</span></div>
-          <h2 class="scenario-title">${item.title}</h2>
-          <p class="scenario-text">${item.text}</p>
-          ${offersHtml}
-        </div>
-        <div class="options-grid" id="optGrid">${btns}</div>
-        <div class="feedback" id="fbBox"></div>
-        <div class="next-row">
-          <button class="btn-next" type="button" id="nextBtn">${idx + 1 < roundCases.length ? "Nächste Runde &rarr;" : "Ergebnis anzeigen"}</button>
-        </div>
-      `;
-
-      document.querySelectorAll(".choice-btn").forEach((btn) => {
-        btn.addEventListener("click", () => handlePick(Number(btn.dataset.idx)));
-      });
-      document.getElementById("nextBtn").addEventListener("click", () => {
-        idx += 1;
-        renderRound();
-      });
     }
 
-    function handlePick(pickIdx) {
-      if (answered) return;
-      answered = true;
-      const item = roundCases[idx];
-      const buttons = document.querySelectorAll(".choice-btn");
-      const fb = document.getElementById("fbBox");
+    var pracBtn = document.getElementById("udlModePracticeBtn");
+    var examBtn = document.getElementById("udlModeExamBtn");
+    if (pracBtn) pracBtn.addEventListener("click", function () { setMode("practice"); });
+    if (examBtn) examBtn.addEventListener("click", function () { setMode("exam"); });
 
-      buttons.forEach((b, i) => {
-        b.disabled = true;
-        if (i === item.correct) b.classList.add("ok");
-        if (i === pickIdx && i !== item.correct) b.classList.add("err");
-      });
+    document.addEventListener("keydown", function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
-      if (pickIdx === item.correct) {
-        score += 10;
-        fb.className = "feedback show ok";
-        fb.innerHTML = `<strong>Richtig! (+10 Punkte)</strong> ${item.explain}`;
-      } else {
-        fb.className = "feedback show err";
-        fb.innerHTML = `<strong>Leider falsch.</strong> ${item.explain}`;
+      var k = e.key;
+      if (/^[1-6]$/.test(k)) {
+        var opt = document.querySelector('[data-key="' + k + '"]:not(:disabled)');
+        if (opt && opt.offsetParent !== null) {
+          e.preventDefault();
+          opt.click();
+        }
+        return;
       }
+      if (k === "t" || k === "T") {
+        var tipBtn = document.getElementById("tipBtn");
+        if (tipBtn && !tipBtn.hidden && !tipBtn.disabled && tipBtn.offsetParent !== null) {
+          e.preventDefault();
+          tipBtn.click();
+        }
+        return;
+      }
+      if (k === "v" || k === "V") {
+        var rBtn = document.getElementById("udlReadBtn");
+        if (rBtn) {
+          e.preventDefault();
+          rBtn.click();
+        }
+        return;
+      }
+      if (k === "Enter" && tag !== "BUTTON" && tag !== "A") {
+        var nextBtn = document.querySelector(".js-enter-next:not(:disabled)");
+        if (nextBtn && !nextBtn.hidden && nextBtn.offsetParent !== null) {
+          e.preventDefault();
+          nextBtn.click();
+        }
+      }
+    });
+  }
 
-      scorePill.textContent = `Punkte: ${score} / ${roundCases.length * 10}`;
-      document.getElementById("nextBtn").classList.add("show");
+  window.UDL = {
+    getMode: function () { return prefs.mode; },
+    isPractice: function () { return prefs.mode === "practice"; },
+    isExam: function () { return prefs.mode === "exam"; },
+    speakText: speakText,
+    stopSpeech: stopSpeech,
+    autoSpeakIfEnabled: autoSpeakIfEnabled,
+    announce: announce,
+    setProgress: setProgress,
+    renderReflectionHtml: renderReflectionHtml,
+    bindReflection: bindReflection,
+    shortcutHintHtml: function () {
+      return '<div class="shortcut-hint" aria-hidden="true">Tastatur-Hilfe: Tasten <strong>1–4</strong> = Antwort wählen &middot; <strong>T</strong> = Tipp &middot; <strong>V</strong> = Vorlesen &middot; <strong>Enter</strong> = Weiter</div>';
     }
+  };
 
-    function renderEnd() {
-      tab1.className = "phase-tab done";
-      tab2.className = "phase-tab done";
-      progressPill.textContent = "Fertig!";
-      const maxScore = roundCases.length * 10;
-      const msg = score >= 80
-        ? "Starke Leistung! Du beherrschst Lager-Funktionen, Bauweisen und IHK-Kostenvergleiche."
-        : "Gut geübt! Wiederhole das Kosten-Duell (Fix-Kosten nur 1x zählen) für noch mehr Sicherheit.";
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
 
-      container.innerHTML = `
-        <div class="summary-box">
-          <h2>Training abgeschlossen – Speedbike GmbH</h2>
-          <div class="summary-score">${score} / ${maxScore} Punkte</div>
-          <p>${msg}</p>
-          <button class="summary-btn" type="button" id="endRestartBtn">Nochmal spielen</button>
-        </div>
-      `;
-      document.getElementById("endRestartBtn").addEventListener("click", restart);
+  </script>
+  <script>
+
+var ROUND_CASES = [{"id": "l2u1_1", "phase": 1, "badge": "Lager-Funktion", "title": "Fall 1: Puffer für die Fahrrad-Montage", "text": "Bei der Speedbike GmbH liegen immer 400 Brems-Scheiben auf Reserve bereit. So steht die Montage auch bei Liefer-Verzug nicht still.", "tip": "Diese Funktion schützt und sichert den laufenden Betrieb vor Engpässen.", "options": ["Sicherungs-Funktion", "Veredelungs-Funktion", "Umformungs-Funktion", "Spekulations-Funktion"], "correct": 0, "explain": "Die Sicherungs-Funktion schützt den Betrieb vor Liefer-Engpässen."}, {"id": "l2u1_2", "phase": 1, "badge": "Lager-Funktion", "title": "Fall 2: Großes Fass wird zu kleinen Flaschen", "text": "Jonas erhält 50-Liter-Fässer mit Ketten-Öl. Im Lager füllt er das Öl in handliche 100-ml-Flaschen für den Verkauf um.", "tip": "Die Ware verändert während der Lagerung ihre äußere Form bzw. Pack-Größe.", "options": ["Spekulations-Funktion", "Umformungs-Funktion", "Ausgleichs-Funktion", "Sicherungs-Funktion"], "correct": 1, "explain": "Bei der Umformungs-Funktion ändert das Lager Pack-Größe, Mischungen oder Gebinde."}, {"id": "l2u1_3", "phase": 1, "badge": "Lager-Funktion", "title": "Fall 3: Günstiger Mengen-Kauf vor Preisanstieg", "text": "Ein Hersteller senkt vorübergehend die Preise für Rennrad-Schläuche. Der Einkauf ordert extra 2.000 Stück auf Vorrat.", "tip": "Man kauft billig ein und wartet auf steigende Preise.", "options": ["Veredelungs-Funktion", "Sicherungs-Funktion", "Spekulations-Funktion", "Entsorgungs-Funktion"], "correct": 2, "explain": "Niedrige Einkaufs-Preise auf Vorrat nutzen ist typisch für die Spekulations-Funktion."}, {"id": "l2u1_4", "phase": 1, "badge": "Lager-Bauweise", "title": "Fall 4: E-Bike-Bordcomputer sicher lagern", "text": "Neue E-Bike-Displays sind teuer und empfindlich gegen Regen, Frost und Diebstahl. Wo lagert Jonas sie?", "tip": "Empfindliche Elektronik braucht geschlossene Wände, ein Dach und eine abschließbare Tür.", "options": ["Im offenen Frei-Lager am Zaun", "Unter einem offenen Schlepp-Dach", "Im Zelt ohne Schloss", "Im geschlossenen Lager (Halle)"], "correct": 3, "explain": "Vollen Nässe-, Frost- und Diebstahl-Schutz bietet nur eine geschlossene Lager-Halle."}, {"id": "l2u1_5", "phase": 1, "badge": "Lager-Bauweise", "title": "Fall 5: Imprägnierte Holz-Paletten stapeln", "text": "Leere Paletten brauchen nur Schutz vor direktem Regen von oben, sollen aber rundum gut durchlüftet bleiben.", "tip": "Es hat ein festes Dach gegen Regen, aber offene Seitenwände.", "options": ["Halboffenes Lager (mit Dach)", "Tiefkühl-Spezial-Lager", "Geschlossener Sicherheits-Tresor", "Ohne Dach in einer Pfütze"], "correct": 0, "explain": "Ein halboffenes Lager schützt vor Regen von oben und lässt frische Luft hindurch."}, {"id": "l2u1_6", "phase": 1, "badge": "Lager-Standort & System", "title": "Fall 6: Ruhende Regale gegen Strom-Ausfall", "text": "Tim will ein einfaches System mit geringen Kauf-Kosten, bei dem Mitarbeitende auch ohne Strom jederzeit an jede Palette kommen.", "tip": "Die Regale bewegen sich nicht selbst – das Gegenteil von 'dynamisch'.", "options": ["Vollautomatisches Turm-Regal", "Statische Lagerung (Paletten-Regal)", "Fremd-Lager im Ausland", "Dynamisches Förderband-Lager"], "correct": 1, "explain": "Statische Lagerung ist günstig in der Anschaffung, braucht wenig Technik und bleibt auch ohne Strom nutzbar."}, {"id": "l2u1_7", "phase": 2, "badge": "IHK Kosten-Duell", "title": "Duell 1: Kurzer Engpass (2 Monate, 80 Paletten)", "text": "Rechne beide Angebote sauber aus und wähle die günstigere Lösung für die Speedbike GmbH:", "offerA": "Fremd-Lager: 9,00 € je Palette und Monat (keine Grundgebühr).", "offerB": "Eigen-Zelt: 1.200,00 € Aufbau (1x) + 450,00 € je Monat.", "tip": "Angebot A = 80 × 9 × 2. Angebot B = 1.200 + 2 × 450. Vergleiche beide Summen!", "options": ["Angebot A spart 660,00 € (1.440 € vs. 2.100 €)", "Angebot B spart 660,00 € (2.100 € vs. 1.440 €)", "Angebot A spart 200,00 € (1.600 € vs. 1.800 €)", "Beide kosten gleich viel (1.800,00 €)"], "correct": 0, "explain": "Angebot A: 80 × 9 × 2 = 1.440 €. Angebot B: 1.200 + 2 × 450 = 2.100 €. Angebot A spart 660 €!"}, {"id": "l2u1_8", "phase": 2, "badge": "IHK Kosten-Duell", "title": "Duell 2: Lange Saison (4 Monate, 120 Paletten)", "text": "Vergleiche erneut Fremd-Lager und eigenes Lager-Zelt für das große Frühjahrs-Geschäft:", "offerA": "Fremd-Lager: 8,50 € je Palette und Monat.", "offerB": "Eigen-Zelt: 1.800,00 € Aufbau (1x) + 480,00 € je Monat.", "tip": "Angebot A = 120 × 8,50 × 4. Angebot B = 1.800 + 4 × 480.", "options": ["Angebot A ist um 360,00 € günstiger", "Angebot B ist um 360,00 € günstiger", "Angebot B kostet 4.800,00 € und verliert", "Angebot A kostet genau 3.200,00 €"], "correct": 1, "explain": "A: 120 × 8,50 × 4 = 4.080 €. B: 1.800 + 4 × 480 = 3.720 €. Eigen-Zelt B spart 360 €!"}, {"id": "l2u1_9", "phase": 2, "badge": "Standort-Strategie", "title": "Duell 3: Zentral-Lager vs. Dezentrale Lager", "text": "Die Geschäftsführung will doppelte Miete sparen und den Gesamt-Bestand einfacher überblicken. Welches System passt?", "offerA": "Zentral-Lager in Ansbach: alle Bestände unter einem Dach.", "offerB": "5 kleine dezentrale Lager in ganz Deutschland.", "tip": "Unter einem einzigen Dach fallen Gebäude-Miete und Personal nur einmal an.", "options": ["Dezentrale Lager, weil Personal überall günstiger ist", "Dezentrale Lager, weil Gebäude dort gratis sind", "Zentral-Lager: spart Bau-/Personal-Kosten & gibt Übersicht", "Kein Lager: Lieferanten liefern einzeln ans Privat-Haus"], "correct": 2, "explain": "Ein Zentral-Lager senkt Gebäude- und Personal-Kosten und erleichtert die Bestands-Übersicht."}, {"id": "l2u1_10", "phase": 2, "badge": "IHK Rechts-Check", "title": "Duell 4: Haftung beim Fremd-Lager (§§ 467 ff. HGB)", "text": "Die Speedbike GmbH lagert 100 Räder bei einer fremden Logistik-Firma gegen Gebühr ein. Wer haftet für ordentliche Aufbewahrung?", "offerA": "Vertrag: Lager-Geschäft nach Handels-Gesetzbuch (HGB).", "offerB": "Schaden entsteht während der Lager-Zeit durch Nässe.", "tip": "Wer gewerblich gegen Geld fremde Ware einlagert, heißt im HGB 'Lager-Halter'.", "options": ["Immer Azubi Jonas privat mit seinem Gehalt", "Niemand – im Fremd-Lager gilt null Verantwortung", "Die örtliche Berufs-Schule in Ansbach", "Der Lager-Halter nach §§ 467 ff. HGB"], "correct": 3, "explain": "Nach §§ 467 ff. HGB trägt der gewerbliche Lager-Halter die Sorgfalts-Pflicht für das Lagergut."}];
+
+var state = {
+  list: [],
+  idx: 0,
+  score: 0,
+  attempts: 0,
+  locked: false,
+  missedIds: [],
+  retryMode: false,
+  curOpts: [],
+  curCorrect: 0
+};
+
+function rotatedOptions(item, seed) {
+  var wrapped = item.options.map(function (txt, i) {
+    return { txt: txt, isRight: i === item.correct };
+  });
+  var shift = seed % wrapped.length;
+  var out = [];
+  for (var i = 0; i < wrapped.length; i++) {
+    out.push(wrapped[(i + shift) % wrapped.length]);
+  }
+  return out;
+}
+
+function startGame() {
+  state.list = ROUND_CASES.slice();
+  state.idx = 0;
+  state.score = 0;
+  state.attempts = 0;
+  state.locked = false;
+  state.missedIds = [];
+  state.retryMode = false;
+  render();
+}
+
+function startMissedRetry() {
+  var missed = ROUND_CASES.filter(function (c) {
+    return state.missedIds.indexOf(c.id) !== -1;
+  });
+  if (!missed.length) {
+    startGame();
+    return;
+  }
+  state.list = missed;
+  state.idx = 0;
+  state.attempts = 0;
+  state.locked = false;
+  state.missedIds = [];
+  state.retryMode = true;
+  render();
+}
+
+function addMissed(id) {
+  if (state.missedIds.indexOf(id) === -1) state.missedIds.push(id);
+}
+
+function updateHeader() {
+  var rp = document.getElementById("roundPill");
+  var sp = document.getElementById("scorePill");
+  var total = Math.max(1, state.list.length);
+  if (rp) {
+    if (state.idx < total) rp.textContent = (state.retryMode ? "Übung " : "Runde ") + (state.idx + 1) + "/" + total;
+    else rp.textContent = "Auswertung";
+  }
+  if (sp) sp.textContent = "Punkte: " + state.score;
+  var pct = state.idx >= total ? 100 : Math.round(((state.idx + (state.locked ? 1 : 0)) / total) * 100);
+  window.UDL.setProgress(pct);
+}
+
+function revealTip(tipText) {
+  var box = document.getElementById("tipBox");
+  var btn = document.getElementById("tipBtn");
+  if (box) {
+    box.hidden = false;
+    box.textContent = "💡 Tipp: " + tipText;
+  }
+  if (btn) btn.hidden = true;
+}
+
+function showFeedback(ok, text) {
+  var fb = document.getElementById("feedback");
+  if (!fb) return;
+  fb.hidden = false;
+  fb.className = "feedback " + (ok ? "is-correct" : "is-wrong");
+  fb.innerHTML = '<span class="feedback-head">' + (ok ? "✓ Richtig" : "✗ Noch nicht richtig") + '</span>' + text;
+}
+
+function pickChoice(optIdx) {
+  if (state.locked) return;
+  var item = state.list[state.idx];
+  state.attempts += 1;
+  var isRight = optIdx === state.curCorrect;
+  var btn = document.querySelector('.option-btn[data-opt="' + optIdx + '"]');
+
+  if (isRight) {
+    state.locked = true;
+    var pts = state.attempts === 1 ? 10 : 5;
+    state.score += pts;
+    if (btn) {
+      btn.classList.add("is-correct");
+      var sp = btn.querySelector(".opt-state");
+      if (sp) sp.textContent = "✓ Richtig";
     }
+    var all = document.querySelectorAll(".option-btn");
+    for (var i = 0; i < all.length; i++) all[i].disabled = true;
+    showFeedback(true, "+" + pts + " Punkte! " + item.explain);
+    document.getElementById("nextBtn").hidden = false;
+    updateHeader();
+    window.UDL.announce("Richtig! " + item.explain);
+    return;
+  }
 
-    function restart() {
-      idx = 0;
-      score = 0;
-      renderRound();
+  addMissed(item.id);
+  if (window.UDL.isPractice() && state.attempts === 1) {
+    if (btn) {
+      btn.classList.add("is-wrong");
+      btn.disabled = true;
+      var sp2 = btn.querySelector(".opt-state");
+      if (sp2) sp2.textContent = "✗ Noch nicht richtig";
     }
+    revealTip(item.tip);
+    showFeedback(false, "✗ Noch nicht richtig. Schau dir den Tipp an und wähle noch einmal!");
+    window.UDL.announce("Noch nicht richtig. Tipp: " + item.tip);
+    return;
+  }
 
-    document.getElementById("restartBtn").addEventListener("click", restart);
-    renderRound();
+  state.locked = true;
+  var btns = document.querySelectorAll(".option-btn");
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].disabled = true;
+    var k = Number(btns[j].getAttribute("data-opt"));
+    var st = btns[j].querySelector(".opt-state");
+    if (k === state.curCorrect) {
+      btns[j].classList.add("is-correct");
+      if (st) st.textContent = "✓ Richtig";
+    } else if (k === optIdx) {
+      btns[j].classList.add("is-wrong");
+      if (st) st.textContent = "✗ Falsch";
+    }
+  }
+  showFeedback(false, "✗ Noch nicht richtig. " + item.explain);
+  document.getElementById("nextBtn").hidden = false;
+  updateHeader();
+  window.UDL.announce("Noch nicht richtig. " + item.explain);
+}
+
+function render() {
+  updateHeader();
+  var main = document.getElementById("gameContainer");
+  if (!main) return;
+
+  if (state.idx >= state.list.length) {
+    var missedCount = state.missedIds.length;
+    var msg = state.score >= 85
+      ? "Lager-Architekt! Funktionen, Bauweisen und Kosten-Vergleich sitzen perfekt."
+      : state.score >= 60
+        ? "Gute Leistung! Übe noch die unsicheren Fälle."
+        : "Gut gestartet! Schau dir die Rechen-Tipps im Übungs-Modus noch einmal an.";
+
+    main.innerHTML =
+      '<section aria-labelledby="sumHead">' +
+        '<h2 id="sumHead">&#127942; Kosten-Duell abgeschlossen! Ergebnis: ' + state.score + ' Punkte</h2>' +
+        '<p class="story-box">' + msg + '</p>' +
+        '<div class="actions-row">' +
+          (missedCount > 0 ? '<button type="button" class="btn-primary js-enter-next" id="retryMissedBtn">&#128257; Unsichere Aufgaben nochmal üben (' + missedCount + ')</button>' : '') +
+          '<button type="button" class="btn-secondary" id="restartBtn">&#8635; Komplett neu starten</button>' +
+        '</div>' +
+        window.UDL.renderReflectionHtml() +
+      '</section>';
+
+    window.UDL.bindReflection(main);
+    var rb = document.getElementById("retryMissedBtn");
+    if (rb) rb.addEventListener("click", startMissedRetry);
+    document.getElementById("restartBtn").addEventListener("click", startGame);
+    window.UDL.autoSpeakIfEnabled();
+    return;
+  }
+
+  var item = state.list[state.idx];
+  var rotated = rotatedOptions(item, state.idx);
+  state.curOpts = rotated;
+  state.curCorrect = rotated.findIndex(function (o) { return o.isRight; });
+
+  var offersHtml = item.offerA ? (
+    '<div class="offers-grid">' +
+      '<div class="offer-box"><strong>Option A</strong>' + item.offerA + '</div>' +
+      '<div class="offer-box"><strong>Option B</strong>' + item.offerB + '</div>' +
+    '</div>'
+  ) : '';
+
+  var optsHtml = rotated.map(function (o, i) {
+    return (
+      '<button type="button" class="option-btn" data-opt="' + i + '" data-key="' + (i + 1) + '">' +
+        '<span class="opt-key" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<span>' + o.txt + '</span>' +
+        '<span class="opt-state" aria-hidden="true"></span>' +
+      '</button>'
+    );
+  }).join("");
+
+  main.innerHTML =
+    '<div class="phase-tabs" aria-hidden="true">' +
+      '<span class="phase-pill' + (item.phase === 1 ? ' active' : '') + '">Teil 1: Lager-Architekt</span>' +
+      '<span class="phase-pill' + (item.phase === 2 ? ' active' : '') + '">Teil 2: Kosten-Duell Eigen vs. Fremd</span>' +
+    '</div>' +
+    '<span class="badge">' + item.badge + ' &middot; ' + item.title + '</span>' +
+    '<div class="story-box">' + item.text + '</div>' +
+    offersHtml +
+    '<h2 class="question">Welche Antwort passt am besten?</h2>' +
+    (window.UDL.isPractice() ? (
+      '<div class="tip-row"><button type="button" class="btn-tip" id="tipBtn">&#128161; Tipp anzeigen</button></div>' +
+      '<div id="tipBox" class="tip-box" hidden></div>'
+    ) : '') +
+    '<div class="options-grid">' + optsHtml + '</div>' +
+    '<div id="feedback" class="feedback" hidden aria-live="polite"></div>' +
+    '<div class="actions-row">' +
+      '<button type="button" class="btn-primary js-enter-next" id="nextBtn" hidden>' + (state.idx + 1 < state.list.length ? 'Nächste Runde &rarr;' : 'Auswertung anzeigen &rarr;') + '</button>' +
+      '<button type="button" class="btn-secondary" id="restartBtn">&#8635; Neu starten</button>' +
+    '</div>' +
+    window.UDL.shortcutHintHtml();
+
+  var btns = main.querySelectorAll(".option-btn");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener("click", function () {
+      pickChoice(Number(this.getAttribute("data-opt")));
+    });
+  }
+  var tipBtn = document.getElementById("tipBtn");
+  if (tipBtn) {
+    tipBtn.addEventListener("click", function () {
+      revealTip(item.tip);
+      window.UDL.announce("Tipp: " + item.tip);
+    });
+  }
+  document.getElementById("nextBtn").addEventListener("click", function () {
+    state.idx += 1;
+    state.attempts = 0;
+    state.locked = false;
+    render();
+  });
+  document.getElementById("restartBtn").addEventListener("click", startGame);
+  window.UDL.autoSpeakIfEnabled();
+}
+
+window.onUdlModeChange = function () {
+  if (!state.locked) state.attempts = 0;
+  render();
+};
+
+startGame();
+
   </script>
 </body>
 </html>

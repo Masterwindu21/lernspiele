@@ -3,504 +3,1462 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lernspiel LF02 UE03 – Traglast-Waage &amp; Raum-Checker (Speedbike GmbH)</title>
+  <title>Traglast-Waage &amp; Raum-Checker (LF02 UE03)</title>
   <style>
-    :root {
-      --primary: #1e3a5f;
-      --primary-light: #e0ecfa;
-      --accent: #d97706;
-      --ok: #15803d;
-      --ok-bg: #dcfce7;
-      --err: #b91c1c;
-      --err-bg: #fee2e2;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --border: #cbd5e1;
-      --text: #0f172a;
-    }
 
-    * { box-sizing: border-box; }
+:root {
+  --bg: #eef4fb;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --text: #0f172a;
+  --muted: #334155;
+  --primary: #0f4c81;
+  --primary-dark: #09355c;
+  --accent: #f59e0b;
+  --border: #94a3b8;
+  --ok-bg: #ecfdf5;
+  --ok-border: #15803d;
+  --ok-text: #14532d;
+  --err-bg: #fef2f2;
+  --err-border: #b91c1c;
+  --err-text: #7f1d1d;
+  --tip-bg: #eff6ff;
+  --tip-border: #1d4ed8;
+  --tip-text: #1e3a8a;
+  --radius: 14px;
+}
 
-    body {
-      margin: 0;
-      padding: 14px;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-    }
+html {
+  font-size: 16px;
+}
 
-    .app {
-      max-width: 900px;
-      margin: 0 auto;
-      background: var(--card);
-      border-radius: 14px;
-      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.1);
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
+* {
+  box-sizing: border-box;
+}
 
-    .topbar {
-      background: var(--primary);
-      color: #ffffff;
-      padding: 15px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+}
 
-    .brand { font-size: 13px; opacity: 0.9; margin-bottom: 2px; }
-    h1 { margin: 0; font-size: 20px; line-height: 1.25; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
-    .stats { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 9999;
+  background: #f59e0b;
+  color: #0f172a;
+  font-weight: 800;
+  padding: 0.75rem 1.2rem;
+  border-radius: 0 0 10px 0;
+  text-decoration: none;
+  border: 3px solid #0f172a;
+}
 
-    .stat-pill {
-      background: rgba(255, 255, 255, 0.16);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
-    }
+.skip-link:focus {
+  left: 0;
+  outline: none;
+}
 
-    .btn-restart {
-      background: #ffffff;
-      color: var(--primary);
-      border: none;
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      min-height: 44px;
-    }
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
 
-    .phase-bar { display: flex; background: #f8fafc; border-bottom: 1px solid var(--border); }
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
 
-    .phase-tab {
-      flex: 1;
-      padding: 10px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 14px;
-      color: #64748b;
-    }
+.game-shell,
+.card-shell {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
 
-    .phase-tab.active {
-      background: var(--primary-light);
-      color: var(--primary);
-      border-bottom: 3px solid var(--primary);
-    }
+.topbar {
+  background: linear-gradient(135deg, #0f4c81, #1e3a8a);
+  color: #ffffff;
+  padding: 0.95rem 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
 
-    .phase-tab.done { color: var(--ok); }
-    .content { padding: 18px; }
+.topbar-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
 
-    .check-card {
-      background: #f8fafc;
-      border: 1.5px solid #bfdbfe;
-      border-left: 5px solid var(--primary);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-    }
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #fde68a;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  min-height: 36px;
+}
 
-    .check-card h2 { margin: 0 0 6px 0; font-size: 17px; color: var(--primary); }
-    .check-card p { margin: 0 0 10px 0; font-size: 15px; }
+.home-link[hidden] {
+  display: none !important;
+}
 
-    .spec-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-      gap: 8px;
-    }
+.sub {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #dbeafe;
+  font-weight: 700;
+}
 
-    .spec-pill {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 13.5px;
-    }
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
 
-    .spec-pill strong { display: block; color: var(--primary); font-size: 12px; }
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
 
-    .meter-wrap {
-      margin-top: 10px;
-      display: none;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-    }
+.pill {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  padding: 0.4rem 0.78rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
 
-    .meter-wrap.show { display: block; }
+/* UDL & Diklusion Toolbar */
+.udl-bar {
+  background: #f1f5f9;
+  border-bottom: 2px solid #cbd5e1;
+  padding: 0.6rem 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
 
-    .bar-bg {
-      height: 14px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 4px 0 8px 0;
-    }
+.udl-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
 
-    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+.udl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 48px;
+  padding: 0.45rem 0.8rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #64748b;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
 
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-    }
+.udl-btn:hover:not(:disabled) {
+  background: #e2e8f0;
+}
 
-    .choice-btn {
-      background: #ffffff;
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--text);
-      text-align: left;
-      cursor: pointer;
-      min-height: 52px;
-    }
+.udl-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
-    .choice-btn:hover:not(:disabled) { border-color: var(--primary); background: #f8fafc; }
-    .choice-btn.ok { border-color: var(--ok); background: var(--ok-bg); color: #14532d; }
-    .choice-btn.err { border-color: var(--err); background: var(--err-bg); color: #7f1d1d; }
+.udl-btn[aria-pressed="true"] {
+  background: #0f4c81;
+  color: #ffffff;
+  border-color: #0f4c81;
+}
 
-    .feedback {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-size: 14.5px;
-      display: none;
-    }
+.udl-scale-badge {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0f172a;
+  padding: 0 0.25rem;
+}
 
-    .feedback.show { display: block; }
-    .feedback.ok { background: var(--ok-bg); border: 1px solid #86efac; color: #14532d; }
-    .feedback.err { background: var(--err-bg); border: 1px solid #fca5a5; color: #7f1d1d; }
+.mode-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
 
-    .next-row { margin-top: 14px; display: flex; justify-content: flex-end; }
+.mode-btn[aria-pressed="true"] {
+  background: #14532d;
+  color: #ffffff;
+  border-color: #14532d;
+}
 
-    .btn-next {
-      background: var(--primary);
-      color: #ffffff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-      min-height: 44px;
-      display: none;
-    }
+.mode-btn.exam-btn[aria-pressed="true"] {
+  background: #7c2d12;
+  color: #ffffff;
+  border-color: #7c2d12;
+}
 
-    .btn-next.show { display: inline-block; }
+/* Progressbar */
+.progress-wrap {
+  height: 10px;
+  background: #cbd5e1;
+  width: 100%;
+}
 
-    .summary-box { text-align: center; padding: 20px 10px; }
-    .summary-score { font-size: 36px; font-weight: 800; color: var(--primary); margin: 8px 0; }
-    .summary-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 12px 22px;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      min-height: 46px;
-      margin-top: 12px;
-    }
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0f4c81, #16a34a);
+  transition: width 0.3s ease;
+}
+
+.content {
+  padding: 1.25rem 1.35rem 1.5rem;
+}
+
+.content:focus {
+  outline: none;
+}
+
+/* Reusable semantic cards & buttons */
+.badge {
+  display: inline-block;
+  background: #dbeafe;
+  color: #0f4c81;
+  border: 1.5px solid #93c5fd;
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 0.25rem 0.68rem;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+
+.story-box {
+  background: var(--surface-alt);
+  border-left: 5px solid var(--primary);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.95rem;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.question {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0 0 0.85rem;
+  color: var(--text);
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin-top: 0.75rem;
+}
+
+.option-btn,
+.btn-primary,
+.btn-secondary,
+.btn-tip,
+.refl-btn {
+  font-family: inherit;
+  min-height: 48px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.98rem;
+  transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: left;
+  padding: 0.75rem 0.95rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #94a3b8;
+}
+
+.option-btn:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.option-btn:disabled {
+  cursor: default;
+}
+
+.opt-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 7px;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-size: 0.86rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.opt-state {
+  margin-left: auto;
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.option-btn.is-correct,
+.feedback.is-correct,
+.slot-btn.is-correct,
+.step-row.is-correct {
+  background: var(--ok-bg) !important;
+  border: 3px solid var(--ok-border) !important;
+  color: var(--ok-text) !important;
+}
+
+.option-btn.is-wrong,
+.feedback.is-wrong,
+.slot-btn.is-wrong,
+.step-row.is-wrong {
+  background: var(--err-bg) !important;
+  border: 3px dashed var(--err-border) !important;
+  color: var(--err-text) !important;
+}
+
+.feedback {
+  margin-top: 0.95rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  border: 2px solid #94a3b8;
+  background: #f8fafc;
+}
+
+.feedback-head {
+  font-weight: 800;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.tip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.7rem 0;
+}
+
+.btn-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.95rem;
+  background: var(--tip-bg);
+  color: var(--tip-text);
+  border: 2px solid var(--tip-border);
+}
+
+.btn-tip:hover:not(:disabled) {
+  background: #dbeafe;
+}
+
+.tip-box {
+  background: var(--tip-bg);
+  color: var(--tip-text);
+  border: 2px solid var(--tip-border);
+  border-left-width: 6px;
+  border-radius: 10px;
+  padding: 0.75rem 0.95rem;
+  margin: 0.55rem 0 0.85rem;
+  font-weight: 600;
+}
+
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 1rem;
+  align-items: center;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.25rem;
+  background: var(--primary);
+  color: #ffffff;
+  border: 2px solid var(--primary-dark);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.1rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #475569;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+/* SVG / Diagram Containers stay bright even in High Contrast */
+.visual-stage,
+.scan-box,
+.case-svg,
+.svg-panel,
+.svg-frame {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Diklusion Self-Reflection Widget */
+.reflection-card {
+  margin-top: 1.15rem;
+  background: #f8fafc;
+  border: 2px solid #64748b;
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  text-align: left;
+}
+
+.reflection-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+
+.reflection-btns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-top: 0.65rem;
+}
+
+.refl-btn {
+  padding: 0.7rem 0.9rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #64748b;
+  text-align: left;
+}
+
+.refl-btn[aria-pressed="true"] {
+  background: #dbeafe;
+  border: 3px solid var(--primary);
+  color: #0f172a;
+}
+
+.refl-reply {
+  margin-top: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  background: #ffffff;
+  border-left: 5px solid var(--primary);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.shortcut-hint {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed #cbd5e1;
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+/* LRS / Reading-Aid Mode (.udl-reading) */
+html.udl-reading body {
+  line-height: 1.75;
+  letter-spacing: 0.04em;
+  word-spacing: 0.14em;
+}
+
+html.udl-reading .story-box,
+html.udl-reading .question,
+html.udl-reading .feedback,
+html.udl-reading .tip-box,
+html.udl-reading .merksatz,
+html.udl-reading .reflection-card,
+html.udl-reading p {
+  line-height: 1.78;
+  letter-spacing: 0.04em;
+  word-spacing: 0.14em;
+  max-width: 66ch;
+}
+
+/* High-Contrast AAA Mode (.udl-contrast) */
+html.udl-contrast body {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.udl-contrast .game-shell,
+html.udl-contrast .card-shell,
+html.udl-contrast .card,
+html.udl-contrast .intro-card,
+html.udl-contrast .case-card,
+html.udl-contrast .reflection-card,
+html.udl-contrast .summary,
+html.udl-contrast .doc-box,
+html.udl-contrast .doc-card,
+html.udl-contrast .meter-card {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: none !important;
+}
+
+html.udl-contrast .topbar {
+  background: #000000 !important;
+  border-bottom: 3px solid #ffe600 !important;
+}
+
+html.udl-contrast .sub,
+html.udl-contrast .home-link,
+html.udl-contrast .reflection-card h3 {
+  color: #ffe600 !important;
+}
+
+html.udl-contrast .pill {
+  background: #111111 !important;
+  border: 2px solid #ffe600 !important;
+  color: #ffe600 !important;
+}
+
+html.udl-contrast .udl-bar {
+  background: #111111 !important;
+  border-bottom: 2px solid #ffffff !important;
+}
+
+html.udl-contrast .udl-scale-badge,
+html.udl-contrast .shortcut-hint {
+  color: #ffffff !important;
+}
+
+html.udl-contrast .udl-btn,
+html.udl-contrast .option-btn,
+html.udl-contrast .btn-secondary,
+html.udl-contrast .btn-tip,
+html.udl-contrast .refl-btn,
+html.udl-contrast .step-btn,
+html.udl-contrast .slot-btn.free {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+html.udl-contrast .udl-btn[aria-pressed="true"],
+html.udl-contrast .btn-primary,
+html.udl-contrast .refl-btn[aria-pressed="true"] {
+  background: #ffe600 !important;
+  color: #000000 !important;
+  border: 2px solid #ffe600 !important;
+}
+
+html.udl-contrast .opt-key {
+  background: #ffe600 !important;
+  color: #000000 !important;
+}
+
+html.udl-contrast .story-box,
+html.udl-contrast .tip-box,
+html.udl-contrast .refl-reply,
+html.udl-contrast .merksatz,
+html.udl-contrast .badge {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border-color: #ffe600 !important;
+}
+
+html.udl-contrast .story-box {
+  border: 2px solid #ffe600 !important;
+  border-left-width: 6px !important;
+}
+
+html.udl-contrast .progress-wrap {
+  background: #222222 !important;
+  border-bottom: 1px solid #ffffff;
+}
+
+html.udl-contrast .progress-bar {
+  background: #ffe600 !important;
+}
+
+html.udl-contrast .option-btn.is-correct,
+html.udl-contrast .feedback.is-correct,
+html.udl-contrast .slot-btn.is-correct,
+html.udl-contrast .step-row.is-correct {
+  background: #002b12 !important;
+  color: #ffffff !important;
+  border: 3px solid #00ff66 !important;
+}
+
+html.udl-contrast .option-btn.is-wrong,
+html.udl-contrast .feedback.is-wrong,
+html.udl-contrast .slot-btn.is-wrong,
+html.udl-contrast .step-row.is-wrong {
+  background: #330000 !important;
+  color: #ffffff !important;
+  border: 3px dashed #ff8080 !important;
+}
+
+html.udl-contrast input,
+html.udl-contrast select {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffe600 !important;
+}
+
+/* Keep SVG canvases white with bold borders so dark symbols & GHS stay readable */
+html.udl-contrast .visual-stage,
+html.udl-contrast .scan-box,
+html.udl-contrast .case-svg,
+html.udl-contrast .svg-panel,
+html.udl-contrast .svg-frame {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 3px solid #ffe600 !important;
+}
+
+html.udl-contrast *:focus-visible {
+  outline: 4px solid #ffe600 !important;
+  outline-offset: 2px;
+}
+
+@media (prefers-contrast: more) {
+  .game-shell,
+  .card-shell,
+  .option-btn,
+  .udl-btn {
+    border-width: 2.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 0.5rem;
+  }
+  .content {
+    padding: 0.95rem;
+  }
+  .udl-bar {
+    padding: 0.55rem 0.75rem;
+  }
+}
+
+
+.phase-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+.phase-pill {
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.88rem;
+  background: #e2e8f0;
+  color: #1e293b;
+  border: 2px solid #94a3b8;
+}
+.phase-pill.active {
+  background: #dbeafe;
+  color: #0f4c81;
+  border-color: #0f4c81;
+}
+html.udl-contrast .phase-pill {
+  background: #111111;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+html.udl-contrast .phase-pill.active {
+  background: #ffe600;
+  color: #000000;
+  border-color: #ffe600;
+}
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin: 0.75rem 0;
+}
+.spec-pill {
+  background: #f8fafc;
+  border: 2px solid #94a3b8;
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.92rem;
+}
+.spec-pill strong {
+  display: block;
+  font-size: 0.78rem;
+  color: #0f4c81;
+  text-transform: uppercase;
+  margin-bottom: 0.15rem;
+}
+html.udl-contrast .spec-pill {
+  background: #000000;
+  border-color: #ffe600;
+  color: #ffffff;
+}
+html.udl-contrast .spec-pill strong {
+  color: #ffe600;
+}
+.meter-card {
+  margin-top: 0.85rem;
+  background: #f8fafc;
+  border: 2px solid #94a3b8;
+  border-radius: 12px;
+  padding: 0.8rem 0.95rem;
+}
+.meter-label {
+  font-weight: 800;
+  font-size: 0.92rem;
+  margin-bottom: 0.4rem;
+}
+.meter-track {
+  height: 14px;
+  background: #cbd5e1;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.meter-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+html.udl-contrast .meter-track {
+  background: #222222;
+  border: 1px solid #ffffff;
+}
+
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#gameContainer">Direkt zum Lernspiel springen</a>
   <div class="app">
-    <div class="topbar">
-      <div>
-        <div class="brand">Speedbike GmbH &middot; LF02 / UE03</div>
-        <h1>Traglast-Waage &amp; Raum-Checker</h1>
+    <div class="game-shell">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <a id="homeLink" class="home-link" href="ausbildung/" hidden>&larr; Alle Lernspiele (Ausbildung)</a>
+          <div class="sub">Speedbike GmbH · LF02 – UE03</div>
+          <h1 class="title">Traglast-Waage &amp;amp; Raum-Checker</h1>
+        </div>
+        <div class="stats" aria-label="Spiel-Stand">
+          <span class="pill" id="checkPill">Check 1/8</span><span class="pill" id="scorePill">Punkte: 0</span>
+        </div>
+      </header>
+
+      <nav class="udl-bar" aria-label="Barrierefreiheit und Lernhilfen">
+        <div class="udl-group" role="group" aria-label="Anzeige und Vorlesen">
+          <button type="button" class="udl-btn" id="udlFontDownBtn" aria-label="Schrift verkleinern">A&minus;</button>
+          <span class="udl-scale-badge" id="udlFontBadge" aria-live="polite">100 %</span>
+          <button type="button" class="udl-btn" id="udlFontUpBtn" aria-label="Schrift vergrößern">A+</button>
+          <button type="button" class="udl-btn" id="udlContrastBtn" aria-pressed="false">&#9680; Kontrast</button>
+          <button type="button" class="udl-btn" id="udlReadingBtn" aria-pressed="false">&#8596; Lese-Abstand</button>
+          <button type="button" class="udl-btn" id="udlReadBtn" aria-pressed="false" title="Vorlesen starten oder stoppen (Taste V)">&#128266; Vorlesen</button>
+          <button type="button" class="udl-btn" id="udlAutoReadBtn" aria-pressed="false" title="Neue Aufgaben automatisch vorlesen">Auto-Vorlesen</button>
+        </div>
+      <div class="udl-group mode-switch" role="group" aria-label="Lern-Modus wählen">
+        <button type="button" class="udl-btn mode-btn" id="udlModePracticeBtn" aria-pressed="true" title="Mit Tipp-Hilfe und zweitem Versuch">&#127793; Übungs-Modus</button>
+        <button type="button" class="udl-btn mode-btn exam-btn" id="udlModeExamBtn" aria-pressed="false" title="Ohne Tipp und mit direkter Bewertung">&#127919; IHK-Check</button>
       </div>
-      <div class="stats">
-        <div class="stat-pill" id="progressPill">Check 1 / 8</div>
-        <div class="stat-pill" id="scorePill">Punkte: 0 / 80</div>
-        <button class="btn-restart" type="button" id="restartBtn">Neu starten</button>
-      </div>
+      </nav>
+
+    <div class="progress-wrap" id="progressWrap" role="progressbar" aria-label="Spielfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="progress-bar" id="progressBar"></div>
     </div>
 
-    <div class="phase-bar">
-      <div class="phase-tab active" id="tab1">Teil 1: Traglast-Waage mit Tara (4 Checks)</div>
-      <div class="phase-tab" id="tab2">Teil 2: Volumen, Stapel-Druck &amp; Nutzung (4 Checks)</div>
+      <main class="content" id="gameContainer" tabindex="-1"></main>
     </div>
-
-    <div class="content" id="gameContainer"></div>
   </div>
-
+  <div id="srAnnounce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <script>
-    const checks = [
-      {
-        phase: 1,
-        title: "Traglast-Check 1: Brutto-Gewicht einer Palette",
-        text: "Auf einer Euro-Palette (Eigen-Gewicht 22 kg) liegen 20 Kartons Brems-Beläge à 24 kg. Wie hoch ist die Gesamt-Last fürs Regal?",
-        specs: [
-          { label: "Ware auf Palette", val: "20 Kartons &times; 24 kg" },
-          { label: "Paletten-Tara", val: "22 kg (EPAL)" },
-          { label: "Regal-Prüfgröße", val: "Brutto-Gewicht" }
-        ],
-        options: [
-          "480 kg (Palette weggelassen)",
-          "502 kg (480 kg Ware + 22 kg Palette)",
-          "458 kg (Ware minus Palette)",
-          "524 kg"
-        ],
-        correct: 1,
-        meter: { label: "Paletten-Anteil an 600 kg Max-Last", pct: 84, color: "#15803d" },
-        explain: "Richtig! Immer das Brutto-Gewicht rechnen: (20 × 24 kg) + 22 kg = 502 kg."
-      },
-      {
-        phase: 1,
-        title: "Traglast-Check 2: Fach-Last im Paletten-Regal",
-        text: "Ein Regal-Fach trägt maximal 1.200 kg. Jonas möchte 2 Paletten à 572 kg Brutto in dieses Fach schieben. Geht das?",
-        specs: [
-          { label: "Max. Fach-Last", val: "1.200 kg" },
-          { label: "1 Palette (Brutto)", val: "572 kg" },
-          { label: "Anzahl im Fach", val: "2 Paletten" }
-        ],
-        options: [
-          "Ja! 2 × 572 kg = 1.144 kg (56 kg frei)",
-          "Nein! Es fehlen 40 kg Tragkraft",
-          "Ja! Beide zusammen wiegen nur 600 kg",
-          "Nur ohne Palette (Tara zählt im Fach nicht)"
-        ],
-        correct: 0,
-        meter: { label: "Fach-Auslastung: 1.144 / 1.200 kg (95 %)", pct: 95, color: "#15803d" },
-        explain: "Genau! 1.144 kg liegt unter 1.200 kg. Die einzelne Fach-Last ist eingehalten."
-      },
-      {
-        phase: 1,
-        title: "Traglast-Check 3: Die klassische IHK-Feldlast-Falle!",
-        text: "Dasselbe Regal hat 3 Ebenen (je 1.144 kg, also je Fach ok!). Auf dem Schild steht: max. Feld-Last = 3.000 kg. Darf Tim alle 3 Ebenen so füllen?",
-        specs: [
-          { label: "Belastung je Ebene", val: "1.144 kg (ok)" },
-          { label: "Anzahl Ebenen", val: "3 Ebenen" },
-          { label: "Max. Feld-Last", val: "3.000 kg" }
-        ],
-        options: [
-          "Ja! Jede einzelne Ebene ist unter 1.200 kg",
-          "Ja! 3 × 1.144 kg = 2.832 kg",
-          "Nein! 3.432 kg > 3.000 kg (432 kg Überlast!)",
-          "Unklar, weil nur der Stapler-Fahrer entscheidet"
-        ],
-        correct: 2,
-        meter: { label: "Feld-Auslastung: 3.432 / 3.000 kg (114 % ÜBERLAST!)", pct: 100, color: "#b91c1c" },
-        explain: "IHK-Falle erkannt! Obwohl die Fach-Last passt, reißt die Summe (3.432 kg) die Feld-Last von 3.000 kg!"
-      },
-      {
-        phase: 1,
-        title: "Traglast-Check 4: Sicht-Schaden am Regal-Ständer",
-        text: "Beim Einlagern stößt ein Kollege mit der Gabel hart gegen den Regal-Ständer. Der Stahl ist sichtbar verbogen. Was macht Jonas sofort?",
-        specs: [
-          { label: "Befund", val: "Ständer verbogen" },
-          { label: "Risiko", val: "Einsturz-Gefahr" },
-          { label: "Pflicht", val: "Arbeits-Sicherheit" }
-        ],
-        options: [
-          "Mit einem Hammer selbst wieder gerade klopfen",
-          "Lauter Musik aufdrehen und normal weiterfahren",
-          "Nur halb so schwere Kartons oben rauflegen",
-          "Bereich sofort sperren & Ausbilder Tim melden"
-        ],
-        correct: 3,
-        meter: { label: "Sicherheits-Stufe: SOFORT SPERREN", pct: 100, color: "#b91c1c" },
-        explain: "Korrekt! Verbogene Regal-Ständer verlieren sofort ihre Traglast -> sperren und melden!"
-      },
-      {
-        phase: 2,
-        title: "Raum-Check 5: Volumen mit cm-zu-m-Falle",
-        text: "Ein Ersatzteil-Karton ist 80 cm lang, 50 cm breit und 40 cm hoch. Wie groß ist sein Volumen in m³?",
-        specs: [
-          { label: "Länge", val: "80 cm (= 0,80 m)" },
-          { label: "Breite", val: "50 cm (= 0,50 m)" },
-          { label: "Höhe", val: "40 cm (= 0,40 m)" }
-        ],
-        options: [
-          "1,60 m³",
-          "0,16 m³",
-          "160,00 m³",
-          "0,80 m³"
-        ],
-        correct: 1,
-        meter: { label: "Rechenweg: 0,80 × 0,50 × 0,40 = 0,16 m³", pct: 60, color: "#15803d" },
-        explain: "Sehr gut! Immer zuerst Zentimeter durch 100 teilen: 0,80 m × 0,50 m × 0,40 m = 0,16 m³."
-      },
-      {
-        phase: 2,
-        title: "Raum-Check 6: Stapel-Druck auf den Hallen-Boden",
-        text: "Eine schwere Euro-Palette (Fläche 0,96 m²) drückt mit 480 kg auf den Boden. Wie groß ist der Stapel-Druck (kg/m²)?",
-        specs: [
-          { label: "Brutto-Gewicht", val: "480 kg" },
-          { label: "Stand-Fläche", val: "1,20 × 0,80 = 0,96 m²" },
-          { label: "Formel", val: "Gewicht ÷ Fläche" }
-        ],
-        options: [
-          "500 kg/m²",
-          "460,8 kg/m²",
-          "250 kg/m²",
-          "960 kg/m²"
-        ],
-        correct: 0,
-        meter: { label: "Stapel-Druck = 480 ÷ 0,96 = 500 kg/m²", pct: 75, color: "#15803d" },
-        explain: "Top! 480 kg ÷ 0,96 m² = 500 kg/m²."
-      },
-      {
-        phase: 2,
-        title: "Raum-Check 7: Flächen-Nutzungsgrad Halle 2",
-        text: "Halle 2 ist 20 m lang und 15 m breit. Davon sind 180 m² mit Paletten belegt. Berechne den Flächen-Nutzungsgrad!",
-        specs: [
-          { label: "Hallen-Maße", val: "20 m &times; 15 m" },
-          { label: "Belegte Fläche", val: "180 m²" },
-          { label: "Formel", val: "(Belegt &divide; Gesamt) &times; 100" }
-        ],
-        options: [
-          "45,0 %",
-          "75,0 %",
-          "60,0 %",
-          "30,0 %"
-        ],
-        correct: 2,
-        meter: { label: "Flächen-Nutzungsgrad: 180 / 300 m² = 60,0 %", pct: 60, color: "#15803d" },
-        explain: "Genau! Gesamtfläche = 20 × 15 = 300 m². (180 ÷ 300) × 100 = 60,0 %."
-      },
-      {
-        phase: 2,
-        title: "Raum-Check 8: Lkw-Laderaum mit Prozent-Anteil",
-        text: "Ein Lkw-Auflieger (12,0 m × 2,4 m × 2,5 m = 72 m³) ist zu 80 % mit Kartons gefüllt. Wie viele m³ sind beladen?",
-        specs: [
-          { label: "Gesamt-Volumen", val: "72,0 m³" },
-          { label: "Auslastung", val: "80 %" },
-          { label: "Rechnung", val: "72,0 &times; 0,80" }
-        ],
-        options: [
-          "60,0 m³",
-          "72,0 m³",
-          "48,0 m³",
-          "57,6 m³"
-        ],
-        correct: 3,
-        meter: { label: "Laderaum-Auslastung: 57,6 / 72,0 m³ (80 %)", pct: 80, color: "#15803d" },
-        explain: "Volltreffer! 72,0 m³ × 80 ÷ 100 = 57,6 m³."
+
+(function () {
+  var PREF_KEY = "speedbike_udl_prefs";
+  var SCALES = [1, 1.18, 1.35];
+  var SCALE_LABELS = ["100 %", "118 %", "135 %"];
+
+  function defaultPrefs() {
+    return {
+      fontScale: 1,
+      highContrast: false,
+      readingAid: false,
+      autoRead: false,
+      mode: "practice"
+    };
+  }
+
+  function loadPrefs() {
+    try {
+      var raw = window.localStorage.getItem(PREF_KEY);
+      if (!raw) return defaultPrefs();
+      var parsed = JSON.parse(raw);
+      var base = defaultPrefs();
+      if (parsed && SCALES.indexOf(Number(parsed.fontScale)) !== -1) {
+        base.fontScale = Number(parsed.fontScale);
       }
-    ];
+      base.highContrast = Boolean(parsed && parsed.highContrast);
+      base.readingAid = Boolean(parsed && parsed.readingAid);
+      base.autoRead = Boolean(parsed && parsed.autoRead);
+      base.mode = parsed && parsed.mode === "exam" ? "exam" : "practice";
+      return base;
+    } catch (err) {
+      return defaultPrefs();
+    }
+  }
 
-    let idx = 0;
-    let score = 0;
-    let answered = false;
+  function savePrefs(p) {
+    try {
+      window.localStorage.setItem(PREF_KEY, JSON.stringify(p));
+    } catch (err) {
+      /* Offline/Private-Mode ohne localStorage ignorieren */
+    }
+  }
 
-    const container = document.getElementById("gameContainer");
-    const progressPill = document.getElementById("progressPill");
-    const scorePill = document.getElementById("scorePill");
-    const tab1 = document.getElementById("tab1");
-    const tab2 = document.getElementById("tab2");
+  var prefs = loadPrefs();
+  var isSpeaking = false;
 
-    function renderCheck() {
-      if (idx >= checks.length) {
-        renderSummary();
+  function updateReadBtnState(active) {
+    isSpeaking = Boolean(active);
+    var btn = document.getElementById("udlReadBtn");
+    if (btn) {
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.innerHTML = active ? "&#9209; Stopp" : "&#128266; Vorlesen";
+    }
+  }
+
+  function stopSpeech() {
+    try {
+      if ("speechSynthesis" in window && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    } catch (err) {
+      /* Fallback ohne Speech API */
+    }
+    updateReadBtnState(false);
+  }
+
+  function speakText(text) {
+    if (!text) return;
+    try {
+      if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+        announce("Vorlesen wird von diesem Browser leider nicht unterstützt.");
         return;
       }
+      window.speechSynthesis.cancel();
+      var clean = String(text).replace(/\s+/g, " ").trim();
+      if (!clean) return;
+      var utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = "de-DE";
+      utter.rate = 0.96;
+      utter.onstart = function () { updateReadBtnState(true); };
+      utter.onend = function () { updateReadBtnState(false); };
+      utter.onerror = function () { updateReadBtnState(false); };
+      updateReadBtnState(true);
+      window.speechSynthesis.speak(utter);
+    } catch (err) {
+      updateReadBtnState(false);
+    }
+  }
 
-      answered = false;
-      const c = checks[idx];
-      progressPill.textContent = `Check ${idx + 1} / ${checks.length}`;
-      scorePill.textContent = `Punkte: ${score} / ${checks.length * 10}`;
-      tab1.className = "phase-tab" + (c.phase === 1 ? " active" : " done");
-      tab2.className = "phase-tab" + (c.phase === 2 ? " active" : "");
+  function extractReadableMainText() {
+    var target = document.getElementById("gameContainer") || document.getElementById("mainContent") || document.querySelector("main");
+    if (!target) return "";
+    var clone = target.cloneNode(true);
+    var skipNodes = clone.querySelectorAll(".shortcut-hint, script, style");
+    for (var i = 0; i < skipNodes.length; i++) {
+      if (skipNodes[i].parentNode) skipNodes[i].parentNode.removeChild(skipNodes[i]);
+    }
+    return clone.textContent || "";
+  }
 
-      const specsHtml = c.specs
-        .map((s) => `<div class="spec-pill"><strong>${s.label}</strong>${s.val}</div>`)
-        .join("");
+  function announce(msg) {
+    var box = document.getElementById("srAnnounce");
+    if (!box) return;
+    box.textContent = "";
+    window.setTimeout(function () {
+      box.textContent = String(msg || "");
+    }, 30);
+  }
 
-      const optsHtml = c.options
-        .map((o, i) => `<button class="choice-btn" type="button" data-i="${i}">${o}</button>`)
-        .join("");
+  function applyPrefs() {
+    var idx = SCALES.indexOf(prefs.fontScale);
+    if (idx === -1) idx = 0;
+    document.documentElement.style.fontSize = (16 * SCALES[idx]) + "px";
+    document.documentElement.classList.toggle("udl-contrast", prefs.highContrast);
+    document.documentElement.classList.toggle("udl-reading", prefs.readingAid);
 
-      container.innerHTML = `
-        <div class="check-card">
-          <h2>${c.title}</h2>
-          <p>${c.text}</p>
-          <div class="spec-grid">${specsHtml}</div>
-          <div class="meter-wrap" id="meterBox">
-            <div style="font-size:13px;font-weight:700;">${c.meter.label}</div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${c.meter.pct}%;background:${c.meter.color};"></div></div>
-          </div>
-        </div>
-        <div class="options-grid">${optsHtml}</div>
-        <div class="feedback" id="fbBox"></div>
-        <div class="next-row">
-          <button class="btn-next" type="button" id="nextBtn">${idx + 1 < checks.length ? "Nächster Check &rarr;" : "Ergebnis anzeigen"}</button>
-        </div>
-      `;
+    var badge = document.getElementById("udlFontBadge");
+    if (badge) badge.textContent = SCALE_LABELS[idx];
 
-      document.querySelectorAll(".choice-btn").forEach((b) => {
-        b.addEventListener("click", () => handleAnswer(Number(b.dataset.i)));
+    var downBtn = document.getElementById("udlFontDownBtn");
+    var upBtn = document.getElementById("udlFontUpBtn");
+    if (downBtn) downBtn.disabled = idx === 0;
+    if (upBtn) upBtn.disabled = idx === SCALES.length - 1;
+
+    var contrastBtn = document.getElementById("udlContrastBtn");
+    if (contrastBtn) contrastBtn.setAttribute("aria-pressed", prefs.highContrast ? "true" : "false");
+
+    var readingBtn = document.getElementById("udlReadingBtn");
+    if (readingBtn) readingBtn.setAttribute("aria-pressed", prefs.readingAid ? "true" : "false");
+
+    var autoBtn = document.getElementById("udlAutoReadBtn");
+    if (autoBtn) autoBtn.setAttribute("aria-pressed", prefs.autoRead ? "true" : "false");
+
+    var pracBtn = document.getElementById("udlModePracticeBtn");
+    var examBtn = document.getElementById("udlModeExamBtn");
+    if (pracBtn) pracBtn.setAttribute("aria-pressed", prefs.mode === "practice" ? "true" : "false");
+    if (examBtn) examBtn.setAttribute("aria-pressed", prefs.mode === "exam" ? "true" : "false");
+  }
+
+  function setProgress(pct) {
+    var clean = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+    var bar = document.getElementById("progressBar");
+    if (bar) bar.style.width = clean + "%";
+    var wrap = document.getElementById("progressWrap");
+    if (wrap) wrap.setAttribute("aria-valuenow", String(clean));
+  }
+
+  function renderReflectionHtml() {
+    return (
+      '<section class="reflection-card" aria-labelledby="reflHeading">' +
+        '<h3 id="reflHeading">&#129504; Selbst-Check: Wie sicher fühlst du dich jetzt?</h3>' +
+        '<p style="margin:0;font-size:0.95rem;">Schätze dich selbst ein (wird nicht gespeichert):</p>' +
+        '<div class="reflection-btns">' +
+          '<button type="button" class="refl-btn" data-refl="good" aria-pressed="false">&#128522; Das sitzt richtig gut!</button>' +
+          '<button type="button" class="refl-btn" data-refl="mid" aria-pressed="false">&#128578; Geht schon &ndash; noch etwas Übung</button>' +
+          '<button type="button" class="refl-btn" data-refl="help" aria-pressed="false">&#129300; Ich brauche noch Unterstützung</button>' +
+        '</div>' +
+        '<div id="reflReply" class="refl-reply" hidden aria-live="polite"></div>' +
+      '</section>'
+    );
+  }
+
+  function bindReflection(container) {
+    if (!container) return;
+    var btns = container.querySelectorAll(".refl-btn");
+    var reply = container.querySelector("#reflReply");
+    var messages = {
+      good: "Stark! Du bist super vorbereitet. Im IHK-Check ohne Tipp kannst du dein Wissen gleich testen.",
+      mid: "Super Einschätzung! Wiederhole gern deine unsicheren Aufgaben oder nutze den Übungs-Modus mit Tipps.",
+      help: "Ganz normal! Schau dir die Tipps im Übungs-Modus in Ruhe an und frag bei Bedarf direkt nach."
+    };
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function () {
+        var choice = this.getAttribute("data-refl");
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].setAttribute("aria-pressed", btns[j] === this ? "true" : "false");
+        }
+        if (reply) {
+          reply.hidden = false;
+          reply.textContent = messages[choice] || "";
+        }
+        announce(messages[choice] || "");
       });
-      document.getElementById("nextBtn").addEventListener("click", () => {
-        idx += 1;
-        renderCheck();
+    }
+  }
+
+  function autoSpeakIfEnabled(customText) {
+    stopSpeech();
+    if (!prefs.autoRead) return;
+    window.setTimeout(function () {
+      speakText(customText || extractReadableMainText());
+    }, 80);
+  }
+
+  function init() {
+    applyPrefs();
+
+    var homeLink = document.getElementById("homeLink");
+    if (homeLink && window.location && /^https?:/i.test(window.location.protocol)) {
+      homeLink.hidden = false;
+    }
+
+    var downBtn = document.getElementById("udlFontDownBtn");
+    if (downBtn) {
+      downBtn.addEventListener("click", function () {
+        var idx = SCALES.indexOf(prefs.fontScale);
+        if (idx > 0) {
+          prefs.fontScale = SCALES[idx - 1];
+          savePrefs(prefs);
+          applyPrefs();
+          announce("Schriftgröße " + SCALE_LABELS[idx - 1]);
+        }
       });
     }
 
-    function handleAnswer(pick) {
-      if (answered) return;
-      answered = true;
-      const c = checks[idx];
-      const btns = document.querySelectorAll(".choice-btn");
-      btns.forEach((b, i) => {
-        b.disabled = true;
-        if (i === c.correct) b.classList.add("ok");
-        if (i === pick && i !== c.correct) b.classList.add("err");
+    var upBtn = document.getElementById("udlFontUpBtn");
+    if (upBtn) {
+      upBtn.addEventListener("click", function () {
+        var idx = SCALES.indexOf(prefs.fontScale);
+        if (idx < SCALES.length - 1) {
+          prefs.fontScale = SCALES[idx + 1];
+          savePrefs(prefs);
+          applyPrefs();
+          announce("Schriftgröße " + SCALE_LABELS[idx + 1]);
+        }
       });
+    }
 
-      document.getElementById("meterBox").classList.add("show");
-      const fb = document.getElementById("fbBox");
-      if (pick === c.correct) {
-        score += 10;
-        fb.className = "feedback show ok";
-        fb.innerHTML = `<strong>Richtig! (+10 Punkte)</strong> ${c.explain}`;
-      } else {
-        fb.className = "feedback show err";
-        fb.innerHTML = `<strong>Leider daneben.</strong> ${c.explain}`;
+    var contrastBtn = document.getElementById("udlContrastBtn");
+    if (contrastBtn) {
+      contrastBtn.addEventListener("click", function () {
+        prefs.highContrast = !prefs.highContrast;
+        savePrefs(prefs);
+        applyPrefs();
+        announce(prefs.highContrast ? "Hoher Kontrast aktiviert" : "Hoher Kontrast deaktiviert");
+      });
+    }
+
+    var readingBtn = document.getElementById("udlReadingBtn");
+    if (readingBtn) {
+      readingBtn.addEventListener("click", function () {
+        prefs.readingAid = !prefs.readingAid;
+        savePrefs(prefs);
+        applyPrefs();
+        announce(prefs.readingAid ? "Lese-Abstand vergrößert" : "Standard-Abstand aktiviert");
+      });
+    }
+
+    var readBtn = document.getElementById("udlReadBtn");
+    if (readBtn) {
+      readBtn.addEventListener("click", function () {
+        if (isSpeaking) {
+          stopSpeech();
+        } else {
+          speakText(extractReadableMainText());
+        }
+      });
+    }
+
+    var autoBtn = document.getElementById("udlAutoReadBtn");
+    if (autoBtn) {
+      autoBtn.addEventListener("click", function () {
+        prefs.autoRead = !prefs.autoRead;
+        savePrefs(prefs);
+        applyPrefs();
+        announce(prefs.autoRead ? "Auto-Vorlesen eingeschaltet" : "Auto-Vorlesen ausgeschaltet");
+        if (prefs.autoRead) {
+          speakText(extractReadableMainText());
+        } else {
+          stopSpeech();
+        }
+      });
+    }
+
+    function setMode(newMode) {
+      if (prefs.mode === newMode) return;
+      prefs.mode = newMode;
+      savePrefs(prefs);
+      applyPrefs();
+      announce(newMode === "practice" ? "Übungs-Modus aktiviert" : "IHK-Check aktiviert");
+      if (typeof window.onUdlModeChange === "function") {
+        window.onUdlModeChange(newMode);
       }
-      scorePill.textContent = `Punkte: ${score} / ${checks.length * 10}`;
-      document.getElementById("nextBtn").classList.add("show");
     }
 
-    function renderSummary() {
-      tab1.className = "phase-tab done";
-      tab2.className = "phase-tab done";
-      progressPill.textContent = "Fertig!";
-      const maxScore = checks.length * 10;
-      const msg = score >= 60
-        ? "Ausgezeichnet! Du rechnest mit Tara, erkennst Feld-Last-Fallen und beherrschst m³- und %-Formeln."
-        : "Guter Anfang! Denk immer an die 22 kg Paletten-Tara und teile Zentimeter vor dem Multiplizieren durch 100.";
+    var pracBtn = document.getElementById("udlModePracticeBtn");
+    var examBtn = document.getElementById("udlModeExamBtn");
+    if (pracBtn) pracBtn.addEventListener("click", function () { setMode("practice"); });
+    if (examBtn) examBtn.addEventListener("click", function () { setMode("exam"); });
 
-      container.innerHTML = `
-        <div class="summary-box">
-          <h2>Prüfung abgeschlossen – Speedbike GmbH Halle 2</h2>
-          <div class="summary-score">${score} / ${maxScore} Punkte</div>
-          <p>${msg}</p>
-          <button class="summary-btn" type="button" id="endRestartBtn">Nochmal spielen</button>
-        </div>
-      `;
-      document.getElementById("endRestartBtn").addEventListener("click", restart);
+    document.addEventListener("keydown", function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      var k = e.key;
+      if (/^[1-6]$/.test(k)) {
+        var opt = document.querySelector('[data-key="' + k + '"]:not(:disabled)');
+        if (opt && opt.offsetParent !== null) {
+          e.preventDefault();
+          opt.click();
+        }
+        return;
+      }
+      if (k === "t" || k === "T") {
+        var tipBtn = document.getElementById("tipBtn");
+        if (tipBtn && !tipBtn.hidden && !tipBtn.disabled && tipBtn.offsetParent !== null) {
+          e.preventDefault();
+          tipBtn.click();
+        }
+        return;
+      }
+      if (k === "v" || k === "V") {
+        var rBtn = document.getElementById("udlReadBtn");
+        if (rBtn) {
+          e.preventDefault();
+          rBtn.click();
+        }
+        return;
+      }
+      if (k === "Enter" && tag !== "BUTTON" && tag !== "A") {
+        var nextBtn = document.querySelector(".js-enter-next:not(:disabled)");
+        if (nextBtn && !nextBtn.hidden && nextBtn.offsetParent !== null) {
+          e.preventDefault();
+          nextBtn.click();
+        }
+      }
+    });
+  }
+
+  window.UDL = {
+    getMode: function () { return prefs.mode; },
+    isPractice: function () { return prefs.mode === "practice"; },
+    isExam: function () { return prefs.mode === "exam"; },
+    speakText: speakText,
+    stopSpeech: stopSpeech,
+    autoSpeakIfEnabled: autoSpeakIfEnabled,
+    announce: announce,
+    setProgress: setProgress,
+    renderReflectionHtml: renderReflectionHtml,
+    bindReflection: bindReflection,
+    shortcutHintHtml: function () {
+      return '<div class="shortcut-hint" aria-hidden="true">Tastatur-Hilfe: Tasten <strong>1–4</strong> = Antwort wählen &middot; <strong>T</strong> = Tipp &middot; <strong>V</strong> = Vorlesen &middot; <strong>Enter</strong> = Weiter</div>';
     }
+  };
 
-    function restart() {
-      idx = 0;
-      score = 0;
-      renderCheck();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+  </script>
+  <script>
+
+var CHECKS = [{"id": "l2u3_1", "phase": 1, "title": "Traglast-Check 1: Brutto-Gewicht einer Palette", "text": "Auf einer Euro-Palette (Eigen-Gewicht 22 kg) liegen 20 Kartons Brems-Beläge à 24 kg. Wie hoch ist die Gesamt-Last fürs Regal?", "tip": "Rechne zuerst 20 × 24 kg für die Ware und zähle die 22 kg Palette (Tara) dazu!", "specs": [{"label": "Ware auf Palette", "val": "20 Kartons &times; 24 kg"}, {"label": "Paletten-Tara", "val": "22 kg (EPAL)"}, {"label": "Regal-Prüfgröße", "val": "Brutto-Gewicht"}], "options": ["480 kg (Palette weggelassen)", "502 kg (480 kg Ware + 22 kg Palette)", "458 kg (Ware minus Palette)", "524 kg"], "correct": 1, "meter": {"label": "Paletten-Anteil an 600 kg Max-Last: 502 kg (84 %)", "pct": 84, "color": "#15803d"}, "explain": "Immer das Brutto-Gewicht rechnen: (20 × 24 kg) + 22 kg = 502 kg."}, {"id": "l2u3_2", "phase": 1, "title": "Traglast-Check 2: Fach-Last im Paletten-Regal", "text": "Ein Regal-Fach trägt maximal 1.200 kg. Jonas möchte 2 Paletten à 572 kg Brutto in dieses Fach schieben. Geht das?", "tip": "Rechne 2 × 572 kg und vergleiche das Ergebnis mit 1.200 kg.", "specs": [{"label": "Max. Fach-Last", "val": "1.200 kg"}, {"label": "1 Palette (Brutto)", "val": "572 kg"}, {"label": "Anzahl im Fach", "val": "2 Paletten"}], "options": ["Ja! 2 × 572 kg = 1.144 kg (56 kg frei)", "Nein! Es fehlen 40 kg Tragkraft", "Ja! Beide zusammen wiegen nur 600 kg", "Nur ohne Palette (Tara zählt im Fach nicht)"], "correct": 0, "meter": {"label": "Fach-Auslastung: 1.144 / 1.200 kg (95 %)", "pct": 95, "color": "#15803d"}, "explain": "1.144 kg liegt unter 1.200 kg. Die einzelne Fach-Last ist eingehalten."}, {"id": "l2u3_3", "phase": 1, "title": "Traglast-Check 3: Die klassische IHK-Feldlast-Falle!", "text": "Dasselbe Regal hat 3 Ebenen (je 1.144 kg, also je Fach ok!). Auf dem Schild steht: max. Feld-Last = 3.000 kg. Darf Tim alle 3 Ebenen so füllen?", "tip": "Die Feld-Last ist die Summe ALLER 3 Ebenen zusammen: 3 × 1.144 kg.", "specs": [{"label": "Belastung je Ebene", "val": "1.144 kg (ok)"}, {"label": "Anzahl Ebenen", "val": "3 Ebenen"}, {"label": "Max. Feld-Last", "val": "3.000 kg"}], "options": ["Ja! Jede einzelne Ebene ist unter 1.200 kg", "Ja! 3 × 1.144 kg = 2.832 kg", "Nein! 3.432 kg > 3.000 kg (432 kg Überlast!)", "Unklar, weil nur der Stapler-Fahrer entscheidet"], "correct": 2, "meter": {"label": "Feld-Auslastung: 3.432 / 3.000 kg (114 % ÜBERLAST!)", "pct": 100, "color": "#b91c1c"}, "explain": "Obwohl jede einzelne Fach-Last passt, überschreitet die Summe (3.432 kg) die max. Feld-Last von 3.000 kg!"}, {"id": "l2u3_4", "phase": 1, "title": "Traglast-Check 4: Sicht-Schaden am Regal-Ständer", "text": "Beim Einlagern stößt ein Kollege mit der Gabel hart gegen den Regal-Ständer. Der Stahl ist sichtbar verbogen. Was macht Jonas sofort?", "tip": "Ein verbogener Ständer trägt keine Last mehr sicher – hier droht Einsturz-Gefahr!", "specs": [{"label": "Befund", "val": "Ständer verbogen"}, {"label": "Risiko", "val": "Einsturz-Gefahr"}, {"label": "Pflicht", "val": "Arbeits-Sicherheit"}], "options": ["Mit einem Hammer selbst wieder gerade klopfen", "Lauter Musik aufdrehen und normal weiterfahren", "Nur halb so schwere Kartons oben rauflegen", "Bereich sofort sperren & Ausbilder Tim melden"], "correct": 3, "meter": {"label": "Sicherheits-Stufe: SOFORT SPERREN", "pct": 100, "color": "#b91c1c"}, "explain": "Verbogene Regal-Ständer verlieren sofort ihre Traglast -> Bereich sperren und sofort melden!"}, {"id": "l2u3_5", "phase": 2, "title": "Raum-Check 5: Volumen mit cm-zu-m-Falle", "text": "Ein Ersatzteil-Karton ist 80 cm lang, 50 cm breit und 40 cm hoch. Wie groß ist sein Volumen in m³?", "tip": "Rechne zuerst in Meter um: 0,80 × 0,50 × 0,40.", "specs": [{"label": "Länge", "val": "80 cm (= 0,80 m)"}, {"label": "Breite", "val": "50 cm (= 0,50 m)"}, {"label": "Höhe", "val": "40 cm (= 0,40 m)"}], "options": ["1,60 m³", "0,16 m³", "160,00 m³", "0,80 m³"], "correct": 1, "meter": {"label": "Rechenweg: 0,80 × 0,50 × 0,40 = 0,16 m³", "pct": 60, "color": "#15803d"}, "explain": "Immer zuerst Zentimeter durch 100 teilen: 0,80 m × 0,50 m × 0,40 m = 0,16 m³."}, {"id": "l2u3_6", "phase": 2, "title": "Raum-Check 6: Stapel-Druck auf den Hallen-Boden", "text": "Eine schwere Euro-Palette (Fläche 0,96 m²) drückt mit 480 kg auf den Boden. Wie groß ist der Stapel-Druck (kg/m²)?", "tip": "Teile 480 durch 0,96 (fast wie durch 1 teilen – Ergebnis ist etwas größer als 480).", "specs": [{"label": "Brutto-Gewicht", "val": "480 kg"}, {"label": "Stand-Fläche", "val": "1,20 × 0,80 = 0,96 m²"}, {"label": "Formel", "val": "Gewicht &divide; Fläche"}], "options": ["500 kg/m²", "460,8 kg/m²", "250 kg/m²", "960 kg/m²"], "correct": 0, "meter": {"label": "Stapel-Druck = 480 ÷ 0,96 = 500 kg/m²", "pct": 75, "color": "#15803d"}, "explain": "480 kg ÷ 0,96 m² = 500 kg/m² Boden-Belastung."}, {"id": "l2u3_7", "phase": 2, "title": "Raum-Check 7: Flächen-Nutzungsgrad Halle 2", "text": "Halle 2 ist 20 m lang und 15 m breit. Davon sind 180 m² mit Paletten belegt. Berechne den Flächen-Nutzungsgrad!", "tip": "Gesamtfläche = 20 × 15 = 300 m². Wie viel Prozent sind 180 m² von 300 m²?", "specs": [{"label": "Hallen-Maße", "val": "20 m &times; 15 m"}, {"label": "Belegte Fläche", "val": "180 m²"}, {"label": "Formel", "val": "(Belegt &divide; Gesamt) &times; 100"}], "options": ["45,0 %", "75,0 %", "60,0 %", "30,0 %"], "correct": 2, "meter": {"label": "Flächen-Nutzungsgrad: 180 / 300 m² = 60,0 %", "pct": 60, "color": "#15803d"}, "explain": "Gesamtfläche = 20 × 15 = 300 m². (180 ÷ 300) × 100 = 60,0 %."}, {"id": "l2u3_8", "phase": 2, "title": "Raum-Check 8: Lkw-Laderaum mit Prozent-Anteil", "text": "Ein Lkw-Auflieger (12,0 m × 2,4 m × 2,5 m = 72 m³) ist zu 80 % mit Kartons gefüllt. Wie viele m³ sind beladen?", "tip": "Rechne 72 × 0,80 (oder 10 % = 7,2 m³, und dann mal 8!).", "specs": [{"label": "Gesamt-Volumen", "val": "72,0 m³"}, {"label": "Auslastung", "val": "80 %"}, {"label": "Rechnung", "val": "72,0 &times; 0,80"}], "options": ["60,0 m³", "72,0 m³", "48,0 m³", "57,6 m³"], "correct": 3, "meter": {"label": "Laderaum-Auslastung: 57,6 / 72,0 m³ (80 %)", "pct": 80, "color": "#15803d"}, "explain": "72,0 m³ × 80 ÷ 100 = 57,6 m³ beladenes Volumen."}];
+
+var state = {
+  list: [],
+  idx: 0,
+  score: 0,
+  attempts: 0,
+  locked: false,
+  missedIds: [],
+  retryMode: false,
+  curOpts: [],
+  curCorrect: 0
+};
+
+function rotatedOptions(item, seed) {
+  var wrapped = item.options.map(function (txt, i) {
+    return { txt: txt, isRight: i === item.correct };
+  });
+  var shift = seed % wrapped.length;
+  var out = [];
+  for (var i = 0; i < wrapped.length; i++) {
+    out.push(wrapped[(i + shift) % wrapped.length]);
+  }
+  return out;
+}
+
+function startGame() {
+  state.list = CHECKS.slice();
+  state.idx = 0;
+  state.score = 0;
+  state.attempts = 0;
+  state.locked = false;
+  state.missedIds = [];
+  state.retryMode = false;
+  render();
+}
+
+function startMissedRetry() {
+  var missed = CHECKS.filter(function (c) {
+    return state.missedIds.indexOf(c.id) !== -1;
+  });
+  if (!missed.length) {
+    startGame();
+    return;
+  }
+  state.list = missed;
+  state.idx = 0;
+  state.attempts = 0;
+  state.locked = false;
+  state.missedIds = [];
+  state.retryMode = true;
+  render();
+}
+
+function addMissed(id) {
+  if (state.missedIds.indexOf(id) === -1) state.missedIds.push(id);
+}
+
+function updateHeader() {
+  var cp = document.getElementById("checkPill");
+  var sp = document.getElementById("scorePill");
+  var total = Math.max(1, state.list.length);
+  if (cp) {
+    if (state.idx < total) cp.textContent = (state.retryMode ? "Übung " : "Check ") + (state.idx + 1) + "/" + total;
+    else cp.textContent = "Auswertung";
+  }
+  if (sp) sp.textContent = "Punkte: " + state.score;
+  var pct = state.idx >= total ? 100 : Math.round(((state.idx + (state.locked ? 1 : 0)) / total) * 100);
+  window.UDL.setProgress(pct);
+}
+
+function revealTip(tipText) {
+  var box = document.getElementById("tipBox");
+  var btn = document.getElementById("tipBtn");
+  if (box) {
+    box.hidden = false;
+    box.textContent = "💡 Rechen-Tipp: " + tipText;
+  }
+  if (btn) btn.hidden = true;
+}
+
+function showFeedback(ok, text) {
+  var fb = document.getElementById("feedback");
+  if (!fb) return;
+  fb.hidden = false;
+  fb.className = "feedback " + (ok ? "is-correct" : "is-wrong");
+  fb.innerHTML = '<span class="feedback-head">' + (ok ? "✓ Richtig" : "✗ Noch nicht richtig") + '</span>' + text;
+}
+
+function pickChoice(optIdx) {
+  if (state.locked) return;
+  var c = state.list[state.idx];
+  state.attempts += 1;
+  var isRight = optIdx === state.curCorrect;
+  var btn = document.querySelector('.option-btn[data-opt="' + optIdx + '"]');
+
+  if (isRight) {
+    state.locked = true;
+    var pts = state.attempts === 1 ? 10 : 5;
+    state.score += pts;
+    if (btn) {
+      btn.classList.add("is-correct");
+      btn.querySelector(".opt-state").textContent = "✓ Richtig";
     }
+    var all = document.querySelectorAll(".option-btn");
+    for (var i = 0; i < all.length; i++) all[i].disabled = true;
+    showFeedback(true, "+" + pts + " Punkte! " + c.explain);
+    var mb = document.getElementById("meterBox");
+    if (mb) mb.hidden = false;
+    document.getElementById("nextBtn").hidden = false;
+    updateHeader();
+    window.UDL.announce("Richtig! " + c.explain);
+    return;
+  }
 
-    document.getElementById("restartBtn").addEventListener("click", restart);
-    renderCheck();
+  addMissed(c.id);
+  if (window.UDL.isPractice() && state.attempts === 1) {
+    if (btn) {
+      btn.classList.add("is-wrong");
+      btn.disabled = true;
+      btn.querySelector(".opt-state").textContent = "✗ Noch nicht richtig";
+    }
+    revealTip(c.tip);
+    showFeedback(false, "✗ Noch nicht richtig. Schau auf den Rechen-Tipp und probiere es noch einmal!");
+    window.UDL.announce("Noch nicht richtig. Tipp: " + c.tip);
+    return;
+  }
+
+  state.locked = true;
+  var btns = document.querySelectorAll(".option-btn");
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].disabled = true;
+    var k = Number(btns[j].getAttribute("data-opt"));
+    var st = btns[j].querySelector(".opt-state");
+    if (k === state.curCorrect) {
+      btns[j].classList.add("is-correct");
+      if (st) st.textContent = "✓ Richtig";
+    } else if (k === optIdx) {
+      btns[j].classList.add("is-wrong");
+      if (st) st.textContent = "✗ Falsch";
+    }
+  }
+  showFeedback(false, "✗ Noch nicht richtig. " + c.explain);
+  var mb2 = document.getElementById("meterBox");
+  if (mb2) mb2.hidden = false;
+  document.getElementById("nextBtn").hidden = false;
+  updateHeader();
+  window.UDL.announce("Noch nicht richtig. " + c.explain);
+}
+
+function render() {
+  updateHeader();
+  var main = document.getElementById("gameContainer");
+  if (!main) return;
+
+  if (state.idx >= state.list.length) {
+    var missedCount = state.missedIds.length;
+    var msg = state.score >= 70
+      ? "Rechen-Ass! Traglast, Feld-Last, Stapel-Druck und Nutzungsgrad hast du drauf."
+      : state.score >= 45
+        ? "Gute Leistung! Rechne gern noch die unsicheren Aufgaben durch."
+        : "Gut geübt! Nutze die Rechen-Tipps im Übungs-Modus Schritt für Schritt.";
+
+    main.innerHTML =
+      '<section aria-labelledby="sumHead">' +
+        '<h2 id="sumHead">&#127942; Lager-Check abgeschlossen! Ergebnis: ' + state.score + ' Punkte</h2>' +
+        '<p class="story-box">' + msg + '</p>' +
+        '<div class="actions-row">' +
+          (missedCount > 0 ? '<button type="button" class="btn-primary js-enter-next" id="retryMissedBtn">&#128257; Unsichere Aufgaben nochmal üben (' + missedCount + ')</button>' : '') +
+          '<button type="button" class="btn-secondary" id="restartBtn">&#8635; Komplett neu starten</button>' +
+        '</div>' +
+        window.UDL.renderReflectionHtml() +
+      '</section>';
+
+    window.UDL.bindReflection(main);
+    var rb = document.getElementById("retryMissedBtn");
+    if (rb) rb.addEventListener("click", startMissedRetry);
+    document.getElementById("restartBtn").addEventListener("click", startGame);
+    window.UDL.autoSpeakIfEnabled();
+    return;
+  }
+
+  var c = state.list[state.idx];
+  var rotated = rotatedOptions(c, state.idx);
+  state.curOpts = rotated;
+  state.curCorrect = rotated.findIndex(function (o) { return o.isRight; });
+
+  var specsHtml = c.specs.map(function (s) {
+    return '<div class="spec-pill"><strong>' + s.label + '</strong>' + s.val + '</div>';
+  }).join("");
+
+  var optsHtml = rotated.map(function (o, i) {
+    return (
+      '<button type="button" class="option-btn" data-opt="' + i + '" data-key="' + (i + 1) + '">' +
+        '<span class="opt-key" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<span>' + o.txt + '</span>' +
+        '<span class="opt-state" aria-hidden="true"></span>' +
+      '</button>'
+    );
+  }).join("");
+
+  main.innerHTML =
+    '<div class="phase-tabs" aria-hidden="true">' +
+      '<span class="phase-pill' + (c.phase === 1 ? ' active' : '') + '">Teil 1: Traglast-Waage</span>' +
+      '<span class="phase-pill' + (c.phase === 2 ? ' active' : '') + '">Teil 2: Volumen &amp; Nutzung</span>' +
+    '</div>' +
+    '<span class="badge">' + c.title + '</span>' +
+    '<div class="story-box">' + c.text + '</div>' +
+    '<div class="spec-grid">' + specsHtml + '</div>' +
+    (window.UDL.isPractice() ? (
+      '<div class="tip-row"><button type="button" class="btn-tip" id="tipBtn">&#128161; Rechen-Tipp anzeigen</button></div>' +
+      '<div id="tipBox" class="tip-box" hidden></div>'
+    ) : '') +
+    '<div class="options-grid">' + optsHtml + '</div>' +
+    '<div id="meterBox" class="meter-card" hidden>' +
+      '<div class="meter-label">' + c.meter.label + '</div>' +
+      '<div class="meter-track"><div class="meter-fill" style="width:' + c.meter.pct + '%;background:' + c.meter.color + '"></div></div>' +
+    '</div>' +
+    '<div id="feedback" class="feedback" hidden aria-live="polite"></div>' +
+    '<div class="actions-row">' +
+      '<button type="button" class="btn-primary js-enter-next" id="nextBtn" hidden>' + (state.idx + 1 < state.list.length ? 'Nächster Check &rarr;' : 'Auswertung anzeigen &rarr;') + '</button>' +
+      '<button type="button" class="btn-secondary" id="restartBtn">&#8635; Neu starten</button>' +
+    '</div>' +
+    window.UDL.shortcutHintHtml();
+
+  var btns = main.querySelectorAll(".option-btn");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener("click", function () {
+      pickChoice(Number(this.getAttribute("data-opt")));
+    });
+  }
+  var tipBtn = document.getElementById("tipBtn");
+  if (tipBtn) {
+    tipBtn.addEventListener("click", function () {
+      revealTip(c.tip);
+      window.UDL.announce("Tipp: " + c.tip);
+    });
+  }
+  document.getElementById("nextBtn").addEventListener("click", function () {
+    state.idx += 1;
+    state.attempts = 0;
+    state.locked = false;
+    render();
+  });
+  document.getElementById("restartBtn").addEventListener("click", startGame);
+  window.UDL.autoSpeakIfEnabled();
+}
+
+window.onUdlModeChange = function () {
+  if (!state.locked) state.attempts = 0;
+  render();
+};
+
+startGame();
+
   </script>
 </body>
 </html>

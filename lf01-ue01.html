@@ -3,709 +3,1660 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lernspiel LF01 UE01 – Rampe 1: Prozess-Sortierer &amp; Beleg-Detektiv (Speedbike GmbH)</title>
+  <title>Speedbike-Rampe: Ablauf &amp; Beleg-Check (LF01 UE01)</title>
   <style>
-    :root {
-      --primary: #1e3a5f;
-      --primary-light: #e0ecfa;
-      --accent: #d97706;
-      --ok: #15803d;
-      --ok-bg: #dcfce7;
-      --err: #b91c1c;
-      --err-bg: #fee2e2;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --border: #cbd5e1;
-      --text: #0f172a;
-    }
 
-    * { box-sizing: border-box; }
+:root {
+  --bg: #eef4fb;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --text: #0f172a;
+  --muted: #334155;
+  --primary: #0f4c81;
+  --primary-dark: #09355c;
+  --accent: #f59e0b;
+  --border: #94a3b8;
+  --ok-bg: #ecfdf5;
+  --ok-border: #15803d;
+  --ok-text: #14532d;
+  --err-bg: #fef2f2;
+  --err-border: #b91c1c;
+  --err-text: #7f1d1d;
+  --tip-bg: #eff6ff;
+  --tip-border: #1d4ed8;
+  --tip-text: #1e3a8a;
+  --radius: 14px;
+}
 
-    body {
-      margin: 0;
-      padding: 16px;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
+html {
+  font-size: 16px;
+}
 
-    .app {
-      max-width: 920px;
-      margin: 0 auto;
-      background: var(--card);
-      border-radius: 12px;
-      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.1);
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
+* {
+  box-sizing: border-box;
+}
 
-    .topbar {
-      background: var(--primary);
-      color: #ffffff;
-      padding: 16px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+}
 
-    .brand {
-      font-size: 13px;
-      opacity: 0.9;
-      margin-bottom: 2px;
-    }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
-    h1 {
-      margin: 0;
-      font-size: 20px;
-      line-height: 1.25;
-    }
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 9999;
+  background: #f59e0b;
+  color: #0f172a;
+  font-weight: 800;
+  padding: 0.75rem 1.2rem;
+  border-radius: 0 0 10px 0;
+  text-decoration: none;
+  border: 3px solid #0f172a;
+}
 
-    .stats {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
+.skip-link:focus {
+  left: 0;
+  outline: none;
+}
 
-    .stat-pill {
-      background: rgba(255, 255, 255, 0.16);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
-    }
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
 
-    .btn-restart {
-      background: #ffffff;
-      color: var(--primary);
-      border: none;
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      min-height: 44px;
-    }
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
 
-    .btn-restart:hover { background: #e2e8f0; }
+.game-shell,
+.card-shell {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
 
-    .progress-wrap {
-      height: 10px;
-      background: #e2e8f0;
-      width: 100%;
-    }
+.topbar {
+  background: linear-gradient(135deg, #0f4c81, #1e3a8a);
+  color: #ffffff;
+  padding: 0.95rem 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
 
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: #22c55e;
-      transition: width 0.3s ease;
-    }
+.topbar-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
 
-    .content { padding: 20px; }
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #fde68a;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  min-height: 36px;
+}
 
-    .intro-banner {
-      background: var(--primary-light);
-      border-left: 5px solid var(--primary);
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      font-size: 15px;
-    }
+.home-link[hidden] {
+  display: none !important;
+}
 
-    .step-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 14px 0;
-    }
+.sub {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #dbeafe;
+  font-weight: 700;
+}
 
-    .step-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #f8fafc;
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
 
-    .step-item.selected {
-      border-color: var(--accent);
-      background: #fffbeb;
-    }
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
 
-    .step-item.correct-slot {
-      border-color: var(--ok);
-      background: var(--ok-bg);
-    }
+.pill {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  padding: 0.4rem 0.78rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
 
-    .step-item.wrong-slot {
-      border-color: var(--err);
-      background: var(--err-bg);
-    }
+/* UDL & Diklusion Toolbar */
+.udl-bar {
+  background: #f1f5f9;
+  border-bottom: 2px solid #cbd5e1;
+  padding: 0.6rem 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
 
-    .step-num {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
+.udl-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
 
-    .step-text {
-      flex: 1;
-      font-weight: 600;
-      font-size: 15px;
-    }
+.udl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 48px;
+  padding: 0.45rem 0.8rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #64748b;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
 
-    .step-controls {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+.udl-btn:hover:not(:disabled) {
+  background: #e2e8f0;
+}
 
-    .move-btn {
-      min-width: 44px;
-      min-height: 44px;
-      border: 1px solid #94a3b8;
-      background: #ffffff;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--primary);
-    }
+.udl-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
-    .move-btn:hover { background: #e2e8f0; }
+.udl-btn[aria-pressed="true"] {
+  background: #0f4c81;
+  color: #ffffff;
+  border-color: #0f4c81;
+}
 
-    .beleg-compare {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin: 14px 0;
-    }
+.udl-scale-badge {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0f172a;
+  padding: 0 0.25rem;
+}
 
-    @media (max-width: 680px) {
-      .beleg-compare { grid-template-columns: 1fr; }
-    }
+.mode-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
 
-    .beleg-box {
-      border: 2px solid #94a3b8;
-      border-radius: 8px;
-      padding: 12px;
-      background: #f8fafc;
-    }
+.mode-btn[aria-pressed="true"] {
+  background: #14532d;
+  color: #ffffff;
+  border-color: #14532d;
+}
 
-    .beleg-box h3 {
-      margin: 0 0 8px 0;
-      font-size: 15px;
-      color: var(--primary);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 4px;
-    }
+.mode-btn.exam-btn[aria-pressed="true"] {
+  background: #7c2d12;
+  color: #ffffff;
+  border-color: #7c2d12;
+}
 
-    .beleg-row {
-      padding: 6px 8px;
-      border-radius: 6px;
-      margin-bottom: 5px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      font-size: 14px;
-    }
+/* Progressbar */
+.progress-wrap {
+  height: 10px;
+  background: #cbd5e1;
+  width: 100%;
+}
 
-    .beleg-row.highlight {
-      border-color: var(--accent);
-      background: #fef3c7;
-      font-weight: 600;
-    }
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0f4c81, #16a34a);
+  transition: width 0.3s ease;
+}
 
-    .choice-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
-    }
+.content {
+  padding: 1.25rem 1.35rem 1.5rem;
+}
 
-    @media (max-width: 620px) {
-      .choice-grid { grid-template-columns: 1fr; }
-    }
+.content:focus {
+  outline: none;
+}
 
-    .choice-btn {
-      min-height: 52px;
-      padding: 12px 14px;
-      font-size: 15px;
-      font-weight: 600;
-      text-align: left;
-      background: #ffffff;
-      color: var(--text);
-      border: 2px solid var(--primary);
-      border-radius: 10px;
-      cursor: pointer;
-      transition: transform 0.1s, background 0.15s;
-    }
+/* Reusable semantic cards & buttons */
+.badge {
+  display: inline-block;
+  background: #dbeafe;
+  color: #0f4c81;
+  border: 1.5px solid #93c5fd;
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 0.25rem 0.68rem;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
 
-    .choice-btn:hover:not(:disabled) {
-      background: var(--primary-light);
-      transform: translateY(-1px);
-    }
+.story-box {
+  background: var(--surface-alt);
+  border-left: 5px solid var(--primary);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.95rem;
+  color: var(--text);
+  font-size: 1rem;
+}
 
-    .choice-btn:disabled { cursor: default; opacity: 0.92; }
-    .choice-btn.is-ok { background: var(--ok-bg); border-color: var(--ok); color: #14532d; }
-    .choice-btn.is-err { background: var(--err-bg); border-color: var(--err); color: #7f1d1d; }
+.question {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0 0 0.85rem;
+  color: var(--text);
+}
 
-    .primary-btn {
-      min-height: 48px;
-      padding: 12px 22px;
-      font-size: 16px;
-      font-weight: 700;
-      background: var(--primary);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      margin-top: 12px;
-    }
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin-top: 0.75rem;
+}
 
-    .primary-btn:hover { background: #2563eb; }
+.option-btn,
+.btn-primary,
+.btn-secondary,
+.btn-tip,
+.refl-btn {
+  font-family: inherit;
+  min-height: 48px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.98rem;
+  transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
 
-    .feedback {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-weight: 600;
-      display: none;
-    }
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: left;
+  padding: 0.75rem 0.95rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #94a3b8;
+}
 
-    .feedback.ok { display: block; background: var(--ok-bg); color: #14532d; border: 1px solid #86efac; }
-    .feedback.err { display: block; background: var(--err-bg); color: #7f1d1d; border: 1px solid #fca5a5; }
+.option-btn:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
 
-    .summary-card {
-      text-align: center;
-      padding: 20px 10px;
-    }
+.option-btn:disabled {
+  cursor: default;
+}
 
-    .badge-rank {
-      display: inline-block;
-      background: #fef3c7;
-      border: 2px solid var(--accent);
-      color: #92400e;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 18px;
-      font-weight: 800;
-      margin: 10px 0;
-    }
+.opt-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 7px;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-size: 0.86rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.opt-state {
+  margin-left: auto;
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.option-btn.is-correct,
+.feedback.is-correct,
+.slot-btn.is-correct,
+.step-row.is-correct {
+  background: var(--ok-bg) !important;
+  border: 3px solid var(--ok-border) !important;
+  color: var(--ok-text) !important;
+}
+
+.option-btn.is-wrong,
+.feedback.is-wrong,
+.slot-btn.is-wrong,
+.step-row.is-wrong {
+  background: var(--err-bg) !important;
+  border: 3px dashed var(--err-border) !important;
+  color: var(--err-text) !important;
+}
+
+.feedback {
+  margin-top: 0.95rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  border: 2px solid #94a3b8;
+  background: #f8fafc;
+}
+
+.feedback-head {
+  font-weight: 800;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.tip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.7rem 0;
+}
+
+.btn-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.95rem;
+  background: var(--tip-bg);
+  color: var(--tip-text);
+  border: 2px solid var(--tip-border);
+}
+
+.btn-tip:hover:not(:disabled) {
+  background: #dbeafe;
+}
+
+.tip-box {
+  background: var(--tip-bg);
+  color: var(--tip-text);
+  border: 2px solid var(--tip-border);
+  border-left-width: 6px;
+  border-radius: 10px;
+  padding: 0.75rem 0.95rem;
+  margin: 0.55rem 0 0.85rem;
+  font-weight: 600;
+}
+
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 1rem;
+  align-items: center;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.25rem;
+  background: var(--primary);
+  color: #ffffff;
+  border: 2px solid var(--primary-dark);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.1rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #475569;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+/* SVG / Diagram Containers stay bright even in High Contrast */
+.visual-stage,
+.scan-box,
+.case-svg,
+.svg-panel,
+.svg-frame {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Diklusion Self-Reflection Widget */
+.reflection-card {
+  margin-top: 1.15rem;
+  background: #f8fafc;
+  border: 2px solid #64748b;
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  text-align: left;
+}
+
+.reflection-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+
+.reflection-btns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-top: 0.65rem;
+}
+
+.refl-btn {
+  padding: 0.7rem 0.9rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #64748b;
+  text-align: left;
+}
+
+.refl-btn[aria-pressed="true"] {
+  background: #dbeafe;
+  border: 3px solid var(--primary);
+  color: #0f172a;
+}
+
+.refl-reply {
+  margin-top: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  background: #ffffff;
+  border-left: 5px solid var(--primary);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.shortcut-hint {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed #cbd5e1;
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+/* LRS / Reading-Aid Mode (.udl-reading) */
+html.udl-reading body {
+  line-height: 1.75;
+  letter-spacing: 0.04em;
+  word-spacing: 0.14em;
+}
+
+html.udl-reading .story-box,
+html.udl-reading .question,
+html.udl-reading .feedback,
+html.udl-reading .tip-box,
+html.udl-reading .merksatz,
+html.udl-reading .reflection-card,
+html.udl-reading p {
+  line-height: 1.78;
+  letter-spacing: 0.04em;
+  word-spacing: 0.14em;
+  max-width: 66ch;
+}
+
+/* High-Contrast AAA Mode (.udl-contrast) */
+html.udl-contrast body {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.udl-contrast .game-shell,
+html.udl-contrast .card-shell,
+html.udl-contrast .card,
+html.udl-contrast .intro-card,
+html.udl-contrast .case-card,
+html.udl-contrast .reflection-card,
+html.udl-contrast .summary,
+html.udl-contrast .doc-box,
+html.udl-contrast .doc-card,
+html.udl-contrast .meter-card {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: none !important;
+}
+
+html.udl-contrast .topbar {
+  background: #000000 !important;
+  border-bottom: 3px solid #ffe600 !important;
+}
+
+html.udl-contrast .sub,
+html.udl-contrast .home-link,
+html.udl-contrast .reflection-card h3 {
+  color: #ffe600 !important;
+}
+
+html.udl-contrast .pill {
+  background: #111111 !important;
+  border: 2px solid #ffe600 !important;
+  color: #ffe600 !important;
+}
+
+html.udl-contrast .udl-bar {
+  background: #111111 !important;
+  border-bottom: 2px solid #ffffff !important;
+}
+
+html.udl-contrast .udl-scale-badge,
+html.udl-contrast .shortcut-hint {
+  color: #ffffff !important;
+}
+
+html.udl-contrast .udl-btn,
+html.udl-contrast .option-btn,
+html.udl-contrast .btn-secondary,
+html.udl-contrast .btn-tip,
+html.udl-contrast .refl-btn,
+html.udl-contrast .step-btn,
+html.udl-contrast .slot-btn.free {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+html.udl-contrast .udl-btn[aria-pressed="true"],
+html.udl-contrast .btn-primary,
+html.udl-contrast .refl-btn[aria-pressed="true"] {
+  background: #ffe600 !important;
+  color: #000000 !important;
+  border: 2px solid #ffe600 !important;
+}
+
+html.udl-contrast .opt-key {
+  background: #ffe600 !important;
+  color: #000000 !important;
+}
+
+html.udl-contrast .story-box,
+html.udl-contrast .tip-box,
+html.udl-contrast .refl-reply,
+html.udl-contrast .merksatz,
+html.udl-contrast .badge {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border-color: #ffe600 !important;
+}
+
+html.udl-contrast .story-box {
+  border: 2px solid #ffe600 !important;
+  border-left-width: 6px !important;
+}
+
+html.udl-contrast .progress-wrap {
+  background: #222222 !important;
+  border-bottom: 1px solid #ffffff;
+}
+
+html.udl-contrast .progress-bar {
+  background: #ffe600 !important;
+}
+
+html.udl-contrast .option-btn.is-correct,
+html.udl-contrast .feedback.is-correct,
+html.udl-contrast .slot-btn.is-correct,
+html.udl-contrast .step-row.is-correct {
+  background: #002b12 !important;
+  color: #ffffff !important;
+  border: 3px solid #00ff66 !important;
+}
+
+html.udl-contrast .option-btn.is-wrong,
+html.udl-contrast .feedback.is-wrong,
+html.udl-contrast .slot-btn.is-wrong,
+html.udl-contrast .step-row.is-wrong {
+  background: #330000 !important;
+  color: #ffffff !important;
+  border: 3px dashed #ff8080 !important;
+}
+
+html.udl-contrast input,
+html.udl-contrast select {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffe600 !important;
+}
+
+/* Keep SVG canvases white with bold borders so dark symbols & GHS stay readable */
+html.udl-contrast .visual-stage,
+html.udl-contrast .scan-box,
+html.udl-contrast .case-svg,
+html.udl-contrast .svg-panel,
+html.udl-contrast .svg-frame {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 3px solid #ffe600 !important;
+}
+
+html.udl-contrast *:focus-visible {
+  outline: 4px solid #ffe600 !important;
+  outline-offset: 2px;
+}
+
+@media (prefers-contrast: more) {
+  .game-shell,
+  .card-shell,
+  .option-btn,
+  .udl-btn {
+    border-width: 2.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 0.5rem;
+  }
+  .content {
+    padding: 0.95rem;
+  }
+  .udl-bar {
+    padding: 0.55rem 0.75rem;
+  }
+}
+
+
+.phase-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+.phase-pill {
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.88rem;
+  background: #e2e8f0;
+  color: #1e293b;
+  border: 2px solid #94a3b8;
+}
+.phase-pill.active {
+  background: #dbeafe;
+  color: #0f4c81;
+  border-color: #0f4c81;
+}
+html.udl-contrast .phase-pill {
+  background: #111111;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+html.udl-contrast .phase-pill.active {
+  background: #ffe600;
+  color: #000000;
+  border-color: #ffe600;
+}
+.step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0.85rem 0;
+}
+.step-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 2px solid #94a3b8;
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+}
+html.udl-contrast .step-row {
+  background: #000000;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+.step-pos {
+  min-width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 8px;
+  background: #0f4c81;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+html.udl-contrast .step-pos {
+  background: #ffe600;
+  color: #000000;
+}
+.step-text {
+  flex: 1 1 240px;
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+.step-controls {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.move-btn {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 0.7rem;
+  border-radius: 10px;
+  border: 2px solid #475569;
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.move-btn:hover:not(:disabled) {
+  background: #dbeafe;
+  border-color: #0f4c81;
+}
+.move-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+html.udl-contrast .move-btn {
+  background: #000000;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+.step-status {
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin-left: 0.25rem;
+}
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+  margin: 0.85rem 0;
+}
+.doc-box {
+  background: #f8fafc;
+  border: 2px solid #94a3b8;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+}
+.doc-box h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.96rem;
+  color: #0f4c81;
+  border-bottom: 2px solid #cbd5e1;
+  padding-bottom: 0.35rem;
+}
+html.udl-contrast .doc-box h3 {
+  color: #ffe600;
+  border-bottom-color: #ffe600;
+}
+.doc-line {
+  font-size: 0.95rem;
+  margin: 0.28rem 0;
+}
+
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#gameContainer">Direkt zum Lernspiel springen</a>
   <div class="app">
-    <header class="topbar">
-      <div>
-        <div class="brand">Speedbike GmbH · Ansbach · Lernfeld 01 / UE01</div>
-        <h1>Rampe 1: Prozess-Sortierer &amp; Beleg-Detektiv</h1>
-      </div>
-      <div class="stats">
-        <span class="stat-pill" id="phaseLabel">Runde 1 von 2</span>
-        <span class="stat-pill">Punkte: <span id="scoreVal">0</span></span>
-        <button class="btn-restart" type="button" onclick="restartGame()">Neu starten</button>
-      </div>
-    </header>
+    <div class="game-shell">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <a id="homeLink" class="home-link" href="ausbildung/" hidden>&larr; Alle Lernspiele (Ausbildung)</a>
+          <div class="sub">Speedbike GmbH · LF01 – UE01</div>
+          <h1 class="title">Speedbike-Rampe: Ablauf &amp;amp; Beleg-Check</h1>
+        </div>
+        <div class="stats" aria-label="Spiel-Stand">
+          <span class="pill" id="phasePill">Phase 1/2</span><span class="pill" id="scorePill">Punkte: 0</span>
+        </div>
+      </header>
 
-    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <nav class="udl-bar" aria-label="Barrierefreiheit und Lernhilfen">
+        <div class="udl-group" role="group" aria-label="Anzeige und Vorlesen">
+          <button type="button" class="udl-btn" id="udlFontDownBtn" aria-label="Schrift verkleinern">A&minus;</button>
+          <span class="udl-scale-badge" id="udlFontBadge" aria-live="polite">100 %</span>
+          <button type="button" class="udl-btn" id="udlFontUpBtn" aria-label="Schrift vergrößern">A+</button>
+          <button type="button" class="udl-btn" id="udlContrastBtn" aria-pressed="false">&#9680; Kontrast</button>
+          <button type="button" class="udl-btn" id="udlReadingBtn" aria-pressed="false">&#8596; Lese-Abstand</button>
+          <button type="button" class="udl-btn" id="udlReadBtn" aria-pressed="false" title="Vorlesen starten oder stoppen (Taste V)">&#128266; Vorlesen</button>
+          <button type="button" class="udl-btn" id="udlAutoReadBtn" aria-pressed="false" title="Neue Aufgaben automatisch vorlesen">Auto-Vorlesen</button>
+        </div>
+      <div class="udl-group mode-switch" role="group" aria-label="Lern-Modus wählen">
+        <button type="button" class="udl-btn mode-btn" id="udlModePracticeBtn" aria-pressed="true" title="Mit Tipp-Hilfe und zweitem Versuch">&#127793; Übungs-Modus</button>
+        <button type="button" class="udl-btn mode-btn exam-btn" id="udlModeExamBtn" aria-pressed="false" title="Ohne Tipp und mit direkter Bewertung">&#127919; IHK-Check</button>
+      </div>
+      </nav>
 
-    <main class="content" id="gameContainer"></main>
+    <div class="progress-wrap" id="progressWrap" role="progressbar" aria-label="Spielfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+      <main class="content" id="gameContainer" tabindex="-1"></main>
+    </div>
   </div>
-
+  <div id="srAnnounce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <script>
-    const CORRECT_STEPS = [
-      "1. Liefer-Schein und Fracht-Brief vom Lkw-Fahrer annehmen.",
-      "2. Empfänger-Adresse (Speedbike GmbH) und Liefer-Termin prüfen.",
-      "3. Paletten zählen und Kartons von außen auf Schäden prüfen.",
-      "4. Fracht-Brief unterschreiben (bei Schäden genauen Vermerk eintragen).",
-      "5. Ware entladen, Paletten tauschen und Fahrer verabschieden.",
-      "6. Kartons im Prüf-Feld öffnen, Artikel zählen und im LVS buchen."
-    ];
 
-    const BELEG_CASES = [
-      {
-        title: "Fall 1 von 6: Adresse auf dem Fracht-Brief prüfen",
-        story: "Ein Fahrer steht an Rampe 1 und zeigt Jonas diesen Fracht-Brief.",
-        soll: [
-          "Empfänger: Speedbike GmbH",
-          "Straße: Kanalstr. 12",
-          "Ort: 91522 Ansbach",
-          "Liefer-Tag: Heute"
-        ],
-        ist: [
-          "Empfänger: Bike-Center Nord GmbH",
-          "Straße: Hauptstr. 44",
-          "Ort: 90402 Nürnberg",
-          "Liefer-Tag: Heute"
-        ],
-        options: [
-          "Falsche Empfänger-Adresse: Nicht abladen, Fahrer weiterschicken!",
-          "Trotzdem schnell abladen und morgen zurücksenden.",
-          "Kein Problem: Liefer-Tag stimmt, das reicht für die Annahme.",
-          "Fracht-Brief sofort ohne Prüfung unterschreiben."
-        ],
-        correct: 0,
-        explain: "Richtig! Zuerst prüft Jonas immer die Empfänger-Adresse. Diese Sendung gehört nach Nürnberg, nicht zur Speedbike GmbH."
-      },
-      {
-        title: "Fall 2 von 6: Fahrrad-Reifen kontrollieren",
-        story: "Jonas vergleicht unsere Bestellung mit dem Liefer-Schein der Firma Rad-Werk.",
-        soll: [
-          "Pos. 1: Art.-Nr. 2080",
-          "Artikel: Rennrad-Reifen 28 Zoll",
-          "Bestell-Menge: 40 Stück",
-          "Empfänger: Speedbike GmbH"
-        ],
-        ist: [
-          "Pos. 1: Art.-Nr. 2082",
-          "Artikel: Rennrad-Reifen 26 Zoll",
-          "Liefer-Menge: 40 Stück",
-          "Empfänger: Speedbike GmbH"
-        ],
-        options: [
-          "Falsch-Lieferung: Artikel-Nummer und Reifen-Größe (26 statt 28 Zoll) weichen ab.",
-          "Alles in Ordnung: Die Stück-Zahl 40 stimmt exakt.",
-          "Unter-Lieferung: Es fehlen 10 Reifen im Paket.",
-          "Es fehlt der CMR-Fracht-Brief für den Versand in Ansbach."
-        ],
-        correct: 0,
-        explain: "Genau hingeschaut! Die Stück-Zahl 40 stimmt zwar, aber 26 Zoll und Art.-Nr. 2082 sind ein typischer IHK-Abgleich-Fehler."
-      },
-      {
-        title: "Fall 3 von 6: Brems-Beläge zählen",
-        story: "Die Palette trägt 10 kleine Kartons. Jonas prüft die Liefer-Menge.",
-        soll: [
-          "Pos. 2: Art.-Nr. 3055",
-          "Artikel: E-Bike-Brems-Belag",
-          "Bestell-Menge: 50 Stück",
-          "Empfänger: Speedbike GmbH"
-        ],
-        ist: [
-          "Pos. 2: Art.-Nr. 3055",
-          "Artikel: E-Bike-Brems-Belag",
-          "Liefer-Menge: 35 Stück",
-          "Empfänger: Speedbike GmbH"
-        ],
-        options: [
-          "Unter-Lieferung (Fehl-Menge): Es fehlen 15 Brems-Beläge!",
-          "Über-Lieferung: Wir haben 15 Brems-Beläge zu viel bekommen.",
-          "Falsch-Lieferung: Der Artikel passt gar nicht zur Bestellung.",
-          "Alles perfekt: 35 Stück werden als 50 Stück eingebucht."
-        ],
-        correct: 0,
-        explain: "Richtig! Soll 50 Stück, Ist 35 Stück. Jonas meldet die Fehl-Menge von 15 Stück und bucht nur 35 Stück ein."
-      },
-      {
-        title: "Fall 4 von 6: Äußerer Zustand an der Rampe",
-        story: "Beim Zählen auf der Lade-Fläche sieht Jonas eine eingedrückte, nasse Ecke am Helm-Karton.",
-        soll: [
-          "Pos. 3: Art.-Nr. 1040",
-          "Artikel: Fahrrad-Helm City M",
-          "Bestell-Menge: 30 Stück (3 Kartons)",
-          "Zustand: unbeschädigt, trocken"
-        ],
-        ist: [
-          "Pos. 3: Art.-Nr. 1040",
-          "Artikel: Fahrrad-Helm City M",
-          "Liefer-Menge: 30 Stück (3 Kartons)",
-          "Hinweis: 1 Karton aufgerissen & nass!"
-        ],
-        options: [
-          "Schaden sofort auf dem Fracht-Brief vermerken + Fahrer gegenzeichnen lassen.",
-          "Erst unterschreiben und den Schaden nächste Woche telefonisch melden.",
-          "Die nassen Helme sofort in das normale Regal einräumen.",
-          "Dem Fahrer Trink-Geld geben und nichts aufschreiben."
-        ],
-        correct: 0,
-        explain: "Perfekt! Offene Schäden müssen noch in Anwesenheit des Fahrers auf dem Fracht-Brief vermerkt und gegengezeichnet werden."
-      },
-      {
-        title: "Fall 5 von 6: Auslandslieferung aus Frankreich",
-        story: "Ein Sattel-Zug aus Lyon (Frankreich) bringt neue Gravelbike-Rahmen nach Ansbach.",
-        soll: [
-          "Absender: Velo Lyon (Frankreich)",
-          "Empfänger: Speedbike GmbH (Deutschland)",
-          "Transport: Grenz-überschreitend (Lkw)",
-          "Pflicht-Frachtpapier: CMR-Fracht-Brief"
-        ],
-        ist: [
-          "Absender: Velo Lyon (Frankreich)",
-          "Empfänger: Speedbike GmbH (Deutschland)",
-          "Transport: Grenz-überschreitend (Lkw)",
-          "Mitgeführt: Nur ein Paket-Zettel ohne CMR"
-        ],
-        options: [
-          "Bei Auslands-Lkw-Fahrten fehlt der vorgeschriebene CMR-Fracht-Brief.",
-          "Kein Fehler: Der CMR-Fracht-Brief gilt nur für Schiffe.",
-          "Es fehlt der Einkaufs-Preis auf dem Liefer-Schein.",
-          "Die Lieferung muss sofort zurück nach Frankreich geschickt werden."
-        ],
-        correct: 0,
-        explain: "Stimmt! Im grenzüberschreitenden Lkw-Güterverkehr gehört der internationale CMR-Fracht-Brief dazu."
-      },
-      {
-        title: "Fall 6 von 6: Alles prüfen und freigeben",
-        story: "Die letzte Lieferung des Tages kommt von Fahrrad-Teile Süd aus München.",
-        soll: [
-          "Pos. 4: Art.-Nr. 4010",
-          "Artikel: Montage-Ständer Alu",
-          "Bestell-Menge: 10 Stück",
-          "Empfänger: Speedbike GmbH, Ansbach"
-        ],
-        ist: [
-          "Pos. 4: Art.-Nr. 4010",
-          "Artikel: Montage-Ständer Alu",
-          "Liefer-Menge: 10 Stück (heile Kartons)",
-          "Empfänger: Speedbike GmbH, Ansbach"
-        ],
-        options: [
-          "Alles in Ordnung: Quittieren, entladen und im Waren-Eingangs-Schein buchen.",
-          "Reklamation schreiben, weil die Einkaufs-Preise auf dem Liefer-Schein fehlen.",
-          "Annahme verweigern, weil der Fahrer aus München kommt.",
-          "Die 10 Montage-Ständer direkt in das Sperr-Lager stellen."
-        ],
-        correct: 0,
-        explain: "Klasse! Adresse, Artikel-Nummer, Menge und Zustand stimmen. Auf einem Liefer-Schein stehen normal keine Preise."
+(function () {
+  var PREF_KEY = "speedbike_udl_prefs";
+  var SCALES = [1, 1.18, 1.35];
+  var SCALE_LABELS = ["100 %", "118 %", "135 %"];
+
+  function defaultPrefs() {
+    return {
+      fontScale: 1,
+      highContrast: false,
+      readingAid: false,
+      autoRead: false,
+      mode: "practice"
+    };
+  }
+
+  function loadPrefs() {
+    try {
+      var raw = window.localStorage.getItem(PREF_KEY);
+      if (!raw) return defaultPrefs();
+      var parsed = JSON.parse(raw);
+      var base = defaultPrefs();
+      if (parsed && SCALES.indexOf(Number(parsed.fontScale)) !== -1) {
+        base.fontScale = Number(parsed.fontScale);
       }
-    ];
-
-    let score = 0;
-    let phase = 1; // 1 = Sortierer, 2 = Beleg-Detektiv, 3 = Ende
-    let currentOrder = [];
-    let selectedIndex = null;
-    let phase1Solved = false;
-    let caseIndex = 0;
-    let caseAnswered = false;
-
-    const container = document.getElementById("gameContainer");
-    const scoreEl = document.getElementById("scoreVal");
-    const phaseLabelEl = document.getElementById("phaseLabel");
-    const progressEl = document.getElementById("progressBar");
-
-    function shuffleOrder() {
-      currentOrder = [2, 0, 5, 1, 4, 3];
+      base.highContrast = Boolean(parsed && parsed.highContrast);
+      base.readingAid = Boolean(parsed && parsed.readingAid);
+      base.autoRead = Boolean(parsed && parsed.autoRead);
+      base.mode = parsed && parsed.mode === "exam" ? "exam" : "practice";
+      return base;
+    } catch (err) {
+      return defaultPrefs();
     }
+  }
 
-    function updateHeader() {
-      scoreEl.textContent = score;
-      if (phase === 1) {
-        phaseLabelEl.textContent = "Runde 1: Prozess-Sortierer";
-        progressEl.style.width = phase1Solved ? "14%" : "5%";
-      } else if (phase === 2) {
-        phaseLabelEl.textContent = "Runde 2: Fall " + (caseIndex + 1) + " / " + BELEG_CASES.length;
-        const pct = Math.round(((1 + caseIndex + (caseAnswered ? 1 : 0)) / (1 + BELEG_CASES.length)) * 100);
-        progressEl.style.width = pct + "%";
-      } else {
-        phaseLabelEl.textContent = "Auswertung";
-        progressEl.style.width = "100%";
+  function savePrefs(p) {
+    try {
+      window.localStorage.setItem(PREF_KEY, JSON.stringify(p));
+    } catch (err) {
+      /* Offline/Private-Mode ohne localStorage ignorieren */
+    }
+  }
+
+  var prefs = loadPrefs();
+  var isSpeaking = false;
+
+  function updateReadBtnState(active) {
+    isSpeaking = Boolean(active);
+    var btn = document.getElementById("udlReadBtn");
+    if (btn) {
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.innerHTML = active ? "&#9209; Stopp" : "&#128266; Vorlesen";
+    }
+  }
+
+  function stopSpeech() {
+    try {
+      if ("speechSynthesis" in window && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
       }
+    } catch (err) {
+      /* Fallback ohne Speech API */
     }
+    updateReadBtnState(false);
+  }
 
-    function renderPhase1() {
-      updateHeader();
-      let html = `
-        <div class="intro-banner">
-          <strong>Auftrag für Azubi Jonas (Runde 1):</strong> Bringe die 6 Schritte der Waren-Annahme bei der <strong>Speedbike GmbH</strong> in die richtige Reihenfolge! Tippe einen Schritt an und verschiebe ihn mit <strong>&uarr; / &darr;</strong> oder tausche zwei Schritte durch Antippen.
-        </div>
-        <div class="step-list" id="stepList">
-      `;
+  function speakText(text) {
+    if (!text) return;
+    try {
+      if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+        announce("Vorlesen wird von diesem Browser leider nicht unterstützt.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      var clean = String(text).replace(/\s+/g, " ").trim();
+      if (!clean) return;
+      var utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = "de-DE";
+      utter.rate = 0.96;
+      utter.onstart = function () { updateReadBtnState(true); };
+      utter.onend = function () { updateReadBtnState(false); };
+      utter.onerror = function () { updateReadBtnState(false); };
+      updateReadBtnState(true);
+      window.speechSynthesis.speak(utter);
+    } catch (err) {
+      updateReadBtnState(false);
+    }
+  }
 
-      currentOrder.forEach((stepIdx, pos) => {
-        const cleanText = CORRECT_STEPS[stepIdx].replace(/^\d+\.\s*/, "");
-        let cls = "step-item";
-        if (selectedIndex === pos) cls += " selected";
-        if (phase1Solved) {
-          cls += stepIdx === pos ? " correct-slot" : " wrong-slot";
+  function extractReadableMainText() {
+    var target = document.getElementById("gameContainer") || document.getElementById("mainContent") || document.querySelector("main");
+    if (!target) return "";
+    var clone = target.cloneNode(true);
+    var skipNodes = clone.querySelectorAll(".shortcut-hint, script, style");
+    for (var i = 0; i < skipNodes.length; i++) {
+      if (skipNodes[i].parentNode) skipNodes[i].parentNode.removeChild(skipNodes[i]);
+    }
+    return clone.textContent || "";
+  }
+
+  function announce(msg) {
+    var box = document.getElementById("srAnnounce");
+    if (!box) return;
+    box.textContent = "";
+    window.setTimeout(function () {
+      box.textContent = String(msg || "");
+    }, 30);
+  }
+
+  function applyPrefs() {
+    var idx = SCALES.indexOf(prefs.fontScale);
+    if (idx === -1) idx = 0;
+    document.documentElement.style.fontSize = (16 * SCALES[idx]) + "px";
+    document.documentElement.classList.toggle("udl-contrast", prefs.highContrast);
+    document.documentElement.classList.toggle("udl-reading", prefs.readingAid);
+
+    var badge = document.getElementById("udlFontBadge");
+    if (badge) badge.textContent = SCALE_LABELS[idx];
+
+    var downBtn = document.getElementById("udlFontDownBtn");
+    var upBtn = document.getElementById("udlFontUpBtn");
+    if (downBtn) downBtn.disabled = idx === 0;
+    if (upBtn) upBtn.disabled = idx === SCALES.length - 1;
+
+    var contrastBtn = document.getElementById("udlContrastBtn");
+    if (contrastBtn) contrastBtn.setAttribute("aria-pressed", prefs.highContrast ? "true" : "false");
+
+    var readingBtn = document.getElementById("udlReadingBtn");
+    if (readingBtn) readingBtn.setAttribute("aria-pressed", prefs.readingAid ? "true" : "false");
+
+    var autoBtn = document.getElementById("udlAutoReadBtn");
+    if (autoBtn) autoBtn.setAttribute("aria-pressed", prefs.autoRead ? "true" : "false");
+
+    var pracBtn = document.getElementById("udlModePracticeBtn");
+    var examBtn = document.getElementById("udlModeExamBtn");
+    if (pracBtn) pracBtn.setAttribute("aria-pressed", prefs.mode === "practice" ? "true" : "false");
+    if (examBtn) examBtn.setAttribute("aria-pressed", prefs.mode === "exam" ? "true" : "false");
+  }
+
+  function setProgress(pct) {
+    var clean = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+    var bar = document.getElementById("progressBar");
+    if (bar) bar.style.width = clean + "%";
+    var wrap = document.getElementById("progressWrap");
+    if (wrap) wrap.setAttribute("aria-valuenow", String(clean));
+  }
+
+  function renderReflectionHtml() {
+    return (
+      '<section class="reflection-card" aria-labelledby="reflHeading">' +
+        '<h3 id="reflHeading">&#129504; Selbst-Check: Wie sicher fühlst du dich jetzt?</h3>' +
+        '<p style="margin:0;font-size:0.95rem;">Schätze dich selbst ein (wird nicht gespeichert):</p>' +
+        '<div class="reflection-btns">' +
+          '<button type="button" class="refl-btn" data-refl="good" aria-pressed="false">&#128522; Das sitzt richtig gut!</button>' +
+          '<button type="button" class="refl-btn" data-refl="mid" aria-pressed="false">&#128578; Geht schon &ndash; noch etwas Übung</button>' +
+          '<button type="button" class="refl-btn" data-refl="help" aria-pressed="false">&#129300; Ich brauche noch Unterstützung</button>' +
+        '</div>' +
+        '<div id="reflReply" class="refl-reply" hidden aria-live="polite"></div>' +
+      '</section>'
+    );
+  }
+
+  function bindReflection(container) {
+    if (!container) return;
+    var btns = container.querySelectorAll(".refl-btn");
+    var reply = container.querySelector("#reflReply");
+    var messages = {
+      good: "Stark! Du bist super vorbereitet. Im IHK-Check ohne Tipp kannst du dein Wissen gleich testen.",
+      mid: "Super Einschätzung! Wiederhole gern deine unsicheren Aufgaben oder nutze den Übungs-Modus mit Tipps.",
+      help: "Ganz normal! Schau dir die Tipps im Übungs-Modus in Ruhe an und frag bei Bedarf direkt nach."
+    };
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function () {
+        var choice = this.getAttribute("data-refl");
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].setAttribute("aria-pressed", btns[j] === this ? "true" : "false");
         }
-        html += `
-          <div class="${cls}" onclick="tapStep(${pos})">
-            <div class="step-num">${pos + 1}</div>
-            <div class="step-text">${cleanText}</div>
-            <div class="step-controls" onclick="event.stopPropagation()">
-              <button class="move-btn" type="button" aria-label="Nach oben" onclick="moveStep(${pos}, -1)">&uarr;</button>
-              <button class="move-btn" type="button" aria-label="Nach unten" onclick="moveStep(${pos}, 1)">&darr;</button>
-            </div>
-          </div>
-        `;
+        if (reply) {
+          reply.hidden = false;
+          reply.textContent = messages[choice] || "";
+        }
+        announce(messages[choice] || "");
       });
+    }
+  }
 
-      html += `</div>`;
-      if (!phase1Solved) {
-        html += `<button class="primary-btn" type="button" onclick="checkPhase1()">Reihenfolge prüfen</button>`;
-      } else {
-        html += `<button class="primary-btn" type="button" onclick="startPhase2()">Weiter zu Runde 2: Beleg-Detektiv &rarr;</button>`;
-      }
-      html += `<div class="feedback" id="p1Feedback"></div>`;
-      container.innerHTML = html;
+  function autoSpeakIfEnabled(customText) {
+    stopSpeech();
+    if (!prefs.autoRead) return;
+    window.setTimeout(function () {
+      speakText(customText || extractReadableMainText());
+    }, 80);
+  }
+
+  function init() {
+    applyPrefs();
+
+    var homeLink = document.getElementById("homeLink");
+    if (homeLink && window.location && /^https?:/i.test(window.location.protocol)) {
+      homeLink.hidden = false;
     }
 
-    window.tapStep = function(pos) {
-      if (phase1Solved) return;
-      if (selectedIndex === null) {
-        selectedIndex = pos;
-      } else if (selectedIndex === pos) {
-        selectedIndex = null;
-      } else {
-        const tmp = currentOrder[selectedIndex];
-        currentOrder[selectedIndex] = currentOrder[pos];
-        currentOrder[pos] = tmp;
-        selectedIndex = null;
-      }
-      renderPhase1();
-    };
-
-    window.moveStep = function(pos, delta) {
-      if (phase1Solved) return;
-      const target = pos + delta;
-      if (target < 0 || target >= currentOrder.length) return;
-      const tmp = currentOrder[pos];
-      currentOrder[pos] = currentOrder[target];
-      currentOrder[target] = tmp;
-      selectedIndex = null;
-      renderPhase1();
-    };
-
-    window.checkPhase1 = function() {
-      let correctCount = 0;
-      for (let i = 0; i < currentOrder.length; i++) {
-        if (currentOrder[i] === i) correctCount++;
-      }
-      if (correctCount === 6) {
-        phase1Solved = true;
-        score += 60;
-        renderPhase1();
-        const fb = document.getElementById("p1Feedback");
-        fb.className = "feedback ok";
-        fb.textContent = "Super! Alle 6 Schritte stehen in der exakten Reihenfolge (+60 Punkte).";
-      } else {
-        const fb = document.getElementById("p1Feedback");
-        renderPhase1();
-        const fb2 = document.getElementById("p1Feedback");
-        fb2.className = "feedback err";
-        fb2.textContent = `Es stimmen schon ${correctCount} von 6 Schritten. Tipp: Erst Papiere & Adresse prüfen, vor dem Entladen quittieren, ganz am Ende im Prüf-Feld zählen!`;
-      }
-    };
-
-    window.startPhase2 = function() {
-      phase = 2;
-      caseIndex = 0;
-      caseAnswered = false;
-      renderPhase2();
-    };
-
-    function renderPhase2() {
-      updateHeader();
-      const c = BELEG_CASES[caseIndex];
-      let html = `
-        <div class="intro-banner">
-          <strong>${c.title}</strong><br>${c.story}
-        </div>
-        <div class="beleg-compare">
-          <div class="beleg-box">
-            <h3>SOLL: Speedbike Bestellung</h3>
-            ${c.soll.map(r => `<div class="beleg-row">${r}</div>`).join("")}
-          </div>
-          <div class="beleg-box">
-            <h3>IST: Gelieferter Beleg / Zustand</h3>
-            ${c.ist.map(r => `<div class="beleg-row highlight">${r}</div>`).join("")}
-          </div>
-        </div>
-        <div><strong>Welche Feststellung und Reaktion ist richtig?</strong></div>
-        <div class="choice-grid">
-      `;
-
-      c.options.forEach((opt, idx) => {
-        html += `<button class="choice-btn" type="button" id="opt_${idx}" onclick="answerCase(${idx})">${opt}</button>`;
+    var downBtn = document.getElementById("udlFontDownBtn");
+    if (downBtn) {
+      downBtn.addEventListener("click", function () {
+        var idx = SCALES.indexOf(prefs.fontScale);
+        if (idx > 0) {
+          prefs.fontScale = SCALES[idx - 1];
+          savePrefs(prefs);
+          applyPrefs();
+          announce("Schriftgröße " + SCALE_LABELS[idx - 1]);
+        }
       });
-
-      html += `</div><div class="feedback" id="p2Feedback"></div>`;
-      html += `<div id="nextWrap"></div>`;
-      container.innerHTML = html;
     }
 
-    window.answerCase = function(chosen) {
-      if (caseAnswered) return;
-      caseAnswered = true;
-      const c = BELEG_CASES[caseIndex];
-      const buttons = document.querySelectorAll(".choice-btn");
-      buttons.forEach((b, idx) => {
-        b.disabled = true;
-        if (idx === c.correct) b.classList.add("is-ok");
-        else if (idx === chosen) b.classList.add("is-err");
+    var upBtn = document.getElementById("udlFontUpBtn");
+    if (upBtn) {
+      upBtn.addEventListener("click", function () {
+        var idx = SCALES.indexOf(prefs.fontScale);
+        if (idx < SCALES.length - 1) {
+          prefs.fontScale = SCALES[idx + 1];
+          savePrefs(prefs);
+          applyPrefs();
+          announce("Schriftgröße " + SCALE_LABELS[idx + 1]);
+        }
       });
+    }
 
-      const fb = document.getElementById("p2Feedback");
-      if (chosen === c.correct) {
-        score += 10;
-        fb.className = "feedback ok";
-        fb.textContent = "+10 Punkte! " + c.explain;
-      } else {
-        fb.className = "feedback err";
-        fb.textContent = "Nicht ganz! " + c.explain;
+    var contrastBtn = document.getElementById("udlContrastBtn");
+    if (contrastBtn) {
+      contrastBtn.addEventListener("click", function () {
+        prefs.highContrast = !prefs.highContrast;
+        savePrefs(prefs);
+        applyPrefs();
+        announce(prefs.highContrast ? "Hoher Kontrast aktiviert" : "Hoher Kontrast deaktiviert");
+      });
+    }
+
+    var readingBtn = document.getElementById("udlReadingBtn");
+    if (readingBtn) {
+      readingBtn.addEventListener("click", function () {
+        prefs.readingAid = !prefs.readingAid;
+        savePrefs(prefs);
+        applyPrefs();
+        announce(prefs.readingAid ? "Lese-Abstand vergrößert" : "Standard-Abstand aktiviert");
+      });
+    }
+
+    var readBtn = document.getElementById("udlReadBtn");
+    if (readBtn) {
+      readBtn.addEventListener("click", function () {
+        if (isSpeaking) {
+          stopSpeech();
+        } else {
+          speakText(extractReadableMainText());
+        }
+      });
+    }
+
+    var autoBtn = document.getElementById("udlAutoReadBtn");
+    if (autoBtn) {
+      autoBtn.addEventListener("click", function () {
+        prefs.autoRead = !prefs.autoRead;
+        savePrefs(prefs);
+        applyPrefs();
+        announce(prefs.autoRead ? "Auto-Vorlesen eingeschaltet" : "Auto-Vorlesen ausgeschaltet");
+        if (prefs.autoRead) {
+          speakText(extractReadableMainText());
+        } else {
+          stopSpeech();
+        }
+      });
+    }
+
+    function setMode(newMode) {
+      if (prefs.mode === newMode) return;
+      prefs.mode = newMode;
+      savePrefs(prefs);
+      applyPrefs();
+      announce(newMode === "practice" ? "Übungs-Modus aktiviert" : "IHK-Check aktiviert");
+      if (typeof window.onUdlModeChange === "function") {
+        window.onUdlModeChange(newMode);
       }
-      updateHeader();
+    }
 
-      const nextWrap = document.getElementById("nextWrap");
-      if (caseIndex < BELEG_CASES.length - 1) {
-        nextWrap.innerHTML = `<button class="primary-btn" type="button" onclick="nextCase()">Nächster Fall &rarr;</button>`;
-      } else {
-        nextWrap.innerHTML = `<button class="primary-btn" type="button" onclick="showSummary()">Endergebnis anzeigen</button>`;
+    var pracBtn = document.getElementById("udlModePracticeBtn");
+    var examBtn = document.getElementById("udlModeExamBtn");
+    if (pracBtn) pracBtn.addEventListener("click", function () { setMode("practice"); });
+    if (examBtn) examBtn.addEventListener("click", function () { setMode("exam"); });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      var k = e.key;
+      if (/^[1-6]$/.test(k)) {
+        var opt = document.querySelector('[data-key="' + k + '"]:not(:disabled)');
+        if (opt && opt.offsetParent !== null) {
+          e.preventDefault();
+          opt.click();
+        }
+        return;
       }
-    };
+      if (k === "t" || k === "T") {
+        var tipBtn = document.getElementById("tipBtn");
+        if (tipBtn && !tipBtn.hidden && !tipBtn.disabled && tipBtn.offsetParent !== null) {
+          e.preventDefault();
+          tipBtn.click();
+        }
+        return;
+      }
+      if (k === "v" || k === "V") {
+        var rBtn = document.getElementById("udlReadBtn");
+        if (rBtn) {
+          e.preventDefault();
+          rBtn.click();
+        }
+        return;
+      }
+      if (k === "Enter" && tag !== "BUTTON" && tag !== "A") {
+        var nextBtn = document.querySelector(".js-enter-next:not(:disabled)");
+        if (nextBtn && !nextBtn.hidden && nextBtn.offsetParent !== null) {
+          e.preventDefault();
+          nextBtn.click();
+        }
+      }
+    });
+  }
 
-    window.nextCase = function() {
-      caseIndex++;
-      caseAnswered = false;
-      renderPhase2();
-    };
+  window.UDL = {
+    getMode: function () { return prefs.mode; },
+    isPractice: function () { return prefs.mode === "practice"; },
+    isExam: function () { return prefs.mode === "exam"; },
+    speakText: speakText,
+    stopSpeech: stopSpeech,
+    autoSpeakIfEnabled: autoSpeakIfEnabled,
+    announce: announce,
+    setProgress: setProgress,
+    renderReflectionHtml: renderReflectionHtml,
+    bindReflection: bindReflection,
+    shortcutHintHtml: function () {
+      return '<div class="shortcut-hint" aria-hidden="true">Tastatur-Hilfe: Tasten <strong>1–4</strong> = Antwort wählen &middot; <strong>T</strong> = Tipp &middot; <strong>V</strong> = Vorlesen &middot; <strong>Enter</strong> = Weiter</div>';
+    }
+  };
 
-    window.showSummary = function() {
-      phase = 3;
-      updateHeader();
-      const maxScore = 60 + BELEG_CASES.length * 10;
-      let rank = "Waren-Eingangs-Starter";
-      if (score >= 100) rank = "IHK-Rampe-Profi";
-      else if (score >= 70) rank = "Beleg-Experte bei Speedbike";
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
 
-      container.innerHTML = `
-        <div class="summary-card">
-          <h2>Schicht an Rampe 1 beendet!</h2>
-          <p>Du hast bei der <strong>Speedbike GmbH</strong> folgende Punktzahl erreicht:</p>
-          <div style="font-size: 36px; font-weight: 800; color: var(--primary);">${score} / ${maxScore} Punkte</div>
-          <div class="badge-rank">${rank}</div>
-          <p style="max-width: 520px; margin: 12px auto;">
-            Ausbilder Tim sagt: „Du prüfst zuerst die Adresse, erkennst versteckte Abweichungen in den Belegen und unterschreibst niemals blind!“
-          </p>
-          <button class="primary-btn" type="button" onclick="restartGame()">Neu starten</button>
-        </div>
-      `;
-    };
+  </script>
+  <script>
 
-    window.restartGame = function() {
-      score = 0;
-      phase = 1;
-      phase1Solved = false;
-      selectedIndex = null;
-      caseIndex = 0;
-      caseAnswered = false;
-      shuffleOrder();
-      renderPhase1();
-    };
+var STEPS_TARGET = [{"id": 1, "text": "Liefer-Schein & Fracht-Brief vom Fahrer annehmen"}, {"id": 2, "text": "Empfänger-Adresse (Speedbike GmbH) & Liefer-Termin prüfen"}, {"id": 3, "text": "Paletten zählen & Kartons außen auf Schäden prüfen"}, {"id": 4, "text": "Fracht-Brief unterschreiben (bei Mängeln mit Vermerk)"}, {"id": 5, "text": "Entladen, Paletten tauschen & Fahrer verabschieden"}, {"id": 6, "text": "Kartons im Prüf-Feld öffnen, Ware zählen & im LVS buchen"}];
+var BELEG_CASES = [{"id": "b1", "title": "Fall 1: LKW steht an Tor 2", "soll": ["Empfänger: Speedbike GmbH, Kanalstr. 12, 91522 Ansbach", "Liefer-Termin: Heute, 08:00–12:00 Uhr", "Ware: 20 Stk. E-Bike-Rahmen 28\""], "ist": ["Empfänger: Bike-Center Nord, Hauptstr. 9, 90402 Nürnberg", "Zustand außen: Paletten unbeschädigt", "Fahrer sagt: \"Ist für euch, steht nur falsch drauf.\""], "tip": "Vergleiche zuerst Empfänger-Name und Ort auf beiden Belegen genau.", "options": ["Annahme verweigern – falsche Empfänger-Adresse!", "Trotzdem entladen und im LVS buchen", "Nur 10 Rahmen annehmen und Rest mitgeben", "Ohne Vermerk auf dem Fracht-Brief unterschreiben"], "correct": 0, "explain": "Steht auf dem Beleg ein anderer Empfänger, musst du die Annahme verweigern. Sonst haftet Speedbike GmbH für fremde Ware!"}, {"id": "b2", "title": "Fall 2: Kartons im Prüf-Feld geöffnet", "soll": ["Artikel: E-Bike-Reifen 28\", Art.-Nr. 2080", "Bestellte Menge: 40 Stück", "Lieferant: Fahrrad-Teile Süd GmbH"], "ist": ["Artikel im Karton: E-Bike-Reifen 26\", Art.-Nr. 2082", "Gezählte Menge: 40 Stück", "Karton außen komplett trocken und heil"], "tip": "Prüfe Größe (Zoll) und Artikel-Nummer zwischen Bestellung und Paket-Inhalt.", "options": ["Art-Mangel (Falsch-Lieferung) – ins Sperr-Lager stellen & reklamieren", "Als 28\"-Reifen buchen, Größe ist fast gleich", "Dem Fahrer beim Wegfahren bar bezahlen", "Nur als offener Transport-Schaden melden"], "correct": 0, "explain": "Geliefert wurden 26\"-Reifen statt 28\"-Reifen. Das ist ein Art-Mangel (Falsch-Lieferung). Sofort ins Sperr-Lager legen und unverzüglich rügen!"}, {"id": "b3", "title": "Fall 3: Nachzählen im Wareneingang", "soll": ["Artikel: Hydraulik-Brems-Beläge, Art.-Nr. 4410", "Bestellte Menge: 50 Stück", "Auf dem Liefer-Schein gedruckt: 50 Stück"], "ist": ["Kartons außen komplett heil und versiegelt", "Jonas zählt genau nach: nur 35 Stück im Karton", "Fehlende Menge: 15 Stück"], "tip": "Vergleiche die bestellte Menge (50) mit der tatsächlich gezählten Menge (35).", "options": ["Unter-Lieferung! Nur 35 Stk. buchen und 15 Stk. sofort reklamieren", "50 Stück im LVS buchen, weil es auf dem Papier steht", "Ganzen Karton ungezählt ins Haupt-Lager fahren", "15 Stück selbst aus der Kaffeekasse ersetzen"], "correct": 0, "explain": "Bei einer Unter-Lieferung buchst du im LVS immer nur die wirklich gezählte Ist-Menge (35 Stk.) und reklamierst die fehlenden 15 Stk. sofort!"}, {"id": "b4", "title": "Fall 4: Kontrolle an der Rampe bei Regen", "soll": ["Artikel: Fahrrad-Helme City Pro, Art.-Nr. 7105", "Bestellte Menge: 24 Kartons", "Verpackung soll trocken und sauber sein"], "ist": ["2 Kartons sind außen stark durchnässt und aufgerissen", "Wasser tropft bereits aus der Pappe", "LKW-Fahrer drängelt: \"Unterschreib schnell, ich muss weiter!\""], "tip": "Der Schaden ist außen sichtbar, solange der Fahrer noch da ist. Was gehört auf den Fracht-Brief?", "options": ["Offenen Schaden + Datum auf Fracht-Brief vermerken & vom Fahrer gegenzeichnen lassen", "Blanko unterschreiben, damit der Fahrer schneller wegkommt", "Erst nächste Woche anrufen, heute nichts aufschreiben", "Kartons heimlich in die Sonne stellen"], "correct": 0, "explain": "Offene Schäden musst du vor der Unterschrift genau auf dem Fracht-Brief vermerken und vom Fahrer gegenzeichnen lassen – plus Foto machen!"}, {"id": "b5", "title": "Fall 5: Grenzüberschreitende Lieferung", "soll": ["Absender: Vélo-Tech SAS aus Lyon (Frankreich)", "Empfänger: Speedbike GmbH, Ansbach (Deutschland)", "Ware: 8 Paletten Alu-Gabeln"], "ist": ["Der Fahrer legt nur eine lose Kopie ohne Fracht-Papiere vor", "Ein internationaler Fracht-Brief liegt nicht bei", "Paletten sehen außen sauber aus"], "tip": "Die Sendung kommt aus Frankreich nach Deutschland. Welches Papier fehlt?", "options": ["Internationaler CMR-Fracht-Brief fehlt – vor Übernahme mit dem Büro klären", "Bei Lieferungen aus Frankreich braucht man nie Papiere", "Statt Fracht-Brief reicht eine SMS vom Fahrer", "Ware einfach ohne Beleg ins Regal fahren"], "correct": 0, "explain": "Bei Transporten über Landesgrenzen braucht man einen CMR-Fracht-Brief. Fehlt er, klärst du das vor dem Abzeichnen mit dem Vorgesetzten!"}, {"id": "b6", "title": "Fall 6: Letzte Kontrolle am Nachmittag", "soll": ["Empfänger: Speedbike GmbH, Kanalstr. 12, Ansbach", "Artikel: Montage-Ständer Pro, Art.-Nr. 9050", "Menge: 10 Stück (1 Palette)"], "ist": ["Empfänger, Artikel-Nummer und Menge (10 Stk.) stimmen exakt", "Keine äußeren und keine inneren Schäden erkennbar", "Palette ist eine heile Euro-Palette zum Tausch"], "tip": "Prüfe jede einzelne Zeile von Empfänger über Artikel-Nummer bis zur Menge.", "options": ["Alles in Ordnung – Palette tauschen & Zugang im LVS buchen", "Annahme verweigern, weil 10 Stück zu wenig sind", "Ohne Zählen einfach abwarten", "Sofort als verdeckten Mangel melden"], "correct": 0, "explain": "Wenn Empfänger, Art, Menge und Zustand komplett stimmen, quittierst du den Empfang, tauschst die Euro-Palette und buchst den Zugang im LVS!"}];
 
-    restartGame();
+var state = {
+  phase: 1,
+  score: 0,
+  stepOrder: [],
+  phase1Checked: false,
+  phase1Locked: false,
+  phase1Attempts: 0,
+  phase1TipShown: false,
+  caseList: [],
+  caseIdx: 0,
+  attempts: 0,
+  locked: false,
+  tipVisible: false,
+  missedIds: [],
+  retryMode: false
+};
+
+function shuffleArray(arr) {
+  var copy = arr.slice();
+  for (var i = copy.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
+function startGame() {
+  state.phase = 1;
+  state.score = 0;
+  state.stepOrder = shuffleArray(STEPS_TARGET);
+  if (state.stepOrder.every(function (s, idx) { return s.id === idx + 1; })) {
+    var first = state.stepOrder[0];
+    state.stepOrder[0] = state.stepOrder[1];
+    state.stepOrder[1] = first;
+  }
+  state.phase1Checked = false;
+  state.phase1Locked = false;
+  state.phase1Attempts = 0;
+  state.phase1TipShown = false;
+  state.caseList = BELEG_CASES.slice();
+  state.caseIdx = 0;
+  state.attempts = 0;
+  state.locked = false;
+  state.tipVisible = false;
+  state.missedIds = [];
+  state.retryMode = false;
+  render();
+}
+
+function startMissedRetry() {
+  var missed = BELEG_CASES.filter(function (c) {
+    return state.missedIds.indexOf(c.id) !== -1;
+  });
+  if (!missed.length) {
+    startGame();
+    return;
+  }
+  state.phase = 2;
+  state.caseList = missed;
+  state.caseIdx = 0;
+  state.attempts = 0;
+  state.locked = false;
+  state.tipVisible = false;
+  state.missedIds = [];
+  state.retryMode = true;
+  render();
+}
+
+function updateHeaderStats() {
+  var phasePill = document.getElementById("phasePill");
+  var scorePill = document.getElementById("scorePill");
+  if (phasePill) {
+    if (state.phase === 1) phasePill.textContent = "Phase 1/2 · Ablauf";
+    else if (state.phase === 2) phasePill.textContent = (state.retryMode ? "Übung · Fall " : "Phase 2/2 · Fall ") + (state.caseIdx + 1) + "/" + state.caseList.length;
+    else phasePill.textContent = "Auswertung";
+  }
+  if (scorePill) scorePill.textContent = "Punkte: " + state.score;
+
+  if (state.phase === 1) {
+    window.UDL.setProgress(state.phase1Locked ? 30 : 10);
+  } else if (state.phase === 2) {
+    var pct = 35 + Math.round(((state.caseIdx + (state.locked ? 1 : 0)) / Math.max(1, state.caseList.length)) * 65);
+    window.UDL.setProgress(pct);
+  } else {
+    window.UDL.setProgress(100);
+  }
+}
+
+function moveStep(idx, delta) {
+  if (state.phase1Locked) return;
+  var target = idx + delta;
+  if (target < 0 || target >= state.stepOrder.length) return;
+  var tmp = state.stepOrder[idx];
+  state.stepOrder[idx] = state.stepOrder[target];
+  state.stepOrder[target] = tmp;
+  state.phase1Checked = false;
+  render();
+  window.UDL.announce("Schritt verschoben auf Platz " + (target + 1));
+}
+
+function checkPhase1() {
+  if (state.phase1Locked) return;
+  state.phase1Attempts += 1;
+  state.phase1Checked = true;
+  var allRight = state.stepOrder.every(function (step, idx) {
+    return step.id === idx + 1;
+  });
+
+  if (allRight) {
+    state.phase1Locked = true;
+    var pts = state.phase1Attempts === 1 ? 60 : 40;
+    state.score += pts;
+    render();
+    window.UDL.announce("Richtig! Alle 6 Ablauf-Schritte stimmen. Plus " + pts + " Punkte.");
+  } else if (window.UDL.isExam()) {
+    state.phase1Locked = true;
+    state.stepOrder = STEPS_TARGET.slice();
+    render();
+    window.UDL.announce("Noch nicht ganz richtig. Die richtige Reihenfolge wird jetzt angezeigt.");
+  } else {
+    render();
+    window.UDL.announce("Noch nicht alle Positionen stimmen. Nutze den Tipp oder schiebe falsche Schritte um.");
+  }
+}
+
+function addMissed(id) {
+  if (state.missedIds.indexOf(id) === -1) {
+    state.missedIds.push(id);
+  }
+}
+
+function pickCaseOption(optIdx) {
+  if (state.locked) return;
+  var item = state.caseList[state.caseIdx];
+  state.attempts += 1;
+  var isRight = optIdx === item.correct;
+  var btn = document.querySelector('.option-btn[data-opt="' + optIdx + '"]');
+
+  if (isRight) {
+    state.locked = true;
+    var gained = state.attempts === 1 ? 10 : 5;
+    state.score += gained;
+    if (btn) {
+      btn.classList.add("is-correct");
+      var st = btn.querySelector(".opt-state");
+      if (st) st.textContent = "✓ Richtig";
+    }
+    showCaseFeedback(true, "+" + gained + " Punkte! " + item.explain);
+    var btns = document.querySelectorAll(".option-btn");
+    for (var i = 0; i < btns.length; i++) btns[i].disabled = true;
+    var nextBtn = document.getElementById("nextBtn");
+    if (nextBtn) nextBtn.hidden = false;
+    updateHeaderStats();
+    window.UDL.announce("Richtig! " + item.explain);
+    return;
+  }
+
+  addMissed(item.id);
+  if (window.UDL.isPractice() && state.attempts === 1) {
+    if (btn) {
+      btn.classList.add("is-wrong");
+      btn.disabled = true;
+      var stWrong = btn.querySelector(".opt-state");
+      if (stWrong) stWrong.textContent = "✗ Noch nicht richtig";
+    }
+    state.tipVisible = true;
+    renderTipBox(item.tip);
+    showCaseFeedback(false, "✗ Noch nicht richtig. Schau dir den Tipp an und nutze deinen zweiten Versuch!");
+    window.UDL.announce("Noch nicht richtig. Tipp: " + item.tip + ". Zweiter Versuch aktiv.");
+    return;
+  }
+
+  state.locked = true;
+  var allBtns = document.querySelectorAll(".option-btn");
+  for (var j = 0; j < allBtns.length; j++) {
+    allBtns[j].disabled = true;
+    var oi = Number(allBtns[j].getAttribute("data-opt"));
+    var span = allBtns[j].querySelector(".opt-state");
+    if (oi === item.correct) {
+      allBtns[j].classList.add("is-correct");
+      if (span) span.textContent = "✓ Richtig";
+    } else if (oi === optIdx) {
+      allBtns[j].classList.add("is-wrong");
+      if (span) span.textContent = "✗ Falsch";
+    }
+  }
+  showCaseFeedback(false, "✗ Noch nicht richtig. " + item.explain);
+  var nb = document.getElementById("nextBtn");
+  if (nb) nb.hidden = false;
+  updateHeaderStats();
+  window.UDL.announce("Noch nicht richtig. " + item.explain);
+}
+
+function renderTipBox(text) {
+  var box = document.getElementById("tipBox");
+  var btn = document.getElementById("tipBtn");
+  if (box) {
+    box.hidden = false;
+    box.textContent = "💡 Tipp: " + text;
+  }
+  if (btn) btn.hidden = true;
+}
+
+function showCaseFeedback(ok, text) {
+  var fb = document.getElementById("caseFeedback");
+  if (!fb) return;
+  fb.hidden = false;
+  fb.className = "feedback " + (ok ? "is-correct" : "is-wrong");
+  fb.innerHTML = '<span class="feedback-head">' + (ok ? "✓ Richtig" : "✗ Noch nicht richtig") + '</span>' + text;
+}
+
+function render() {
+  updateHeaderStats();
+  var main = document.getElementById("gameContainer");
+  if (!main) return;
+
+  if (state.phase === 1) {
+    var listHtml = state.stepOrder.map(function (step, idx) {
+      var rowCls = "step-row";
+      var statusText = "";
+      if (state.phase1Checked) {
+        var ok = step.id === idx + 1;
+        rowCls += ok ? " is-correct" : " is-wrong";
+        statusText = ok ? "✓ Platz passt" : "✗ Andere Position";
+      }
+      return (
+        '<div class="' + rowCls + '">' +
+          '<span class="step-pos" aria-hidden="true">' + (idx + 1) + '</span>' +
+          '<div class="step-text">' + (idx + 1) + '. ' + step.text + (statusText ? ' <span class="step-status">' + statusText + '</span>' : '') + '</div>' +
+          '<div class="step-controls">' +
+            '<button type="button" class="move-btn" data-move="' + idx + '" data-dir="-1" ' + (idx === 0 || state.phase1Locked ? 'disabled' : '') + ' aria-label="Schritt ' + (idx + 1) + ' nach oben schieben">&#8593;</button>' +
+            '<button type="button" class="move-btn" data-move="' + idx + '" data-dir="1" ' + (idx === state.stepOrder.length - 1 || state.phase1Locked ? 'disabled' : '') + ' aria-label="Schritt ' + (idx + 1) + ' nach unten schieben">&#8595;</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join("");
+
+    var p1Tip = "Schritt 1 startet bei den Papieren vom Fahrer. Schritt 6 steht ganz am Schluss, wenn Ware im LVS gebucht wird.";
+    var p1Feedback = "";
+    if (state.phase1Locked) {
+      var solved = state.stepOrder.every(function (s, i) { return s.id === i + 1; });
+      p1Feedback = '<div class="feedback ' + (solved ? 'is-correct' : 'is-wrong') + '"><span class="feedback-head">' + (solved ? '✓ Richtig! Ablauf sitzt.' : 'Hinweis zum IHK-Check') + '</span>So läuft die Waren-Annahme bei Speedbike GmbH sauber Schritt für Schritt ab.</div>';
+    } else if (state.phase1Checked) {
+      p1Feedback = '<div class="feedback is-wrong"><span class="feedback-head">✗ Noch nicht richtig</span>Grüne Zeilen passen schon! Schiebe die markierten Schritte mit &#8593; und &#8595; an den richtigen Platz.</div>';
+    }
+
+    main.innerHTML =
+      '<div class="phase-tabs" aria-hidden="true">' +
+        '<span class="phase-pill active">Phase 1: Ablauf-Sortierer</span>' +
+        '<span class="phase-pill">Phase 2: Beleg-Check</span>' +
+      '</div>' +
+      '<div class="story-box">Jonas und Tim stehen an Rampe 1 bei <strong>Speedbike GmbH</strong>. Ein LKW fährt vor. Bringe die 6 Arbeits-Schritte in die richtige Reihenfolge.</div>' +
+      '<h2 class="question">Sortiere die 6 Schritte der Waren-Annahme mit &#8593; und &#8595;:</h2>' +
+      '<div class="step-list">' + listHtml + '</div>' +
+      (window.UDL.isPractice() && !state.phase1Locked ? (
+        '<div class="tip-row">' +
+          '<button type="button" class="btn-tip" id="tipBtn"' + (state.phase1TipShown ? ' hidden' : '') + '>&#128161; Tipp anzeigen</button>' +
+        '</div>' +
+        '<div id="tipBox" class="tip-box"' + (state.phase1TipShown ? '' : ' hidden') + '>&#128161; Tipp: ' + p1Tip + '</div>'
+      ) : '') +
+      p1Feedback +
+      '<div class="actions-row">' +
+        (!state.phase1Locked ? '<button type="button" class="btn-primary js-enter-next" id="checkPhase1Btn">Reihenfolge prüfen</button>' : '<button type="button" class="btn-primary js-enter-next" id="toPhase2Btn">Weiter zu Phase 2 (Beleg-Check) &rarr;</button>') +
+        '<button type="button" class="btn-secondary" id="restartBtn">&#8635; Neu starten</button>' +
+      '</div>' +
+      '<div class="shortcut-hint" aria-hidden="true">Tastatur-Hilfe: <strong>T</strong> = Tipp &middot; <strong>V</strong> = Vorlesen &middot; <strong>Enter</strong> = Prüfen / Weiter</div>';
+
+    var moveBtns = main.querySelectorAll(".move-btn");
+    for (var i = 0; i < moveBtns.length; i++) {
+      moveBtns[i].addEventListener("click", function () {
+        moveStep(Number(this.getAttribute("data-move")), Number(this.getAttribute("data-dir")));
+      });
+    }
+    var tBtn = document.getElementById("tipBtn");
+    if (tBtn) {
+      tBtn.addEventListener("click", function () {
+        state.phase1TipShown = true;
+        renderTipBox(p1Tip);
+        window.UDL.announce("Tipp: " + p1Tip);
+      });
+    }
+    var chkBtn = document.getElementById("checkPhase1Btn");
+    if (chkBtn) chkBtn.addEventListener("click", checkPhase1);
+    var p2Btn = document.getElementById("toPhase2Btn");
+    if (p2Btn) p2Btn.addEventListener("click", function () {
+      state.phase = 2;
+      state.caseIdx = 0;
+      state.attempts = 0;
+      state.locked = false;
+      state.tipVisible = false;
+      render();
+    });
+    document.getElementById("restartBtn").addEventListener("click", startGame);
+    window.UDL.autoSpeakIfEnabled();
+    return;
+  }
+
+  if (state.phase === 2) {
+    var item = state.caseList[state.caseIdx];
+    var sollHtml = item.soll.map(function (l) { return '<div class="doc-line">&bull; ' + l + '</div>'; }).join("");
+    var istHtml = item.ist.map(function (l) { return '<div class="doc-line">&bull; ' + l + '</div>'; }).join("");
+    var optsHtml = item.options.map(function (opt, idx) {
+      return (
+        '<button type="button" class="option-btn" data-opt="' + idx + '" data-key="' + (idx + 1) + '">' +
+          '<span class="opt-key" aria-hidden="true">' + (idx + 1) + '</span>' +
+          '<span>' + opt + '</span>' +
+          '<span class="opt-state" aria-hidden="true"></span>' +
+        '</button>'
+      );
+    }).join("");
+
+    main.innerHTML =
+      '<div class="phase-tabs" aria-hidden="true">' +
+        '<span class="phase-pill">Phase 1: Ablauf &#10003;</span>' +
+        '<span class="phase-pill active">' + (state.retryMode ? 'Wiederholung: ' : 'Phase 2: ') + item.title + '</span>' +
+      '</div>' +
+      '<h2 class="question">Vergleiche Bestellung (Soll) mit der Lieferung (Ist) &ndash; wie reagierst du?</h2>' +
+      '<div class="compare-grid">' +
+        '<section class="doc-box" aria-label="Bestellung Soll"><h3>&#128203; Bestellung (Soll)</h3>' + sollHtml + '</section>' +
+        '<section class="doc-box" aria-label="Lieferung Ist"><h3>&#128666; Lieferung an der Rampe (Ist)</h3>' + istHtml + '</section>' +
+      '</div>' +
+      (window.UDL.isPractice() ? (
+        '<div class="tip-row">' +
+          '<button type="button" class="btn-tip" id="tipBtn">&#128161; Tipp anzeigen</button>' +
+        '</div>' +
+        '<div id="tipBox" class="tip-box" hidden></div>'
+      ) : '') +
+      '<div class="options-grid">' + optsHtml + '</div>' +
+      '<div id="caseFeedback" class="feedback" hidden aria-live="polite"></div>' +
+      '<div class="actions-row">' +
+        '<button type="button" class="btn-primary js-enter-next" id="nextBtn" hidden>' + (state.caseIdx + 1 < state.caseList.length ? 'Nächster Fall &rarr;' : 'Auswertung anzeigen &rarr;') + '</button>' +
+        '<button type="button" class="btn-secondary" id="restartBtn">&#8635; Neu starten</button>' +
+      '</div>' +
+      window.UDL.shortcutHintHtml();
+
+    var optBtns = main.querySelectorAll(".option-btn");
+    for (var b = 0; b < optBtns.length; b++) {
+      optBtns[b].addEventListener("click", function () {
+        pickCaseOption(Number(this.getAttribute("data-opt")));
+      });
+    }
+    var tipBtn2 = document.getElementById("tipBtn");
+    if (tipBtn2) {
+      tipBtn2.addEventListener("click", function () {
+        state.tipVisible = true;
+        renderTipBox(item.tip);
+        window.UDL.announce("Tipp: " + item.tip);
+      });
+    }
+    document.getElementById("nextBtn").addEventListener("click", function () {
+      if (state.caseIdx + 1 < state.caseList.length) {
+        state.caseIdx += 1;
+        state.attempts = 0;
+        state.locked = false;
+        state.tipVisible = false;
+        render();
+      } else {
+        state.phase = 3;
+        render();
+      }
+    });
+    document.getElementById("restartBtn").addEventListener("click", startGame);
+    window.UDL.autoSpeakIfEnabled();
+    return;
+  }
+
+  var missedCount = state.missedIds.length;
+  var msg = state.score >= 100
+    ? "Spitzen-Leistung! Du hast die Rampe von Speedbike GmbH komplett im Griff."
+    : state.score >= 70
+      ? "Gute Arbeit! Die meisten Kontrollen sitzen schon sehr sicher."
+      : "Guter Start! Übe die unsicheren Fälle direkt noch einmal.";
+
+  main.innerHTML =
+    '<section class="summary" aria-labelledby="sumHead">' +
+      '<h2 id="sumHead">&#127942; Schicht geschafft! Ergebnis: ' + state.score + ' Punkte</h2>' +
+      '<p class="story-box">' + msg + '</p>' +
+      '<div class="actions-row">' +
+        (missedCount > 0 ? '<button type="button" class="btn-primary js-enter-next" id="retryMissedBtn">&#128257; Unsichere Aufgaben nochmal üben (' + missedCount + ')</button>' : '') +
+        '<button type="button" class="btn-secondary" id="restartBtn">&#8635; Komplett neu starten</button>' +
+      '</div>' +
+      window.UDL.renderReflectionHtml() +
+    '</section>';
+
+  window.UDL.bindReflection(main);
+  var retryBtn = document.getElementById("retryMissedBtn");
+  if (retryBtn) retryBtn.addEventListener("click", startMissedRetry);
+  document.getElementById("restartBtn").addEventListener("click", startGame);
+  window.UDL.autoSpeakIfEnabled();
+}
+
+window.onUdlModeChange = function () {
+  if (!state.locked) state.attempts = 0;
+  render();
+};
+
+startGame();
+
   </script>
 </body>
 </html>

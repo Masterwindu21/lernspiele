@@ -3,555 +3,1411 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lernspiel LF01 UE04 – Reklamations-Notruf: Fall-Entscheider &amp; Fristen-Uhr (Speedbike GmbH)</title>
+  <title>Reklamations-Notdienst Speedbike (LF01 UE04)</title>
   <style>
-    :root {
-      --primary: #1e3a5f;
-      --primary-light: #e0ecfa;
-      --accent: #d97706;
-      --ok: #15803d;
-      --ok-bg: #dcfce7;
-      --err: #b91c1c;
-      --err-bg: #fee2e2;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --border: #cbd5e1;
-      --text: #0f172a;
-    }
 
-    * { box-sizing: border-box; }
+:root {
+  --bg: #eef4fb;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --text: #0f172a;
+  --muted: #334155;
+  --primary: #0f4c81;
+  --primary-dark: #09355c;
+  --accent: #f59e0b;
+  --border: #94a3b8;
+  --ok-bg: #ecfdf5;
+  --ok-border: #15803d;
+  --ok-text: #14532d;
+  --err-bg: #fef2f2;
+  --err-border: #b91c1c;
+  --err-text: #7f1d1d;
+  --tip-bg: #eff6ff;
+  --tip-border: #1d4ed8;
+  --tip-text: #1e3a8a;
+  --radius: 14px;
+}
 
-    body {
-      margin: 0;
-      padding: 16px;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
+html {
+  font-size: 16px;
+}
 
-    .app {
-      max-width: 900px;
-      margin: 0 auto;
-      background: var(--card);
-      border-radius: 12px;
-      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.1);
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
+* {
+  box-sizing: border-box;
+}
 
-    .topbar {
-      background: var(--primary);
-      color: #ffffff;
-      padding: 16px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+}
 
-    .brand { font-size: 13px; opacity: 0.9; }
-    h1 { margin: 2px 0 0 0; font-size: 20px; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
-    .stats {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 9999;
+  background: #f59e0b;
+  color: #0f172a;
+  font-weight: 800;
+  padding: 0.75rem 1.2rem;
+  border-radius: 0 0 10px 0;
+  text-decoration: none;
+  border: 3px solid #0f172a;
+}
 
-    .stat-pill {
-      background: rgba(255, 255, 255, 0.16);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
-    }
+.skip-link:focus {
+  left: 0;
+  outline: none;
+}
 
-    .btn-restart {
-      background: #ffffff;
-      color: var(--primary);
-      border: none;
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      min-height: 44px;
-    }
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
 
-    .btn-restart:hover { background: #e2e8f0; }
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
 
-    .progress-wrap { height: 10px; background: #e2e8f0; width: 100%; }
-    .progress-bar { height: 100%; width: 0%; background: #22c55e; transition: width 0.3s ease; }
+.game-shell,
+.card-shell {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
 
-    .content { padding: 20px; }
+.topbar {
+  background: linear-gradient(135deg, #0f4c81, #1e3a8a);
+  color: #ffffff;
+  padding: 0.95rem 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
 
-    .case-banner {
-      background: #fff5f5;
-      border: 1.5px solid #fecaca;
-      border-left: 5px solid #b91c1c;
-      border-radius: 8px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-    }
+.topbar-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
 
-    .step-badge {
-      display: inline-block;
-      background: var(--primary);
-      color: #ffffff;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #fde68a;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  min-height: 36px;
+}
 
-    .step-badge.step-b { background: var(--accent); }
+.home-link[hidden] {
+  display: none !important;
+}
 
-    .choice-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 8px;
-    }
+.sub {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #dbeafe;
+  font-weight: 700;
+}
 
-    @media (max-width: 620px) {
-      .choice-grid { grid-template-columns: 1fr; }
-    }
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
 
-    .choice-btn {
-      min-height: 54px;
-      padding: 12px 14px;
-      font-size: 15px;
-      font-weight: 600;
-      text-align: left;
-      background: #ffffff;
-      color: var(--text);
-      border: 2px solid var(--primary);
-      border-radius: 10px;
-      cursor: pointer;
-    }
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
 
-    .choice-btn:hover:not(:disabled) { background: var(--primary-light); }
-    .choice-btn:disabled { cursor: default; opacity: 0.92; }
-    .choice-btn.is-ok { background: var(--ok-bg); border-color: var(--ok); color: #14532d; }
-    .choice-btn.is-err { background: var(--err-bg); border-color: var(--err); color: #7f1d1d; }
+.pill {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  padding: 0.4rem 0.78rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
 
-    .merksatz-box {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: #fef3c7;
-      border-left: 5px solid var(--accent);
-      font-size: 14.5px;
-      font-weight: 600;
-      display: none;
-    }
+/* UDL & Diklusion Toolbar */
+.udl-bar {
+  background: #f1f5f9;
+  border-bottom: 2px solid #cbd5e1;
+  padding: 0.6rem 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
 
-    .merksatz-box.visible { display: block; }
+.udl-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
 
-    .feedback {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      display: none;
-    }
+.udl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 48px;
+  padding: 0.45rem 0.8rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #64748b;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
 
-    .feedback.ok { display: block; background: var(--ok-bg); color: #14532d; border: 1px solid #86efac; }
-    .feedback.err { display: block; background: var(--err-bg); color: #7f1d1d; border: 1px solid #fca5a5; }
+.udl-btn:hover:not(:disabled) {
+  background: #e2e8f0;
+}
 
-    .primary-btn {
-      min-height: 48px;
-      padding: 12px 22px;
-      font-size: 16px;
-      font-weight: 700;
-      background: var(--primary);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      margin-top: 14px;
-    }
+.udl-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
-    .primary-btn:hover { background: #2563eb; }
+.udl-btn[aria-pressed="true"] {
+  background: #0f4c81;
+  color: #ffffff;
+  border-color: #0f4c81;
+}
 
-    .summary-card { text-align: center; padding: 20px 10px; }
+.udl-scale-badge {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0f172a;
+  padding: 0 0.25rem;
+}
 
-    .badge-rank {
-      display: inline-block;
-      background: #fef3c7;
-      border: 2px solid var(--accent);
-      color: #92400e;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 18px;
-      font-weight: 800;
-      margin: 10px 0;
-    }
+.mode-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.mode-btn[aria-pressed="true"] {
+  background: #14532d;
+  color: #ffffff;
+  border-color: #14532d;
+}
+
+.mode-btn.exam-btn[aria-pressed="true"] {
+  background: #7c2d12;
+  color: #ffffff;
+  border-color: #7c2d12;
+}
+
+/* Progressbar */
+.progress-wrap {
+  height: 10px;
+  background: #cbd5e1;
+  width: 100%;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0f4c81, #16a34a);
+  transition: width 0.3s ease;
+}
+
+.content {
+  padding: 1.25rem 1.35rem 1.5rem;
+}
+
+.content:focus {
+  outline: none;
+}
+
+/* Reusable semantic cards & buttons */
+.badge {
+  display: inline-block;
+  background: #dbeafe;
+  color: #0f4c81;
+  border: 1.5px solid #93c5fd;
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 0.25rem 0.68rem;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+
+.story-box {
+  background: var(--surface-alt);
+  border-left: 5px solid var(--primary);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.95rem;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.question {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0 0 0.85rem;
+  color: var(--text);
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin-top: 0.75rem;
+}
+
+.option-btn,
+.btn-primary,
+.btn-secondary,
+.btn-tip,
+.refl-btn {
+  font-family: inherit;
+  min-height: 48px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.98rem;
+  transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: left;
+  padding: 0.75rem 0.95rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #94a3b8;
+}
+
+.option-btn:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.option-btn:disabled {
+  cursor: default;
+}
+
+.opt-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 7px;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-size: 0.86rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.opt-state {
+  margin-left: auto;
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.option-btn.is-correct,
+.feedback.is-correct,
+.slot-btn.is-correct,
+.step-row.is-correct {
+  background: var(--ok-bg) !important;
+  border: 3px solid var(--ok-border) !important;
+  color: var(--ok-text) !important;
+}
+
+.option-btn.is-wrong,
+.feedback.is-wrong,
+.slot-btn.is-wrong,
+.step-row.is-wrong {
+  background: var(--err-bg) !important;
+  border: 3px dashed var(--err-border) !important;
+  color: var(--err-text) !important;
+}
+
+.feedback {
+  margin-top: 0.95rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  border: 2px solid #94a3b8;
+  background: #f8fafc;
+}
+
+.feedback-head {
+  font-weight: 800;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.tip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.7rem 0;
+}
+
+.btn-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.95rem;
+  background: var(--tip-bg);
+  color: var(--tip-text);
+  border: 2px solid var(--tip-border);
+}
+
+.btn-tip:hover:not(:disabled) {
+  background: #dbeafe;
+}
+
+.tip-box {
+  background: var(--tip-bg);
+  color: var(--tip-text);
+  border: 2px solid var(--tip-border);
+  border-left-width: 6px;
+  border-radius: 10px;
+  padding: 0.75rem 0.95rem;
+  margin: 0.55rem 0 0.85rem;
+  font-weight: 600;
+}
+
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 1rem;
+  align-items: center;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.25rem;
+  background: var(--primary);
+  color: #ffffff;
+  border: 2px solid var(--primary-dark);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.1rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #475569;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+/* SVG / Diagram Containers stay bright even in High Contrast */
+.visual-stage,
+.scan-box,
+.case-svg,
+.svg-panel,
+.svg-frame {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Diklusion Self-Reflection Widget */
+.reflection-card {
+  margin-top: 1.15rem;
+  background: #f8fafc;
+  border: 2px solid #64748b;
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  text-align: left;
+}
+
+.reflection-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+
+.reflection-btns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-top: 0.65rem;
+}
+
+.refl-btn {
+  padding: 0.7rem 0.9rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #64748b;
+  text-align: left;
+}
+
+.refl-btn[aria-pressed="true"] {
+  background: #dbeafe;
+  border: 3px solid var(--primary);
+  color: #0f172a;
+}
+
+.refl-reply {
+  margin-top: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  background: #ffffff;
+  border-left: 5px solid var(--primary);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.shortcut-hint {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed #cbd5e1;
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+/* LRS / Reading-Aid Mode (.udl-reading) */
+html.udl-reading body {
+  line-height: 1.75;
+  letter-spacing: 0.04em;
+  word-spacing: 0.14em;
+}
+
+html.udl-reading .story-box,
+html.udl-reading .question,
+html.udl-reading .feedback,
+html.udl-reading .tip-box,
+html.udl-reading .merksatz,
+html.udl-reading .reflection-card,
+html.udl-reading p {
+  line-height: 1.78;
+  letter-spacing: 0.04em;
+  word-spacing: 0.14em;
+  max-width: 66ch;
+}
+
+/* High-Contrast AAA Mode (.udl-contrast) */
+html.udl-contrast body {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.udl-contrast .game-shell,
+html.udl-contrast .card-shell,
+html.udl-contrast .card,
+html.udl-contrast .intro-card,
+html.udl-contrast .case-card,
+html.udl-contrast .reflection-card,
+html.udl-contrast .summary,
+html.udl-contrast .doc-box,
+html.udl-contrast .doc-card,
+html.udl-contrast .meter-card {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: none !important;
+}
+
+html.udl-contrast .topbar {
+  background: #000000 !important;
+  border-bottom: 3px solid #ffe600 !important;
+}
+
+html.udl-contrast .sub,
+html.udl-contrast .home-link,
+html.udl-contrast .reflection-card h3 {
+  color: #ffe600 !important;
+}
+
+html.udl-contrast .pill {
+  background: #111111 !important;
+  border: 2px solid #ffe600 !important;
+  color: #ffe600 !important;
+}
+
+html.udl-contrast .udl-bar {
+  background: #111111 !important;
+  border-bottom: 2px solid #ffffff !important;
+}
+
+html.udl-contrast .udl-scale-badge,
+html.udl-contrast .shortcut-hint {
+  color: #ffffff !important;
+}
+
+html.udl-contrast .udl-btn,
+html.udl-contrast .option-btn,
+html.udl-contrast .btn-secondary,
+html.udl-contrast .btn-tip,
+html.udl-contrast .refl-btn,
+html.udl-contrast .step-btn,
+html.udl-contrast .slot-btn.free {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+html.udl-contrast .udl-btn[aria-pressed="true"],
+html.udl-contrast .btn-primary,
+html.udl-contrast .refl-btn[aria-pressed="true"] {
+  background: #ffe600 !important;
+  color: #000000 !important;
+  border: 2px solid #ffe600 !important;
+}
+
+html.udl-contrast .opt-key {
+  background: #ffe600 !important;
+  color: #000000 !important;
+}
+
+html.udl-contrast .story-box,
+html.udl-contrast .tip-box,
+html.udl-contrast .refl-reply,
+html.udl-contrast .merksatz,
+html.udl-contrast .badge {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border-color: #ffe600 !important;
+}
+
+html.udl-contrast .story-box {
+  border: 2px solid #ffe600 !important;
+  border-left-width: 6px !important;
+}
+
+html.udl-contrast .progress-wrap {
+  background: #222222 !important;
+  border-bottom: 1px solid #ffffff;
+}
+
+html.udl-contrast .progress-bar {
+  background: #ffe600 !important;
+}
+
+html.udl-contrast .option-btn.is-correct,
+html.udl-contrast .feedback.is-correct,
+html.udl-contrast .slot-btn.is-correct,
+html.udl-contrast .step-row.is-correct {
+  background: #002b12 !important;
+  color: #ffffff !important;
+  border: 3px solid #00ff66 !important;
+}
+
+html.udl-contrast .option-btn.is-wrong,
+html.udl-contrast .feedback.is-wrong,
+html.udl-contrast .slot-btn.is-wrong,
+html.udl-contrast .step-row.is-wrong {
+  background: #330000 !important;
+  color: #ffffff !important;
+  border: 3px dashed #ff8080 !important;
+}
+
+html.udl-contrast input,
+html.udl-contrast select {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffe600 !important;
+}
+
+/* Keep SVG canvases white with bold borders so dark symbols & GHS stay readable */
+html.udl-contrast .visual-stage,
+html.udl-contrast .scan-box,
+html.udl-contrast .case-svg,
+html.udl-contrast .svg-panel,
+html.udl-contrast .svg-frame {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 3px solid #ffe600 !important;
+}
+
+html.udl-contrast *:focus-visible {
+  outline: 4px solid #ffe600 !important;
+  outline-offset: 2px;
+}
+
+@media (prefers-contrast: more) {
+  .game-shell,
+  .card-shell,
+  .option-btn,
+  .udl-btn {
+    border-width: 2.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 0.5rem;
+  }
+  .content {
+    padding: 0.95rem;
+  }
+  .udl-bar {
+    padding: 0.55rem 0.75rem;
+  }
+}
+
+
+.substep-head {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0f4c81;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.35rem;
+}
+html.udl-contrast .substep-head {
+  color: #ffe600;
+}
+.merksatz {
+  margin-top: 0.9rem;
+  background: #eff6ff;
+  border: 2px solid #1d4ed8;
+  border-left-width: 6px;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#gameContainer">Direkt zum Lernspiel springen</a>
   <div class="app">
-    <header class="topbar">
-      <div>
-        <div class="brand">Speedbike GmbH · Ansbach · Lernfeld 01 / UE04</div>
-        <h1>Reklamations-Notruf: Fall-Entscheider &amp; Fristen-Uhr</h1>
-      </div>
-      <div class="stats">
-        <span class="stat-pill" id="casePill">Fall 1 / 10</span>
-        <span class="stat-pill">Punkte: <span id="scoreVal">0</span></span>
-        <button class="btn-restart" type="button" onclick="restartGame()">Neu starten</button>
-      </div>
-    </header>
+    <div class="game-shell">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <a id="homeLink" class="home-link" href="ausbildung/" hidden>&larr; Alle Lernspiele (Ausbildung)</a>
+          <div class="sub">Speedbike GmbH · LF01 – UE04</div>
+          <h1 class="title">Reklamations-Notdienst Speedbike</h1>
+        </div>
+        <div class="stats" aria-label="Spiel-Stand">
+          <span class="pill" id="casePill">Notfall 1/10</span><span class="pill" id="scorePill">Punkte: 0</span>
+        </div>
+      </header>
 
-    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-    <main class="content" id="gameContainer"></main>
+      <nav class="udl-bar" aria-label="Barrierefreiheit und Lernhilfen">
+        <div class="udl-group" role="group" aria-label="Anzeige und Vorlesen">
+          <button type="button" class="udl-btn" id="udlFontDownBtn" aria-label="Schrift verkleinern">A&minus;</button>
+          <span class="udl-scale-badge" id="udlFontBadge" aria-live="polite">100 %</span>
+          <button type="button" class="udl-btn" id="udlFontUpBtn" aria-label="Schrift vergrößern">A+</button>
+          <button type="button" class="udl-btn" id="udlContrastBtn" aria-pressed="false">&#9680; Kontrast</button>
+          <button type="button" class="udl-btn" id="udlReadingBtn" aria-pressed="false">&#8596; Lese-Abstand</button>
+          <button type="button" class="udl-btn" id="udlReadBtn" aria-pressed="false" title="Vorlesen starten oder stoppen (Taste V)">&#128266; Vorlesen</button>
+          <button type="button" class="udl-btn" id="udlAutoReadBtn" aria-pressed="false" title="Neue Aufgaben automatisch vorlesen">Auto-Vorlesen</button>
+        </div>
+      <div class="udl-group mode-switch" role="group" aria-label="Lern-Modus wählen">
+        <button type="button" class="udl-btn mode-btn" id="udlModePracticeBtn" aria-pressed="true" title="Mit Tipp-Hilfe und zweitem Versuch">&#127793; Übungs-Modus</button>
+        <button type="button" class="udl-btn mode-btn exam-btn" id="udlModeExamBtn" aria-pressed="false" title="Ohne Tipp und mit direkter Bewertung">&#127919; IHK-Check</button>
+      </div>
+      </nav>
+
+    <div class="progress-wrap" id="progressWrap" role="progressbar" aria-label="Spielfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+      <main class="content" id="gameContainer" tabindex="-1"></main>
+    </div>
   </div>
-
+  <div id="srAnnounce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <script>
-    const CASES = [
-      {
-        title: "Notruf 1: Aufgerissener Karton auf dem Lkw",
-        story: "An Rampe 1 der Speedbike GmbH kippt beim Öffnen der Lkw-Tür eine Palette. Drei Helm-Kartons sind sichtbar aufgerissen.",
-        stepA_q: "Schritt A: Welche Störungs-Art und welcher Ansprechpartner liegen vor?",
-        stepA_opts: [
-          "Offener Transport-Schaden -> Fracht-Führer (Spedition)",
-          "Verdeckter Sach-Mangel -> Lieferant",
-          "Liefer-Verzug -> Kunde",
-          "Quantitäts-Mangel -> Berufs-Genossenschaft"
-        ],
-        stepA_ok: 0,
-        stepB_q: "Schritt B: Was muss Jonas jetzt als Sofort-Maßnahme tun?",
-        stepB_opts: [
-          "Sofort auf Fracht-Brief notieren + vom Fahrer gegenzeichnen lassen.",
-          "Erst in 7 Tagen eine E-Mail an den Lieferanten senden.",
-          "Ohne Vermerk unterschreiben und Helme normal einlagern.",
-          "Die kaputten Helme direkt in den Rest-Müll werfen."
-        ],
-        stepB_ok: 0,
-        merksatz: "IHK-Merksatz: Offene Transport-Schäden immer SOFORT auf dem Fracht-Brief vermerken und vom Fahrer unterschreiben lassen!"
-      },
-      {
-        title: "Notruf 2: Stapler-Abdruck erst nach 3 Tagen entdeckt",
-        story: "Am Montag, 05.10. nimmt Jonas 8 unbeschädigte Kartons mit Carbon-Lenkern an. Am Donnerstag, 08.10. öffnet er sie: Ein Gabel-Zinken hat 4 Lenker verbogen.",
-        stepA_q: "Schritt A: Wie ordnest du diesen Schaden genau ein?",
-        stepA_opts: [
-          "Verdeckter Transport-Schaden -> Spedition / Fracht-Führer",
-          "Offener Transport-Schaden -> Fahrer",
-          "Liefer-Verzug -> Einkauf",
-          "Gar kein Schaden, normale Nutzung"
-        ],
-        stepA_ok: 0,
-        stepB_q: "Schritt B: Bis wann gilt die gesetzliche Frist (§ 438 Abs. 2 HGB) ab Ablieferung (05.10.)?",
-        stepB_opts: [
-          "Binnen 7 Kalender-Tagen schriftlich (bis Montag, 12.10.).",
-          "Binnen 24 Monaten mündlich.",
-          "Nur 2 Arbeits-Tage (bis Mittwoch, 07.10.).",
-          "Die Frist läuft 14 Tage wie beim Online-Widerruf."
-        ],
-        stepB_ok: 0,
-        merksatz: "IHK-Merksatz: Verdeckte Transport-Schäden müssen binnen 7 Kalender-Tagen (§ 438 HGB) schriftlich beim Fracht-Führer gemeldet werden (Wochenenden zählen mit!)."
-      },
-      {
-        title: "Notruf 3: Falsche Reifen-Größe geliefert",
-        story: "Die Kartons sind äußerlich heil. Beim Öffnen findet Jonas 40 Rennrad-Reifen in 26 Zoll statt der bestellten 28 Zoll.",
-        stepA_q: "Schritt A: Welche Mängel-Art liegt nach IHK-Schema vor?",
-        stepA_opts: [
-          "Sach-Mangel in der Art (Identitäts-Mangel) -> Lieferant",
-          "Offener Transport-Schaden -> Spedition",
-          "Quantitäts-Mangel -> Lieferant",
-          "Zahlungs-Verzug -> Buchhaltung"
-        ],
-        stepA_ok: 0,
-        stepB_q: "Schritt B: Wann muss der Einkauf unter Kaufleuten (§ 377 HGB) den Mangel rügen?",
-        stepB_opts: [
-          "Unverzüglich nach Entdeckung + Reifen ins Sperr-Lager legen.",
-          "Erst bei der Inventur am Jahres-Ende.",
-          "Gar nicht, wir schneiden die Reifen kleiner.",
-          "In 2 Jahren nach Ablauf der Gewährleistung."
-        ],
-        stepB_ok: 0,
-        merksatz: "IHK-Merksatz: Falschlieferung = Art-Mangel. Unter Kaufleuten (§ 377 HGB) muss die Mängel-Rüge an den Lieferanten unverzüglich erfolgen!"
-      },
-      {
-        title: "Notruf 4: Zu wenige Klingeln im Karton",
-        story: "Bestellt waren 50 Fahrrad-Klingeln. Im unversehrten Original-Karton liegen aber nur 38 Stück.",
-        stepA_q: "Schritt A: Wie heißt diese Mängel-Art?",
-        stepA_opts: [
-          "Quantitäts-Mangel (Unter-Lieferung) -> Lieferant",
-          "Beschaffenheits-Mangel -> Spedition",
-          "Verdeckter Transport-Schaden -> Fahrer",
-          "Annahme-Verzug -> Kunde"
-        ],
-        stepA_ok: 0,
-        stepB_q: "Schritt B: Wie reagiert die Speedbike GmbH korrekt im Waren-Eingang?",
-        stepB_opts: [
-          "Nur 38 Stück einbuchen und fehlende 12 Stück unverzüglich beim Lieferanten rügen.",
-          "Alle 50 Stück einbuchen und auf Glück hoffen.",
-          "Den Lkw-Fahrer für die 12 fehlenden Klingeln bezahlen lassen.",
-          "Die 38 Klingeln ins Sperr-Lager stellen."
-        ],
-        stepB_ok: 0,
-        merksatz: "IHK-Merksatz: Zu wenig oder zu viel = Quantitäts-Mangel. Immer nur die tatsächlich gelieferte gute Menge als Zugang buchen!"
-      },
-      {
-        title: "Notruf 5: Lack platzt vom neuen E-Bike-Rahmen",
-        story: "Die Kartons waren unversehrt. Beim Auspacken löst sich der Lack an 5 E-Bike-Rahmen großflächig ab.",
-        stepA_q: "Schritt A: Welcher Mangel liegt vor?",
-        stepA_opts: [
-          "Sach-Mangel in der Beschaffenheit (Qualitäts-Mangel)",
-          "Quantitäts-Mangel",
-          "Offener Transport-Schaden",
-          "Liefer-Verzug"
-        ],
-        stepA_ok: 0,
-        stepB_q: "Schritt B: Welches Recht steht der Speedbike GmbH beim Lieferanten ZUERST zu?",
-        stepB_opts: [
-          "Recht auf Nacherfüllung (Ersatz-Lieferung oder Nachbesserung).",
-          "Sofortiger Anspruch auf Verzugs-Zinsen.",
-          "Sofortiges Behalten der Ware ohne jede Zahlung.",
-          "Klage beim Finanz-Amt Ansbach."
-        ],
-        stepB_ok: 0,
-        merksatz: "IHK-WiSo-Klassiker: Bei einem Sach-Mangel kommt immer zuerst das Recht auf Nacherfüllung (§ 439 BGB)!"
-      },
-      {
-        title: "Notruf 6: Aufbewahrung der defekten Rahmen",
-        story: "Die 5 Rahmen mit Lack-Schaden sollen reklamiert werden. Ein Praktikant will sie einfach in das Haupt-Regal legen.",
-        stepA_q: "Schritt A: Wohin bringt Jonas die fehlerhaften Rahmen sofort?",
-        stepA_opts: [
-          "In das Sperr-Lager (mit Sperr-Vermerk versehen).",
-          "In den Versand an einen Kunden.",
-          "Vor das Tor in den Regen.",
-          "Direkt in das Hoch-Regal zu den guten Rahmen."
-        ],
-        stepA_ok: 0,
-        stepB_q: "Schritt B: Warum gilt hier die Aufbewahrungs-Pflicht (§ 379 HGB)?",
-        stepB_opts: [
-          "Als Beweis für den Lieferanten & damit keine defekte Ware verkauft wird.",
-          "Damit das Lager schöner aussieht.",
-          "Weil im Sperr-Lager das Licht heller ist.",
-          "Damit die Inventur später länger dauert."
-        ],
-        stepB_ok: 0,
-        merksatz: "IHK-Merksatz: Beanstandete Ware ins Sperr-Lager (§ 379 HGB): Beweis-Sicherung + Schutz vor versehentlicher Einlagerung!"
-      },
-      {
-        title: "Notruf 7: Lieferant liefert 4 Tage zu spät",
-        story: "Ein Lieferant hat den festen Termin 10. Mai nicht eingehalten. Am 14. Mai fehlen die bestellten Fahrrad-Ketten immer noch.",
-        stepA_q: "Schritt A: Welche Leistungs-Störung liegt hier vor?",
-        stepA_opts: [
-          "Liefer-Verzug (Schuldner-Verzug des Lieferanten)",
-          "Annahme-Verzug",
-          "Zahlungs-Verzug",
-          "Verdeckter Transport-Schaden"
-        ],
-        stepA_ok: 0,
-        stepB_q: "Schritt B: Welche Folge droht der Speedbike GmbH durch die späte Lieferung?",
-        stepB_opts: [
-          "Die Fahrrad-Montage steht still oder Kunden erhalten ihre Räder zu spät.",
-          "Der Waren-Eingang spart dadurch Energie.",
-          "Die Ketten werden kostenlos für alle.",
-          "Die Gewährleistung verdoppelt sich auf 10 Jahre."
-        ],
-        stepB_ok: 0,
-        merksatz: "IHK-Merksatz: Verspätete Lieferung (Liefer-Verzug) gefährdet unsere eigene Produktion und Liefer-Fähigkeit."
-      },
-      {
-        title: "Notruf 8: Lkw steht 5 Tage zu früh auf dem Hof",
-        story: "Ein Lieferant bringt 25 Paletten Reifen eine Woche vor dem vereinbarten Termin. Rampe 1 ist noch voll.",
-        stepA_q: "Schritt A: Welches Problem entsteht für den Waren-Eingang durch verfrühte Lieferung?",
-        stepA_opts: [
-          "Platz-Mangel: Der Waren-Eingang und die Rampen werden blockiert.",
-          "Das ist immer ein Transport-Schaden.",
-          "Die Reifen sind nach 5 Tagen automatisch verdorben.",
-          "Es liegt ein Zahlungs-Verzug des Lkw-Fahrers vor."
-        ],
-        stepA_ok: 0,
-        stepB_q: "Schritt B: Was darf Jonas bei einer nicht vereinbarten, deutlich zu frühen Lieferung tun?",
-        stepB_opts: [
-          "Mit Ausbilder Tim klären: Bei Platz-Mangel die Annahme vorerst verweigern.",
-          "Die Paletten auf die öffentliche Straße stellen.",
-          "Sofort 25 Paletten im Flucht-Weg stapeln.",
-          "Den Fracht-Brief ohne Datum unterschreiben."
-        ],
-        stepB_ok: 0,
-        merksatz: "IHK-Merksatz: Zu frühe Lieferungen blockieren den Waren-Eingang und verstopfen den Platz für geplante Lieferungen!"
-      },
-      {
-        title: "Notruf 9: Gewährleistungs-Frist für E-Bike-Ladegeräte",
-        story: "Die Speedbike GmbH hat vor 14 Monaten neue Ladegeräte gekauft. Jetzt fällt bei einem Gerät das Netzteil wegen eines Fabrik-Fehlers aus.",
-        stepA_q: "Schritt A: Wie lange dauert die gesetzliche Gewährleistungs-Frist (Sach-Mangelhaftung) für Neuware nach BGB?",
-        stepA_opts: [
-          "24 Monate (2 Jahre) ab Übergabe (§ 438 BGB).",
-          "7 Kalender-Tage.",
-          "14 Tage Widerrufs-Frist.",
-          "Nur 6 Monate ab Bestellung."
-        ],
-        stepA_ok: 0,
-        stepB_q: "Schritt B: Sind wir nach 14 Monaten noch innerhalb der gesetzlichen Frist?",
-        stepB_opts: [
-          "Ja! 14 Monate liegen klar innerhalb der 24 Monate Gewährleistung.",
-          "Nein, nach 12 Monaten verfällt jedes Recht.",
-          "Nur wenn die Spedition zustimmt.",
-          "Nein, die Frist beträgt immer 7 Tage."
-        ],
-        stepB_ok: 0,
-        merksatz: "IHK-WiSo-Merksatz: Gesetzliche Gewährleistung (Sachmangel-Haftung) für Neuware = 24 Monate. Nicht verwechseln mit 14 Tagen Online-Widerruf!"
-      },
-      {
-        title: "Notruf 10: Über-Lieferung ohne Bestellung",
-        story: "Bestellt hat Speedbike 10 Montage-Ständer. Auf der Palette stehen aber 15 Montage-Ständer.",
-        stepA_q: "Schritt A: Wie wird eine Über-Lieferung fachlich eingeordnet?",
-        stepA_opts: [
-          "Quantitäts-Mangel (zu viel geliefert)",
-          "Offener Transport-Schaden",
-          "Art-Mangel",
-          "Liefer-Verzug"
-        ],
-        stepA_ok: 0,
-        stepB_q: "Schritt B: Wie geht Jonas mit den 5 zu viel gelieferten Montage-Ständern um?",
-        stepB_opts: [
-          "10 Stk. normal buchen; 5 überzählige ins Sperr-Lager & mit Einkauf/Lieferant klären.",
-          "Alle 15 Stk. heimlich als Geschenk behalten.",
-          "5 Stk. auf dem Parkplatz verschenken.",
-          "Die komplette Palette sofort in den Müll werfen."
-        ],
-        stepB_ok: 0,
-        merksatz: "IHK-Merksatz: Auch eine Über-Lieferung ist ein Quantitäts-Mangel! Überzählige Ware nicht einfach normal einbuchen, sondern klären."
+
+(function () {
+  var PREF_KEY = "speedbike_udl_prefs";
+  var SCALES = [1, 1.18, 1.35];
+  var SCALE_LABELS = ["100 %", "118 %", "135 %"];
+
+  function defaultPrefs() {
+    return {
+      fontScale: 1,
+      highContrast: false,
+      readingAid: false,
+      autoRead: false,
+      mode: "practice"
+    };
+  }
+
+  function loadPrefs() {
+    try {
+      var raw = window.localStorage.getItem(PREF_KEY);
+      if (!raw) return defaultPrefs();
+      var parsed = JSON.parse(raw);
+      var base = defaultPrefs();
+      if (parsed && SCALES.indexOf(Number(parsed.fontScale)) !== -1) {
+        base.fontScale = Number(parsed.fontScale);
       }
-    ];
+      base.highContrast = Boolean(parsed && parsed.highContrast);
+      base.readingAid = Boolean(parsed && parsed.readingAid);
+      base.autoRead = Boolean(parsed && parsed.autoRead);
+      base.mode = parsed && parsed.mode === "exam" ? "exam" : "practice";
+      return base;
+    } catch (err) {
+      return defaultPrefs();
+    }
+  }
 
-    let idx = 0;
-    let subStep = "A";
-    let score = 0;
-    let stepAAnswered = false;
-    let stepBAnswered = false;
+  function savePrefs(p) {
+    try {
+      window.localStorage.setItem(PREF_KEY, JSON.stringify(p));
+    } catch (err) {
+      /* Offline/Private-Mode ohne localStorage ignorieren */
+    }
+  }
 
-    const container = document.getElementById("gameContainer");
-    const casePill = document.getElementById("casePill");
-    const scoreEl = document.getElementById("scoreVal");
-    const progressEl = document.getElementById("progressBar");
+  var prefs = loadPrefs();
+  var isSpeaking = false;
 
-    function render() {
-      scoreEl.textContent = score;
-      if (idx >= CASES.length) {
-        casePill.textContent = "Auswertung";
-        progressEl.style.width = "100%";
-        const maxScore = CASES.length * 20;
-        let rank = "Reklamations-Einsteiger";
-        if (score >= 170) rank = "IHK-Fristen- & Reklamations-Ass";
-        else if (score >= 120) rank = "Sicherer Fall-Entscheider";
+  function updateReadBtnState(active) {
+    isSpeaking = Boolean(active);
+    var btn = document.getElementById("udlReadBtn");
+    if (btn) {
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.innerHTML = active ? "&#9209; Stopp" : "&#128266; Vorlesen";
+    }
+  }
 
-        container.innerHTML = `
-          <div class="summary-card">
-            <h2>Alle 10 Reklamations-Notrufe gelöst!</h2>
-            <p>Dein Ergebnis im Waren-Eingang der <strong>Speedbike GmbH</strong>:</p>
-            <div style="font-size: 36px; font-weight: 800; color: var(--primary);">${score} / ${maxScore} Punkte</div>
-            <div class="badge-rank">${rank}</div>
-            <p style="max-width: 540px; margin: 12px auto;">
-              Ausbilder Tim sagt: „Du trennst Transport-Schäden und Sach-Mängel sauber, kennst 7 Tage (§ 438 HGB), unverzüglich (§ 377 HGB) und 24 Monate BGB!“
-            </p>
-            <button class="primary-btn" type="button" onclick="restartGame()">Neu starten</button>
-          </div>
-        `;
+  function stopSpeech() {
+    try {
+      if ("speechSynthesis" in window && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    } catch (err) {
+      /* Fallback ohne Speech API */
+    }
+    updateReadBtnState(false);
+  }
+
+  function speakText(text) {
+    if (!text) return;
+    try {
+      if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+        announce("Vorlesen wird von diesem Browser leider nicht unterstützt.");
         return;
       }
+      window.speechSynthesis.cancel();
+      var clean = String(text).replace(/\s+/g, " ").trim();
+      if (!clean) return;
+      var utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = "de-DE";
+      utter.rate = 0.96;
+      utter.onstart = function () { updateReadBtnState(true); };
+      utter.onend = function () { updateReadBtnState(false); };
+      utter.onerror = function () { updateReadBtnState(false); };
+      updateReadBtnState(true);
+      window.speechSynthesis.speak(utter);
+    } catch (err) {
+      updateReadBtnState(false);
+    }
+  }
 
-      const c = CASES[idx];
-      casePill.textContent = "Fall " + (idx + 1) + " / " + CASES.length;
-      progressEl.style.width = Math.round(((idx + (stepBAnswered ? 1 : 0)) / CASES.length) * 100) + "%";
+  function extractReadableMainText() {
+    var target = document.getElementById("gameContainer") || document.getElementById("mainContent") || document.querySelector("main");
+    if (!target) return "";
+    var clone = target.cloneNode(true);
+    var skipNodes = clone.querySelectorAll(".shortcut-hint, script, style");
+    for (var i = 0; i < skipNodes.length; i++) {
+      if (skipNodes[i].parentNode) skipNodes[i].parentNode.removeChild(skipNodes[i]);
+    }
+    return clone.textContent || "";
+  }
 
-      const opts = subStep === "A" ? c.stepA_opts : c.stepB_opts;
-      const correctOrig = subStep === "A" ? c.stepA_ok : c.stepB_ok;
-      const rot = (idx + (subStep === "B" ? 2 : 0)) % 4;
-      const rotated = opts.map((_, i) => opts[(i + rot) % 4]);
-      const newCorrect = (correctOrig - rot + 4) % 4;
+  function announce(msg) {
+    var box = document.getElementById("srAnnounce");
+    if (!box) return;
+    box.textContent = "";
+    window.setTimeout(function () {
+      box.textContent = String(msg || "");
+    }, 30);
+  }
 
-      let html = `
-        <div class="case-banner">
-          <strong style="font-size: 16.5px; color: #991b1b;">${c.title}</strong>
-          <p style="margin: 6px 0 0 0;">${c.story}</p>
-        </div>
-        <div>
-          <span class="step-badge ${subStep === 'B' ? 'step-b' : ''}">
-            ${subStep === 'A' ? c.stepA_q : c.stepB_q}
-          </span>
-        </div>
-        <div class="choice-grid">
-      `;
+  function applyPrefs() {
+    var idx = SCALES.indexOf(prefs.fontScale);
+    if (idx === -1) idx = 0;
+    document.documentElement.style.fontSize = (16 * SCALES[idx]) + "px";
+    document.documentElement.classList.toggle("udl-contrast", prefs.highContrast);
+    document.documentElement.classList.toggle("udl-reading", prefs.readingAid);
 
-      rotated.forEach((opt, i) => {
-        html += `<button class="choice-btn" type="button" onclick="pickStep(${i}, ${newCorrect})">${opt}</button>`;
+    var badge = document.getElementById("udlFontBadge");
+    if (badge) badge.textContent = SCALE_LABELS[idx];
+
+    var downBtn = document.getElementById("udlFontDownBtn");
+    var upBtn = document.getElementById("udlFontUpBtn");
+    if (downBtn) downBtn.disabled = idx === 0;
+    if (upBtn) upBtn.disabled = idx === SCALES.length - 1;
+
+    var contrastBtn = document.getElementById("udlContrastBtn");
+    if (contrastBtn) contrastBtn.setAttribute("aria-pressed", prefs.highContrast ? "true" : "false");
+
+    var readingBtn = document.getElementById("udlReadingBtn");
+    if (readingBtn) readingBtn.setAttribute("aria-pressed", prefs.readingAid ? "true" : "false");
+
+    var autoBtn = document.getElementById("udlAutoReadBtn");
+    if (autoBtn) autoBtn.setAttribute("aria-pressed", prefs.autoRead ? "true" : "false");
+
+    var pracBtn = document.getElementById("udlModePracticeBtn");
+    var examBtn = document.getElementById("udlModeExamBtn");
+    if (pracBtn) pracBtn.setAttribute("aria-pressed", prefs.mode === "practice" ? "true" : "false");
+    if (examBtn) examBtn.setAttribute("aria-pressed", prefs.mode === "exam" ? "true" : "false");
+  }
+
+  function setProgress(pct) {
+    var clean = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+    var bar = document.getElementById("progressBar");
+    if (bar) bar.style.width = clean + "%";
+    var wrap = document.getElementById("progressWrap");
+    if (wrap) wrap.setAttribute("aria-valuenow", String(clean));
+  }
+
+  function renderReflectionHtml() {
+    return (
+      '<section class="reflection-card" aria-labelledby="reflHeading">' +
+        '<h3 id="reflHeading">&#129504; Selbst-Check: Wie sicher fühlst du dich jetzt?</h3>' +
+        '<p style="margin:0;font-size:0.95rem;">Schätze dich selbst ein (wird nicht gespeichert):</p>' +
+        '<div class="reflection-btns">' +
+          '<button type="button" class="refl-btn" data-refl="good" aria-pressed="false">&#128522; Das sitzt richtig gut!</button>' +
+          '<button type="button" class="refl-btn" data-refl="mid" aria-pressed="false">&#128578; Geht schon &ndash; noch etwas Übung</button>' +
+          '<button type="button" class="refl-btn" data-refl="help" aria-pressed="false">&#129300; Ich brauche noch Unterstützung</button>' +
+        '</div>' +
+        '<div id="reflReply" class="refl-reply" hidden aria-live="polite"></div>' +
+      '</section>'
+    );
+  }
+
+  function bindReflection(container) {
+    if (!container) return;
+    var btns = container.querySelectorAll(".refl-btn");
+    var reply = container.querySelector("#reflReply");
+    var messages = {
+      good: "Stark! Du bist super vorbereitet. Im IHK-Check ohne Tipp kannst du dein Wissen gleich testen.",
+      mid: "Super Einschätzung! Wiederhole gern deine unsicheren Aufgaben oder nutze den Übungs-Modus mit Tipps.",
+      help: "Ganz normal! Schau dir die Tipps im Übungs-Modus in Ruhe an und frag bei Bedarf direkt nach."
+    };
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function () {
+        var choice = this.getAttribute("data-refl");
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].setAttribute("aria-pressed", btns[j] === this ? "true" : "false");
+        }
+        if (reply) {
+          reply.hidden = false;
+          reply.textContent = messages[choice] || "";
+        }
+        announce(messages[choice] || "");
       });
+    }
+  }
 
-      html += `</div><div class="feedback" id="fbBox"></div>`;
-      html += `<div class="merksatz-box" id="merkBox">${c.merksatz}</div>`;
-      html += `<div id="nextArea"></div>`;
-      container.innerHTML = html;
+  function autoSpeakIfEnabled(customText) {
+    stopSpeech();
+    if (!prefs.autoRead) return;
+    window.setTimeout(function () {
+      speakText(customText || extractReadableMainText());
+    }, 80);
+  }
+
+  function init() {
+    applyPrefs();
+
+    var homeLink = document.getElementById("homeLink");
+    if (homeLink && window.location && /^https?:/i.test(window.location.protocol)) {
+      homeLink.hidden = false;
     }
 
-    window.pickStep = function(chosen, correctIdx) {
-      if (subStep === "A" && stepAAnswered) return;
-      if (subStep === "B" && stepBAnswered) return;
-
-      const btns = document.querySelectorAll(".choice-btn");
-      btns.forEach((b, i) => {
-        b.disabled = true;
-        if (i === correctIdx) b.classList.add("is-ok");
-        else if (i === chosen) b.classList.add("is-err");
+    var downBtn = document.getElementById("udlFontDownBtn");
+    if (downBtn) {
+      downBtn.addEventListener("click", function () {
+        var idx = SCALES.indexOf(prefs.fontScale);
+        if (idx > 0) {
+          prefs.fontScale = SCALES[idx - 1];
+          savePrefs(prefs);
+          applyPrefs();
+          announce("Schriftgröße " + SCALE_LABELS[idx - 1]);
+        }
       });
+    }
 
-      const isOk = chosen === correctIdx;
-      const fb = document.getElementById("fbBox");
-      if (isOk) {
-        score += 10;
-        fb.className = "feedback ok";
-        fb.textContent = "+10 Punkte! Genau richtig entschieden.";
-      } else {
-        fb.className = "feedback err";
-        fb.textContent = "Falsch! Die grün markierte Lösung ist richtig.";
+    var upBtn = document.getElementById("udlFontUpBtn");
+    if (upBtn) {
+      upBtn.addEventListener("click", function () {
+        var idx = SCALES.indexOf(prefs.fontScale);
+        if (idx < SCALES.length - 1) {
+          prefs.fontScale = SCALES[idx + 1];
+          savePrefs(prefs);
+          applyPrefs();
+          announce("Schriftgröße " + SCALE_LABELS[idx + 1]);
+        }
+      });
+    }
+
+    var contrastBtn = document.getElementById("udlContrastBtn");
+    if (contrastBtn) {
+      contrastBtn.addEventListener("click", function () {
+        prefs.highContrast = !prefs.highContrast;
+        savePrefs(prefs);
+        applyPrefs();
+        announce(prefs.highContrast ? "Hoher Kontrast aktiviert" : "Hoher Kontrast deaktiviert");
+      });
+    }
+
+    var readingBtn = document.getElementById("udlReadingBtn");
+    if (readingBtn) {
+      readingBtn.addEventListener("click", function () {
+        prefs.readingAid = !prefs.readingAid;
+        savePrefs(prefs);
+        applyPrefs();
+        announce(prefs.readingAid ? "Lese-Abstand vergrößert" : "Standard-Abstand aktiviert");
+      });
+    }
+
+    var readBtn = document.getElementById("udlReadBtn");
+    if (readBtn) {
+      readBtn.addEventListener("click", function () {
+        if (isSpeaking) {
+          stopSpeech();
+        } else {
+          speakText(extractReadableMainText());
+        }
+      });
+    }
+
+    var autoBtn = document.getElementById("udlAutoReadBtn");
+    if (autoBtn) {
+      autoBtn.addEventListener("click", function () {
+        prefs.autoRead = !prefs.autoRead;
+        savePrefs(prefs);
+        applyPrefs();
+        announce(prefs.autoRead ? "Auto-Vorlesen eingeschaltet" : "Auto-Vorlesen ausgeschaltet");
+        if (prefs.autoRead) {
+          speakText(extractReadableMainText());
+        } else {
+          stopSpeech();
+        }
+      });
+    }
+
+    function setMode(newMode) {
+      if (prefs.mode === newMode) return;
+      prefs.mode = newMode;
+      savePrefs(prefs);
+      applyPrefs();
+      announce(newMode === "practice" ? "Übungs-Modus aktiviert" : "IHK-Check aktiviert");
+      if (typeof window.onUdlModeChange === "function") {
+        window.onUdlModeChange(newMode);
       }
-      scoreEl.textContent = score;
+    }
 
-      if (subStep === "A") {
-        stepAAnswered = true;
-        document.getElementById("nextArea").innerHTML = `<button class="primary-btn" type="button" onclick="goStepB()">Weiter zu Schritt B (Maßnahme &amp; Frist) &rarr;</button>`;
-      } else {
-        stepBAnswered = true;
-        progressEl.style.width = Math.round(((idx + 1) / CASES.length) * 100) + "%";
-        document.getElementById("merkBox").classList.add("visible");
-        const label = idx < CASES.length - 1 ? "Nächster Notruf &rarr;" : "Zur Auswertung";
-        document.getElementById("nextArea").innerHTML = `<button class="primary-btn" type="button" onclick="nextCase()">${label}</button>`;
+    var pracBtn = document.getElementById("udlModePracticeBtn");
+    var examBtn = document.getElementById("udlModeExamBtn");
+    if (pracBtn) pracBtn.addEventListener("click", function () { setMode("practice"); });
+    if (examBtn) examBtn.addEventListener("click", function () { setMode("exam"); });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      var k = e.key;
+      if (/^[1-6]$/.test(k)) {
+        var opt = document.querySelector('[data-key="' + k + '"]:not(:disabled)');
+        if (opt && opt.offsetParent !== null) {
+          e.preventDefault();
+          opt.click();
+        }
+        return;
       }
-    };
+      if (k === "t" || k === "T") {
+        var tipBtn = document.getElementById("tipBtn");
+        if (tipBtn && !tipBtn.hidden && !tipBtn.disabled && tipBtn.offsetParent !== null) {
+          e.preventDefault();
+          tipBtn.click();
+        }
+        return;
+      }
+      if (k === "v" || k === "V") {
+        var rBtn = document.getElementById("udlReadBtn");
+        if (rBtn) {
+          e.preventDefault();
+          rBtn.click();
+        }
+        return;
+      }
+      if (k === "Enter" && tag !== "BUTTON" && tag !== "A") {
+        var nextBtn = document.querySelector(".js-enter-next:not(:disabled)");
+        if (nextBtn && !nextBtn.hidden && nextBtn.offsetParent !== null) {
+          e.preventDefault();
+          nextBtn.click();
+        }
+      }
+    });
+  }
 
-    window.goStepB = function() {
-      subStep = "B";
+  window.UDL = {
+    getMode: function () { return prefs.mode; },
+    isPractice: function () { return prefs.mode === "practice"; },
+    isExam: function () { return prefs.mode === "exam"; },
+    speakText: speakText,
+    stopSpeech: stopSpeech,
+    autoSpeakIfEnabled: autoSpeakIfEnabled,
+    announce: announce,
+    setProgress: setProgress,
+    renderReflectionHtml: renderReflectionHtml,
+    bindReflection: bindReflection,
+    shortcutHintHtml: function () {
+      return '<div class="shortcut-hint" aria-hidden="true">Tastatur-Hilfe: Tasten <strong>1–4</strong> = Antwort wählen &middot; <strong>T</strong> = Tipp &middot; <strong>V</strong> = Vorlesen &middot; <strong>Enter</strong> = Weiter</div>';
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+  </script>
+  <script>
+
+var CASES = [{"id": "u4_1", "title": "Fall 1: Aufgerissener Karton bei Übergabe", "story": "An Rampe 1 lädt der LKW-Fahrer 8 Kartons mit E-Bike-Rahmen ab. Ein Karton ist aufgerissen – ein Rahmen-Rohr ist eingedellt.", "stepA": {"q": "Schritt A: Was für eine Leistungs-Störung liegt hier vor?", "tip": "Der Schaden ist außen sofort beim Entladen zu sehen.", "opts": ["Offener Transport-Schaden", "Verdeckter Transport-Schaden", "Liefer-Verzug", "Über-Lieferung"], "correct": 0}, "stepB": {"q": "Schritt B: Wie reagiert Tim jetzt sofort am Fracht-Brief?", "tip": "Ohne schriftlichen Beleg vor der Abfahrt zahlt der Spediteur später meist nichts.", "opts": ["Schaden sofort genau auf Fracht-Brief vermerken & Fahrer gegenzeichnen lassen", "Blanko unterschreiben und 2 Wochen abwarten", "Karton ungesehen wegwerfen", "Nächsten Monat bei der Inventur notieren"], "correct": 0}, "merksatz": "Merksatz: Offene Transport-Schäden IMMER sofort bei Übergabe schriftlich auf dem Fracht-Brief festhalten + Gegenzeichnung + Foto!"}, {"id": "u4_2", "title": "Fall 2: Gabelstapler-Abdruck im geschlossenen Karton", "story": "Eine äußerlich tadellose Palette wird am Montag (05.10.) angenommen. Erst beim Auspacken am Donnerstag (08.10.) sieht Jonas innen einen tiefen Stapler-Abdruck.", "stepA": {"q": "Schritt A: Welche Schadens-Art liegt vor?", "tip": "Außen war nichts erkennbar, innen hat die Gabel zugestochen.", "opts": ["Verdeckter Transport-Schaden", "Offener Transport-Schaden", "Annahme-Verzug", "Alles in Ordnung"], "correct": 0}, "stepB": {"q": "Schritt B: Bis wann muss der verdeckte Transport-Schaden nach § 438 HGB beim Fracht-Führer gemeldet sein?", "tip": "Nach dem Transport-Recht (§ 438 HGB) zählt man ab Ablieferung eine volle Woche (7 Tage).", "opts": ["Innerhalb von 7 Kalender-Tagen schriftlich (spätestens bis Montag, 12.10.)", "Innerhalb von 6 Monaten irgendwann", "Nur am selben Nachmittag innerhalb von 2 Stunden", "Erst nach 24 Monaten"], "correct": 0}, "merksatz": "Merksatz: Verdeckte Transport-Schäden müssen nach § 438 HGB innerhalb von 7 Kalender-Tagen schriftlich angezeigt werden!"}, {"id": "u4_3", "title": "Fall 3: 26\"-Räder statt 28\"-Räder geliefert", "story": "Speedbike GmbH hat 20 Laufräder in 28 Zoll bestellt. Im perfekt verschlossenen Karton liegen aber 20 Laufräder in 26 Zoll.", "stepA": {"q": "Schritt A: Welcher Mangel nach dem Kauf-Recht ist das?", "tip": "Es wurde ein ganz anderer Artikel geliefert als bestellt.", "opts": ["Art-Mangel (Falsch-Lieferung / Aliud)", "Quantitäts-Mangel (zu wenig)", "Transport-Verzug", "Kein Mangel"], "correct": 0}, "stepB": {"q": "Schritt B: Was verlangt § 377 HGB vom kaufmännischen Lager?", "tip": "Zwischen zwei Betrieben muss ein Fehler sofort gemeldet werden, sonst gilt die Ware als genehmigt.", "opts": ["Unverzüglich prüfen und sofort rügen (sonst gilt Ware als genehmigt)", "Erst nach einem halben Jahr anrufen", "Ohne Meldung billiger weiterverkaufen", "Einfach ins Haupt-Lager einbuchen"], "correct": 0}, "merksatz": "Merksatz: Unter Kaufleuten gilt § 377 HGB (Prüf- und Rügepflicht): Mängel unverzüglich melden, sonst gilt die Lieferung als angenommen!"}, {"id": "u4_4", "title": "Fall 4: Nur 38 statt 50 Klingeln im Karton", "story": "Auf dem Liefer-Schein stehen 50 Fahrrad-Klingeln. Jonas öffnet den unbeschädigten Original-Karton und zählt genau 38 Stück.", "stepA": {"q": "Schritt A: Wie nennt man diesen Fehler?", "tip": "Es fehlt schlicht eine Stückzahl gegenüber dem Liefer-Schein.", "opts": ["Quantitäts-Mangel (Unter-Lieferung / Zuwenig-Lieferung)", "Beschaffenheits-Mangel (Lack-Kratzer)", "Liefer-Verzug", "Verdeckter Transport-Schaden"], "correct": 0}, "stepB": {"q": "Schritt B: Was wird jetzt im LVS gebucht und reklamiert?", "tip": "Das Lager-System darf nie mehr Bestand anzeigen, als wirklich im Regal liegt.", "opts": ["38 Stk. buchen und für 12 Stk. sofort eine Mängel-Rüge schreiben", "50 Stk. buchen und hoffen, dass der Rest bald kommt", "Alle 38 Klingeln wieder zurückschicken", "Nichts tun"], "correct": 0}, "merksatz": "Merksatz: Immer exakt die gezählte Ist-Menge (38 Stk.) im LVS buchen und die Fehlmenge (12 Stk.) sofort rügen!"}, {"id": "u4_5", "title": "Fall 5: Lack platzt ab (Qualitäts-Fehler)", "story": "Speedbike GmbH erhält 15 nagelneue Trekking-Rahmen. Bei 4 Rahmen blättert schon im Karton der Lack großflächig ab.", "stepA": {"q": "Schritt A: Um welchen Sach-Mangel handelt es sich?", "tip": "Die Anzahl und die Artikel-Art stimmen, aber die Ausführung/Qualität ist schlecht.", "opts": ["Beschaffenheits- / Qualitäts-Mangel", "Quantitäts-Mangel (Über-Lieferung)", "Liefer-Verzug", "Falsche Adresse"], "correct": 0}, "stepB": {"q": "Schritt B: Welches Recht hat Speedbike GmbH nach § 439 BGB ZUERST?", "tip": "Bevor man vom Vertrag zurücktritt, muss der Lieferant erst reparieren oder neu liefern dürfen.", "opts": ["Recht auf Nacherfüllung (Reparatur oder fehlerfreie Ersatz-Lieferung)", "Sofort ohne Frist das ganze Gebäude pfänden", "Ware heimlich selbst mit der Spraydose lackieren", "Doppelten Preis überweisen"], "correct": 0}, "merksatz": "Merksatz: Bei Mängeln hat die Nacherfüllung (§ 439 BGB: Nachbesserung oder Ersatz-Lieferung) grundsätzlich Vorrang!"}, {"id": "u4_6", "title": "Fall 6: Wohin mit reklamierten Teilen?", "story": "Jonas hat 4 fehlerhafte E-Bike-Rahmen reklamiert. Der Lieferant braucht 5 Tage, um sie per Spedition wieder abzuholen.", "stepA": {"q": "Schritt A: Wohin kommen die 4 fehlerhaften Rahmen bis zur Abholung?", "tip": "Niemand in der Montage darf aus Versehen ein defektes Teil einbauen.", "opts": ["Ins abgesperrte Sperr-Lager / Reklamations-Zone", "Mitten in den Haupt-Verkaufsraum", "Unmarkiert direkt in die Montage-Box", "Vor das Tor auf den offenen Parkplatz"], "correct": 0}, "stepB": {"q": "Schritt B: Warum muss Speedbike GmbH die Ware laut § 379 HGB so aufbewahren?", "tip": "Man nennt das auch 'Obhuts-Pflicht' bis zur Klärung.", "opts": ["Als Beweis-Sicherung und zum Schutz vor Versehen & weiterem Schaden", "Damit der Mitarbeiter sie am Wochenende testen kann", "Weil die Müll-Abholung erst Freitag kommt", "Um den Platz im Gang künstlich zu blockieren"], "correct": 0}, "merksatz": "Merksatz: Reklamierte Ware gehört ins Sperr-Lager (Aufbewahrungs-Pflicht § 379 HGB) – niemals unmarkiert einlagern!"}, {"id": "u4_7", "title": "Fall 7: Lieferung 4 Tage zu spät", "story": "Der Liefer-Termin für 40 Kettensätze war verbindlich Montag, 09:00 Uhr. Heute ist Freitag und der LKW steht erst jetzt vor dem Tor.", "stepA": {"q": "Schritt A: Welche Störung liegt vor?", "tip": "Die Zeit-Zusage wurde deutlich überschritten.", "opts": ["Liefer-Verzug (Schlechte Termin-Einhaltung)", "Offener Transport-Schaden", "Zu früh geliefert", "Art-Mangel"], "correct": 0}, "stepB": {"q": "Schritt B: Welcher typische Schaden droht Speedbike GmbH bei Liefer-Verzug?", "tip": "Was passiert in der Fahrrad-Montage, wenn genau diese Kette fehlt?", "opts": ["Montage-Stillstand & verärgerte Kunden durch fehlende Teile", "Das Lager wird zu groß", "Zu viel Strom auf dem Gabelstapler", "Die Barcodes ändern sich von allein"], "correct": 0}, "merksatz": "Merksatz: Liefer-Verzug bremst die eigene Produktion und führt oft zu Nachfrist-Setzung oder Schadens-Ersatz."}, {"id": "u4_8", "title": "Fall 8: Lieferung 5 Tage zu früh", "story": "Ein Lieferant bringt 12 sperrige Paletten bereits am Dienstag statt vereinbart am nächsten Montag. Unsere Rampe und Gänge sind komplett voll.", "stepA": {"q": "Schritt A: Welches konkrete Problem entsteht durch zu frühe Lieferung?", "tip": "Denke an den verfügbaren Stell-Platz im Wareneingang.", "opts": ["Platz-Mangel & Stau im Wareneingang", "Verdeckter Mangel am Produkt", "Die Ware wird über Nacht schwerer", "Keine – je früher, desto egaler"], "correct": 0}, "stepB": {"q": "Schritt B: Darf Speedbike GmbH eine vertragswidrig viel zu frühe Lieferung annehmen oder ablehnen?", "tip": "Der vereinbarte Termin gilt für beide Seiten.", "opts": ["Mit dem Einkauf klären – bei Platzmangel darf die zu frühe Annahme abgelehnt werden", "Immer auf dem Gehweg vor der Firma abstellen", "Ware kostenlos behalten ohne jemals zu bezahlen", "Alle eigenen Fahrräder dafür wegwerfen"], "correct": 0}, "merksatz": "Merksatz: Zu frühe Lieferungen blockieren wichtige Stellplätze – im Team/Einkauf abklären und Termin-Treue einfordern!"}, {"id": "u4_9", "title": "Fall 9: Defekt nach 14 Monaten im Lager", "story": "Ein Ladegerät wurde vor 14 Monaten neu gekauft und fällt nun bei der ersten Nutzung trotz korrekter Lagerung komplett aus.", "stepA": {"q": "Schritt A: Wie lange gilt die gesetzliche Gewährleistungs-Frist (Mängel-Haftung) nach § 438 BGB für neue bewegliche Sachen?", "tip": "Standard beim Kauf neuer Waren sind volle zwei Jahre.", "opts": ["24 Monate (2 Jahre) ab Ablieferung", "Nur 14 Tage nach Kauf", "6 Monate ohne Ausnahme", "10 Jahre für alle Elektro-Teile"], "correct": 0}, "stepB": {"q": "Schritt B: Sind die 14 Monate noch innerhalb dieser gesetzlichen Frist?", "tip": "Vergleiche 14 Monate mit der gesetzlichen Gesamt-Dauer.", "opts": ["Ja, 14 Monate liegen klar unter 24 Monaten – Reklamation ist noch fristgerecht!", "Nein, leider um 10 Monate zu spät", "Nur am 29. Februar gültig", "Garantie gibt es bei Ladegeräten gar nicht"], "correct": 0}, "merksatz": "Merksatz: Gesetzliche Gewährleistung für neue Waren beträgt nach § 438 BGB genau 2 Jahre (24 Monate)!"}, {"id": "u4_10", "title": "Fall 10: Über-Lieferung im Paket", "story": "Bestellt wurden 10 teure Carbon-Sättel. Im Karton liegen aber 15 Stück, und auf der Rechnung stehen bisher nur 10 Stück.", "stepA": {"q": "Schritt A: Wie heißt diese Störung?", "tip": "Es wurde mehr geschickt, als im Vertrag bestellt wurde.", "opts": ["Quantitäts-Mangel (Über-Lieferung / Zuviel-Lieferung)", "Unter-Lieferung", "Annahme-Verzug", "Brandschutz-Mangel"], "correct": 0}, "stepB": {"q": "Schritt B: Was ist der faire und rechtssichere Weg für Speedbike GmbH?", "tip": "Einfach einstecken wäre unrechtmäßig – melde die Abweichung sauber.", "opts": ["10 Stk. regulär buchen, 5 übrige ins Sperr-Lager legen & Einkauf/Lieferant informieren", "5 Stück heimlich privat nach Hause mitnehmen", "Alle 15 Stück sofort zerstören", "Den ganzen Karton als defekt wegwerfen"], "correct": 0}, "merksatz": "Merksatz: Auch bei einer Über-Lieferung gilt: Nur die bestellte Menge normal buchen, den Rest separieren und sofort mit dem Einkauf klären!"}];
+
+var state = {
+  list: [],
+  idx: 0,
+  sub: "A",
+  score: 0,
+  attempts: 0,
+  locked: false,
+  missedIds: [],
+  caseHadMiss: false,
+  retryMode: false,
+  curOpts: [],
+  curCorrect: 0
+};
+
+function rotatedOptions(opts, correctIdx, seed) {
+  var wrapped = opts.map(function (txt, idx) {
+    return { txt: txt, isRight: idx === correctIdx };
+  });
+  var shift = seed % wrapped.length;
+  var out = [];
+  for (var i = 0; i < wrapped.length; i++) {
+    out.push(wrapped[(i + shift) % wrapped.length]);
+  }
+  return out;
+}
+
+function startGame() {
+  state.list = CASES.slice();
+  state.idx = 0;
+  state.sub = "A";
+  state.score = 0;
+  state.attempts = 0;
+  state.locked = false;
+  state.missedIds = [];
+  state.caseHadMiss = false;
+  state.retryMode = false;
+  render();
+}
+
+function startMissedRetry() {
+  var missed = CASES.filter(function (c) {
+    return state.missedIds.indexOf(c.id) !== -1;
+  });
+  if (!missed.length) {
+    startGame();
+    return;
+  }
+  state.list = missed;
+  state.idx = 0;
+  state.sub = "A";
+  state.attempts = 0;
+  state.locked = false;
+  state.missedIds = [];
+  state.caseHadMiss = false;
+  state.retryMode = true;
+  render();
+}
+
+function addMissed(id) {
+  if (state.missedIds.indexOf(id) === -1) state.missedIds.push(id);
+}
+
+function updateHeader() {
+  var cp = document.getElementById("casePill");
+  var sp = document.getElementById("scorePill");
+  var total = Math.max(1, state.list.length);
+  if (cp) {
+    if (state.idx < total) cp.textContent = (state.retryMode ? "Übung " : "Notfall ") + (state.idx + 1) + "/" + total + " · Schritt " + state.sub;
+    else cp.textContent = "Auswertung";
+  }
+  if (sp) sp.textContent = "Punkte: " + state.score;
+  var stepFraction = state.sub === "A" ? (state.locked ? 0.5 : 0) : (state.locked ? 1 : 0.5);
+  var pct = state.idx >= total ? 100 : Math.round(((state.idx + stepFraction) / total) * 100);
+  window.UDL.setProgress(pct);
+}
+
+function revealTip(tipText) {
+  var box = document.getElementById("tipBox");
+  var btn = document.getElementById("tipBtn");
+  if (box) {
+    box.hidden = false;
+    box.textContent = "💡 Tipp: " + tipText;
+  }
+  if (btn) btn.hidden = true;
+}
+
+function showFeedback(ok, text) {
+  var fb = document.getElementById("feedback");
+  if (!fb) return;
+  fb.hidden = false;
+  fb.className = "feedback " + (ok ? "is-correct" : "is-wrong");
+  fb.innerHTML = '<span class="feedback-head">' + (ok ? "✓ Richtig" : "✗ Noch nicht richtig") + '</span>' + text;
+}
+
+function pickChoice(optIdx) {
+  if (state.locked) return;
+  var item = state.list[state.idx];
+  var stepObj = state.sub === "A" ? item.stepA : item.stepB;
+  state.attempts += 1;
+  var isRight = optIdx === state.curCorrect;
+  var btn = document.querySelector('.option-btn[data-opt="' + optIdx + '"]');
+
+  if (isRight) {
+    state.locked = true;
+    var pts = state.attempts === 1 ? 10 : 5;
+    state.score += pts;
+    if (btn) {
+      btn.classList.add("is-correct");
+      var sp = btn.querySelector(".opt-state");
+      if (sp) sp.textContent = "✓ Richtig";
+    }
+    var all = document.querySelectorAll(".option-btn");
+    for (var i = 0; i < all.length; i++) all[i].disabled = true;
+    showFeedback(true, "+" + pts + " Punkte! Sehr gut erkannt.");
+    if (state.sub === "B") {
+      var m = document.getElementById("merksatzBox");
+      if (m) m.hidden = false;
+    }
+    document.getElementById("nextBtn").hidden = false;
+    updateHeader();
+    window.UDL.announce("Richtig! " + (state.sub === "B" ? item.merksatz : "Weiter zu Schritt B."));
+    return;
+  }
+
+  addMissed(item.id);
+  if (window.UDL.isPractice() && state.attempts === 1) {
+    if (btn) {
+      btn.classList.add("is-wrong");
+      btn.disabled = true;
+      var sp2 = btn.querySelector(".opt-state");
+      if (sp2) sp2.textContent = "✗ Noch nicht richtig";
+    }
+    revealTip(stepObj.tip);
+    showFeedback(false, "✗ Noch nicht richtig. Schau auf den Tipp und nutze deinen zweiten Versuch!");
+    window.UDL.announce("Noch nicht richtig. Tipp: " + stepObj.tip);
+    return;
+  }
+
+  state.locked = true;
+  var btns = document.querySelectorAll(".option-btn");
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].disabled = true;
+    var k = Number(btns[j].getAttribute("data-opt"));
+    var st = btns[j].querySelector(".opt-state");
+    if (k === state.curCorrect) {
+      btns[j].classList.add("is-correct");
+      if (st) st.textContent = "✓ Richtig";
+    } else if (k === optIdx) {
+      btns[j].classList.add("is-wrong");
+      if (st) st.textContent = "✗ Falsch";
+    }
+  }
+  showFeedback(false, "✗ Noch nicht richtig. Die richtige Lösung ist grün markiert.");
+  if (state.sub === "B") {
+    var m2 = document.getElementById("merksatzBox");
+    if (m2) m2.hidden = false;
+  }
+  document.getElementById("nextBtn").hidden = false;
+  updateHeader();
+  window.UDL.announce("Noch nicht richtig. Die richtige Lösung wurde markiert.");
+}
+
+function render() {
+  updateHeader();
+  var main = document.getElementById("gameContainer");
+  if (!main) return;
+
+  if (state.idx >= state.list.length) {
+    var missedCount = state.missedIds.length;
+    var summaryMsg = state.score >= 160
+      ? "Notdienst-Profi! Du kennst alle Fristen, Rügepflichten und Schadens-Arten."
+      : state.score >= 110
+        ? "Starke Leistung! Wiederhole gern noch die unsicheren Fälle."
+        : "Gut geübt! Nutze die Tipps im Übungs-Modus, bis alle Fristen sicher sitzen.";
+
+    main.innerHTML =
+      '<section aria-labelledby="sumHead">' +
+        '<h2 id="sumHead">&#127942; Notdienst-Einsatz beendet! Ergebnis: ' + state.score + ' Punkte</h2>' +
+        '<p class="story-box">' + summaryMsg + '</p>' +
+        '<div class="actions-row">' +
+          (missedCount > 0 ? '<button type="button" class="btn-primary js-enter-next" id="retryMissedBtn">&#128257; Unsichere Fälle nochmal üben (' + missedCount + ')</button>' : '') +
+          '<button type="button" class="btn-secondary" id="restartBtn">&#8635; Komplett neu starten</button>' +
+        '</div>' +
+        window.UDL.renderReflectionHtml() +
+      '</section>';
+
+    window.UDL.bindReflection(main);
+    var rb = document.getElementById("retryMissedBtn");
+    if (rb) rb.addEventListener("click", startMissedRetry);
+    document.getElementById("restartBtn").addEventListener("click", startGame);
+    window.UDL.autoSpeakIfEnabled();
+    return;
+  }
+
+  var item = state.list[state.idx];
+  var stepObj = state.sub === "A" ? item.stepA : item.stepB;
+  var rotated = rotatedOptions(stepObj.opts, stepObj.correct, state.idx + (state.sub === "B" ? 2 : 0));
+  state.curOpts = rotated;
+  state.curCorrect = rotated.findIndex(function (o) { return o.isRight; });
+
+  var optsHtml = rotated.map(function (o, i) {
+    return (
+      '<button type="button" class="option-btn" data-opt="' + i + '" data-key="' + (i + 1) + '">' +
+        '<span class="opt-key" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<span>' + o.txt + '</span>' +
+        '<span class="opt-state" aria-hidden="true"></span>' +
+      '</button>'
+    );
+  }).join("");
+
+  main.innerHTML =
+    '<span class="badge">' + item.title + '</span>' +
+    '<div class="story-box">' + item.story + '</div>' +
+    '<div class="substep-head">' + (state.sub === "A" ? "Phase 1 von 2: Störung erkennen" : "Phase 2 von 2: Richtig handeln &amp; Frist") + '</div>' +
+    '<h2 class="question">' + stepObj.q + '</h2>' +
+    (window.UDL.isPractice() ? (
+      '<div class="tip-row"><button type="button" class="btn-tip" id="tipBtn">&#128161; Tipp anzeigen</button></div>' +
+      '<div id="tipBox" class="tip-box" hidden></div>'
+    ) : '') +
+    '<div class="options-grid">' + optsHtml + '</div>' +
+    '<div id="feedback" class="feedback" hidden aria-live="polite"></div>' +
+    '<div id="merksatzBox" class="merksatz" hidden>&#128204; ' + item.merksatz + '</div>' +
+    '<div class="actions-row">' +
+      '<button type="button" class="btn-primary js-enter-next" id="nextBtn" hidden>' + (state.sub === "A" ? 'Weiter zu Schritt B &rarr;' : (state.idx + 1 < state.list.length ? 'Nächster Notfall &rarr;' : 'Auswertung anzeigen &rarr;')) + '</button>' +
+      '<button type="button" class="btn-secondary" id="restartBtn">&#8635; Neu starten</button>' +
+    '</div>' +
+    window.UDL.shortcutHintHtml();
+
+  var btns = main.querySelectorAll(".option-btn");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener("click", function () {
+      pickChoice(Number(this.getAttribute("data-opt")));
+    });
+  }
+  var tipBtn = document.getElementById("tipBtn");
+  if (tipBtn) {
+    tipBtn.addEventListener("click", function () {
+      revealTip(stepObj.tip);
+      window.UDL.announce("Tipp: " + stepObj.tip);
+    });
+  }
+  document.getElementById("nextBtn").addEventListener("click", function () {
+    if (state.sub === "A") {
+      state.sub = "B";
+      state.attempts = 0;
+      state.locked = false;
       render();
-    };
-
-    window.nextCase = function() {
-      idx++;
-      subStep = "A";
-      stepAAnswered = false;
-      stepBAnswered = false;
+    } else {
+      state.idx += 1;
+      state.sub = "A";
+      state.attempts = 0;
+      state.locked = false;
       render();
-    };
+    }
+  });
+  document.getElementById("restartBtn").addEventListener("click", startGame);
+  window.UDL.autoSpeakIfEnabled();
+}
 
-    window.restartGame = function() {
-      idx = 0;
-      subStep = "A";
-      score = 0;
-      stepAAnswered = false;
-      stepBAnswered = false;
-      render();
-    };
+window.onUdlModeChange = function () {
+  render();
+};
 
-    restartGame();
+startGame();
+
   </script>
 </body>
 </html>

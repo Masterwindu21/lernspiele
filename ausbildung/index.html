@@ -5,211 +5,955 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bereich Ausbildung – Fachlagerist (Robert-Limpert-Berufsschule Ansbach)</title>
   <style>
-    :root {
-      --primary: #1e3a5f;
-      --primary-soft: #eef4fa;
-      --accent: #d97706;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #cbd5e1;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-    }
-    header {
-      background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
-      color: #ffffff;
-      padding: 20px 16px 22px;
-      text-align: center;
-      border-bottom: 4px solid var(--accent);
-    }
-    .nav-row {
-      max-width: 960px;
-      margin: 0 auto 12px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .nav-pill {
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-    .nav-pill:hover {
-      background: rgba(255, 255, 255, 0.26);
-    }
-    .school-tag {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      letter-spacing: 0.02em;
-      margin-bottom: 6px;
-    }
-    h1 {
-      margin: 0 0 6px 0;
-      font-size: clamp(1.35rem, 3vw, 1.9rem);
-      line-height: 1.2;
-    }
-    .subtitle {
-      margin: 0 auto;
-      max-width: 640px;
+
+:root {
+  --bg: #eef4fb;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --text: #0f172a;
+  --muted: #334155;
+  --primary: #0f4c81;
+  --primary-dark: #09355c;
+  --accent: #f59e0b;
+  --border: #94a3b8;
+  --ok-bg: #ecfdf5;
+  --ok-border: #15803d;
+  --ok-text: #14532d;
+  --err-bg: #fef2f2;
+  --err-border: #b91c1c;
+  --err-text: #7f1d1d;
+  --tip-bg: #eff6ff;
+  --tip-border: #1d4ed8;
+  --tip-text: #1e3a8a;
+  --radius: 14px;
+}
+
+html {
+  font-size: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 9999;
+  background: #f59e0b;
+  color: #0f172a;
+  font-weight: 800;
+  padding: 0.75rem 1.2rem;
+  border-radius: 0 0 10px 0;
+  text-decoration: none;
+  border: 3px solid #0f172a;
+}
+
+.skip-link:focus {
+  left: 0;
+  outline: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.game-shell,
+.card-shell {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
+
+.topbar {
+  background: linear-gradient(135deg, #0f4c81, #1e3a8a);
+  color: #ffffff;
+  padding: 0.95rem 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.topbar-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #fde68a;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  min-height: 36px;
+}
+
+.home-link[hidden] {
+  display: none !important;
+}
+
+.sub {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #dbeafe;
+  font-weight: 700;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.pill {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  padding: 0.4rem 0.78rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* UDL & Diklusion Toolbar */
+.udl-bar {
+  background: #f1f5f9;
+  border-bottom: 2px solid #cbd5e1;
+  padding: 0.6rem 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+
+.udl-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.udl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 48px;
+  padding: 0.45rem 0.8rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #64748b;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.udl-btn:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.udl-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.udl-btn[aria-pressed="true"] {
+  background: #0f4c81;
+  color: #ffffff;
+  border-color: #0f4c81;
+}
+
+.udl-scale-badge {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0f172a;
+  padding: 0 0.25rem;
+}
+
+.mode-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.mode-btn[aria-pressed="true"] {
+  background: #14532d;
+  color: #ffffff;
+  border-color: #14532d;
+}
+
+.mode-btn.exam-btn[aria-pressed="true"] {
+  background: #7c2d12;
+  color: #ffffff;
+  border-color: #7c2d12;
+}
+
+/* Progressbar */
+.progress-wrap {
+  height: 10px;
+  background: #cbd5e1;
+  width: 100%;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0f4c81, #16a34a);
+  transition: width 0.3s ease;
+}
+
+.content {
+  padding: 1.25rem 1.35rem 1.5rem;
+}
+
+.content:focus {
+  outline: none;
+}
+
+/* Reusable semantic cards & buttons */
+.badge {
+  display: inline-block;
+  background: #dbeafe;
+  color: #0f4c81;
+  border: 1.5px solid #93c5fd;
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 0.25rem 0.68rem;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+
+.story-box {
+  background: var(--surface-alt);
+  border-left: 5px solid var(--primary);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.95rem;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.question {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0 0 0.85rem;
+  color: var(--text);
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin-top: 0.75rem;
+}
+
+.option-btn,
+.btn-primary,
+.btn-secondary,
+.btn-tip,
+.refl-btn {
+  font-family: inherit;
+  min-height: 48px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.98rem;
+  transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: left;
+  padding: 0.75rem 0.95rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #94a3b8;
+}
+
+.option-btn:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.option-btn:disabled {
+  cursor: default;
+}
+
+.opt-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 7px;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-size: 0.86rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.opt-state {
+  margin-left: auto;
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.option-btn.is-correct,
+.feedback.is-correct,
+.slot-btn.is-correct,
+.step-row.is-correct {
+  background: var(--ok-bg) !important;
+  border: 3px solid var(--ok-border) !important;
+  color: var(--ok-text) !important;
+}
+
+.option-btn.is-wrong,
+.feedback.is-wrong,
+.slot-btn.is-wrong,
+.step-row.is-wrong {
+  background: var(--err-bg) !important;
+  border: 3px dashed var(--err-border) !important;
+  color: var(--err-text) !important;
+}
+
+.feedback {
+  margin-top: 0.95rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  border: 2px solid #94a3b8;
+  background: #f8fafc;
+}
+
+.feedback-head {
+  font-weight: 800;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.tip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.7rem 0;
+}
+
+.btn-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.95rem;
+  background: var(--tip-bg);
+  color: var(--tip-text);
+  border: 2px solid var(--tip-border);
+}
+
+.btn-tip:hover:not(:disabled) {
+  background: #dbeafe;
+}
+
+.tip-box {
+  background: var(--tip-bg);
+  color: var(--tip-text);
+  border: 2px solid var(--tip-border);
+  border-left-width: 6px;
+  border-radius: 10px;
+  padding: 0.75rem 0.95rem;
+  margin: 0.55rem 0 0.85rem;
+  font-weight: 600;
+}
+
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 1rem;
+  align-items: center;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.25rem;
+  background: var(--primary);
+  color: #ffffff;
+  border: 2px solid var(--primary-dark);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.1rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #475569;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+/* SVG / Diagram Containers stay bright even in High Contrast */
+.visual-stage,
+.scan-box,
+.case-svg,
+.svg-panel,
+.svg-frame {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Diklusion Self-Reflection Widget */
+.reflection-card {
+  margin-top: 1.15rem;
+  background: #f8fafc;
+  border: 2px solid #64748b;
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  text-align: left;
+}
+
+.reflection-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+
+.reflection-btns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-top: 0.65rem;
+}
+
+.refl-btn {
+  padding: 0.7rem 0.9rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #64748b;
+  text-align: left;
+}
+
+.refl-btn[aria-pressed="true"] {
+  background: #dbeafe;
+  border: 3px solid var(--primary);
+  color: #0f172a;
+}
+
+.refl-reply {
+  margin-top: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  background: #ffffff;
+  border-left: 5px solid var(--primary);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.shortcut-hint {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed #cbd5e1;
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+/* LRS / Reading-Aid Mode (.udl-reading) */
+html.udl-reading body {
+  line-height: 1.75;
+  letter-spacing: 0.04em;
+  word-spacing: 0.14em;
+}
+
+html.udl-reading .story-box,
+html.udl-reading .question,
+html.udl-reading .feedback,
+html.udl-reading .tip-box,
+html.udl-reading .merksatz,
+html.udl-reading .reflection-card,
+html.udl-reading p {
+  line-height: 1.78;
+  letter-spacing: 0.04em;
+  word-spacing: 0.14em;
+  max-width: 66ch;
+}
+
+/* High-Contrast AAA Mode (.udl-contrast) */
+html.udl-contrast body {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.udl-contrast .game-shell,
+html.udl-contrast .card-shell,
+html.udl-contrast .card,
+html.udl-contrast .intro-card,
+html.udl-contrast .case-card,
+html.udl-contrast .reflection-card,
+html.udl-contrast .summary,
+html.udl-contrast .doc-box,
+html.udl-contrast .doc-card,
+html.udl-contrast .meter-card {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: none !important;
+}
+
+html.udl-contrast .topbar {
+  background: #000000 !important;
+  border-bottom: 3px solid #ffe600 !important;
+}
+
+html.udl-contrast .sub,
+html.udl-contrast .home-link,
+html.udl-contrast .reflection-card h3 {
+  color: #ffe600 !important;
+}
+
+html.udl-contrast .pill {
+  background: #111111 !important;
+  border: 2px solid #ffe600 !important;
+  color: #ffe600 !important;
+}
+
+html.udl-contrast .udl-bar {
+  background: #111111 !important;
+  border-bottom: 2px solid #ffffff !important;
+}
+
+html.udl-contrast .udl-scale-badge,
+html.udl-contrast .shortcut-hint {
+  color: #ffffff !important;
+}
+
+html.udl-contrast .udl-btn,
+html.udl-contrast .option-btn,
+html.udl-contrast .btn-secondary,
+html.udl-contrast .btn-tip,
+html.udl-contrast .refl-btn,
+html.udl-contrast .step-btn,
+html.udl-contrast .slot-btn.free {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+html.udl-contrast .udl-btn[aria-pressed="true"],
+html.udl-contrast .btn-primary,
+html.udl-contrast .refl-btn[aria-pressed="true"] {
+  background: #ffe600 !important;
+  color: #000000 !important;
+  border: 2px solid #ffe600 !important;
+}
+
+html.udl-contrast .opt-key {
+  background: #ffe600 !important;
+  color: #000000 !important;
+}
+
+html.udl-contrast .story-box,
+html.udl-contrast .tip-box,
+html.udl-contrast .refl-reply,
+html.udl-contrast .merksatz,
+html.udl-contrast .badge {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border-color: #ffe600 !important;
+}
+
+html.udl-contrast .story-box {
+  border: 2px solid #ffe600 !important;
+  border-left-width: 6px !important;
+}
+
+html.udl-contrast .progress-wrap {
+  background: #222222 !important;
+  border-bottom: 1px solid #ffffff;
+}
+
+html.udl-contrast .progress-bar {
+  background: #ffe600 !important;
+}
+
+html.udl-contrast .option-btn.is-correct,
+html.udl-contrast .feedback.is-correct,
+html.udl-contrast .slot-btn.is-correct,
+html.udl-contrast .step-row.is-correct {
+  background: #002b12 !important;
+  color: #ffffff !important;
+  border: 3px solid #00ff66 !important;
+}
+
+html.udl-contrast .option-btn.is-wrong,
+html.udl-contrast .feedback.is-wrong,
+html.udl-contrast .slot-btn.is-wrong,
+html.udl-contrast .step-row.is-wrong {
+  background: #330000 !important;
+  color: #ffffff !important;
+  border: 3px dashed #ff8080 !important;
+}
+
+html.udl-contrast input,
+html.udl-contrast select {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffe600 !important;
+}
+
+/* Keep SVG canvases white with bold borders so dark symbols & GHS stay readable */
+html.udl-contrast .visual-stage,
+html.udl-contrast .scan-box,
+html.udl-contrast .case-svg,
+html.udl-contrast .svg-panel,
+html.udl-contrast .svg-frame {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 3px solid #ffe600 !important;
+}
+
+html.udl-contrast *:focus-visible {
+  outline: 4px solid #ffe600 !important;
+  outline-offset: 2px;
+}
+
+@media (prefers-contrast: more) {
+  .game-shell,
+  .card-shell,
+  .option-btn,
+  .udl-btn {
+    border-width: 2.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 0.5rem;
+  }
+  .content {
+    padding: 0.95rem;
+  }
+  .udl-bar {
+    padding: 0.55rem 0.75rem;
+  }
+}
+
+    .index-sub {
+      margin: 0.35rem 0 0;
       font-size: 0.96rem;
-      color: #e2e8f0;
-    }
-    main {
-      max-width: 960px;
-      margin: 22px auto 36px;
-      padding: 0 14px;
+      color: #dbeafe;
+      max-width: 62ch;
     }
     .info-banner {
-      background: #ffffff;
-      border: 1px solid #bfdbfe;
-      border-left: 5px solid var(--primary);
-      border-radius: 8px;
-      padding: 12px 15px;
-      margin-bottom: 22px;
-      font-size: 0.94rem;
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-left: 6px solid #0f4c81;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.3rem;
+      font-size: 0.96rem;
     }
     .lf-section {
-      margin-bottom: 26px;
+      margin-bottom: 1.5rem;
     }
     .lf-section h2 {
       font-size: 1.15rem;
-      color: var(--primary);
-      margin: 0 0 12px 0;
+      color: #0f4c81;
+      margin: 0 0 0.75rem 0;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 0.5rem;
       flex-wrap: wrap;
     }
     .lf-badge {
-      background: var(--primary);
+      background: #0f4c81;
       color: #ffffff;
-      padding: 2px 9px;
-      border-radius: 5px;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
       font-size: 0.88rem;
-      font-weight: 700;
+      font-weight: 800;
     }
     .card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 14px;
     }
     .game-card {
       display: flex;
       flex-direction: column;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 15px;
+      background: #ffffff;
+      border: 2px solid #94a3b8;
+      border-radius: 12px;
+      padding: 0.95rem 1rem;
       text-decoration: none;
-      color: inherit;
+      color: #0f172a;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
       transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
     }
-    .game-card:hover, .game-card:focus-visible {
+    .game-card:hover,
+    .game-card:focus-visible {
       transform: translateY(-2px);
-      border-color: var(--primary);
-      box-shadow: 0 6px 16px rgba(30, 58, 95, 0.14);
-      outline: none;
+      border-color: #0f4c81;
+      background: #eff6ff;
+      box-shadow: 0 6px 16px rgba(15, 76, 129, 0.16);
     }
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 0.5rem;
     }
     .ue-badge {
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.8rem;
-      padding: 2px 8px;
-      border-radius: 4px;
-      border: 1px solid #bfdbfe;
+      background: #dbeafe;
+      color: #0f4c81;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      border: 1.5px solid #93c5fd;
     }
     .arrow {
-      color: var(--muted);
-      font-weight: 700;
+      color: #334155;
+      font-weight: 800;
     }
     .game-card h3 {
-      margin: 0 0 6px 0;
-      font-size: 1.02rem;
-      color: var(--primary);
-      line-height: 1.25;
+      margin: 0 0 0.4rem 0;
+      font-size: 1.05rem;
+      color: #0f4c81;
+      line-height: 1.28;
     }
     .ue-topic {
-      margin: 0 0 12px 0;
-      font-size: 0.86rem;
-      color: var(--muted);
+      margin: 0 0 0.85rem 0;
+      font-size: 0.9rem;
+      color: #334155;
       flex: 1;
     }
     .play-btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       align-self: flex-start;
-      background: var(--primary);
+      min-height: 48px;
+      background: #0f4c81;
       color: #ffffff;
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
     }
-    footer {
+    .site-footer {
       text-align: center;
-      font-size: 0.82rem;
-      color: var(--muted);
-      padding: 16px 12px 24px;
-      border-top: 1px solid var(--border);
-      background: #ffffff;
+      font-size: 0.86rem;
+      color: #334155;
+      padding: 1rem;
+      border-top: 2px solid #cbd5e1;
+      background: #f8fafc;
+    }
+    html.udl-contrast .info-banner {
+      background: #111111 !important;
+      color: #ffffff !important;
+      border: 2px solid #ffe600 !important;
+      border-left-width: 6px !important;
+    }
+    html.udl-contrast .lf-section h2,
+    html.udl-contrast .index-sub {
+      color: #ffe600 !important;
+    }
+    html.udl-contrast .lf-badge,
+    html.udl-contrast .ue-badge {
+      background: #ffe600 !important;
+      color: #000000 !important;
+      border-color: #ffe600 !important;
+    }
+    html.udl-contrast .game-card {
+      background: #000000 !important;
+      color: #ffffff !important;
+      border: 2px solid #ffffff !important;
+      box-shadow: none !important;
+    }
+    html.udl-contrast .game-card:hover,
+    html.udl-contrast .game-card:focus-visible {
+      border-color: #ffe600 !important;
+      background: #111111 !important;
+    }
+    html.udl-contrast .game-card h3 {
+      color: #ffe600 !important;
+    }
+    html.udl-contrast .ue-topic,
+    html.udl-contrast .arrow,
+    html.udl-contrast .site-footer {
+      color: #ffffff !important;
+    }
+    html.udl-contrast .play-btn {
+      background: #ffe600 !important;
+      color: #000000 !important;
+    }
+    html.udl-contrast .site-footer {
+      background: #111111 !important;
+      border-top-color: #ffffff !important;
+    }
+    .portal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .portal-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 0.35rem 0.78rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .portal-link:hover,
+    .portal-link:focus-visible {
+      background: rgba(255, 255, 255, 0.28);
+    }
+    html.udl-contrast .portal-link {
+      background: #000000 !important;
+      color: #ffe600 !important;
+      border: 2px solid #ffe600 !important;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav-row">
-      <div class="nav-links">
-        <a class="nav-pill" href="../index.html">&#8592; Startseite (BVJ &amp; Ausbildung)</a>
-        <a class="nav-pill" href="../bvj/">🚲 Bereich BVJ</a>
-      </div>
-      <span class="nav-pill">📦 8 Lernfeld-Spiele online</span>
-    </div>
-    <div class="school-tag">Robert-Limpert-Berufsschule Ansbach &middot; Berufsfeld Lagerlogistik</div>
-    <h1>📦 Speedbike GmbH – Bereich Ausbildung (Fachlagerist / Fachpraktiker)</h1>
-    <p class="subtitle">Wähle deine Unterrichts-Einheit und trainiere wichtige Lager-Abläufe direkt auf Smartphone, Tablet oder PC.</p>
-  </header>
+  <a class="skip-link" href="#mainContent">Direkt zur Spiel-Auswahl springen</a>
+  <div class="app">
+    <div class="game-shell">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <div class="portal-links">
+            <a class="portal-link" href="../index.html">&larr; Startseite (BVJ &amp; Ausbildung)</a>
+            <a class="portal-link" href="../bvj/">&#128690; Bereich BVJ</a>
+          </div>
+          <div class="sub">Robert-Limpert-Berufsschule Ansbach &middot; Berufsfeld Lagerlogistik</div>
+          <h1 class="title">&#128230; Speedbike GmbH &ndash; Bereich Ausbildung (Fachlagerist / Fachpraktiker)</h1>
+          <p class="index-sub">Wähle deine Unterrichts-Einheit. Einstellungen für Schrift, Kontrast und Vorlesen bleiben beim Spielen erhalten.</p>
+        </div>
+        <div class="stats">
+          <span class="pill">&#128230; 8 Lernfeld-Spiele online</span>
+          <span class="pill">Barrierefrei (UDL)</span>
+        </div>
+      </header>
 
-  <main>
-    <div class="info-banner">
-      <strong>So geht’s:</strong> Tippe auf ein Lernspiel, löse die Aufgaben der <strong>Speedbike GmbH</strong> (Jonas &amp; Tim) und sammle volle Punkte. Keine Anmeldung und keine Daten-Speicherung nötig.
-    </div>
+      <nav class="udl-bar" aria-label="Barrierefreiheit und Lernhilfen">
+        <div class="udl-group" role="group" aria-label="Anzeige und Vorlesen">
+          <button type="button" class="udl-btn" id="udlFontDownBtn" aria-label="Schrift verkleinern">A&minus;</button>
+          <span class="udl-scale-badge" id="udlFontBadge" aria-live="polite">100 %</span>
+          <button type="button" class="udl-btn" id="udlFontUpBtn" aria-label="Schrift vergrößern">A+</button>
+          <button type="button" class="udl-btn" id="udlContrastBtn" aria-pressed="false">&#9680; Kontrast</button>
+          <button type="button" class="udl-btn" id="udlReadingBtn" aria-pressed="false">&#8596; Lese-Abstand</button>
+          <button type="button" class="udl-btn" id="udlReadBtn" aria-pressed="false" title="Vorlesen starten oder stoppen (Taste V)">&#128266; Vorlesen</button>
+          <button type="button" class="udl-btn" id="udlAutoReadBtn" aria-pressed="false" title="Neue Aufgaben automatisch vorlesen">Auto-Vorlesen</button>
+        </div>
+        <div class="udl-group mode-switch" role="group" aria-label="Lern-Modus vorwählen">
+          <button type="button" class="udl-btn mode-btn" id="udlModePracticeBtn" aria-pressed="true">&#127793; Übungs-Modus</button>
+          <button type="button" class="udl-btn mode-btn exam-btn" id="udlModeExamBtn" aria-pressed="false">&#127919; IHK-Check</button>
+        </div>
+      </nav>
 
-    <section class="lf-section">
-      <h2><span class="lf-badge">LF01</span> Güter annehmen und kontrollieren</h2>
-      <div class="card-grid">
+      <main class="content" id="mainContent" tabindex="-1">
+        <div class="info-banner">
+          <strong>So geht&rsquo;s:</strong> Tippe auf ein Lernspiel, löse die Aufgaben der <strong>Speedbike GmbH</strong> (Jonas &amp; Tim) und nutze bei Bedarf oben <strong>Vorlesen</strong>, <strong>Kontrast</strong> oder <strong>Lese-Abstand</strong>. Keine Anmeldung und keine Daten-Speicherung nötig.
+        </div>
+
+      <section class="lf-section">
+        <h2><span class="lf-badge">LF01</span> Güter annehmen und kontrollieren</h2>
+        <div class="card-grid">
         <a class="game-card" href="../lf01-ue01.html">
           <div class="card-top">
             <span class="ue-badge">UE01</span>
             <span class="arrow" aria-hidden="true">&#8594;</span>
           </div>
-          <h3>Rampe 1: Prozess-Sortierer &amp; Beleg-Detektiv</h3>
+          <h3>Speedbike-Rampe: Ablauf &amp;amp; Beleg-Check</h3>
           <p class="ue-topic">Aufgaben und Abläufe im Wareneingang</p>
           <span class="play-btn">Spiel starten</span>
         </a>
@@ -218,7 +962,7 @@
             <span class="ue-badge">UE02</span>
             <span class="arrow" aria-hidden="true">&#8594;</span>
           </div>
-          <h3>Sicherheits-Check &amp; Paletten-Inspektor</h3>
+          <h3>Sicherheits- &amp;amp; Paletten-Inspektor</h3>
           <p class="ue-topic">Entladung, Arbeitsschutz und Mehrwegverpackungen</p>
           <span class="play-btn">Spiel starten</span>
         </a>
@@ -227,7 +971,7 @@
             <span class="ue-badge">UE03</span>
             <span class="arrow" aria-hidden="true">&#8594;</span>
           </div>
-          <h3>Wareneingangs-Scanner &amp; Prüf-Labor</h3>
+          <h3>Scanner-Profi &amp;amp; Gewichts-Rechner</h3>
           <p class="ue-topic">Quantitative und qualitative Güterkontrolle</p>
           <span class="play-btn">Spiel starten</span>
         </a>
@@ -236,22 +980,21 @@
             <span class="ue-badge">UE04</span>
             <span class="arrow" aria-hidden="true">&#8594;</span>
           </div>
-          <h3>Reklamations-Notruf: Fall-Entscheider &amp; Fristen-Uhr</h3>
+          <h3>Reklamations-Notdienst Speedbike</h3>
           <p class="ue-topic">Leistungsstörungen, Reklamation und Aufbewahrungspflichten</p>
           <span class="play-btn">Spiel starten</span>
         </a>
-      </div>
-    </section>
-
-    <section class="lf-section">
-      <h2><span class="lf-badge">LF02</span> Güter lagern</h2>
-      <div class="card-grid">
+        </div>
+      </section>
+      <section class="lf-section">
+        <h2><span class="lf-badge">LF02</span> Güter lagern</h2>
+        <div class="card-grid">
         <a class="game-card" href="../lf02-ue01.html">
           <div class="card-top">
             <span class="ue-badge">UE01</span>
             <span class="arrow" aria-hidden="true">&#8594;</span>
           </div>
-          <h3>Lager-Architekt &amp; Kosten-Duell</h3>
+          <h3>Lager-Architekt &amp;amp; Kosten-Duell</h3>
           <p class="ue-topic">Aufgaben der Lagerhaltung und Lagerarten</p>
           <span class="play-btn">Spiel starten</span>
         </a>
@@ -260,7 +1003,7 @@
             <span class="ue-badge">UE02</span>
             <span class="arrow" aria-hidden="true">&#8594;</span>
           </div>
-          <h3>Regal-Lotse &amp; ABC-Einlagerungs-Profi</h3>
+          <h3>Regal-Lotse &amp;amp; ABC-Einlagerungs-Profi</h3>
           <p class="ue-topic">Lagerzonen, Regalarten und Einlagerungsgrundsätze</p>
           <span class="play-btn">Spiel starten</span>
         </a>
@@ -269,7 +1012,7 @@
             <span class="ue-badge">UE03</span>
             <span class="arrow" aria-hidden="true">&#8594;</span>
           </div>
-          <h3>Traglast-Waage &amp; Raum-Checker</h3>
+          <h3>Traglast-Waage &amp;amp; Raum-Checker</h3>
           <p class="ue-topic">Lagerberechnungen: Belastung, Volumen und Nutzung</p>
           <span class="play-btn">Spiel starten</span>
         </a>
@@ -278,16 +1021,373 @@
             <span class="ue-badge">UE04</span>
             <span class="arrow" aria-hidden="true">&#8594;</span>
           </div>
-          <h3>Gefahrstoff-Detektiv &amp; Brand-Einsatz</h3>
+          <h3>Gefahrstoff-Detektiv &amp;amp; Brand-Einsatz</h3>
           <p class="ue-topic">Besondere Lagergüter, Gefahrstoffe und Brandschutz</p>
           <span class="play-btn">Spiel starten</span>
         </a>
-      </div>
-    </section>
-  </main>
+        </div>
+      </section>
+      </main>
 
-  <footer>
-    Lernspiele für den Ausbildungs-Beruf Fachlagerist / Fachlageristin (Jgst. 10) &middot; Adresse: spiele.robert-limpert-berufsschule.de/ausbildung/
-  </footer>
+      <footer class="site-footer">
+        Lernspiele für den Ausbildungs-Beruf Fachlagerist / Fachlageristin (Jgst. 10) &middot; Adresse: spiele.robert-limpert-berufsschule.de/ausbildung/
+      </footer>
+    </div>
+  </div>
+  <div id="srAnnounce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <script>
+
+(function () {
+  var PREF_KEY = "speedbike_udl_prefs";
+  var SCALES = [1, 1.18, 1.35];
+  var SCALE_LABELS = ["100 %", "118 %", "135 %"];
+
+  function defaultPrefs() {
+    return {
+      fontScale: 1,
+      highContrast: false,
+      readingAid: false,
+      autoRead: false,
+      mode: "practice"
+    };
+  }
+
+  function loadPrefs() {
+    try {
+      var raw = window.localStorage.getItem(PREF_KEY);
+      if (!raw) return defaultPrefs();
+      var parsed = JSON.parse(raw);
+      var base = defaultPrefs();
+      if (parsed && SCALES.indexOf(Number(parsed.fontScale)) !== -1) {
+        base.fontScale = Number(parsed.fontScale);
+      }
+      base.highContrast = Boolean(parsed && parsed.highContrast);
+      base.readingAid = Boolean(parsed && parsed.readingAid);
+      base.autoRead = Boolean(parsed && parsed.autoRead);
+      base.mode = parsed && parsed.mode === "exam" ? "exam" : "practice";
+      return base;
+    } catch (err) {
+      return defaultPrefs();
+    }
+  }
+
+  function savePrefs(p) {
+    try {
+      window.localStorage.setItem(PREF_KEY, JSON.stringify(p));
+    } catch (err) {
+      /* Offline/Private-Mode ohne localStorage ignorieren */
+    }
+  }
+
+  var prefs = loadPrefs();
+  var isSpeaking = false;
+
+  function updateReadBtnState(active) {
+    isSpeaking = Boolean(active);
+    var btn = document.getElementById("udlReadBtn");
+    if (btn) {
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.innerHTML = active ? "&#9209; Stopp" : "&#128266; Vorlesen";
+    }
+  }
+
+  function stopSpeech() {
+    try {
+      if ("speechSynthesis" in window && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    } catch (err) {
+      /* Fallback ohne Speech API */
+    }
+    updateReadBtnState(false);
+  }
+
+  function speakText(text) {
+    if (!text) return;
+    try {
+      if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+        announce("Vorlesen wird von diesem Browser leider nicht unterstützt.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      var clean = String(text).replace(/\s+/g, " ").trim();
+      if (!clean) return;
+      var utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = "de-DE";
+      utter.rate = 0.96;
+      utter.onstart = function () { updateReadBtnState(true); };
+      utter.onend = function () { updateReadBtnState(false); };
+      utter.onerror = function () { updateReadBtnState(false); };
+      updateReadBtnState(true);
+      window.speechSynthesis.speak(utter);
+    } catch (err) {
+      updateReadBtnState(false);
+    }
+  }
+
+  function extractReadableMainText() {
+    var target = document.getElementById("gameContainer") || document.getElementById("mainContent") || document.querySelector("main");
+    if (!target) return "";
+    var clone = target.cloneNode(true);
+    var skipNodes = clone.querySelectorAll(".shortcut-hint, script, style");
+    for (var i = 0; i < skipNodes.length; i++) {
+      if (skipNodes[i].parentNode) skipNodes[i].parentNode.removeChild(skipNodes[i]);
+    }
+    return clone.textContent || "";
+  }
+
+  function announce(msg) {
+    var box = document.getElementById("srAnnounce");
+    if (!box) return;
+    box.textContent = "";
+    window.setTimeout(function () {
+      box.textContent = String(msg || "");
+    }, 30);
+  }
+
+  function applyPrefs() {
+    var idx = SCALES.indexOf(prefs.fontScale);
+    if (idx === -1) idx = 0;
+    document.documentElement.style.fontSize = (16 * SCALES[idx]) + "px";
+    document.documentElement.classList.toggle("udl-contrast", prefs.highContrast);
+    document.documentElement.classList.toggle("udl-reading", prefs.readingAid);
+
+    var badge = document.getElementById("udlFontBadge");
+    if (badge) badge.textContent = SCALE_LABELS[idx];
+
+    var downBtn = document.getElementById("udlFontDownBtn");
+    var upBtn = document.getElementById("udlFontUpBtn");
+    if (downBtn) downBtn.disabled = idx === 0;
+    if (upBtn) upBtn.disabled = idx === SCALES.length - 1;
+
+    var contrastBtn = document.getElementById("udlContrastBtn");
+    if (contrastBtn) contrastBtn.setAttribute("aria-pressed", prefs.highContrast ? "true" : "false");
+
+    var readingBtn = document.getElementById("udlReadingBtn");
+    if (readingBtn) readingBtn.setAttribute("aria-pressed", prefs.readingAid ? "true" : "false");
+
+    var autoBtn = document.getElementById("udlAutoReadBtn");
+    if (autoBtn) autoBtn.setAttribute("aria-pressed", prefs.autoRead ? "true" : "false");
+
+    var pracBtn = document.getElementById("udlModePracticeBtn");
+    var examBtn = document.getElementById("udlModeExamBtn");
+    if (pracBtn) pracBtn.setAttribute("aria-pressed", prefs.mode === "practice" ? "true" : "false");
+    if (examBtn) examBtn.setAttribute("aria-pressed", prefs.mode === "exam" ? "true" : "false");
+  }
+
+  function setProgress(pct) {
+    var clean = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+    var bar = document.getElementById("progressBar");
+    if (bar) bar.style.width = clean + "%";
+    var wrap = document.getElementById("progressWrap");
+    if (wrap) wrap.setAttribute("aria-valuenow", String(clean));
+  }
+
+  function renderReflectionHtml() {
+    return (
+      '<section class="reflection-card" aria-labelledby="reflHeading">' +
+        '<h3 id="reflHeading">&#129504; Selbst-Check: Wie sicher fühlst du dich jetzt?</h3>' +
+        '<p style="margin:0;font-size:0.95rem;">Schätze dich selbst ein (wird nicht gespeichert):</p>' +
+        '<div class="reflection-btns">' +
+          '<button type="button" class="refl-btn" data-refl="good" aria-pressed="false">&#128522; Das sitzt richtig gut!</button>' +
+          '<button type="button" class="refl-btn" data-refl="mid" aria-pressed="false">&#128578; Geht schon &ndash; noch etwas Übung</button>' +
+          '<button type="button" class="refl-btn" data-refl="help" aria-pressed="false">&#129300; Ich brauche noch Unterstützung</button>' +
+        '</div>' +
+        '<div id="reflReply" class="refl-reply" hidden aria-live="polite"></div>' +
+      '</section>'
+    );
+  }
+
+  function bindReflection(container) {
+    if (!container) return;
+    var btns = container.querySelectorAll(".refl-btn");
+    var reply = container.querySelector("#reflReply");
+    var messages = {
+      good: "Stark! Du bist super vorbereitet. Im IHK-Check ohne Tipp kannst du dein Wissen gleich testen.",
+      mid: "Super Einschätzung! Wiederhole gern deine unsicheren Aufgaben oder nutze den Übungs-Modus mit Tipps.",
+      help: "Ganz normal! Schau dir die Tipps im Übungs-Modus in Ruhe an und frag bei Bedarf direkt nach."
+    };
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function () {
+        var choice = this.getAttribute("data-refl");
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].setAttribute("aria-pressed", btns[j] === this ? "true" : "false");
+        }
+        if (reply) {
+          reply.hidden = false;
+          reply.textContent = messages[choice] || "";
+        }
+        announce(messages[choice] || "");
+      });
+    }
+  }
+
+  function autoSpeakIfEnabled(customText) {
+    stopSpeech();
+    if (!prefs.autoRead) return;
+    window.setTimeout(function () {
+      speakText(customText || extractReadableMainText());
+    }, 80);
+  }
+
+  function init() {
+    applyPrefs();
+
+    var homeLink = document.getElementById("homeLink");
+    if (homeLink && window.location && /^https?:/i.test(window.location.protocol)) {
+      homeLink.hidden = false;
+    }
+
+    var downBtn = document.getElementById("udlFontDownBtn");
+    if (downBtn) {
+      downBtn.addEventListener("click", function () {
+        var idx = SCALES.indexOf(prefs.fontScale);
+        if (idx > 0) {
+          prefs.fontScale = SCALES[idx - 1];
+          savePrefs(prefs);
+          applyPrefs();
+          announce("Schriftgröße " + SCALE_LABELS[idx - 1]);
+        }
+      });
+    }
+
+    var upBtn = document.getElementById("udlFontUpBtn");
+    if (upBtn) {
+      upBtn.addEventListener("click", function () {
+        var idx = SCALES.indexOf(prefs.fontScale);
+        if (idx < SCALES.length - 1) {
+          prefs.fontScale = SCALES[idx + 1];
+          savePrefs(prefs);
+          applyPrefs();
+          announce("Schriftgröße " + SCALE_LABELS[idx + 1]);
+        }
+      });
+    }
+
+    var contrastBtn = document.getElementById("udlContrastBtn");
+    if (contrastBtn) {
+      contrastBtn.addEventListener("click", function () {
+        prefs.highContrast = !prefs.highContrast;
+        savePrefs(prefs);
+        applyPrefs();
+        announce(prefs.highContrast ? "Hoher Kontrast aktiviert" : "Hoher Kontrast deaktiviert");
+      });
+    }
+
+    var readingBtn = document.getElementById("udlReadingBtn");
+    if (readingBtn) {
+      readingBtn.addEventListener("click", function () {
+        prefs.readingAid = !prefs.readingAid;
+        savePrefs(prefs);
+        applyPrefs();
+        announce(prefs.readingAid ? "Lese-Abstand vergrößert" : "Standard-Abstand aktiviert");
+      });
+    }
+
+    var readBtn = document.getElementById("udlReadBtn");
+    if (readBtn) {
+      readBtn.addEventListener("click", function () {
+        if (isSpeaking) {
+          stopSpeech();
+        } else {
+          speakText(extractReadableMainText());
+        }
+      });
+    }
+
+    var autoBtn = document.getElementById("udlAutoReadBtn");
+    if (autoBtn) {
+      autoBtn.addEventListener("click", function () {
+        prefs.autoRead = !prefs.autoRead;
+        savePrefs(prefs);
+        applyPrefs();
+        announce(prefs.autoRead ? "Auto-Vorlesen eingeschaltet" : "Auto-Vorlesen ausgeschaltet");
+        if (prefs.autoRead) {
+          speakText(extractReadableMainText());
+        } else {
+          stopSpeech();
+        }
+      });
+    }
+
+    function setMode(newMode) {
+      if (prefs.mode === newMode) return;
+      prefs.mode = newMode;
+      savePrefs(prefs);
+      applyPrefs();
+      announce(newMode === "practice" ? "Übungs-Modus aktiviert" : "IHK-Check aktiviert");
+      if (typeof window.onUdlModeChange === "function") {
+        window.onUdlModeChange(newMode);
+      }
+    }
+
+    var pracBtn = document.getElementById("udlModePracticeBtn");
+    var examBtn = document.getElementById("udlModeExamBtn");
+    if (pracBtn) pracBtn.addEventListener("click", function () { setMode("practice"); });
+    if (examBtn) examBtn.addEventListener("click", function () { setMode("exam"); });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      var k = e.key;
+      if (/^[1-6]$/.test(k)) {
+        var opt = document.querySelector('[data-key="' + k + '"]:not(:disabled)');
+        if (opt && opt.offsetParent !== null) {
+          e.preventDefault();
+          opt.click();
+        }
+        return;
+      }
+      if (k === "t" || k === "T") {
+        var tipBtn = document.getElementById("tipBtn");
+        if (tipBtn && !tipBtn.hidden && !tipBtn.disabled && tipBtn.offsetParent !== null) {
+          e.preventDefault();
+          tipBtn.click();
+        }
+        return;
+      }
+      if (k === "v" || k === "V") {
+        var rBtn = document.getElementById("udlReadBtn");
+        if (rBtn) {
+          e.preventDefault();
+          rBtn.click();
+        }
+        return;
+      }
+      if (k === "Enter" && tag !== "BUTTON" && tag !== "A") {
+        var nextBtn = document.querySelector(".js-enter-next:not(:disabled)");
+        if (nextBtn && !nextBtn.hidden && nextBtn.offsetParent !== null) {
+          e.preventDefault();
+          nextBtn.click();
+        }
+      }
+    });
+  }
+
+  window.UDL = {
+    getMode: function () { return prefs.mode; },
+    isPractice: function () { return prefs.mode === "practice"; },
+    isExam: function () { return prefs.mode === "exam"; },
+    speakText: speakText,
+    stopSpeech: stopSpeech,
+    autoSpeakIfEnabled: autoSpeakIfEnabled,
+    announce: announce,
+    setProgress: setProgress,
+    renderReflectionHtml: renderReflectionHtml,
+    bindReflection: bindReflection,
+    shortcutHintHtml: function () {
+      return '<div class="shortcut-hint" aria-hidden="true">Tastatur-Hilfe: Tasten <strong>1–4</strong> = Antwort wählen &middot; <strong>T</strong> = Tipp &middot; <strong>V</strong> = Vorlesen &middot; <strong>Enter</strong> = Weiter</div>';
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+  </script>
 </body>
 </html>

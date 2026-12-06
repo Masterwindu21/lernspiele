@@ -3,469 +3,1379 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lernspiel LF01 UE02 – Sicherheits-Check &amp; Paletten-Inspektor (Speedbike GmbH)</title>
+  <title>Sicherheits- &amp; Paletten-Inspektor (LF01 UE02)</title>
   <style>
-    :root {
-      --primary: #1e3a5f;
-      --primary-light: #e0ecfa;
-      --accent: #d97706;
-      --ok: #15803d;
-      --ok-bg: #dcfce7;
-      --err: #b91c1c;
-      --err-bg: #fee2e2;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --border: #cbd5e1;
-      --text: #0f172a;
-    }
 
-    * { box-sizing: border-box; }
+:root {
+  --bg: #eef4fb;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --text: #0f172a;
+  --muted: #334155;
+  --primary: #0f4c81;
+  --primary-dark: #09355c;
+  --accent: #f59e0b;
+  --border: #94a3b8;
+  --ok-bg: #ecfdf5;
+  --ok-border: #15803d;
+  --ok-text: #14532d;
+  --err-bg: #fef2f2;
+  --err-border: #b91c1c;
+  --err-text: #7f1d1d;
+  --tip-bg: #eff6ff;
+  --tip-border: #1d4ed8;
+  --tip-text: #1e3a8a;
+  --radius: 14px;
+}
 
-    body {
-      margin: 0;
-      padding: 16px;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
+html {
+  font-size: 16px;
+}
 
-    .app {
-      max-width: 900px;
-      margin: 0 auto;
-      background: var(--card);
-      border-radius: 12px;
-      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.1);
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
+* {
+  box-sizing: border-box;
+}
 
-    .topbar {
-      background: var(--primary);
-      color: #ffffff;
-      padding: 16px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+}
 
-    .brand { font-size: 13px; opacity: 0.9; }
-    h1 { margin: 2px 0 0 0; font-size: 20px; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
-    .stats {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 9999;
+  background: #f59e0b;
+  color: #0f172a;
+  font-weight: 800;
+  padding: 0.75rem 1.2rem;
+  border-radius: 0 0 10px 0;
+  text-decoration: none;
+  border: 3px solid #0f172a;
+}
 
-    .stat-pill {
-      background: rgba(255, 255, 255, 0.16);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
-    }
+.skip-link:focus {
+  left: 0;
+  outline: none;
+}
 
-    .btn-restart {
-      background: #ffffff;
-      color: var(--primary);
-      border: none;
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      min-height: 44px;
-    }
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
 
-    .btn-restart:hover { background: #e2e8f0; }
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
 
-    .progress-wrap { height: 10px; background: #e2e8f0; width: 100%; }
-    .progress-bar { height: 100%; width: 0%; background: #22c55e; transition: width 0.3s ease; }
+.game-shell,
+.card-shell {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
 
-    .content { padding: 20px; }
+.topbar {
+  background: linear-gradient(135deg, #0f4c81, #1e3a8a);
+  color: #ffffff;
+  padding: 0.95rem 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
 
-    .scenario-card {
-      background: var(--primary-light);
-      border-left: 5px solid var(--primary);
-      border-radius: 8px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-    }
+.topbar-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
 
-    .visual-stage {
-      background: #f8fafc;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      text-align: center;
-      margin-bottom: 16px;
-    }
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #fde68a;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  min-height: 36px;
+}
 
-    .choice-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
+.home-link[hidden] {
+  display: none !important;
+}
 
-    @media (max-width: 600px) {
-      .choice-grid { grid-template-columns: 1fr; }
-    }
+.sub {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #dbeafe;
+  font-weight: 700;
+}
 
-    .choice-btn {
-      min-height: 54px;
-      padding: 12px 14px;
-      font-size: 15px;
-      font-weight: 600;
-      text-align: left;
-      background: #ffffff;
-      color: var(--text);
-      border: 2px solid var(--primary);
-      border-radius: 10px;
-      cursor: pointer;
-    }
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
 
-    .choice-btn:hover:not(:disabled) { background: var(--primary-light); }
-    .choice-btn:disabled { cursor: default; opacity: 0.92; }
-    .choice-btn.is-ok { background: var(--ok-bg); border-color: var(--ok); color: #14532d; }
-    .choice-btn.is-err { background: var(--err-bg); border-color: var(--err); color: #7f1d1d; }
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
 
-    .primary-btn {
-      min-height: 48px;
-      padding: 12px 22px;
-      font-size: 16px;
-      font-weight: 700;
-      background: var(--primary);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      margin-top: 14px;
-    }
+.pill {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  padding: 0.4rem 0.78rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
 
-    .primary-btn:hover { background: #2563eb; }
+/* UDL & Diklusion Toolbar */
+.udl-bar {
+  background: #f1f5f9;
+  border-bottom: 2px solid #cbd5e1;
+  padding: 0.6rem 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
 
-    .feedback {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-weight: 600;
-      display: none;
-    }
+.udl-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
 
-    .feedback.ok { display: block; background: var(--ok-bg); color: #14532d; border: 1px solid #86efac; }
-    .feedback.err { display: block; background: var(--err-bg); color: #7f1d1d; border: 1px solid #fca5a5; }
+.udl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 48px;
+  padding: 0.45rem 0.8rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #64748b;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
 
-    .summary-card { text-align: center; padding: 20px 10px; }
+.udl-btn:hover:not(:disabled) {
+  background: #e2e8f0;
+}
 
-    .badge-rank {
-      display: inline-block;
-      background: #fef3c7;
-      border: 2px solid var(--accent);
-      color: #92400e;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 18px;
-      font-weight: 800;
-      margin: 10px 0;
-    }
+.udl-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.udl-btn[aria-pressed="true"] {
+  background: #0f4c81;
+  color: #ffffff;
+  border-color: #0f4c81;
+}
+
+.udl-scale-badge {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0f172a;
+  padding: 0 0.25rem;
+}
+
+.mode-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.mode-btn[aria-pressed="true"] {
+  background: #14532d;
+  color: #ffffff;
+  border-color: #14532d;
+}
+
+.mode-btn.exam-btn[aria-pressed="true"] {
+  background: #7c2d12;
+  color: #ffffff;
+  border-color: #7c2d12;
+}
+
+/* Progressbar */
+.progress-wrap {
+  height: 10px;
+  background: #cbd5e1;
+  width: 100%;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0f4c81, #16a34a);
+  transition: width 0.3s ease;
+}
+
+.content {
+  padding: 1.25rem 1.35rem 1.5rem;
+}
+
+.content:focus {
+  outline: none;
+}
+
+/* Reusable semantic cards & buttons */
+.badge {
+  display: inline-block;
+  background: #dbeafe;
+  color: #0f4c81;
+  border: 1.5px solid #93c5fd;
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 0.25rem 0.68rem;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+
+.story-box {
+  background: var(--surface-alt);
+  border-left: 5px solid var(--primary);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.95rem;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.question {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0 0 0.85rem;
+  color: var(--text);
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin-top: 0.75rem;
+}
+
+.option-btn,
+.btn-primary,
+.btn-secondary,
+.btn-tip,
+.refl-btn {
+  font-family: inherit;
+  min-height: 48px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.98rem;
+  transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: left;
+  padding: 0.75rem 0.95rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #94a3b8;
+}
+
+.option-btn:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.option-btn:disabled {
+  cursor: default;
+}
+
+.opt-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 7px;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-size: 0.86rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.opt-state {
+  margin-left: auto;
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.option-btn.is-correct,
+.feedback.is-correct,
+.slot-btn.is-correct,
+.step-row.is-correct {
+  background: var(--ok-bg) !important;
+  border: 3px solid var(--ok-border) !important;
+  color: var(--ok-text) !important;
+}
+
+.option-btn.is-wrong,
+.feedback.is-wrong,
+.slot-btn.is-wrong,
+.step-row.is-wrong {
+  background: var(--err-bg) !important;
+  border: 3px dashed var(--err-border) !important;
+  color: var(--err-text) !important;
+}
+
+.feedback {
+  margin-top: 0.95rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  border: 2px solid #94a3b8;
+  background: #f8fafc;
+}
+
+.feedback-head {
+  font-weight: 800;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.tip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.7rem 0;
+}
+
+.btn-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.95rem;
+  background: var(--tip-bg);
+  color: var(--tip-text);
+  border: 2px solid var(--tip-border);
+}
+
+.btn-tip:hover:not(:disabled) {
+  background: #dbeafe;
+}
+
+.tip-box {
+  background: var(--tip-bg);
+  color: var(--tip-text);
+  border: 2px solid var(--tip-border);
+  border-left-width: 6px;
+  border-radius: 10px;
+  padding: 0.75rem 0.95rem;
+  margin: 0.55rem 0 0.85rem;
+  font-weight: 600;
+}
+
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 1rem;
+  align-items: center;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.25rem;
+  background: var(--primary);
+  color: #ffffff;
+  border: 2px solid var(--primary-dark);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.1rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #475569;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+/* SVG / Diagram Containers stay bright even in High Contrast */
+.visual-stage,
+.scan-box,
+.case-svg,
+.svg-panel,
+.svg-frame {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Diklusion Self-Reflection Widget */
+.reflection-card {
+  margin-top: 1.15rem;
+  background: #f8fafc;
+  border: 2px solid #64748b;
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  text-align: left;
+}
+
+.reflection-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+
+.reflection-btns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-top: 0.65rem;
+}
+
+.refl-btn {
+  padding: 0.7rem 0.9rem;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #64748b;
+  text-align: left;
+}
+
+.refl-btn[aria-pressed="true"] {
+  background: #dbeafe;
+  border: 3px solid var(--primary);
+  color: #0f172a;
+}
+
+.refl-reply {
+  margin-top: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  background: #ffffff;
+  border-left: 5px solid var(--primary);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.shortcut-hint {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed #cbd5e1;
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+/* LRS / Reading-Aid Mode (.udl-reading) */
+html.udl-reading body {
+  line-height: 1.75;
+  letter-spacing: 0.04em;
+  word-spacing: 0.14em;
+}
+
+html.udl-reading .story-box,
+html.udl-reading .question,
+html.udl-reading .feedback,
+html.udl-reading .tip-box,
+html.udl-reading .merksatz,
+html.udl-reading .reflection-card,
+html.udl-reading p {
+  line-height: 1.78;
+  letter-spacing: 0.04em;
+  word-spacing: 0.14em;
+  max-width: 66ch;
+}
+
+/* High-Contrast AAA Mode (.udl-contrast) */
+html.udl-contrast body {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.udl-contrast .game-shell,
+html.udl-contrast .card-shell,
+html.udl-contrast .card,
+html.udl-contrast .intro-card,
+html.udl-contrast .case-card,
+html.udl-contrast .reflection-card,
+html.udl-contrast .summary,
+html.udl-contrast .doc-box,
+html.udl-contrast .doc-card,
+html.udl-contrast .meter-card {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: none !important;
+}
+
+html.udl-contrast .topbar {
+  background: #000000 !important;
+  border-bottom: 3px solid #ffe600 !important;
+}
+
+html.udl-contrast .sub,
+html.udl-contrast .home-link,
+html.udl-contrast .reflection-card h3 {
+  color: #ffe600 !important;
+}
+
+html.udl-contrast .pill {
+  background: #111111 !important;
+  border: 2px solid #ffe600 !important;
+  color: #ffe600 !important;
+}
+
+html.udl-contrast .udl-bar {
+  background: #111111 !important;
+  border-bottom: 2px solid #ffffff !important;
+}
+
+html.udl-contrast .udl-scale-badge,
+html.udl-contrast .shortcut-hint {
+  color: #ffffff !important;
+}
+
+html.udl-contrast .udl-btn,
+html.udl-contrast .option-btn,
+html.udl-contrast .btn-secondary,
+html.udl-contrast .btn-tip,
+html.udl-contrast .refl-btn,
+html.udl-contrast .step-btn,
+html.udl-contrast .slot-btn.free {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+html.udl-contrast .udl-btn[aria-pressed="true"],
+html.udl-contrast .btn-primary,
+html.udl-contrast .refl-btn[aria-pressed="true"] {
+  background: #ffe600 !important;
+  color: #000000 !important;
+  border: 2px solid #ffe600 !important;
+}
+
+html.udl-contrast .opt-key {
+  background: #ffe600 !important;
+  color: #000000 !important;
+}
+
+html.udl-contrast .story-box,
+html.udl-contrast .tip-box,
+html.udl-contrast .refl-reply,
+html.udl-contrast .merksatz,
+html.udl-contrast .badge {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border-color: #ffe600 !important;
+}
+
+html.udl-contrast .story-box {
+  border: 2px solid #ffe600 !important;
+  border-left-width: 6px !important;
+}
+
+html.udl-contrast .progress-wrap {
+  background: #222222 !important;
+  border-bottom: 1px solid #ffffff;
+}
+
+html.udl-contrast .progress-bar {
+  background: #ffe600 !important;
+}
+
+html.udl-contrast .option-btn.is-correct,
+html.udl-contrast .feedback.is-correct,
+html.udl-contrast .slot-btn.is-correct,
+html.udl-contrast .step-row.is-correct {
+  background: #002b12 !important;
+  color: #ffffff !important;
+  border: 3px solid #00ff66 !important;
+}
+
+html.udl-contrast .option-btn.is-wrong,
+html.udl-contrast .feedback.is-wrong,
+html.udl-contrast .slot-btn.is-wrong,
+html.udl-contrast .step-row.is-wrong {
+  background: #330000 !important;
+  color: #ffffff !important;
+  border: 3px dashed #ff8080 !important;
+}
+
+html.udl-contrast input,
+html.udl-contrast select {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffe600 !important;
+}
+
+/* Keep SVG canvases white with bold borders so dark symbols & GHS stay readable */
+html.udl-contrast .visual-stage,
+html.udl-contrast .scan-box,
+html.udl-contrast .case-svg,
+html.udl-contrast .svg-panel,
+html.udl-contrast .svg-frame {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 3px solid #ffe600 !important;
+}
+
+html.udl-contrast *:focus-visible {
+  outline: 4px solid #ffe600 !important;
+  outline-offset: 2px;
+}
+
+@media (prefers-contrast: more) {
+  .game-shell,
+  .card-shell,
+  .option-btn,
+  .udl-btn {
+    border-width: 2.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 0.5rem;
+  }
+  .content {
+    padding: 0.95rem;
+  }
+  .udl-bar {
+    padding: 0.55rem 0.75rem;
+  }
+}
+
+
+.sign-stage {
+  display: flex;
+  justify-content: center;
+  margin: 0.75rem 0 1rem;
+}
+.visual-stage svg {
+  width: 150px;
+  height: 150px;
+  max-width: 100%;
+  display: block;
+}
+
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#gameContainer">Direkt zum Lernspiel springen</a>
   <div class="app">
-    <header class="topbar">
-      <div>
-        <div class="brand">Speedbike GmbH · Ansbach · Lernfeld 01 / UE02</div>
-        <h1>Sicherheits-Check &amp; Paletten-Inspektor</h1>
-      </div>
-      <div class="stats">
-        <span class="stat-pill" id="stepPill">Station 1 / 12</span>
-        <span class="stat-pill">Punkte: <span id="scoreVal">0</span></span>
-        <button class="btn-restart" type="button" onclick="restartGame()">Neu starten</button>
-      </div>
-    </header>
+    <div class="game-shell">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <a id="homeLink" class="home-link" href="ausbildung/" hidden>&larr; Alle Lernspiele (Ausbildung)</a>
+          <div class="sub">Speedbike GmbH · LF01 – UE02</div>
+          <h1 class="title">Sicherheits- &amp;amp; Paletten-Inspektor</h1>
+        </div>
+        <div class="stats" aria-label="Spiel-Stand">
+          <span class="pill" id="stationPill">Station 1/12</span><span class="pill" id="scorePill">Punkte: 0</span>
+        </div>
+      </header>
 
-    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-    <main class="content" id="gameContainer"></main>
+      <nav class="udl-bar" aria-label="Barrierefreiheit und Lernhilfen">
+        <div class="udl-group" role="group" aria-label="Anzeige und Vorlesen">
+          <button type="button" class="udl-btn" id="udlFontDownBtn" aria-label="Schrift verkleinern">A&minus;</button>
+          <span class="udl-scale-badge" id="udlFontBadge" aria-live="polite">100 %</span>
+          <button type="button" class="udl-btn" id="udlFontUpBtn" aria-label="Schrift vergrößern">A+</button>
+          <button type="button" class="udl-btn" id="udlContrastBtn" aria-pressed="false">&#9680; Kontrast</button>
+          <button type="button" class="udl-btn" id="udlReadingBtn" aria-pressed="false">&#8596; Lese-Abstand</button>
+          <button type="button" class="udl-btn" id="udlReadBtn" aria-pressed="false" title="Vorlesen starten oder stoppen (Taste V)">&#128266; Vorlesen</button>
+          <button type="button" class="udl-btn" id="udlAutoReadBtn" aria-pressed="false" title="Neue Aufgaben automatisch vorlesen">Auto-Vorlesen</button>
+        </div>
+      <div class="udl-group mode-switch" role="group" aria-label="Lern-Modus wählen">
+        <button type="button" class="udl-btn mode-btn" id="udlModePracticeBtn" aria-pressed="true" title="Mit Tipp-Hilfe und zweitem Versuch">&#127793; Übungs-Modus</button>
+        <button type="button" class="udl-btn mode-btn exam-btn" id="udlModeExamBtn" aria-pressed="false" title="Ohne Tipp und mit direkter Bewertung">&#127919; IHK-Check</button>
+      </div>
+      </nav>
+
+    <div class="progress-wrap" id="progressWrap" role="progressbar" aria-label="Spielfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+      <main class="content" id="gameContainer" tabindex="-1"></main>
+    </div>
   </div>
-
+  <div id="srAnnounce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <script>
-    const SVG_SIGNS = {
-      warn: '<svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg"><polygon points="45,8 84,78 6,78" fill="#facc15" stroke="#111827" stroke-width="5"/><text x="45" y="65" font-size="36" font-weight="bold" text-anchor="middle" fill="#111827">!</text></svg>',
-      gebot: '<svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg"><circle cx="45" cy="45" r="38" fill="#2563eb"/><path d="M26 58 L26 40 L42 40 L52 50 L68 52 L68 60 L26 60 Z" fill="#ffffff"/></svg>',
-      verbot: '<svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg"><circle cx="45" cy="45" r="36" fill="#ffffff" stroke="#dc2626" stroke-width="9"/><line x1="20" y1="20" x2="70" y2="70" stroke="#dc2626" stroke-width="9"/></svg>',
-      rettung: '<svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="14" width="78" height="62" rx="5" fill="#16a34a"/><polygon points="24,45 48,45 48,30 70,45 48,60 48,45" fill="#ffffff"/></svg>',
-      brandschutz: '<svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="74" height="74" rx="5" fill="#dc2626"/><rect x="33" y="28" width="24" height="38" rx="4" fill="#ffffff"/><rect x="38" y="20" width="14" height="7" fill="#ffffff"/></svg>',
-      pallet_ok: '<svg width="190" height="84" viewBox="0 0 190 84" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="16" width="170" height="14" fill="#d97706" stroke="#78350f" stroke-width="2"/><rect x="14" y="30" width="26" height="24" fill="#b45309" stroke="#78350f" stroke-width="2"/><rect x="82" y="30" width="26" height="24" fill="#b45309" stroke="#78350f" stroke-width="2"/><rect x="150" y="30" width="26" height="24" fill="#b45309" stroke="#78350f" stroke-width="2"/><rect x="10" y="54" width="170" height="10" fill="#d97706" stroke="#78350f" stroke-width="2"/><text x="27" y="46" font-size="9" font-weight="bold" text-anchor="middle" fill="#fff">EPAL</text><text x="163" y="46" font-size="9" font-weight="bold" text-anchor="middle" fill="#fff">EUR</text></svg>',
-      pallet_bad: '<svg width="190" height="84" viewBox="0 0 190 84" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="16" width="90" height="14" fill="#d97706" stroke="#78350f" stroke-width="2"/><polygon points="104,16 178,24 176,34 102,28" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/><rect x="14" y="30" width="26" height="24" fill="#b45309" stroke="#78350f" stroke-width="2"/><rect x="82" y="30" width="26" height="24" fill="#b45309" stroke="#78350f" stroke-width="2"/><rect x="148" y="30" width="26" height="24" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4"/><rect x="10" y="54" width="170" height="10" fill="#d97706" stroke="#78350f" stroke-width="2"/><text x="161" y="46" font-size="11" font-weight="bold" text-anchor="middle" fill="#dc2626">FEHLT</text></svg>'
+
+(function () {
+  var PREF_KEY = "speedbike_udl_prefs";
+  var SCALES = [1, 1.18, 1.35];
+  var SCALE_LABELS = ["100 %", "118 %", "135 %"];
+
+  function defaultPrefs() {
+    return {
+      fontScale: 1,
+      highContrast: false,
+      readingAid: false,
+      autoRead: false,
+      mode: "practice"
     };
+  }
 
-    const ROUNDS = [
-      {
-        station: "Station 1: Entladung & Recht",
-        question: "Ein Lkw kommt ohne besondere Liefer-Klausel an Rampe 2. Wer muss laut Gesetz (§ 412 HGB) grundsätzlich die Ware entladen?",
-        visual: "",
-        options: [
-          "Der Absender (wenn kein Vertrag etwas anderes regelt)",
-          "Immer der Auszubildende vor Ort",
-          "Das Ordnungs-Amt der Stadt Ansbach",
-          "Die Berufs-Genossenschaft"
-        ],
-        correct: 0,
-        explain: "IHK-Klassiker! Laut § 412 Abs. 1 HGB ist grundsätzlich der Absender zuständig, sofern vertraglich nichts anderes vereinbart wurde."
-      },
-      {
-        station: "Station 1: Rampe sichern",
-        question: "Der Lkw steht an Rampe 2. Was prüft und macht Jonas als erstes vor dem Befahren der Lade-Brücke?",
-        visual: "",
-        options: [
-          "Er sichert den Lkw mit Unterleg-Keilen gegen Weg-Rollen.",
-          "Er öffnet alle Kartons direkt im Hof im Regen.",
-          "Er zieht zuerst seine Sicherheits-Schuhe aus.",
-          "Er schickt den Lkw-Fahrer sofort weg."
-        ],
-        correct: 0,
-        explain: "Richtig! Ohne Unterleg-Keile kann der Lkw beim Befahren mit dem Hub-Wagen von der Rampe rollen."
-      },
-      {
-        station: "Station 1: PSA-Kosten (IHK-Check)",
-        question: "Jonas braucht neue Sicherheits-Schuhe S3 für den Waren-Eingang. Wer bezahlt sie?",
-        visual: "",
-        options: [
-          "Die Speedbike GmbH (der Arbeitgeber) zahlt komplett.",
-          "Jonas bezahlt die Schuhe vom Azubi-Lohn.",
-          "Die Berufs-Genossenschaft überweist das Geld an Jonas.",
-          "Die Berufsschule zahlt die Sicherheits-Schuhe."
-        ],
-        correct: 0,
-        explain: "Genau! Der Arbeitgeber (Speedbike GmbH) muss die erforderliche PSA kostenlos bereitstellen."
-      },
-      {
-        station: "Station 1: PSA erkennen (IHK-Falle)",
-        question: "Welcher Gegenstand gehört NICHT zur Persönlichen Schutz-Ausrüstung (PSA)?",
-        visual: "",
-        options: [
-          "Ein Regal-Anfahr-Schutz am Hochregal",
-          "Eine gelbe Warn-Weste an Rampe 2",
-          "Schnittfeste Arbeits-Handschuhe",
-          "Sicherheits-Schuhe mit Stahl-Kappe"
-        ],
-        correct: 0,
-        explain: "Richtig! Ein Regal-Anfahr-Schutz schützt das Regal, wird aber nicht am Körper getragen. Deshalb ist er keine PSA."
-      },
-      {
-        station: "Station 2: Sicherheits-Zeichen",
-        question: "Dieses gelb-schwarze Dreieck hängt über der Einfahrt in Halle 1. Welche Zeichen-Art ist das?",
-        visual: SVG_SIGNS.warn,
-        options: [
-          "Warn-Zeichen (z. B. Warnung vor Flurförder-Zeugen)",
-          "Gebots-Zeichen",
-          "Verbots-Zeichen",
-          "Rettungs-Zeichen"
-        ],
-        correct: 0,
-        explain: "Gelbe Dreiecke mit schwarzem Rand sind immer Warn-Zeichen!"
-      },
-      {
-        station: "Station 2: Sicherheits-Zeichen",
-        question: "Am Tor zu Rampe 2 hängt dieser blaue Kreis. Was schreibt dieses Schild vor?",
-        visual: SVG_SIGNS.gebot,
-        options: [
-          "Gebots-Zeichen: Sicherheits-Schuhe tragen!",
-          "Verbots-Zeichen: Keine Schuhe tragen!",
-          "Brandschutz-Zeichen: Feuer-Löscher holen!",
-          "Rettungs-Zeichen: Not-Ausgang links!"
-        ],
-        correct: 0,
-        explain: "Blau und rund bedeutet immer ein Gebot (Pflicht): Du musst hier Sicherheits-Schuhe tragen."
-      },
-      {
-        station: "Station 2: Sicherheits-Zeichen",
-        question: "An der Lager-Tür klebt ein roter Kreis mit rotem Quer-Balken. Was bedeutet diese Form?",
-        visual: SVG_SIGNS.verbot,
-        options: [
-          "Verbots-Zeichen (z. B. Kein Zutritt für Unbefugte)",
-          "Warn-Zeichen",
-          "Gebots-Zeichen",
-          "Brandschutz-Zeichen"
-        ],
-        correct: 0,
-        explain: "Roter Kreis mit Balken = Verbots-Zeichen!"
-      },
-      {
-        station: "Station 2: Sicherheits-Zeichen",
-        question: "Welche Bedeutung hat dieses grüne Rechteck im Gang hinter der Waren-Annahme?",
-        visual: SVG_SIGNS.rettung,
-        options: [
-          "Rettungs-Zeichen: Flucht-Weg und Not-Ausgang",
-          "Brandschutz-Zeichen: Feuer-Löscher",
-          "Verbots-Zeichen: Stapler verboten",
-          "Gebots-Zeichen: Helm aufsetzen"
-        ],
-        correct: 0,
-        explain: "Grüne Rechtecke zeigen Rettungs-Wege, Not-Ausgänge oder Erste Hilfe an. Sie müssen immer frei bleiben!"
-      },
-      {
-        station: "Station 2: Sicherheits-Zeichen",
-        question: "Dieses rote Quadrat hängt an der Säule neben Tor 1. Wozu dient es?",
-        visual: SVG_SIGNS.brandschutz,
-        options: [
-          "Brandschutz-Zeichen: Standort eines Feuer-Löschers",
-          "Warn-Zeichen vor Gift-Stoffen",
-          "Rettungs-Zeichen für den Arzt",
-          "Gebots-Zeichen für Warn-Weste"
-        ],
-        correct: 0,
-        explain: "Rote Quadrate zeigen Feuer-Löscher, Brand-Melder oder Lösch-Schläuche an."
-      },
-      {
-        station: "Station 3: Paletten-Inspektor",
-        question: "Jonas prüft diese leere Euro-Palette (1,20 m x 0,80 m). Alle Bretter und Klötze sind ganz, EPAL und EUR sind sichtbar. Urteil?",
-        visual: SVG_SIGNS.pallet_ok,
-        options: [
-          "Tauschfähig! Darf 1:1 mit dem Fahrer getauscht werden.",
-          "Nicht tauschfähig! Sofort zersägen.",
-          "Nur Einweg-Palette, darf nie getauscht werden.",
-          "Darf nur im Freien als Abfall liegen."
-        ],
-        correct: 0,
-        explain: "Richtig! Eine Euro-Palette mit EPAL/EUR-Brandzeichen und ohne Schäden wird 1:1 getauscht."
-      },
-      {
-        station: "Station 3: Paletten-Inspektor",
-        question: "Bei dieser Palette fehlt ein Eck-Klotz und ein Brett ist schräg gebrochen. Wie entscheidet Jonas?",
-        visual: SVG_SIGNS.pallet_bad,
-        options: [
-          "Nicht tauschfähig! Auf dem Paletten-Schein als defekt notieren.",
-          "Trotzdem 1:1 tauschen, fällt schon nicht auf.",
-          "Ohne Schein auf den nächsten Kunden-Lkw laden.",
-          "Mit Klebe-Band reparieren und als neu verkaufen."
-        ],
-        correct: 0,
-        explain: "Genau! Fehlt ein Klotz oder ist ein Brett gebrochen, ist die Palette nicht tauschfähig und gefährdet das Regal."
-      },
-      {
-        station: "Station 3: Paletten-Saldo (IHK-Rechnung)",
-        question: "Ein Fahrer liefert 16 volle Euro-Paletten. 3 davon sind kaputt. Die Speedbike GmbH hat 20 heile leere Paletten. Wie viele tauscht Jonas?",
-        visual: "",
-        options: [
-          "Jonas tauscht genau 13 heile Euro-Paletten und notiert 3 defekte.",
-          "Jonas tauscht alle 16 Euro-Paletten sofort.",
-          "Jonas gibt dem Fahrer alle 20 leeren Paletten.",
-          "Jonas tauscht nur die 3 defekten Paletten."
-        ],
-        correct: 0,
-        explain: "Top! Nur unbeschädigte Paletten werden getauscht: 16 geliefert minus 3 defekte = 13 heile im Sofort-Tausch."
+  function loadPrefs() {
+    try {
+      var raw = window.localStorage.getItem(PREF_KEY);
+      if (!raw) return defaultPrefs();
+      var parsed = JSON.parse(raw);
+      var base = defaultPrefs();
+      if (parsed && SCALES.indexOf(Number(parsed.fontScale)) !== -1) {
+        base.fontScale = Number(parsed.fontScale);
       }
-    ];
+      base.highContrast = Boolean(parsed && parsed.highContrast);
+      base.readingAid = Boolean(parsed && parsed.readingAid);
+      base.autoRead = Boolean(parsed && parsed.autoRead);
+      base.mode = parsed && parsed.mode === "exam" ? "exam" : "practice";
+      return base;
+    } catch (err) {
+      return defaultPrefs();
+    }
+  }
 
-    let idx = 0;
-    let score = 0;
-    let answered = false;
+  function savePrefs(p) {
+    try {
+      window.localStorage.setItem(PREF_KEY, JSON.stringify(p));
+    } catch (err) {
+      /* Offline/Private-Mode ohne localStorage ignorieren */
+    }
+  }
 
-    const container = document.getElementById("gameContainer");
-    const stepPill = document.getElementById("stepPill");
-    const scoreEl = document.getElementById("scoreVal");
-    const progressEl = document.getElementById("progressBar");
+  var prefs = loadPrefs();
+  var isSpeaking = false;
 
-    function render() {
-      scoreEl.textContent = score;
-      if (idx >= ROUNDS.length) {
-        stepPill.textContent = "Auswertung";
-        progressEl.style.width = "100%";
-        const maxScore = ROUNDS.length * 10;
-        let rank = "Sicherheits-Neuling";
-        if (score >= 100) rank = "Sicherheits- & Paletten-Profi";
-        else if (score >= 70) rank = "Rampe-2-Fachkraft";
+  function updateReadBtnState(active) {
+    isSpeaking = Boolean(active);
+    var btn = document.getElementById("udlReadBtn");
+    if (btn) {
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.innerHTML = active ? "&#9209; Stopp" : "&#128266; Vorlesen";
+    }
+  }
 
-        container.innerHTML = `
-          <div class="summary-card">
-            <h2>Sicherheits-Check abgeschlossen!</h2>
-            <p>Dein Ergebnis an Rampe 2 der <strong>Speedbike GmbH</strong>:</p>
-            <div style="font-size: 36px; font-weight: 800; color: var(--primary);">${score} / ${maxScore} Punkte</div>
-            <div class="badge-rank">${rank}</div>
-            <p style="max-width: 520px; margin: 12px auto;">
-              Ausbilder Tim lobt: „Du kennst jetzt § 412 HGB, alle Sicherheits-Zeichen und tauscht keine kaputten Paletten ein!“
-            </p>
-            <button class="primary-btn" type="button" onclick="restartGame()">Neu starten</button>
-          </div>
-        `;
+  function stopSpeech() {
+    try {
+      if ("speechSynthesis" in window && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    } catch (err) {
+      /* Fallback ohne Speech API */
+    }
+    updateReadBtnState(false);
+  }
+
+  function speakText(text) {
+    if (!text) return;
+    try {
+      if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+        announce("Vorlesen wird von diesem Browser leider nicht unterstützt.");
         return;
       }
+      window.speechSynthesis.cancel();
+      var clean = String(text).replace(/\s+/g, " ").trim();
+      if (!clean) return;
+      var utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = "de-DE";
+      utter.rate = 0.96;
+      utter.onstart = function () { updateReadBtnState(true); };
+      utter.onend = function () { updateReadBtnState(false); };
+      utter.onerror = function () { updateReadBtnState(false); };
+      updateReadBtnState(true);
+      window.speechSynthesis.speak(utter);
+    } catch (err) {
+      updateReadBtnState(false);
+    }
+  }
 
-      const r = ROUNDS[idx];
-      stepPill.textContent = "Station " + (idx + 1) + " / " + ROUNDS.length;
-      progressEl.style.width = Math.round(((idx + (answered ? 1 : 0)) / ROUNDS.length) * 100) + "%";
+  function extractReadableMainText() {
+    var target = document.getElementById("gameContainer") || document.getElementById("mainContent") || document.querySelector("main");
+    if (!target) return "";
+    var clone = target.cloneNode(true);
+    var skipNodes = clone.querySelectorAll(".shortcut-hint, script, style");
+    for (var i = 0; i < skipNodes.length; i++) {
+      if (skipNodes[i].parentNode) skipNodes[i].parentNode.removeChild(skipNodes[i]);
+    }
+    return clone.textContent || "";
+  }
 
-      // Deterministische Rotation pro Frage für Abwechslung
-      const rot = idx % 4;
-      const rotated = r.options.map((_, i) => r.options[(i + rot) % 4]);
-      const newCorrect = (r.correct - rot + 4) % 4;
+  function announce(msg) {
+    var box = document.getElementById("srAnnounce");
+    if (!box) return;
+    box.textContent = "";
+    window.setTimeout(function () {
+      box.textContent = String(msg || "");
+    }, 30);
+  }
 
-      let html = `
-        <div class="scenario-card">
-          <strong>${r.station}</strong>
-          <div style="margin-top: 4px; font-size: 16px; font-weight: 700;">${r.question}</div>
-        </div>
-      `;
+  function applyPrefs() {
+    var idx = SCALES.indexOf(prefs.fontScale);
+    if (idx === -1) idx = 0;
+    document.documentElement.style.fontSize = (16 * SCALES[idx]) + "px";
+    document.documentElement.classList.toggle("udl-contrast", prefs.highContrast);
+    document.documentElement.classList.toggle("udl-reading", prefs.readingAid);
 
-      if (r.visual) {
-        html += `<div class="visual-stage">${r.visual}</div>`;
-      }
+    var badge = document.getElementById("udlFontBadge");
+    if (badge) badge.textContent = SCALE_LABELS[idx];
 
-      html += `<div class="choice-grid">`;
-      rotated.forEach((opt, i) => {
-        html += `<button class="choice-btn" type="button" onclick="pick(${i}, ${newCorrect})">${opt}</button>`;
+    var downBtn = document.getElementById("udlFontDownBtn");
+    var upBtn = document.getElementById("udlFontUpBtn");
+    if (downBtn) downBtn.disabled = idx === 0;
+    if (upBtn) upBtn.disabled = idx === SCALES.length - 1;
+
+    var contrastBtn = document.getElementById("udlContrastBtn");
+    if (contrastBtn) contrastBtn.setAttribute("aria-pressed", prefs.highContrast ? "true" : "false");
+
+    var readingBtn = document.getElementById("udlReadingBtn");
+    if (readingBtn) readingBtn.setAttribute("aria-pressed", prefs.readingAid ? "true" : "false");
+
+    var autoBtn = document.getElementById("udlAutoReadBtn");
+    if (autoBtn) autoBtn.setAttribute("aria-pressed", prefs.autoRead ? "true" : "false");
+
+    var pracBtn = document.getElementById("udlModePracticeBtn");
+    var examBtn = document.getElementById("udlModeExamBtn");
+    if (pracBtn) pracBtn.setAttribute("aria-pressed", prefs.mode === "practice" ? "true" : "false");
+    if (examBtn) examBtn.setAttribute("aria-pressed", prefs.mode === "exam" ? "true" : "false");
+  }
+
+  function setProgress(pct) {
+    var clean = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+    var bar = document.getElementById("progressBar");
+    if (bar) bar.style.width = clean + "%";
+    var wrap = document.getElementById("progressWrap");
+    if (wrap) wrap.setAttribute("aria-valuenow", String(clean));
+  }
+
+  function renderReflectionHtml() {
+    return (
+      '<section class="reflection-card" aria-labelledby="reflHeading">' +
+        '<h3 id="reflHeading">&#129504; Selbst-Check: Wie sicher fühlst du dich jetzt?</h3>' +
+        '<p style="margin:0;font-size:0.95rem;">Schätze dich selbst ein (wird nicht gespeichert):</p>' +
+        '<div class="reflection-btns">' +
+          '<button type="button" class="refl-btn" data-refl="good" aria-pressed="false">&#128522; Das sitzt richtig gut!</button>' +
+          '<button type="button" class="refl-btn" data-refl="mid" aria-pressed="false">&#128578; Geht schon &ndash; noch etwas Übung</button>' +
+          '<button type="button" class="refl-btn" data-refl="help" aria-pressed="false">&#129300; Ich brauche noch Unterstützung</button>' +
+        '</div>' +
+        '<div id="reflReply" class="refl-reply" hidden aria-live="polite"></div>' +
+      '</section>'
+    );
+  }
+
+  function bindReflection(container) {
+    if (!container) return;
+    var btns = container.querySelectorAll(".refl-btn");
+    var reply = container.querySelector("#reflReply");
+    var messages = {
+      good: "Stark! Du bist super vorbereitet. Im IHK-Check ohne Tipp kannst du dein Wissen gleich testen.",
+      mid: "Super Einschätzung! Wiederhole gern deine unsicheren Aufgaben oder nutze den Übungs-Modus mit Tipps.",
+      help: "Ganz normal! Schau dir die Tipps im Übungs-Modus in Ruhe an und frag bei Bedarf direkt nach."
+    };
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function () {
+        var choice = this.getAttribute("data-refl");
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].setAttribute("aria-pressed", btns[j] === this ? "true" : "false");
+        }
+        if (reply) {
+          reply.hidden = false;
+          reply.textContent = messages[choice] || "";
+        }
+        announce(messages[choice] || "");
       });
-      html += `</div><div class="feedback" id="fbBox"></div><div id="nextArea"></div>`;
-      container.innerHTML = html;
+    }
+  }
+
+  function autoSpeakIfEnabled(customText) {
+    stopSpeech();
+    if (!prefs.autoRead) return;
+    window.setTimeout(function () {
+      speakText(customText || extractReadableMainText());
+    }, 80);
+  }
+
+  function init() {
+    applyPrefs();
+
+    var homeLink = document.getElementById("homeLink");
+    if (homeLink && window.location && /^https?:/i.test(window.location.protocol)) {
+      homeLink.hidden = false;
     }
 
-    window.pick = function(chosen, correctIdx) {
-      if (answered) return;
-      answered = true;
-      const r = ROUNDS[idx];
-      const btns = document.querySelectorAll(".choice-btn");
-      btns.forEach((b, i) => {
-        b.disabled = true;
-        if (i === correctIdx) b.classList.add("is-ok");
-        else if (i === chosen) b.classList.add("is-err");
+    var downBtn = document.getElementById("udlFontDownBtn");
+    if (downBtn) {
+      downBtn.addEventListener("click", function () {
+        var idx = SCALES.indexOf(prefs.fontScale);
+        if (idx > 0) {
+          prefs.fontScale = SCALES[idx - 1];
+          savePrefs(prefs);
+          applyPrefs();
+          announce("Schriftgröße " + SCALE_LABELS[idx - 1]);
+        }
       });
+    }
 
-      const fb = document.getElementById("fbBox");
-      if (chosen === correctIdx) {
-        score += 10;
-        fb.className = "feedback ok";
-        fb.textContent = "+10 Punkte! " + r.explain;
-      } else {
-        fb.className = "feedback err";
-        fb.textContent = "Leider falsch! " + r.explain;
+    var upBtn = document.getElementById("udlFontUpBtn");
+    if (upBtn) {
+      upBtn.addEventListener("click", function () {
+        var idx = SCALES.indexOf(prefs.fontScale);
+        if (idx < SCALES.length - 1) {
+          prefs.fontScale = SCALES[idx + 1];
+          savePrefs(prefs);
+          applyPrefs();
+          announce("Schriftgröße " + SCALE_LABELS[idx + 1]);
+        }
+      });
+    }
+
+    var contrastBtn = document.getElementById("udlContrastBtn");
+    if (contrastBtn) {
+      contrastBtn.addEventListener("click", function () {
+        prefs.highContrast = !prefs.highContrast;
+        savePrefs(prefs);
+        applyPrefs();
+        announce(prefs.highContrast ? "Hoher Kontrast aktiviert" : "Hoher Kontrast deaktiviert");
+      });
+    }
+
+    var readingBtn = document.getElementById("udlReadingBtn");
+    if (readingBtn) {
+      readingBtn.addEventListener("click", function () {
+        prefs.readingAid = !prefs.readingAid;
+        savePrefs(prefs);
+        applyPrefs();
+        announce(prefs.readingAid ? "Lese-Abstand vergrößert" : "Standard-Abstand aktiviert");
+      });
+    }
+
+    var readBtn = document.getElementById("udlReadBtn");
+    if (readBtn) {
+      readBtn.addEventListener("click", function () {
+        if (isSpeaking) {
+          stopSpeech();
+        } else {
+          speakText(extractReadableMainText());
+        }
+      });
+    }
+
+    var autoBtn = document.getElementById("udlAutoReadBtn");
+    if (autoBtn) {
+      autoBtn.addEventListener("click", function () {
+        prefs.autoRead = !prefs.autoRead;
+        savePrefs(prefs);
+        applyPrefs();
+        announce(prefs.autoRead ? "Auto-Vorlesen eingeschaltet" : "Auto-Vorlesen ausgeschaltet");
+        if (prefs.autoRead) {
+          speakText(extractReadableMainText());
+        } else {
+          stopSpeech();
+        }
+      });
+    }
+
+    function setMode(newMode) {
+      if (prefs.mode === newMode) return;
+      prefs.mode = newMode;
+      savePrefs(prefs);
+      applyPrefs();
+      announce(newMode === "practice" ? "Übungs-Modus aktiviert" : "IHK-Check aktiviert");
+      if (typeof window.onUdlModeChange === "function") {
+        window.onUdlModeChange(newMode);
       }
-      scoreEl.textContent = score;
-      progressEl.style.width = Math.round(((idx + 1) / ROUNDS.length) * 100) + "%";
+    }
 
-      const label = idx < ROUNDS.length - 1 ? "Nächste Station &rarr;" : "Zur Auswertung";
-      document.getElementById("nextArea").innerHTML = `<button class="primary-btn" type="button" onclick="nextRound()">${label}</button>`;
-    };
+    var pracBtn = document.getElementById("udlModePracticeBtn");
+    var examBtn = document.getElementById("udlModeExamBtn");
+    if (pracBtn) pracBtn.addEventListener("click", function () { setMode("practice"); });
+    if (examBtn) examBtn.addEventListener("click", function () { setMode("exam"); });
 
-    window.nextRound = function() {
-      idx++;
-      answered = false;
-      render();
-    };
+    document.addEventListener("keydown", function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
-    window.restartGame = function() {
-      idx = 0;
-      score = 0;
-      answered = false;
-      render();
-    };
+      var k = e.key;
+      if (/^[1-6]$/.test(k)) {
+        var opt = document.querySelector('[data-key="' + k + '"]:not(:disabled)');
+        if (opt && opt.offsetParent !== null) {
+          e.preventDefault();
+          opt.click();
+        }
+        return;
+      }
+      if (k === "t" || k === "T") {
+        var tipBtn = document.getElementById("tipBtn");
+        if (tipBtn && !tipBtn.hidden && !tipBtn.disabled && tipBtn.offsetParent !== null) {
+          e.preventDefault();
+          tipBtn.click();
+        }
+        return;
+      }
+      if (k === "v" || k === "V") {
+        var rBtn = document.getElementById("udlReadBtn");
+        if (rBtn) {
+          e.preventDefault();
+          rBtn.click();
+        }
+        return;
+      }
+      if (k === "Enter" && tag !== "BUTTON" && tag !== "A") {
+        var nextBtn = document.querySelector(".js-enter-next:not(:disabled)");
+        if (nextBtn && !nextBtn.hidden && nextBtn.offsetParent !== null) {
+          e.preventDefault();
+          nextBtn.click();
+        }
+      }
+    });
+  }
 
-    restartGame();
+  window.UDL = {
+    getMode: function () { return prefs.mode; },
+    isPractice: function () { return prefs.mode === "practice"; },
+    isExam: function () { return prefs.mode === "exam"; },
+    speakText: speakText,
+    stopSpeech: stopSpeech,
+    autoSpeakIfEnabled: autoSpeakIfEnabled,
+    announce: announce,
+    setProgress: setProgress,
+    renderReflectionHtml: renderReflectionHtml,
+    bindReflection: bindReflection,
+    shortcutHintHtml: function () {
+      return '<div class="shortcut-hint" aria-hidden="true">Tastatur-Hilfe: Tasten <strong>1–4</strong> = Antwort wählen &middot; <strong>T</strong> = Tipp &middot; <strong>V</strong> = Vorlesen &middot; <strong>Enter</strong> = Weiter</div>';
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+  </script>
+  <script>
+
+var SVG_SIGNS = {"warn": "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"Gelbes dreieckiges Sicherheits-Schild mit schwarzem Rand und schwarzem Ausrufe-Zeichen\"><polygon points=\"60,12 110,104 10,104\" fill=\"#facc15\" stroke=\"#111827\" stroke-width=\"6\" stroke-linejoin=\"round\"/><rect x=\"55\" y=\"42\" width=\"10\" height=\"34\" rx=\"4\" fill=\"#111827\"/><circle cx=\"60\" cy=\"89\" r=\"6\" fill=\"#111827\"/></svg>", "gebot": "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"Blaues rundes Sicherheits-Schild mit weißem Stiefel-Symbol\"><circle cx=\"60\" cy=\"60\" r=\"50\" fill=\"#2563eb\"/><path d=\"M40 34 h22 v34 h24 v16 h-46 z\" fill=\"#ffffff\"/></svg>", "verbot": "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"Weißes rundes Sicherheits-Schild mit rotem Rand und rotem Schräg-Balken über einer Zigarette\"><circle cx=\"60\" cy=\"60\" r=\"48\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"10\"/><rect x=\"34\" y=\"56\" width=\"52\" height=\"10\" fill=\"#111827\"/><rect x=\"74\" y=\"56\" width=\"12\" height=\"10\" fill=\"#f97316\"/><line x1=\"25\" y1=\"95\" x2=\"95\" y2=\"25\" stroke=\"#dc2626\" stroke-width=\"10\"/></svg>", "rettung": "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"Grünes viereckiges Sicherheits-Schild mit weißem Kreuz\"><rect x=\"10\" y=\"10\" width=\"100\" height=\"100\" rx=\"10\" fill=\"#16a34a\"/><rect x=\"50\" y=\"26\" width=\"20\" height=\"68\" fill=\"#ffffff\"/><rect x=\"26\" y=\"50\" width=\"68\" height=\"20\" fill=\"#ffffff\"/></svg>", "brandschutz": "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"Rotes viereckiges Sicherheits-Schild mit weißem Flaschen-Symbol und Flamme\"><rect x=\"10\" y=\"10\" width=\"100\" height=\"100\" rx=\"10\" fill=\"#dc2626\"/><rect x=\"44\" y=\"42\" width=\"24\" height=\"50\" rx=\"6\" fill=\"#ffffff\"/><path d=\"M50 42 V30 h18\" stroke=\"#ffffff\" stroke-width=\"6\" fill=\"none\"/><path d=\"M84 44 c6 8 6 16 0 22 c-6 -6 -6 -14 0 -22 z\" fill=\"#fde047\"/></svg>", "pallet_ok": "<svg viewBox=\"0 0 200 120\" role=\"img\" aria-label=\"Braune Holz-Palette mit drei ganzen Klötzen, geraden Brettern und EPAL-Kennzeichnung\"><rect x=\"15\" y=\"25\" width=\"170\" height=\"14\" fill=\"#d97706\" stroke=\"#78350f\" stroke-width=\"2\"/><rect x=\"15\" y=\"75\" width=\"170\" height=\"12\" fill=\"#d97706\" stroke=\"#78350f\" stroke-width=\"2\"/><rect x=\"20\" y=\"39\" width=\"28\" height=\"36\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/><rect x=\"86\" y=\"39\" width=\"28\" height=\"36\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/><rect x=\"152\" y=\"39\" width=\"28\" height=\"36\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/><text x=\"100\" y=\"61\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">EPAL</text></svg>", "pallet_bad": "<svg viewBox=\"0 0 200 120\" role=\"img\" aria-label=\"Braune Holz-Palette: ein Deck-Brett ist gebrochen und der mittlere Holz-Klotz fehlt\"><polygon points=\"15,25 95,25 90,39 15,39\" fill=\"#d97706\" stroke=\"#78350f\" stroke-width=\"2\"/><polygon points=\"108,30 185,20 185,34 105,42\" fill=\"#dc2626\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><rect x=\"15\" y=\"75\" width=\"170\" height=\"12\" fill=\"#d97706\" stroke=\"#78350f\" stroke-width=\"2\"/><rect x=\"20\" y=\"39\" width=\"28\" height=\"36\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/><rect x=\"86\" y=\"39\" width=\"28\" height=\"36\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"4\"/><rect x=\"152\" y=\"39\" width=\"28\" height=\"36\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/></svg>"};
+var ROUNDS = [{"id": "u2_1", "cat": "Entladung & Recht", "q": "Wer muss laut Gesetz (§ 412 HGB) normalerweise die Ware vom LKW abladen?", "tip": "§ 412 HGB unterscheidet zwischen Absender, Fracht-Führer und Empfänger.", "options": ["Der Empfänger (Speedbike GmbH)", "Immer nur der LKW-Fahrer allein", "Die Berufs-Genossenschaft", "Der Zoll-Beamte"], "correct": 0, "explain": "Nach § 412 HGB lädt der Absender auf und der Empfänger (Speedbike GmbH) ab – außer im Vertrag steht etwas anderes."}, {"id": "u2_2", "cat": "Laderampe sichern", "q": "Bevor Tim mit dem Hubwagen auf die LKW-Ladefläche fährt, was muss gesichert sein?", "tip": "Was könnte passieren, wenn der LKW beim Hineinfahren ein Stück wegrollt?", "options": ["Feststell-Bremse ziehen und Unterleg-Keile unterlegen", "Nur Warn-Blinker anmachen", "Musik im Fahrerhaus leiser stellen", "Gar nichts, der LKW ist schwer genug"], "correct": 0, "explain": "Feststell-Bremse + Unterleg-Keile verhindern ein Wegrollen des LKW beim Befahren der Rampe."}, {"id": "u2_3", "cat": "PSA & Vorschriften", "q": "Wer zahlt die vorgeschriebene Persönliche Schutz-Ausrüstung (Sicherheitsschuhe S1P/S3)?", "tip": "Braucht Jonas die Sicherheitsschuhe privat oder für die Arbeit im Betrieb?", "options": ["Der Arbeitgeber (Speedbike GmbH) kostenlos", "Der Auszubildende vom ersten Lohn", "Der LKW-Fahrer der Spedition", "Die Berufsschule"], "correct": 0, "explain": "Vorgeschriebene PSA muss der Arbeitgeber kostenlos zur Verfügung stellen – du musst sie im Lager aber konsequent tragen."}, {"id": "u2_4", "cat": "PSA unterscheiden", "q": "Welcher Gegenstand gehört NICHT zur Persönlichen Schutz-Ausrüstung (PSA)?", "tip": "PSA trägt der Mensch direkt am Körper. Was steht fest am Boden in der Halle?", "options": ["Der Anfahr-Schutz am Lager-Regal", "Sicherheitsschuhe mit Stahl-Kappe", "Schnittschutz-Handschuhe", "Warn-Weste am Hof"], "correct": 0, "explain": "Der Anfahr-Schutz am Regal ist eine technische Schutz-Einrichtung im Gebäude, keine PSA am Körper."}, {"id": "u2_5", "cat": "Sicherheits-Schild", "svg": "warn", "q": "Welcher Schild-Art gehört dieses gelbe dreieckige Schild an?", "tip": "Dreieck + gelber Hintergrund + schwarzer Rand stehen immer vor einer Gefahr.", "options": ["Warn-Zeichen (warnt vor Gefahr)", "Gebots-Zeichen (Schutz-Pflicht)", "Verbots-Zeichen (verboten)", "Rettungs-Zeichen (Notfall)"], "correct": 0, "explain": "Gelbes Dreieck mit schwarzem Rand = Warn-Zeichen (z. B. Achtung Flurförderzeuge)."}, {"id": "u2_6", "cat": "Sicherheits-Schild", "svg": "gebot", "q": "Was bedeutet ein blaues rundes Sicherheits-Zeichen im Lager?", "tip": "Blau und rund gibt ein klares Gebot vor, was du tragen oder tun MUSST.", "options": ["Gebots-Zeichen (z. B. Sicherheitsschuhe tragen!)", "Verbots-Zeichen (Eintritt verboten)", "Brandschutz-Zeichen (Feuer-Löscher)", "Hinweis auf die Pausen-Ecke"], "correct": 0, "explain": "Blauer Kreis = Gebots-Zeichen. Es schreibt vor, welche PSA (Schuhe, Weste, Brille) du hier tragen musst."}, {"id": "u2_7", "cat": "Sicherheits-Schild", "svg": "verbot", "q": "Welche Bedeutung hat ein weißer Kreis mit rotem Rand und rotem Schräg-Balken?", "tip": "Der rote Schräg-Balken streicht etwas komplett durch.", "options": ["Verbots-Zeichen (z. B. Rauchen oder Zutritt verboten)", "Rettungs-Zeichen (Verband-Kasten)", "Warn-Zeichen (Rutsch-Gefahr)", "Gebots-Zeichen (Helm tragen)"], "correct": 0, "explain": "Roter Kreis mit Durchstreichung = Verbots-Zeichen. Dieses Verhalten ist im Bereich streng verboten!"}, {"id": "u2_8", "cat": "Sicherheits-Schild", "svg": "rettung", "q": "Wofür steht ein grünes Rechteck oder Quadrat mit weißem Symbol?", "tip": "Grün weist im Notfall immer den sicheren Weg oder zeigt Hilfe.", "options": ["Rettungs-Zeichen (Fluchtweg / Erste Hilfe)", "Brandschutz-Zeichen (Feuer-Melder)", "Warn-Zeichen (Hochspannung)", "Gebots-Zeichen (Gehör-Schutz)"], "correct": 0, "explain": "Grün mit weißem Symbol = Rettungs-Zeichen (Notausgang, Erste Hilfe, Sammelplatz)."}, {"id": "u2_9", "cat": "Sicherheits-Schild", "svg": "brandschutz", "q": "Wozu dienen rote viereckige Sicherheits-Schilder im Speedbike-Lager?", "tip": "Rot + Viereck hängt genau dort, wo Feuer bekämpft oder gemeldet wird.", "options": ["Brandschutz-Zeichen (z. B. Feuer-Löscher / Brand-Melder)", "Verbots-Zeichen (Nicht berühren)", "Parkplatz-Schild für LKW", "Rettungs-Zeichen (Notausgang)"], "correct": 0, "explain": "Rotes Viereck mit weißem Symbol = Brandschutz-Zeichen (Standort von Feuer-Löschern, Schläuchen, Meldern)."}, {"id": "u2_10", "cat": "Paletten-Prüfung", "svg": "pallet_ok", "q": "Prüfe diese Euro-Palette an der Rampe: Ist sie tausch-fähig?", "tip": "Schau auf alle 3 Klötze, die Bretter und das EPAL-Zeichen.", "options": ["Ja, tausch-fähig (EPAL-Zeichen da, Klötze und Bretter ganz)", "Nein, weil sie aus Holz besteht", "Nein, sofort zersägen", "Nur für Plastik-Flaschen erlaubt"], "correct": 0, "explain": "Alle Klötze fest, keine gebrochenen Bretter und EPAL/EUR-Brandzeichen vorhanden: diese Palette wird 1:1 getauscht."}, {"id": "u2_11", "cat": "Paletten-Prüfung", "svg": "pallet_bad", "q": "Bei dieser Palette fehlt ein Klotz und ein Brett ist gebrochen. Was gilt?", "tip": "Darf man eine kaputte Palette ins Hoch-Regal stellen oder 1:1 gegen eine gute tauschen?", "options": ["Nicht tausch-fähig – aussortieren und NICHT ins Hoch-Regal fahren!", "Egal, mit dem Stapler einfach weit nach oben stellen", "1:1 gegen eine nagelneue Palette eintauschen", "Mit Paket-Klebeband reparieren"], "correct": 0, "explain": "Eine defekte Palette ist nicht tausch-fähig (Sturz-Gefahr im Hoch-Regal!). Sie bleibt gesondert markiert."}, {"id": "u2_12", "cat": "Paletten-Konto", "q": "Ein LKW bringt 16 Euro-Paletten. Davon sind 3 kaputt. Wie viele gute tauscht Tim?", "tip": "Gezählt werden für den 1:1-Tausch nur die heilen, tausch-fähigen Paletten.", "options": ["13 gute Euro-Paletten tauschen und Beleg genau ausfüllen", "19 Paletten zurückgeben", "Gar keine Paletten tauschen", "Alle 16 kaputte ausgeben"], "correct": 0, "explain": "16 gelieferte minus 3 defekte = 13 tausch-fähige Euro-Paletten werden zurückgegeben und auf dem Paletten-Schein notiert!"}];
+
+var state = {
+  list: [],
+  idx: 0,
+  score: 0,
+  attempts: 0,
+  locked: false,
+  missedIds: [],
+  retryMode: false,
+  curOpts: [],
+  curCorrect: 0
+};
+
+function rotatedOptions(round, seed) {
+  var opts = round.options.map(function (txt, origIdx) {
+    return { txt: txt, isRight: origIdx === round.correct };
+  });
+  var shift = seed % opts.length;
+  var out = [];
+  for (var i = 0; i < opts.length; i++) {
+    out.push(opts[(i + shift) % opts.length]);
+  }
+  return out;
+}
+
+function startGame() {
+  state.list = ROUNDS.slice();
+  state.idx = 0;
+  state.score = 0;
+  state.attempts = 0;
+  state.locked = false;
+  state.missedIds = [];
+  state.retryMode = false;
+  render();
+}
+
+function startMissedRetry() {
+  var missed = ROUNDS.filter(function (r) {
+    return state.missedIds.indexOf(r.id) !== -1;
+  });
+  if (!missed.length) {
+    startGame();
+    return;
+  }
+  state.list = missed;
+  state.idx = 0;
+  state.attempts = 0;
+  state.locked = false;
+  state.missedIds = [];
+  state.retryMode = true;
+  render();
+}
+
+function addMissed(id) {
+  if (state.missedIds.indexOf(id) === -1) state.missedIds.push(id);
+}
+
+function updateHeader() {
+  var st = document.getElementById("stationPill");
+  var sc = document.getElementById("scorePill");
+  var total = Math.max(1, state.list.length);
+  if (st) {
+    if (state.idx < total) st.textContent = (state.retryMode ? "Übung " : "Station ") + (state.idx + 1) + "/" + total;
+    else st.textContent = "Auswertung";
+  }
+  if (sc) sc.textContent = "Punkte: " + state.score;
+  var pct = state.idx >= total ? 100 : Math.round(((state.idx + (state.locked ? 1 : 0)) / total) * 100);
+  window.UDL.setProgress(pct);
+}
+
+function pickOption(optIdx) {
+  if (state.locked) return;
+  var round = state.list[state.idx];
+  state.attempts += 1;
+  var isRight = optIdx === state.curCorrect;
+  var btn = document.querySelector('.option-btn[data-opt="' + optIdx + '"]');
+
+  if (isRight) {
+    state.locked = true;
+    var pts = state.attempts === 1 ? 10 : 5;
+    state.score += pts;
+    if (btn) {
+      btn.classList.add("is-correct");
+      var sp = btn.querySelector(".opt-state");
+      if (sp) sp.textContent = "✓ Richtig";
+    }
+    var all = document.querySelectorAll(".option-btn");
+    for (var i = 0; i < all.length; i++) all[i].disabled = true;
+    showFeedback(true, "+" + pts + " Punkte! " + round.explain);
+    document.getElementById("nextBtn").hidden = false;
+    updateHeader();
+    window.UDL.announce("Richtig! " + round.explain);
+    return;
+  }
+
+  addMissed(round.id);
+  if (window.UDL.isPractice() && state.attempts === 1) {
+    if (btn) {
+      btn.classList.add("is-wrong");
+      btn.disabled = true;
+      var sp2 = btn.querySelector(".opt-state");
+      if (sp2) sp2.textContent = "✗ Noch nicht richtig";
+    }
+    revealTip(round.tip);
+    showFeedback(false, "✗ Noch nicht richtig. Schau dir den Tipp an und probiere es noch einmal!");
+    window.UDL.announce("Noch nicht richtig. Tipp: " + round.tip);
+    return;
+  }
+
+  state.locked = true;
+  var btns = document.querySelectorAll(".option-btn");
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].disabled = true;
+    var k = Number(btns[j].getAttribute("data-opt"));
+    var st = btns[j].querySelector(".opt-state");
+    if (k === state.curCorrect) {
+      btns[j].classList.add("is-correct");
+      if (st) st.textContent = "✓ Richtig";
+    } else if (k === optIdx) {
+      btns[j].classList.add("is-wrong");
+      if (st) st.textContent = "✗ Falsch";
+    }
+  }
+  showFeedback(false, "✗ Noch nicht richtig. " + round.explain);
+  document.getElementById("nextBtn").hidden = false;
+  updateHeader();
+  window.UDL.announce("Noch nicht richtig. " + round.explain);
+}
+
+function revealTip(tipText) {
+  var box = document.getElementById("tipBox");
+  var btn = document.getElementById("tipBtn");
+  if (box) {
+    box.hidden = false;
+    box.textContent = "💡 Tipp: " + tipText;
+  }
+  if (btn) btn.hidden = true;
+}
+
+function showFeedback(ok, text) {
+  var fb = document.getElementById("feedback");
+  if (!fb) return;
+  fb.hidden = false;
+  fb.className = "feedback " + (ok ? "is-correct" : "is-wrong");
+  fb.innerHTML = '<span class="feedback-head">' + (ok ? "✓ Richtig" : "✗ Noch nicht richtig") + '</span>' + text;
+}
+
+function render() {
+  updateHeader();
+  var main = document.getElementById("gameContainer");
+  if (!main) return;
+
+  if (state.idx >= state.list.length) {
+    var missedCount = state.missedIds.length;
+    var summaryMsg = state.score >= 100
+      ? "Sicherheits-Profi! Du beherrschst Rampe, PSA, Schilder und Paletten-Tausch."
+      : state.score >= 70
+        ? "Gute Leistung! Wiederhole die unsicheren Fragen für volle Punktzahl."
+        : "Gut geübt! Mit den Tipps im Übungs-Modus sitzt das Thema bald ganz sicher.";
+
+    main.innerHTML =
+      '<section aria-labelledby="sumHead">' +
+        '<h2 id="sumHead">&#127942; Inspektion beendet! Ergebnis: ' + state.score + ' Punkte</h2>' +
+        '<p class="story-box">' + summaryMsg + '</p>' +
+        '<div class="actions-row">' +
+          (missedCount > 0 ? '<button type="button" class="btn-primary js-enter-next" id="retryMissedBtn">&#128257; Unsichere Aufgaben nochmal üben (' + missedCount + ')</button>' : '') +
+          '<button type="button" class="btn-secondary" id="restartBtn">&#8635; Komplett neu starten</button>' +
+        '</div>' +
+        window.UDL.renderReflectionHtml() +
+      '</section>';
+
+    window.UDL.bindReflection(main);
+    var rb = document.getElementById("retryMissedBtn");
+    if (rb) rb.addEventListener("click", startMissedRetry);
+    document.getElementById("restartBtn").addEventListener("click", startGame);
+    window.UDL.autoSpeakIfEnabled();
+    return;
+  }
+
+  var round = state.list[state.idx];
+  var rotated = rotatedOptions(round, state.idx);
+  state.curOpts = rotated;
+  state.curCorrect = rotated.findIndex(function (o) { return o.isRight; });
+
+  var visualHtml = round.svg && SVG_SIGNS[round.svg]
+    ? '<div class="sign-stage"><div class="visual-stage">' + SVG_SIGNS[round.svg] + '</div></div>'
+    : '';
+
+  var optsHtml = rotated.map(function (o, i) {
+    return (
+      '<button type="button" class="option-btn" data-opt="' + i + '" data-key="' + (i + 1) + '">' +
+        '<span class="opt-key" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<span>' + o.txt + '</span>' +
+        '<span class="opt-state" aria-hidden="true"></span>' +
+      '</button>'
+    );
+  }).join("");
+
+  main.innerHTML =
+    '<span class="badge">' + round.cat + '</span>' +
+    visualHtml +
+    '<h2 class="question">' + round.q + '</h2>' +
+    (window.UDL.isPractice() ? (
+      '<div class="tip-row"><button type="button" class="btn-tip" id="tipBtn">&#128161; Tipp anzeigen</button></div>' +
+      '<div id="tipBox" class="tip-box" hidden></div>'
+    ) : '') +
+    '<div class="options-grid">' + optsHtml + '</div>' +
+    '<div id="feedback" class="feedback" hidden aria-live="polite"></div>' +
+    '<div class="actions-row">' +
+      '<button type="button" class="btn-primary js-enter-next" id="nextBtn" hidden>' + (state.idx + 1 < state.list.length ? 'Nächste Station &rarr;' : 'Auswertung anzeigen &rarr;') + '</button>' +
+      '<button type="button" class="btn-secondary" id="restartBtn">&#8635; Neu starten</button>' +
+    '</div>' +
+    window.UDL.shortcutHintHtml();
+
+  var btns = main.querySelectorAll(".option-btn");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener("click", function () {
+      pickOption(Number(this.getAttribute("data-opt")));
+    });
+  }
+  var tipBtn = document.getElementById("tipBtn");
+  if (tipBtn) {
+    tipBtn.addEventListener("click", function () {
+      revealTip(round.tip);
+      window.UDL.announce("Tipp: " + round.tip);
+    });
+  }
+  document.getElementById("nextBtn").addEventListener("click", function () {
+    state.idx += 1;
+    state.attempts = 0;
+    state.locked = false;
+    render();
+  });
+  document.getElementById("restartBtn").addEventListener("click", startGame);
+  window.UDL.autoSpeakIfEnabled();
+}
+
+window.onUdlModeChange = function () {
+  render();
+};
+
+startGame();
+
   </script>
 </body>
 </html>
