@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lager-Sorter – Speedbike GmbH (TK01 UE01)</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #e0f2fe;
+      --lager: #0f766e;
+      --lager-bg: #f0fdfa;
+      --verkauf: #b45309;
+      --verkauf-bg: #fffbeb;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      margin-bottom: 16px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 8px 0 4px 0;
+      font-size: 22px;
+    }
+
+    .sub {
+      margin: 0;
+      font-size: 15px;
+      color: #e2e8f0;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .score-pill {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .progress-label {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #22c55e;
+      transition: width 0.25s ease;
+    }
+
+    .btn-restart {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      min-height: 48px;
+    }
+
+    .btn-restart:hover {
+      background: #334155;
+    }
+
+    .feedback {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok); border: 2px solid #86efac; }
+    .feedback.err { background: var(--err-bg); color: var(--err); border: 2px solid #fca5a5; }
+    .feedback.info { background: #fef9c3; color: #854d0e; border: 2px solid #fde047; }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 10px 0;
+    }
+
+    .cards-pool {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .task-card {
+      background: var(--card);
+      border: 2.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      min-height: 68px;
+      touch-action: manipulation;
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .task-card:hover {
+      border-color: #60a5fa;
+    }
+
+    .task-card.selected {
+      border-color: #2563eb;
+      background: #dbeafe;
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    }
+
+    .zones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .zone-box {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      min-height: 210px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s, box-shadow 0.15s;
+      text-align: left;
+    }
+
+    .zone-box.lager {
+      border: 3px dashed var(--lager);
+      background: var(--lager-bg);
+    }
+
+    .zone-box.verkauf {
+      border: 3px dashed var(--verkauf);
+      background: var(--verkauf-bg);
+    }
+
+    .zone-box:hover {
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+    }
+
+    .zone-header {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .zone-box.lager .zone-header { color: var(--lager); }
+    .zone-box.verkauf .zone-header { color: var(--verkauf); }
+
+    .zone-sub {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 12px;
+    }
+
+    .sorted-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sorted-chip {
+      background: #ffffff;
+      border: 1.5px solid #86efac;
+      color: #14532d;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .end-screen {
+      display: none;
+      background: var(--card);
+      border: 3px solid #22c55e;
+      border-radius: 16px;
+      padding: 26px 20px;
+      text-align: center;
+      margin-top: 18px;
+      box-shadow: 0 6px 20px rgba(21, 128, 61, 0.14);
+    }
+
+    .end-screen.show { display: block; }
+
+    .stars {
+      font-size: 40px;
+      margin: 6px 0;
+    }
+
+    .end-screen h2 {
+      margin: 6px 0;
+      color: var(--ok);
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header-card">
+      <div class="header-top">
+        <a href="index.html" style="color:#ffffff;text-decoration:none;background:rgba(255,255,255,0.22);padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;">← Alle BVJ-Spiele</a>
+        <span class="badge">🚲 Speedbike GmbH Ansbach</span>
+        <span class="badge">📦 Spiel-Typ: Lager-Sorter</span>
+      </div>
+      <h1>Lager-Sorter: Wer macht was bei der Speedbike GmbH?</h1>
+      <p class="sub">Tippe zuerst eine Karte an. Tippe danach unten auf <strong>Lager</strong> oder <strong>Verkauf</strong>.</p>
+    </header>
+
+    <div class="status-bar">
+      <div class="score-pill" id="scoreDisplay">Punkte: 0 / 8</div>
+      <div class="progress-wrap">
+        <div class="progress-label" id="progressLabel">Sortiert: 0 von 8 Karten</div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <button type="button" class="btn-restart" id="topRestartBtn">🔄 Neu starten</button>
+    </div>
+
+    <div class="feedback" id="feedbackBox" aria-live="polite"></div>
+
+    <div id="poolSection">
+      <p class="section-title">1️⃣ Wähle eine Aufgaben-Karte aus:</p>
+      <div class="cards-pool" id="cardsPool"></div>
+    </div>
+
+    <p class="section-title">2️⃣ Tippe auf den richtigen Bereich:</p>
+    <div class="zones">
+      <button type="button" class="zone-box lager" id="zoneLager">
+        <div class="zone-header">📦 Lager (bei Tim)</div>
+        <div class="zone-sub">Waren-Eingang, Hochregal, Kleinteile &amp; Versand</div>
+        <div class="sorted-list" id="listLager"></div>
+      </button>
+
+      <button type="button" class="zone-box verkauf" id="zoneVerkauf">
+        <div class="zone-header">🏪 Verkauf (bei Lena)</div>
+        <div class="zone-sub">Verkaufs-Raum, Beratung &amp; Kunden-Kasse</div>
+        <div class="sorted-list" id="listVerkauf"></div>
+      </button>
+    </div>
+
+    <section class="end-screen" id="endScreen">
+      <div class="stars" id="starsDisplay">⭐⭐⭐</div>
+      <h2>Super gemacht!</h2>
+      <p id="endSummary" style="font-size: 17px; font-weight: 600;"></p>
+      <button type="button" class="btn-restart" id="endRestartBtn" style="font-size: 17px; padding: 14px 26px;">🔄 Neu starten</button>
+    </section>
+  </div>
+
+  <script>
+    const TASKS = [
+      { id: 1, icon: "🚚", text: "Pakete vom Lkw am Waren-Eingang zählen", target: "lager", info: "Richtig! Tim prüft am Waren-Eingang alle Pakete." },
+      { id: 2, icon: "🛒", text: "Kunden freundlich beim Helm-Kauf beraten", target: "verkauf", info: "Genau! Lena berät die Kunden vorne im Verkaufs-Raum." },
+      { id: 3, icon: "📦", text: "Neue E-Bike-Kartons ins Hochregal stellen", target: "lager", info: "Stimmt! Große Kartons stehen hinten im Hochregal-Lager." },
+      { id: 4, icon: "💶", text: "An der Kasse Geld annehmen und Bon drucken", target: "verkauf", info: "Richtig! Die Kasse steht vorne bei Lena im Laden." },
+      { id: 5, icon: "🔩", text: "Klingeln und Brems-Beläge im Kleinteile-Lager ordnen", target: "lager", info: "Super! Kleine Teile sortiert Jonas im Kleinteile-Lager." },
+      { id: 6, icon: "🏷️", text: "Preis-Schilder im Verkaufs-Raum anbringen", target: "verkauf", info: "Genau! Im Verkaufs-Raum brauchen alle Räder klare Preise." },
+      { id: 7, icon: "✉️", text: "Online-Bestellungen im Versand-Bereich verpacken", target: "lager", info: "Richtig! Der Versand-Bereich gehört hinten zum Lager." },
+      { id: 8, icon: "🚲", text: "Ein Kinder-Rad für eine Probe-Fahrt bereitstellen", target: "verkauf", info: "Stimmt! Probe-Fahrten betreut Lena vorne im Verkauf." }
+    ];
+
+    let remaining = [];
+    let selectedId = null;
+    let score = 0;
+    let sortedCount = 0;
+    let hadError = new Set();
+
+    const poolEl = document.getElementById("cardsPool");
+    const listLager = document.getElementById("listLager");
+    const listVerkauf = document.getElementById("listVerkauf");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const progressLabel = document.getElementById("progressLabel");
+    const progressFill = document.getElementById("progressFill");
+    const endScreen = document.getElementById("endScreen");
+    const endSummary = document.getElementById("endSummary");
+    const starsDisplay = document.getElementById("starsDisplay");
+    const poolSection = document.getElementById("poolSection");
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showFeedback(type, msg) {
+      feedbackBox.className = "feedback show " + type;
+      feedbackBox.textContent = msg;
+    }
+
+    function updateHeader() {
+      scoreDisplay.textContent = `Punkte: ${score} / ${TASKS.length}`;
+      progressLabel.textContent = `Sortiert: ${sortedCount} von ${TASKS.length} Karten`;
+      progressFill.style.width = `${(sortedCount / TASKS.length) * 100}%`;
+    }
+
+    function renderPool() {
+      poolEl.innerHTML = "";
+      remaining.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "task-card" + (item.id === selectedId ? " selected" : "");
+        btn.innerHTML = `<span style="font-size:22px;">${item.icon}</span><span>${item.text}</span>`;
+        btn.addEventListener("click", () => {
+          selectedId = item.id;
+          renderPool();
+          showFeedback("info", "Karte gewählt! Tippe jetzt unten auf Lager oder Verkauf.");
+        });
+        poolEl.appendChild(btn);
+      });
+      poolSection.style.display = remaining.length > 0 ? "block" : "none";
+    }
+
+    function handleZoneClick(zoneName) {
+      if (remaining.length === 0) return;
+      if (selectedId === null) {
+        showFeedback("info", "Tippe zuerst oben eine Aufgaben-Karte an!");
+        return;
+      }
+      const item = remaining.find((t) => t.id === selectedId);
+      if (!item) return;
+
+      if (item.target === zoneName) {
+        if (!hadError.has(item.id)) {
+          score += 1;
+        }
+        sortedCount += 1;
+        remaining = remaining.filter((t) => t.id !== item.id);
+        selectedId = null;
+
+        const chip = document.createElement("div");
+        chip.className = "sorted-chip";
+        chip.textContent = `✅ ${item.icon} ${item.text}`;
+        if (zoneName === "lager") {
+          listLager.appendChild(chip);
+        } else {
+          listVerkauf.appendChild(chip);
+        }
+
+        showFeedback("ok", "✅ " + item.info);
+        updateHeader();
+        renderPool();
+
+        if (remaining.length === 0) {
+          finishGame();
+        }
+      } else {
+        hadError.add(item.id);
+        const rightArea = item.target === "lager" ? "Lager (bei Tim)" : "Verkauf (bei Lena)";
+        showFeedback("err", `❌ Nicht ganz! Diese Aufgabe gehört in den Bereich: ${rightArea}. Versuche es nochmal!`);
+      }
+    }
+
+    function finishGame() {
+      let stars = "⭐";
+      if (score >= 7) stars = "⭐⭐⭐";
+      else if (score >= 5) stars = "⭐⭐";
+
+      starsDisplay.textContent = stars;
+      endSummary.textContent = `Du hast ${score} von ${TASKS.length} Punkten im ersten Versuch erreicht!`;
+      endScreen.classList.add("show");
+    }
+
+    function startGame() {
+      remaining = shuffle(TASKS);
+      selectedId = null;
+      score = 0;
+      sortedCount = 0;
+      hadError = new Set();
+      listLager.innerHTML = "";
+      listVerkauf.innerHTML = "";
+      feedbackBox.className = "feedback";
+      endScreen.classList.remove("show");
+      updateHeader();
+      renderPool();
+    }
+
+    document.getElementById("zoneLager").addEventListener("click", () => handleZoneClick("lager"));
+    document.getElementById("zoneVerkauf").addEventListener("click", () => handleZoneClick("verkauf"));
+    document.getElementById("topRestartBtn").addEventListener("click", startGame);
+    document.getElementById("endRestartBtn").addEventListener("click", startGame);
+
+    startGame();
+  </script>
+</body>
+</html>

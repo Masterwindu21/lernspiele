@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bereich BVJ – Lernspiele (Robert-Limpert-Berufsschule Ansbach)</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-soft: #eef4fa;
+      --accent: #d97706;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 20px 16px 22px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+    .nav-row {
+      max-width: 960px;
+      margin: 0 auto 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .nav-pill:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+    .school-tag {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 auto;
+      max-width: 680px;
+      font-size: 0.96rem;
+      color: #e2e8f0;
+    }
+    main {
+      max-width: 960px;
+      margin: 22px auto 36px;
+      padding: 0 14px;
+    }
+    .info-banner {
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 15px;
+      margin-bottom: 22px;
+      font-size: 0.95rem;
+    }
+    .tk-section {
+      margin-bottom: 26px;
+    }
+    .tk-section h2 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tk-badge {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 2px 9px;
+      border-radius: 5px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .tk-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .game-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 15px;
+      text-decoration: none;
+      color: inherit;
+      min-height: 155px;
+      touch-action: manipulation;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+    .game-card:hover, .game-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(30, 58, 95, 0.14);
+      outline: none;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ue-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid #bfdbfe;
+    }
+    .type-badge {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid #fde68a;
+    }
+    .game-card h3 {
+      margin: 0 0 12px 0;
+      font-size: 1.02rem;
+      color: var(--primary);
+      line-height: 1.3;
+      flex: 1;
+    }
+    .play-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 6px;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 16px 12px 24px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-row">
+      <div class="nav-links">
+        <a class="nav-pill" href="../index.html">&#8592; Startseite (BVJ &amp; Ausbildung)</a>
+        <a class="nav-pill" href="../ausbildung/">📦 Bereich Ausbildung</a>
+      </div>
+      <span class="nav-pill">🎮 4 BVJ-Spiele online</span>
+    </div>
+    <div class="school-tag">Robert-Limpert-Berufsschule Ansbach &middot; Berufsvorbereitungsjahr (BVJ)</div>
+    <h1>🚲 Speedbike GmbH – Bereich BVJ (Lager &amp; Verkauf)</h1>
+    <p class="subtitle">Kurze Sätze, klare Aufgaben und Sofort-Hilfe: Trainiere mit Jonas, Tim und Lena direkt auf iPad, Handy oder PC.</p>
+  </header>
+
+  <main>
+    <div class="info-banner">
+      <strong>So geht’s:</strong> Tippe auf ein Spiel. Lies die kurzen Aufgaben in Ruhe. Du brauchst keine Anmeldung und keinen Account.
+    </div>
+
+    <section class="tk-section">
+      <h2>
+        <span class="tk-badge">TK01</span>
+        <span>Berufsfeld Lager &amp; Verkauf, Arbeitssicherheit und Digitaler Start</span>
+        <span class="tk-meta">(September – Oktober)</span>
+      </h2>
+      <div class="cards-grid">
+        <a class="game-card" href="./tk01-ue01.html">
+          <div class="card-top">
+            <span class="ue-badge">TK01 &bull; UE01</span>
+            <span class="type-badge">📦 Lager-Sorter</span>
+          </div>
+          <h3>Berufe und Arbeitsbereiche im Lager und Verkauf</h3>
+          <span class="play-btn">Jetzt spielen &#8594;</span>
+        </a>
+        <a class="game-card" href="./tk01-ue02.html">
+          <div class="card-top">
+            <span class="ue-badge">TK01 &bull; UE02</span>
+            <span class="type-badge">🔍 Fehler-Detektiv</span>
+          </div>
+          <h3>Arbeitssicherheit, PSA und Sicherheits-Kennzeichen</h3>
+          <span class="play-btn">Jetzt spielen &#8594;</span>
+        </a>
+        <a class="game-card" href="./tk01-ue03.html">
+          <div class="card-top">
+            <span class="ue-badge">TK01 &bull; UE03</span>
+            <span class="type-badge">🚑 Praktikums-Simulator</span>
+          </div>
+          <h3>Fluchtwege, Erste Hilfe und Hygiene am Arbeitsplatz</h3>
+          <span class="play-btn">Jetzt spielen &#8594;</span>
+        </a>
+        <a class="game-card" href="./tk01-ue04.html">
+          <div class="card-top">
+            <span class="ue-badge">TK01 &bull; UE04</span>
+            <span class="type-badge">🧩 Ablauf-Puzzle</span>
+          </div>
+          <h3>Digitaler Werkzeugkasten und Datenschutz im Betrieb</h3>
+          <span class="play-btn">Jetzt spielen &#8594;</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Weitere Themenkomplexe (aktuell 1 von 8 freigeschaltet) folgen im Schuljahr 2026/2027. &middot; Adresse: spiele.robert-limpert-berufsschule.de/bvj/
+  </footer>
+</body>
+</html>

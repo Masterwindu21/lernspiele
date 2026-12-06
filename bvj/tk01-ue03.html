@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Praktikums-Simulator – Speedbike GmbH (TK01 UE03)</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #e0f2fe;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 8px 0 4px 0;
+      font-size: 22px;
+    }
+
+    .sub {
+      margin: 0;
+      color: #e2e8f0;
+      font-size: 15px;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .score-pill {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .progress-label {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #22c55e;
+      transition: width 0.25s ease;
+    }
+
+    .btn-restart, .btn-next {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      min-height: 48px;
+    }
+
+    .btn-next {
+      background: #2563eb;
+      margin-top: 14px;
+      display: none;
+    }
+
+    .btn-next.show { display: inline-block; }
+
+    .sim-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .scene-box {
+      background: #f8fafc;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .scene-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 6px 0;
+    }
+
+    .scene-text {
+      margin: 0;
+      font-size: 16.5px;
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      background: #ffffff;
+      border: 2.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      touch-action: manipulation;
+      min-height: 56px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+
+    .choice-btn.correct {
+      background: var(--ok-bg);
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .choice-btn.wrong {
+      background: var(--err-bg);
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .feedback {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok); border: 2px solid #86efac; }
+    .feedback.err { background: var(--err-bg); color: var(--err); border: 2px solid #fca5a5; }
+
+    .end-screen {
+      display: none;
+      background: var(--card);
+      border: 3px solid #22c55e;
+      border-radius: 16px;
+      padding: 26px 20px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .end-screen.show { display: block; }
+    .stars { font-size: 40px; margin: 6px 0; }
+    .end-screen h2 { margin: 6px 0; color: var(--ok); font-size: 24px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header-card">
+      <div class="header-top">
+        <a href="index.html" style="color:#ffffff;text-decoration:none;background:rgba(255,255,255,0.22);padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;">← Alle BVJ-Spiele</a>
+        <span class="badge">🚲 Speedbike GmbH Ansbach</span>
+        <span class="badge">🚑 Spiel-Typ: Praktikums-Simulator</span>
+      </div>
+      <h1>Praktikums-Simulator: Notfall, Flucht-Weg und Hygiene</h1>
+      <p class="sub">Hilf Jonas bei der Speedbike GmbH. Entscheide in 7 Situationen richtig!</p>
+    </header>
+
+    <div class="status-bar">
+      <div class="score-pill" id="scoreDisplay">Punkte: 0 / 7</div>
+      <div class="progress-wrap">
+        <div class="progress-label" id="progressLabel">Situation 1 von 7</div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <button type="button" class="btn-restart" id="topRestartBtn">🔄 Neu starten</button>
+    </div>
+
+    <section class="sim-card" id="simCard">
+      <div class="scene-box">
+        <h2 class="scene-title" id="sceneTitle"></h2>
+        <p class="scene-text" id="sceneText"></p>
+      </div>
+      <div class="choices" id="choicesBox"></div>
+      <div class="feedback" id="feedbackBox" aria-live="polite"></div>
+      <button type="button" class="btn-next" id="nextBtn">Weiter ➜</button>
+    </section>
+
+    <section class="end-screen" id="endScreen">
+      <div class="stars" id="starsDisplay">⭐⭐⭐</div>
+      <h2>Sehr gut entschieden!</h2>
+      <p id="endSummary" style="font-size: 17px; font-weight: 600;"></p>
+      <button type="button" class="btn-restart" id="endRestartBtn" style="font-size: 17px; padding: 14px 26px;">🔄 Neu starten</button>
+    </section>
+  </div>
+
+  <script>
+    const SCENES = [
+      {
+        title: "Situation 1: Kartons vor dem Not-Ausgang",
+        text: "Ein Lkw-Fahrer stellt leere Paletten genau vor die grüne Not-Ausgangs-Tür. Was macht Jonas?",
+        choices: [
+          { text: "A) Er räumt die Paletten sofort weg.", ok: true, msg: "Richtig! Ein Flucht-Weg muss immer frei bleiben." },
+          { text: "B) Er lässt sie stehen. Es passiert schon nichts.", ok: false, msg: "Falsch! Im Notfall versperren die Paletten den Weg nach draußen." },
+          { text: "C) Er stellt noch einen Stuhl davor.", ok: false, msg: "Falsch! Flucht-Wege dürfen niemals blockiert sein." }
+        ]
+      },
+      {
+        title: "Situation 2: Kleiner Schnitt am Finger",
+        text: "Jonas öffnet einen Karton und schneidet sich leicht am Finger. Er klebt ein Pflaster auf. Was kommt danach?",
+        choices: [
+          { text: "A) Er sagt niemandem etwas und arbeitet weiter.", ok: false, msg: "Falsch! Melde jede Verletzung deinem Ausbilder Tim." },
+          { text: "B) Er lässt die Wunde in das Verband-Buch eintragen.", ok: true, msg: "Super! Der Eintrag im Verband-Buch schützt bei der Unfall-Versicherung." },
+          { text: "C) Er ruft sofort die Polizei 110 an.", ok: false, msg: "Falsch! Ein kleiner Schnitt braucht nur Pflaster und Verband-Buch." }
+        ]
+      },
+      {
+        title: "Situation 3: Feuer-Alarm im Lager!",
+        text: "Der Feueralarm schrillt laut durch die Halle. Rauch zieht durch den Gang. Wie reagiert Jonas?",
+        choices: [
+          { text: "A) Er fährt schnell mit dem Lasten-Aufzug nach unten.", ok: false, msg: "Falsch! Nutze bei Feuer niemals den Aufzug!" },
+          { text: "B) Er sucht erst lange sein Handy im Spind.", ok: false, msg: "Falsch! Menschen-Leben geht vor! Lass deine Sachen stehen." },
+          { text: "C) Er geht ruhig über die Treppe zum Sammel-Platz draußen.", ok: true, msg: "Genau richtig! Ruhig bleiben und direkt zum grünen Sammel-Platz gehen." }
+        ]
+      },
+      {
+        title: "Situation 4: Wasser auf dem Laden-Boden",
+        text: "Im Verkaufs-Raum von Lena kippt ein Eimer Putz-Wasser um. Eine große Pfütze liegt vor dem Regal. Was tut Jonas?",
+        choices: [
+          { text: "A) Er wischt das Wasser sofort trocken und warnt Kunden.", ok: true, msg: "Prima! So beseitigst du sofort die Rutsch-Gefahr." },
+          { text: "B) Er geht schnell weg, damit niemand fragt.", ok: false, msg: "Falsch! Ein Kunde kann auf dem nassen Boden schwer stürzen." },
+          { text: "C) Er legt Karton-Deckel lose auf die Pfütze.", ok: false, msg: "Falsch! Nasse Pappe rutscht weg und ist noch gefährlicher." }
+        ]
+      },
+      {
+        title: "Situation 5: Sturz von der Leiter!",
+        text: "Ein Kollege stürzt im Lager und hält sich das Bein. Tim wählt den Not-Ruf 112. Wann darf Tim auflegen?",
+        choices: [
+          { text: "A) Sofort nach dem ersten Satz.", ok: false, msg: "Falsch! Die Leit-Stelle braucht alle 5 W-Antworten." },
+          { text: "B) Erst wenn die Leit-Stelle sagt: Sie können auflegen.", ok: true, msg: "Richtig! Die 5. W-Frage heißt: Warten auf Rückfragen!" },
+          { text: "C) Sobald er den Namen genannt hat.", ok: false, msg: "Falsch! Warte immer auf Rückfragen der Rettungs-Leitstelle." }
+        ]
+      },
+      {
+        title: "Situation 6: Pause nach schmutziger Arbeit",
+        text: "Jonas hat alte Fahrrad-Reifen sortiert. Seine Hände sind schwarz. Jetzt beginnt die Frühstücks-Pause. Was ist Pflicht?",
+        choices: [
+          { text: "A) Direkt mit den schmutzigen Händen das Brot essen.", ok: false, msg: "Falsch! Schmutz und Öl dürfen nicht in den Mund." },
+          { text: "B) Hände nur kurz an der Hose abwischen.", ok: false, msg: "Falsch! An der Kleidung bleibt Schmutz haften." },
+          { text: "C) Hände gründlich mit Seife waschen und eincremen.", ok: true, msg: "Richtig! So bleibt Jonas sauber und schützt seine Haut." }
+        ]
+      },
+      {
+        title: "Situation 7: Not-Ruf bei der Speedbike GmbH",
+        text: "Die Leit-Stelle am Not-Ruf 112 fragt: „Wo ist der Unfall passiert?“ Was sagt Jonas?",
+        choices: [
+          { text: "A) „Speedbike GmbH, Kanalstr. 12 in Ansbach.“", ok: true, msg: "Perfekt! Mit genauer Adresse findet der Rettungs-Wagen sofort her." },
+          { text: "B) „Hier hinten neben dem blauen Regal!“", ok: false, msg: "Falsch! Der Rettungs-Wagen braucht die Firma, Straße und Stadt." },
+          { text: "C) „Das weiß ich gerade nicht, tschüss!“", ok: false, msg: "Falsch! Lerne am ersten Tag immer die genaue Firmen-Adresse." }
+        ]
+      }
+    ];
+
+    let idx = 0;
+    let score = 0;
+    let answered = false;
+    let hadError = false;
+
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const progressLabel = document.getElementById("progressLabel");
+    const progressFill = document.getElementById("progressFill");
+    const sceneTitle = document.getElementById("sceneTitle");
+    const sceneText = document.getElementById("sceneText");
+    const choicesBox = document.getElementById("choicesBox");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const nextBtn = document.getElementById("nextBtn");
+    const simCard = document.getElementById("simCard");
+    const endScreen = document.getElementById("endScreen");
+    const starsDisplay = document.getElementById("starsDisplay");
+    const endSummary = document.getElementById("endSummary");
+
+    function updateStatus() {
+      scoreDisplay.textContent = `Punkte: ${score} / ${SCENES.length}`;
+      progressLabel.textContent = `Situation ${idx + 1} von ${SCENES.length}`;
+      progressFill.style.width = `${(idx / SCENES.length) * 100}%`;
+    }
+
+    function renderScene() {
+      const s = SCENES[idx];
+      answered = false;
+      hadError = false;
+      sceneTitle.textContent = s.title;
+      sceneText.textContent = s.text;
+      feedbackBox.className = "feedback";
+      nextBtn.classList.remove("show");
+      choicesBox.innerHTML = "";
+
+      s.choices.forEach((ch) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.textContent = ch.text;
+        btn.addEventListener("click", () => handleChoice(btn, ch));
+        choicesBox.appendChild(btn);
+      });
+      updateStatus();
+    }
+
+    function handleChoice(btn, ch) {
+      if (answered) return;
+      if (ch.ok) {
+        answered = true;
+        if (!hadError) score += 1;
+        btn.classList.add("correct");
+        Array.from(choicesBox.children).forEach((b) => { b.disabled = true; });
+        feedbackBox.className = "feedback show ok";
+        feedbackBox.textContent = "✅ " + ch.msg;
+        nextBtn.textContent = idx === SCENES.length - 1 ? "Auswertung zeigen ➜" : "Weiter ➜";
+        nextBtn.classList.add("show");
+        scoreDisplay.textContent = `Punkte: ${score} / ${SCENES.length}`;
+        progressFill.style.width = `${((idx + 1) / SCENES.length) * 100}%`;
+      } else {
+        hadError = true;
+        btn.classList.add("wrong");
+        btn.disabled = true;
+        feedbackBox.className = "feedback show err";
+        feedbackBox.textContent = "❌ " + ch.msg + " Wähle eine bessere Lösung!";
+      }
+    }
+
+    nextBtn.addEventListener("click", () => {
+      idx += 1;
+      if (idx < SCENES.length) {
+        renderScene();
+      } else {
+        simCard.style.display = "none";
+        let stars = "⭐";
+        if (score >= 6) stars = "⭐⭐⭐";
+        else if (score >= 4) stars = "⭐⭐";
+        starsDisplay.textContent = stars;
+        endSummary.textContent = `Du hast ${score} von ${SCENES.length} Situationen beim ersten Versuch richtig gelöst!`;
+        endScreen.classList.add("show");
+      }
+    });
+
+    function startGame() {
+      idx = 0;
+      score = 0;
+      simCard.style.display = "block";
+      endScreen.classList.remove("show");
+      renderScene();
+    }
+
+    document.getElementById("topRestartBtn").addEventListener("click", startGame);
+    document.getElementById("endRestartBtn").addEventListener("click", startGame);
+
+    startGame();
+  </script>
+</body>
+</html>

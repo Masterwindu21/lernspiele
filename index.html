@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lernspiele – Fachlagerist (Robert-Limpert-Berufsschule Ansbach)</title>
+  <title>Lernspiele – Robert-Limpert-Berufsschule Ansbach</title>
   <style>
     :root {
       --primary: #1e3a5f;
       --primary-soft: #eef4fa;
+      --bvj-accent: #0f766e;
+      --bvj-soft: #f0fdfa;
       --accent: #d97706;
       --bg: #f1f5f9;
       --card: #ffffff;
@@ -21,135 +23,146 @@
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.5;
     }
     header {
       background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
       color: #ffffff;
-      padding: 24px 16px 20px;
+      padding: 28px 16px 24px;
       text-align: center;
       border-bottom: 4px solid var(--accent);
     }
     .school-tag {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: #cbd5e1;
       letter-spacing: 0.02em;
       margin-bottom: 6px;
     }
     h1 {
-      margin: 0 0 6px 0;
-      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      margin: 0 0 8px 0;
+      font-size: clamp(1.45rem, 3.2vw, 2rem);
       line-height: 1.2;
     }
     .subtitle {
       margin: 0 auto;
-      max-width: 640px;
-      font-size: 0.96rem;
+      max-width: 680px;
+      font-size: 0.98rem;
       color: #e2e8f0;
     }
     main {
       max-width: 960px;
-      margin: 22px auto 36px;
-      padding: 0 14px;
+      margin: 26px auto 40px;
+      padding: 0 16px;
     }
     .info-banner {
       background: #ffffff;
       border: 1px solid #bfdbfe;
       border-left: 5px solid var(--primary);
       border-radius: 8px;
-      padding: 12px 15px;
-      margin-bottom: 22px;
-      font-size: 0.94rem;
+      padding: 13px 16px;
+      margin-bottom: 24px;
+      font-size: 0.96rem;
     }
-    .lf-section {
-      margin-bottom: 26px;
-    }
-    .lf-section h2 {
-      font-size: 1.15rem;
-      color: var(--primary);
-      margin: 0 0 12px 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .lf-badge {
-      background: var(--primary);
-      color: #ffffff;
-      padding: 2px 9px;
-      border-radius: 5px;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-    .card-grid {
+    .areas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
     }
-    .game-card {
+    .area-card {
       display: flex;
       flex-direction: column;
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 15px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 20px;
       text-decoration: none;
       color: inherit;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      touch-action: manipulation;
       transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
     }
-    .game-card:hover, .game-card:focus-visible {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-      box-shadow: 0 6px 16px rgba(30, 58, 95, 0.14);
+    .area-card.bvj:hover, .area-card.bvj:focus-visible {
+      transform: translateY(-3px);
+      border-color: var(--bvj-accent);
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.15);
       outline: none;
     }
-    .card-top {
+    .area-card.ausbildung:hover, .area-card.ausbildung:focus-visible {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(30, 58, 95, 0.15);
+      outline: none;
+    }
+    .area-badges {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    .ue-badge {
+    .badge-bvj {
+      background: var(--bvj-soft);
+      color: var(--bvj-accent);
+      border: 1px solid #99f6e4;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .badge-ausbildung {
       background: var(--primary-soft);
       color: var(--primary);
-      font-weight: 700;
-      font-size: 0.8rem;
-      padding: 2px 8px;
-      border-radius: 4px;
       border: 1px solid #bfdbfe;
-    }
-    .arrow {
-      color: var(--muted);
       font-weight: 700;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
-    .game-card h3 {
-      margin: 0 0 6px 0;
-      font-size: 1.02rem;
+    .count-badge {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .area-card h2 {
+      margin: 0 0 10px 0;
+      font-size: 1.32rem;
       color: var(--primary);
       line-height: 1.25;
     }
-    .ue-topic {
-      margin: 0 0 12px 0;
-      font-size: 0.86rem;
+    .area-card.bvj h2 {
+      color: var(--bvj-accent);
+    }
+    .area-card p {
+      margin: 0 0 18px 0;
+      font-size: 0.96rem;
       color: var(--muted);
       flex: 1;
     }
-    .play-btn {
+    .enter-btn {
       display: inline-block;
       align-self: flex-start;
-      background: var(--primary);
       color: #ffffff;
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 8px;
+    }
+    .area-card.bvj .enter-btn {
+      background: var(--bvj-accent);
+    }
+    .area-card.ausbildung .enter-btn {
+      background: var(--primary);
     }
     footer {
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--muted);
-      padding: 16px 12px 24px;
+      padding: 18px 14px 26px;
       border-top: 1px solid var(--border);
       background: #ffffff;
     }
@@ -157,102 +170,41 @@
 </head>
 <body>
   <header>
-    <div class="school-tag">Robert-Limpert-Berufsschule Ansbach &middot; Berufsfeld Lagerlogistik</div>
-    <h1>Speedbike GmbH – Interaktive Lernspiele</h1>
-    <p class="subtitle">Wähle deine Unterrichts-Einheit und trainiere wichtige Lager-Abläufe direkt auf Smartphone, Tablet oder PC.</p>
+    <div class="school-tag">Robert-Limpert-Berufsschule Ansbach &middot; Speedbike GmbH</div>
+    <h1>🏫 Interaktive Lernspiele – Wähle deinen Bereich</h1>
+    <p class="subtitle">Trainiere Abläufe aus Lager und Verkauf direkt am iPad, Smartphone oder PC.</p>
   </header>
 
   <main>
     <div class="info-banner">
-      <strong>So geht’s:</strong> Tippe auf ein Lernspiel, löse die Aufgaben der <strong>Speedbike GmbH</strong> (Jonas &amp; Tim) und sammle volle Punkte. Keine Anmeldung und keine Daten-Speicherung nötig.
+      <strong>So geht’s:</strong> Wähle deinen Bereich: <strong>BVJ</strong> oder <strong>Ausbildung</strong>. Alle Spiele laufen ohne Anmeldung auf iPad, Smartphone und PC.
     </div>
 
-    <section class="lf-section">
-      <h2><span class="lf-badge">LF01</span> Güter annehmen und kontrollieren</h2>
-      <div class="card-grid">
-        <a class="game-card" href="lf01-ue01.html">
-          <div class="card-top">
-            <span class="ue-badge">UE01</span>
-            <span class="arrow" aria-hidden="true">&#8594;</span>
-          </div>
-          <h3>Rampe 1: Prozess-Sortierer &amp; Beleg-Detektiv</h3>
-          <p class="ue-topic">Aufgaben und Abläufe im Wareneingang</p>
-          <span class="play-btn">Spiel starten</span>
-        </a>
-        <a class="game-card" href="lf01-ue02.html">
-          <div class="card-top">
-            <span class="ue-badge">UE02</span>
-            <span class="arrow" aria-hidden="true">&#8594;</span>
-          </div>
-          <h3>Sicherheits-Check &amp; Paletten-Inspektor</h3>
-          <p class="ue-topic">Entladung, Arbeitsschutz und Mehrwegverpackungen</p>
-          <span class="play-btn">Spiel starten</span>
-        </a>
-        <a class="game-card" href="lf01-ue03.html">
-          <div class="card-top">
-            <span class="ue-badge">UE03</span>
-            <span class="arrow" aria-hidden="true">&#8594;</span>
-          </div>
-          <h3>Wareneingangs-Scanner &amp; Prüf-Labor</h3>
-          <p class="ue-topic">Quantitative und qualitative Güterkontrolle</p>
-          <span class="play-btn">Spiel starten</span>
-        </a>
-        <a class="game-card" href="lf01-ue04.html">
-          <div class="card-top">
-            <span class="ue-badge">UE04</span>
-            <span class="arrow" aria-hidden="true">&#8594;</span>
-          </div>
-          <h3>Reklamations-Notruf: Fall-Entscheider &amp; Fristen-Uhr</h3>
-          <p class="ue-topic">Leistungsstörungen, Reklamation und Aufbewahrungspflichten</p>
-          <span class="play-btn">Spiel starten</span>
-        </a>
-      </div>
-    </section>
-    <section class="lf-section">
-      <h2><span class="lf-badge">LF02</span> Güter lagern</h2>
-      <div class="card-grid">
-        <a class="game-card" href="lf02-ue01.html">
-          <div class="card-top">
-            <span class="ue-badge">UE01</span>
-            <span class="arrow" aria-hidden="true">&#8594;</span>
-          </div>
-          <h3>Lager-Architekt &amp; Kosten-Duell</h3>
-          <p class="ue-topic">Aufgaben der Lagerhaltung und Lagerarten</p>
-          <span class="play-btn">Spiel starten</span>
-        </a>
-        <a class="game-card" href="lf02-ue02.html">
-          <div class="card-top">
-            <span class="ue-badge">UE02</span>
-            <span class="arrow" aria-hidden="true">&#8594;</span>
-          </div>
-          <h3>Regal-Lotse &amp; ABC-Einlagerungs-Profi</h3>
-          <p class="ue-topic">Lagerzonen, Regalarten und Einlagerungsgrundsätze</p>
-          <span class="play-btn">Spiel starten</span>
-        </a>
-        <a class="game-card" href="lf02-ue03.html">
-          <div class="card-top">
-            <span class="ue-badge">UE03</span>
-            <span class="arrow" aria-hidden="true">&#8594;</span>
-          </div>
-          <h3>Traglast-Waage &amp; Raum-Checker</h3>
-          <p class="ue-topic">Lagerberechnungen: Belastung, Volumen und Nutzung</p>
-          <span class="play-btn">Spiel starten</span>
-        </a>
-        <a class="game-card" href="lf02-ue04.html">
-          <div class="card-top">
-            <span class="ue-badge">UE04</span>
-            <span class="arrow" aria-hidden="true">&#8594;</span>
-          </div>
-          <h3>Gefahrstoff-Detektiv &amp; Brand-Einsatz</h3>
-          <p class="ue-topic">Besondere Lagergüter, Gefahrstoffe und Brandschutz</p>
-          <span class="play-btn">Spiel starten</span>
-        </a>
-      </div>
-    </section>
+    <div class="areas-grid">
+      <a class="area-card bvj" href="bvj/">
+        <div class="area-badges">
+          <span class="badge-bvj">Berufsvorbereitungsjahr (BVJ)</span>
+          <span class="count-badge"><!-- BVJ_COUNT -->4<!-- /BVJ_COUNT --> Spiele online</span>
+        </div>
+        <h2>🚲 Bereich BVJ – Lager und Verkauf</h2>
+        <p>Lernspiele in einfacher Sprache bei der Speedbike GmbH (Jonas, Tim &amp; Lena) zu Arbeits-Sicherheit, Waren-Eingang, Lagerhaltung und Verkauf.</p>
+        <span class="enter-btn">Zum Bereich BVJ &#8594;</span>
+      </a>
+
+      <a class="area-card ausbildung" href="ausbildung/">
+        <div class="area-badges">
+          <span class="badge-ausbildung">Ausbildung &middot; Fachlagerist / Fachpraktiker (Jgst. 10)</span>
+          <span class="count-badge">8 Spiele online (LF01–LF02)</span>
+        </div>
+        <h2>📦 Bereich Ausbildung – Lagerlogistik</h2>
+        <p>Lernfeld-Spiele für die Berufsausbildung im Lager bei der Speedbike GmbH (LF01 Güter annehmen &amp; LF02 Güter lagern).</p>
+        <span class="enter-btn">Zum Bereich Ausbildung &#8594;</span>
+      </a>
+    </div>
   </main>
 
   <footer>
-    Lernspiele für den Ausbildungs-Beruf Fachlagerist / Fachlageristin (Jgst. 10) &middot; Adresse: spiele.robert-limpert-berufsschule.de
+    Statische HTML5-Lernspiele ohne Tracker, Cookies oder Login &middot; Adresse: spiele.robert-limpert-berufsschule.de
   </footer>
 </body>
 </html>
