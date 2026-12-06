@@ -554,6 +554,26 @@ html.udl-reading p {
 }
 
 /* High-Contrast AAA Mode (.udl-contrast) */
+html.udl-contrast {
+  --bg: #000000;
+  --surface: #111111;
+  --surface-alt: #111111;
+  --text: #ffffff;
+  --muted: #e2e8f0;
+  --primary: #ffe600;
+  --primary-dark: #ffd000;
+  --border: #ffffff;
+  --tip-bg: #111111;
+  --tip-border: #ffe600;
+  --tip-text: #ffffff;
+}
+
+html.udl-contrast *,
+html.udl-contrast *::before,
+html.udl-contrast *::after {
+  transition: none !important;
+}
+
 html.udl-contrast body {
   background: #000000 !important;
   color: #ffffff !important;
@@ -573,6 +593,13 @@ html.udl-contrast .meter-card {
   color: #ffffff !important;
   border: 2px solid #ffffff !important;
   box-shadow: none !important;
+}
+
+html.udl-contrast .question,
+html.udl-contrast .case-body,
+html.udl-contrast .calc-form,
+html.udl-contrast .feedback {
+  color: #ffffff !important;
 }
 
 html.udl-contrast .topbar {
@@ -612,6 +639,12 @@ html.udl-contrast .slot-btn.free {
   background: #000000 !important;
   color: #ffffff !important;
   border: 2px solid #ffffff !important;
+}
+
+html.udl-contrast .udl-btn:disabled {
+  opacity: 0.65;
+  color: #cbd5e1 !important;
+  border-color: #64748b !important;
 }
 
 html.udl-contrast .udl-btn[aria-pressed="true"],
