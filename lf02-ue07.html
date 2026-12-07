@@ -7,29 +7,39 @@
   <style>
 
 :root {
-  --bg: #eef4fb;
+  --bg-top: #f0f5fb;
+  --bg-mid: #e6eef8;
+  --bg-bot: #eef3f9;
   --surface: #ffffff;
-  --surface-alt: #f8fafc;
+  --surface-alt: #f7fafe;
+  --surface-subtle: #f1f5f9;
   --text: #0f172a;
-  --muted: #334155;
+  --muted: #475569;
   --primary: #0f4c81;
-  --primary-dark: #09355c;
+  --primary-bright: #0284c7;
+  --primary-dark: #0b355c;
   --accent: #f59e0b;
-  --border: #94a3b8;
+  --accent-soft: #fffbeb;
+  --border: #dbe3ee;
+  --border-strong: #cbd5e1;
   --ok-bg: #ecfdf5;
-  --ok-border: #15803d;
-  --ok-text: #14532d;
-  --err-bg: #fef2f2;
-  --err-border: #b91c1c;
-  --err-text: #7f1d1d;
-  --tip-bg: #eff6ff;
-  --tip-border: #1d4ed8;
-  --tip-text: #1e3a8a;
-  --radius: 14px;
+  --ok-border: #10b981;
+  --ok-text: #065f46;
+  --err-bg: #fff1f2;
+  --err-border: #e11d48;
+  --err-text: #9f1239;
+  --tip-bg: #fffbeb;
+  --tip-border: #f59e0b;
+  --tip-text: #78350f;
+  --shadow-shell: 0 24px 60px -16px rgba(15, 23, 42, 0.13), 0 4px 16px -4px rgba(15, 23, 42, 0.05);
+  --shadow-card: 0 2px 6px rgba(15, 23, 42, 0.04);
+  --radius: 16px;
 }
 
 html {
   font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 * {
@@ -42,10 +52,10 @@ html {
 
 body {
   margin: 0;
-  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
-  background: var(--bg);
+  font-family: Inter, "SF Pro Display", "Segoe UI Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
   color: var(--text);
-  line-height: 1.55;
+  line-height: 1.6;
   min-height: 100vh;
 }
 
@@ -69,8 +79,8 @@ body {
   background: #f59e0b;
   color: #0f172a;
   font-weight: 800;
-  padding: 0.75rem 1.2rem;
-  border-radius: 0 0 10px 0;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 12px 0;
   text-decoration: none;
   border: 3px solid #0f172a;
 }
@@ -90,46 +100,86 @@ select:focus-visible,
 }
 
 .app {
-  max-width: 960px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 1.4rem 1.1rem 2.4rem;
 }
 
 .game-shell,
 .card-shell {
   background: var(--surface);
-  border: 2px solid var(--border);
-  border-radius: 18px;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 24px;
+  box-shadow: var(--shadow-shell);
   overflow: hidden;
 }
 
+/* Maritime Speedbike Header */
 .topbar {
-  background: linear-gradient(135deg, #0f4c81, #1e3a8a);
+  background: linear-gradient(135deg, #0b2239 0%, #0f3b66 58%, #145385 100%);
+  border-top: 4px solid var(--accent);
   color: #ffffff;
-  padding: 0.95rem 1.2rem;
+  padding: 1.15rem 1.45rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.9rem 1.2rem;
 }
 
 .topbar-brand {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brand-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fde68a;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
 }
 
 .home-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.35rem;
+  align-self: flex-start;
   color: #fde68a;
   font-weight: 700;
-  font-size: 0.88rem;
-  text-decoration: underline;
-  min-height: 36px;
+  font-size: 0.84rem;
+  text-decoration: none;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(253, 230, 138, 0.28);
+  transition: background-color 0.16s ease, transform 0.14s ease;
+}
+
+.home-link:hover,
+.home-link:focus-visible {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateX(-2px);
 }
 
 .home-link[hidden] {
@@ -137,171 +187,240 @@ select:focus-visible,
 }
 
 .sub {
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #dbeafe;
+  color: #bae6fd;
   font-weight: 700;
 }
 
 .title {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: clamp(1.18rem, 2.2vw, 1.48rem);
   font-weight: 800;
-  line-height: 1.3;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
 }
 
 .stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.55rem;
   align-items: center;
 }
 
 .pill {
-  background: rgba(255, 255, 255, 0.16);
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   color: #ffffff;
-  padding: 0.4rem 0.78rem;
+  padding: 0.44rem 0.88rem;
   border-radius: 999px;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: transform 0.18s ease, background-color 0.2s ease;
 }
 
-/* UDL & Diklusion Toolbar */
+@keyframes udlPillBump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.09); background: rgba(245, 158, 11, 0.34); }
+  100% { transform: scale(1); }
+}
+
+.pill.pill-bump {
+  animation: udlPillBump 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Sleek Single-Row UDL & Diklusion Toolbar */
 .udl-bar {
-  background: #f1f5f9;
-  border-bottom: 2px solid #cbd5e1;
-  padding: 0.6rem 1.1rem;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border);
+  padding: 0.52rem 1rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.55rem;
+  gap: 0.45rem 0.55rem;
 }
 
 .udl-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.38rem;
+}
+
+.udl-cluster {
+  display: inline-flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2px;
+  gap: 2px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .udl-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  min-height: 48px;
-  padding: 0.45rem 0.8rem;
-  background: #ffffff;
-  color: #0f172a;
-  border: 2px solid #64748b;
-  border-radius: 10px;
+  gap: 0.28rem;
+  min-height: 40px;
+  padding: 0.34rem 0.56rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid transparent;
+  border-radius: 9px;
   font-family: inherit;
-  font-size: 0.88rem;
+  font-size: 0.81rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.udl-btn .ui-ico {
+  flex-shrink: 0;
 }
 
 .udl-btn:hover:not(:disabled) {
-  background: #e2e8f0;
+  background: #eef4fb;
+  color: var(--primary);
 }
 
 .udl-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.42;
   cursor: not-allowed;
 }
 
 .udl-btn[aria-pressed="true"] {
-  background: #0f4c81;
+  background: var(--primary);
   color: #ffffff;
-  border-color: #0f4c81;
+  box-shadow: 0 1px 4px rgba(15, 76, 129, 0.28);
 }
 
 .udl-scale-badge {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 800;
-  color: #0f172a;
-  padding: 0 0.25rem;
+  color: var(--muted);
+  padding: 0 0.22rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .mode-switch {
   display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+  align-items: center;
+  background: #e2e8f0;
+  border: 1px solid #cbd5e1;
+  border-radius: 13px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.mode-btn {
+  color: #334155;
+  border-radius: 9px;
+  padding: 0.34rem 0.66rem;
+}
+
+.mode-btn:hover:not(:disabled):not([aria-pressed="true"]) {
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--text);
 }
 
 .mode-btn[aria-pressed="true"] {
-  background: #14532d;
+  background: #047857;
   color: #ffffff;
-  border-color: #14532d;
+  box-shadow: 0 2px 6px rgba(4, 120, 87, 0.3);
 }
 
 .mode-btn.exam-btn[aria-pressed="true"] {
-  background: #7c2d12;
+  background: #c2410c;
   color: #ffffff;
-  border-color: #7c2d12;
+  box-shadow: 0 2px 6px rgba(194, 65, 12, 0.3);
 }
 
-/* Progressbar */
+/* Slim Progressbar */
 .progress-wrap {
-  height: 10px;
-  background: #cbd5e1;
+  height: 6px;
+  background: #e2e8f0;
   width: 100%;
+  overflow: hidden;
 }
 
 .progress-bar {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #0f4c81, #16a34a);
-  transition: width 0.3s ease;
+  border-radius: 0 999px 999px 0;
+  background: linear-gradient(90deg, #0284c7, #10b981);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Main Game Canvas */
 .content {
-  padding: 1.25rem 1.35rem 1.5rem;
+  padding: 1.5rem 1.75rem 1.85rem;
 }
 
 .content:focus {
   outline: none;
 }
 
-/* Reusable semantic cards & buttons */
+@keyframes udlFadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.content > * {
+  animation: udlFadeUp 0.22s ease both;
+}
+
 .badge {
-  display: inline-block;
-  background: #dbeafe;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #eff6ff;
   color: #0f4c81;
-  border: 1.5px solid #93c5fd;
+  border: 1px solid #bfdbfe;
   font-weight: 800;
-  font-size: 0.84rem;
-  padding: 0.25rem 0.68rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  padding: 0.32rem 0.8rem;
   border-radius: 999px;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.8rem;
 }
 
 .story-box {
   background: var(--surface-alt);
+  border: 1px solid var(--border);
   border-left: 5px solid var(--primary);
-  border-radius: 10px;
-  padding: 0.85rem 1rem;
-  margin-bottom: 0.95rem;
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.05rem;
   color: var(--text);
-  font-size: 1rem;
+  font-size: 1.02rem;
+  line-height: 1.62;
+  box-shadow: var(--shadow-card);
 }
 
 .question {
-  font-size: 1.15rem;
+  font-size: 1.18rem;
   font-weight: 800;
-  margin: 0 0 0.85rem;
+  letter-spacing: -0.015em;
+  margin: 0.15rem 0 0.9rem;
   color: var(--text);
 }
 
+/* Balanced 2-Column Tactile Answer Grid */
 .options-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 10px;
-  margin-top: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 0.85rem;
 }
 
 .option-btn,
@@ -311,28 +430,36 @@ select:focus-visible,
 .refl-btn {
   font-family: inherit;
   min-height: 48px;
-  border-radius: 12px;
+  border-radius: 14px;
   cursor: pointer;
   font-weight: 700;
   font-size: 0.98rem;
-  transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .option-btn {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.78rem;
   text-align: left;
-  padding: 0.75rem 0.95rem;
+  padding: 0.88rem 1.05rem;
   background: #ffffff;
-  color: #0f172a;
-  border: 2px solid #94a3b8;
+  color: var(--text);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow: 0 3px 0 var(--border), 0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
 .option-btn:hover:not(:disabled) {
-  background: #eff6ff;
-  border-color: var(--primary);
-  transform: translateY(-1px);
+  background: #f5f9ff;
+  border-color: var(--primary-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #93c5fd, 0 10px 20px rgba(2, 132, 199, 0.11);
+}
+
+.option-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--border-strong);
 }
 
 .option-btn:disabled {
@@ -343,21 +470,42 @@ select:focus-visible,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 1.85rem;
-  height: 1.85rem;
-  border-radius: 7px;
-  background: #e2e8f0;
-  color: #0f172a;
+  min-width: 2rem;
+  height: 2rem;
+  border-radius: 9px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #334155;
   font-size: 0.86rem;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
   flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.option-btn:hover:not(:disabled) .opt-key {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
 }
 
 .opt-state {
   margin-left: auto;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 800;
   white-space: nowrap;
+}
+
+@keyframes udlPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+@keyframes udlShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
 }
 
 .option-btn.is-correct,
@@ -365,8 +513,19 @@ select:focus-visible,
 .slot-btn.is-correct,
 .step-row.is-correct {
   background: var(--ok-bg) !important;
-  border: 3px solid var(--ok-border) !important;
+  border: 2.5px solid var(--ok-border) !important;
   color: var(--ok-text) !important;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.14) !important;
+}
+
+.option-btn.is-correct {
+  animation: udlPop 0.25s ease;
+}
+
+.option-btn.is-correct .opt-key {
+  background: #047857 !important;
+  border-color: #047857 !important;
+  color: #ffffff !important;
 }
 
 .option-btn.is-wrong,
@@ -374,63 +533,80 @@ select:focus-visible,
 .slot-btn.is-wrong,
 .step-row.is-wrong {
   background: var(--err-bg) !important;
-  border: 3px dashed var(--err-border) !important;
+  border: 2.5px dashed var(--err-border) !important;
   color: var(--err-text) !important;
+  box-shadow: none !important;
+}
+
+.option-btn.is-wrong {
+  animation: udlShake 0.25s ease;
+}
+
+.option-btn.is-wrong .opt-key {
+  background: #be123c !important;
+  border-color: #be123c !important;
+  color: #ffffff !important;
 }
 
 .feedback {
-  margin-top: 0.95rem;
-  padding: 0.85rem 1rem;
-  border-radius: 12px;
+  margin-top: 1.05rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 14px;
   font-weight: 600;
-  border: 2px solid #94a3b8;
-  background: #f8fafc;
+  border: 1.5px solid var(--border);
+  background: var(--surface-alt);
 }
 
 .feedback-head {
   font-weight: 800;
   display: block;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.28rem;
 }
 
+/* Warm Amber Tip Controls */
 .tip-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem;
-  margin: 0.7rem 0;
+  gap: 0.65rem;
+  margin: 0.75rem 0;
 }
 
 .btn-tip {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.5rem 0.95rem;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
   background: var(--tip-bg);
   color: var(--tip-text);
-  border: 2px solid var(--tip-border);
+  border: 1.5px solid #fcd34d;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  box-shadow: 0 1px 3px rgba(245, 158, 11, 0.14);
 }
 
 .btn-tip:hover:not(:disabled) {
-  background: #dbeafe;
+  background: #fef3c7;
+  border-color: var(--tip-border);
+  transform: translateY(-1px);
 }
 
 .tip-box {
   background: var(--tip-bg);
   color: var(--tip-text);
-  border: 2px solid var(--tip-border);
-  border-left-width: 6px;
-  border-radius: 10px;
-  padding: 0.75rem 0.95rem;
-  margin: 0.55rem 0 0.85rem;
+  border: 1.5px solid #fcd34d;
+  border-left: 5px solid var(--tip-border);
+  border-radius: 12px;
+  padding: 0.82rem 1rem;
+  margin: 0.55rem 0 0.95rem;
   font-weight: 600;
 }
 
 .actions-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 1rem;
+  gap: 12px;
+  margin-top: 1.2rem;
   align-items: center;
 }
 
@@ -438,30 +614,36 @@ select:focus-visible,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  padding: 0.7rem 1.25rem;
-  background: var(--primary);
+  gap: 0.45rem;
+  padding: 0.75rem 1.4rem;
+  background: linear-gradient(180deg, #135a96 0%, #0f4c81 100%);
   color: #ffffff;
-  border: 2px solid var(--primary-dark);
+  border: 1px solid var(--primary-dark);
+  box-shadow: 0 4px 12px rgba(15, 76, 129, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--primary-dark);
+  background: linear-gradient(180deg, #0f4c81 0%, #0b355c 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(15, 76, 129, 0.32);
 }
 
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  padding: 0.65rem 1.1rem;
+  gap: 0.45rem;
+  padding: 0.7rem 1.15rem;
   background: #ffffff;
-  color: #0f172a;
-  border: 2px solid #475569;
+  color: #334155;
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: #f1f5f9;
+  background: #f8fafc;
+  color: var(--text);
+  border-color: #94a3b8;
 }
 
 /* SVG / Diagram Containers stay bright even in High Contrast */
@@ -471,66 +653,88 @@ select:focus-visible,
 .svg-panel,
 .svg-frame {
   background: #ffffff;
-  border: 2px solid #cbd5e1;
-  border-radius: 12px;
-  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 0.9rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: var(--shadow-card);
 }
 
 /* Diklusion Self-Reflection Widget */
 .reflection-card {
-  margin-top: 1.15rem;
+  margin-top: 1.35rem;
   background: #f8fafc;
-  border: 2px solid #64748b;
-  border-radius: 14px;
-  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.15rem 1.25rem;
   text-align: left;
+  box-shadow: var(--shadow-card);
 }
 
 .reflection-card h3 {
-  margin: 0 0 0.4rem;
-  font-size: 1.05rem;
+  margin: 0 0 0.38rem;
+  font-size: 1.06rem;
+  font-weight: 800;
   color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
 .reflection-btns {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 10px;
-  margin-top: 0.65rem;
+  margin-top: 0.75rem;
 }
 
 .refl-btn {
-  padding: 0.7rem 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.75rem 0.95rem;
   background: #ffffff;
-  color: #0f172a;
-  border: 2px solid #64748b;
+  color: var(--text);
+  border: 1.5px solid var(--border-strong);
   text-align: left;
+  box-shadow: 0 2px 0 var(--border);
+}
+
+.refl-btn:hover:not([aria-pressed="true"]) {
+  background: #f5f9ff;
+  border-color: var(--primary-bright);
+  transform: translateY(-1px);
 }
 
 .refl-btn[aria-pressed="true"] {
-  background: #dbeafe;
-  border: 3px solid var(--primary);
-  color: #0f172a;
+  background: #eff6ff;
+  border: 2px solid var(--primary);
+  color: var(--primary-dark);
+  box-shadow: 0 2px 8px rgba(15, 76, 129, 0.14);
 }
 
 .refl-reply {
-  margin-top: 0.7rem;
-  padding: 0.7rem 0.9rem;
+  margin-top: 0.85rem;
+  padding: 0.8rem 1rem;
   background: #ffffff;
+  border: 1px solid #bfdbfe;
   border-left: 5px solid var(--primary);
-  border-radius: 8px;
+  border-radius: 10px;
   font-weight: 600;
 }
 
 .shortcut-hint {
-  margin-top: 1rem;
-  padding-top: 0.75rem;
-  border-top: 1px dashed #cbd5e1;
-  font-size: 0.84rem;
-  color: #475569;
+  margin-top: 1.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 0.82rem;
+  color: #64748b;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  align-items: center;
 }
 
 /* LRS / Reading-Aid Mode (.udl-reading) */
@@ -555,14 +759,18 @@ html.udl-reading p {
 
 /* High-Contrast AAA Mode (.udl-contrast) */
 html.udl-contrast {
-  --bg: #000000;
+  --bg-top: #000000;
+  --bg-mid: #000000;
+  --bg-bot: #000000;
   --surface: #111111;
   --surface-alt: #111111;
+  --surface-subtle: #111111;
   --text: #ffffff;
   --muted: #e2e8f0;
   --primary: #ffe600;
   --primary-dark: #ffd000;
   --border: #ffffff;
+  --border-strong: #ffffff;
   --tip-bg: #111111;
   --tip-border: #ffe600;
   --tip-text: #ffffff;
@@ -571,6 +779,7 @@ html.udl-contrast {
 html.udl-contrast *,
 html.udl-contrast *::before,
 html.udl-contrast *::after {
+  animation: none !important;
   transition: none !important;
 }
 
@@ -604,7 +813,15 @@ html.udl-contrast .feedback {
 
 html.udl-contrast .topbar {
   background: #000000 !important;
+  border-top: 4px solid #ffe600 !important;
   border-bottom: 3px solid #ffe600 !important;
+}
+
+html.udl-contrast .brand-emblem {
+  background: #111111 !important;
+  border: 2px solid #ffe600 !important;
+  color: #ffe600 !important;
+  box-shadow: none !important;
 }
 
 html.udl-contrast .sub,
@@ -613,15 +830,29 @@ html.udl-contrast .reflection-card h3 {
   color: #ffe600 !important;
 }
 
-html.udl-contrast .pill {
+html.udl-contrast .home-link {
   background: #111111 !important;
   border: 2px solid #ffe600 !important;
+}
+
+html.udl-contrast .pill {
+  background: #111111 !important;
+  backdrop-filter: none !important;
+  border: 2px solid #ffe600 !important;
   color: #ffe600 !important;
+  box-shadow: none !important;
 }
 
 html.udl-contrast .udl-bar {
   background: #111111 !important;
   border-bottom: 2px solid #ffffff !important;
+}
+
+html.udl-contrast .udl-cluster,
+html.udl-contrast .mode-switch {
+  background: #111111 !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: none !important;
 }
 
 html.udl-contrast .udl-scale-badge,
@@ -639,6 +870,7 @@ html.udl-contrast .slot-btn.free {
   background: #000000 !important;
   color: #ffffff !important;
   border: 2px solid #ffffff !important;
+  box-shadow: none !important;
 }
 
 html.udl-contrast .udl-btn:disabled {
@@ -653,10 +885,12 @@ html.udl-contrast .refl-btn[aria-pressed="true"] {
   background: #ffe600 !important;
   color: #000000 !important;
   border: 2px solid #ffe600 !important;
+  box-shadow: none !important;
 }
 
 html.udl-contrast .opt-key {
   background: #ffe600 !important;
+  border-color: #ffe600 !important;
   color: #000000 !important;
 }
 
@@ -667,11 +901,14 @@ html.udl-contrast .merksatz,
 html.udl-contrast .badge {
   background: #111111 !important;
   color: #ffffff !important;
-  border-color: #ffe600 !important;
+  border: 2px solid #ffe600 !important;
+  box-shadow: none !important;
 }
 
-html.udl-contrast .story-box {
-  border: 2px solid #ffe600 !important;
+html.udl-contrast .story-box,
+html.udl-contrast .tip-box,
+html.udl-contrast .refl-reply,
+html.udl-contrast .merksatz {
   border-left-width: 6px !important;
 }
 
@@ -691,6 +928,7 @@ html.udl-contrast .step-row.is-correct {
   background: #002b12 !important;
   color: #ffffff !important;
   border: 3px solid #00ff66 !important;
+  box-shadow: none !important;
 }
 
 html.udl-contrast .option-btn.is-wrong,
@@ -700,6 +938,7 @@ html.udl-contrast .step-row.is-wrong {
   background: #330000 !important;
   color: #ffffff !important;
   border: 3px dashed #ff8080 !important;
+  box-shadow: none !important;
 }
 
 html.udl-contrast input,
@@ -718,6 +957,7 @@ html.udl-contrast .svg-frame {
   background: #ffffff !important;
   color: #0f172a !important;
   border: 3px solid #ffe600 !important;
+  box-shadow: none !important;
 }
 
 html.udl-contrast *:focus-visible {
@@ -725,12 +965,25 @@ html.udl-contrast *:focus-visible {
   outline-offset: 2px;
 }
 
+@media (pointer: coarse) {
+  .udl-btn,
+  .mode-btn,
+  .option-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-tip,
+  .refl-btn {
+    min-height: 48px;
+  }
+}
+
 @media (prefers-contrast: more) {
   .game-shell,
   .card-shell,
   .option-btn,
-  .udl-btn {
-    border-width: 2.5px;
+  .udl-cluster,
+  .mode-switch {
+    border-width: 2px;
   }
 }
 
@@ -745,41 +998,61 @@ html.udl-contrast *:focus-visible {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 680px) {
   .app {
-    padding: 0.5rem;
+    padding: 0.55rem;
+  }
+  .game-shell,
+  .card-shell {
+    border-radius: 18px;
+  }
+  .topbar {
+    padding: 1rem 1rem 0.95rem;
   }
   .content {
-    padding: 0.95rem;
+    padding: 1.05rem;
   }
   .udl-bar {
-    padding: 0.55rem 0.75rem;
+    padding: 0.6rem 0.75rem;
+  }
+  .options-grid {
+    grid-template-columns: 1fr;
   }
 }
 
 
 .phase-tabs {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 0.9rem;
+  gap: 6px;
+  padding: 4px;
+  background: #f1f5f9;
+  border: 1px solid #dbe3ee;
+  border-radius: 14px;
+  margin-bottom: 1rem;
 }
 .phase-pill {
-  padding: 0.42rem 0.85rem;
-  border-radius: 999px;
+  padding: 0.42rem 0.9rem;
+  border-radius: 10px;
   font-weight: 800;
-  font-size: 0.86rem;
-  background: #e2e8f0;
-  color: #1e293b;
-  border: 2px solid #94a3b8;
+  font-size: 0.84rem;
+  background: transparent;
+  color: #475569;
+  border: 1px solid transparent;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
 .phase-pill.active {
-  background: #dbeafe;
+  background: #ffffff;
   color: #0f4c81;
-  border-color: #0f4c81;
+  border-color: #bfdbfe;
+  box-shadow: 0 2px 6px rgba(15, 76, 129, 0.1);
+}
+html.udl-contrast .phase-tabs {
+  background: #111111;
+  border: 2px solid #ffffff;
 }
 html.udl-contrast .phase-pill {
-  background: #111111;
+  background: #000000;
   color: #ffffff;
   border-color: #ffffff;
 }
@@ -787,35 +1060,41 @@ html.udl-contrast .phase-pill.active {
   background: #ffe600;
   color: #000000;
   border-color: #ffe600;
+  box-shadow: none;
 }
 .offers-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 10px;
-  margin: 0.7rem 0 0.9rem;
+  gap: 12px;
+  margin: 0.75rem 0 1rem;
 }
 .offer-box {
   background: #f8fafc;
-  border: 2px solid #94a3b8;
-  border-radius: 12px;
-  padding: 0.78rem 0.95rem;
-  font-size: 0.95rem;
+  border: 1.5px solid #dbe3ee;
+  border-radius: 14px;
+  padding: 0.9rem 1.05rem;
+  font-size: 0.96rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
 }
 .offer-box strong {
   display: block;
   color: #0f4c81;
-  margin-bottom: 0.25rem;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.3rem;
 }
 html.udl-contrast .offer-box {
   background: #000000;
-  border-color: #ffe600;
+  border: 2px solid #ffe600;
   color: #ffffff;
+  box-shadow: none;
 }
 html.udl-contrast .offer-box strong {
   color: #ffe600;
 }
 .svg-frame {
-  margin: 0.65rem 0 0.9rem;
+  margin: 0.75rem 0 1rem;
 }
 .svg-frame svg {
   max-width: 100%;
@@ -831,8 +1110,13 @@ html.udl-contrast .offer-box strong {
       <header class="topbar">
         <div class="topbar-brand">
           <a id="homeLink" class="home-link" href="ausbildung/" hidden>&larr; Alle Lernspiele (Ausbildung)</a>
-          <div class="sub">Speedbike GmbH · LF02 – UE07</div>
-          <h1 class="title">Gefahrstoff-, BImSchG- &amp; Wannen-Check</h1>
+          <div class="brand-row">
+            <span class="brand-emblem" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 9.5h4.5l2 3.5H18.5M9.5 6.5h3M15.5 13 13 6.5"/></svg></span>
+            <div class="brand-text">
+              <div class="sub">Speedbike GmbH · LF02 – UE07</div>
+              <h1 class="title">Gefahrstoff-, BImSchG- &amp; Wannen-Check</h1>
+            </div>
+          </div>
         </div>
         <div class="stats" aria-label="Spiel-Stand">
           <span class="pill" id="roundPill">Runde 1/10</span><span class="pill" id="scorePill">Punkte: 0</span>
@@ -841,17 +1125,23 @@ html.udl-contrast .offer-box strong {
 
       <nav class="udl-bar" aria-label="Barrierefreiheit und Lernhilfen">
         <div class="udl-group" role="group" aria-label="Anzeige und Vorlesen">
-          <button type="button" class="udl-btn" id="udlFontDownBtn" aria-label="Schrift verkleinern">A&minus;</button>
-          <span class="udl-scale-badge" id="udlFontBadge" aria-live="polite">100 %</span>
-          <button type="button" class="udl-btn" id="udlFontUpBtn" aria-label="Schrift vergrößern">A+</button>
-          <button type="button" class="udl-btn" id="udlContrastBtn" aria-pressed="false">&#9680; Kontrast</button>
-          <button type="button" class="udl-btn" id="udlReadingBtn" aria-pressed="false">&#8596; Lese-Abstand</button>
-          <button type="button" class="udl-btn" id="udlReadBtn" aria-pressed="false" title="Vorlesen starten oder stoppen (Taste V)">&#128266; Vorlesen</button>
-          <button type="button" class="udl-btn" id="udlAutoReadBtn" aria-pressed="false" title="Neue Aufgaben automatisch vorlesen">Auto-Vorlesen</button>
+          <div class="udl-cluster" role="group" aria-label="Schriftgröße anpassen">
+            <button type="button" class="udl-btn" id="udlFontDownBtn" aria-label="Schrift verkleinern">A&minus;</button>
+            <span class="udl-scale-badge" id="udlFontBadge" aria-live="polite">100 %</span>
+            <button type="button" class="udl-btn" id="udlFontUpBtn" aria-label="Schrift vergrößern">A+</button>
+          </div>
+          <div class="udl-cluster" role="group" aria-label="Kontrast und Lese-Abstand">
+            <button type="button" class="udl-btn" id="udlContrastBtn" aria-pressed="false"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/></svg><span>Kontrast</span></button>
+            <button type="button" class="udl-btn" id="udlReadingBtn" aria-pressed="false"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3"/></svg><span>Abstand</span></button>
+          </div>
+          <div class="udl-cluster" role="group" aria-label="Vorlesefunktion">
+            <button type="button" class="udl-btn" id="udlReadBtn" aria-pressed="false" title="Vorlesen starten oder stoppen (Taste V)"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Vorlesen</span></button>
+            <button type="button" class="udl-btn" id="udlAutoReadBtn" aria-pressed="false" title="Neue Aufgaben automatisch vorlesen"><svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg><span>Auto-Vorlesen</span></button>
+          </div>
         </div>
       <div class="udl-group mode-switch" role="group" aria-label="Lern-Modus wählen">
-        <button type="button" class="udl-btn mode-btn" id="udlModePracticeBtn" aria-pressed="true" title="Mit Tipp-Hilfe und zweitem Versuch">&#127793; Übungs-Modus</button>
-        <button type="button" class="udl-btn mode-btn exam-btn" id="udlModeExamBtn" aria-pressed="false" title="Ohne Tipp und mit direkter Bewertung">&#127919; IHK-Check</button>
+        <button type="button" class="udl-btn mode-btn" id="udlModePracticeBtn" aria-pressed="true" title="Mit Tipp-Hilfe und zweitem Versuch"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10M12 20v-7"/><path d="M12 13C7.5 13 5 9.8 5 5.5c4.5 0 7 2.4 7 7.5Z"/><path d="M12 13c4.5 0 7-3.2 7-7.5-4.5 0-7 2.4-7 7.5Z"/></svg><span>Übungs-Modus</span></button>
+        <button type="button" class="udl-btn mode-btn exam-btn" id="udlModeExamBtn" aria-pressed="false" title="Ohne Tipp und mit direkter Bewertung"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg><span>IHK-Check</span></button>
       </div>
       </nav>
 
@@ -869,6 +1159,13 @@ html.udl-contrast .offer-box strong {
   var PREF_KEY = "speedbike_udl_prefs";
   var SCALES = [1, 1.18, 1.35];
   var SCALE_LABELS = ["100 %", "118 %", "135 %"];
+
+  var ICON_SPEAKER = '<svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  var ICON_STOP = '<svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';
+  var ICON_BRAIN = '<svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.8-2.5 2-2.5 4"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/></svg>';
+  var ICON_SMILE = '<svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/><line x1="9" y1="9.5" x2="9.01" y2="9.5"/><line x1="15" y1="9.5" x2="15.01" y2="9.5"/></svg>';
+  var ICON_MID = '<svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="9" y1="9.5" x2="9.01" y2="9.5"/><line x1="15" y1="9.5" x2="15.01" y2="9.5"/></svg>';
+  var ICON_HELP = '<svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f4c81" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.6 1.2c0 1.4-2.1 1.8-2.1 3"/><circle cx="12" cy="17" r="0.7" fill="currentColor"/></svg>';
 
   function defaultPrefs() {
     return {
@@ -915,7 +1212,9 @@ html.udl-contrast .offer-box strong {
     var btn = document.getElementById("udlReadBtn");
     if (btn) {
       btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.innerHTML = active ? "&#9209; Stopp" : "&#128266; Vorlesen";
+      btn.innerHTML = active
+        ? (ICON_STOP + "<span>Stopp</span>")
+        : (ICON_SPEAKER + "<span>Vorlesen</span>");
     }
   }
 
@@ -1014,12 +1313,12 @@ html.udl-contrast .offer-box strong {
   function renderReflectionHtml() {
     return (
       '<section class="reflection-card" aria-labelledby="reflHeading">' +
-        '<h3 id="reflHeading">&#129504; Selbst-Check: Wie sicher fühlst du dich jetzt?</h3>' +
-        '<p style="margin:0;font-size:0.95rem;">Schätze dich selbst ein (wird nicht gespeichert):</p>' +
+        '<h3 id="reflHeading">' + ICON_BRAIN + '<span>Selbst-Check: Wie sicher fühlst du dich jetzt?</span></h3>' +
+        '<p style="margin:0;font-size:0.95rem;color:var(--muted);">Schätze dich selbst ein (wird nicht gespeichert):</p>' +
         '<div class="reflection-btns">' +
-          '<button type="button" class="refl-btn" data-refl="good" aria-pressed="false">&#128522; Das sitzt richtig gut!</button>' +
-          '<button type="button" class="refl-btn" data-refl="mid" aria-pressed="false">&#128578; Geht schon &ndash; noch etwas Übung</button>' +
-          '<button type="button" class="refl-btn" data-refl="help" aria-pressed="false">&#129300; Ich brauche noch Unterstützung</button>' +
+          '<button type="button" class="refl-btn" data-refl="good" aria-pressed="false">' + ICON_SMILE + '<span>Das sitzt richtig gut!</span></button>' +
+          '<button type="button" class="refl-btn" data-refl="mid" aria-pressed="false">' + ICON_MID + '<span>Geht schon &ndash; noch etwas Übung</span></button>' +
+          '<button type="button" class="refl-btn" data-refl="help" aria-pressed="false">' + ICON_HELP + '<span>Ich brauche noch Unterstützung</span></button>' +
         '</div>' +
         '<div id="reflReply" class="refl-reply" hidden aria-live="polite"></div>' +
       '</section>'
@@ -1058,8 +1357,30 @@ html.udl-contrast .offer-box strong {
     }, 80);
   }
 
+  function initScoreBump() {
+    var scorePill = document.getElementById("scorePill");
+    if (!scorePill || typeof MutationObserver === "undefined") return;
+    var lastText = scorePill.textContent;
+    var bumpTimer = null;
+    var obs = new MutationObserver(function () {
+      var nextText = scorePill.textContent;
+      if (nextText === lastText) return;
+      lastText = nextText;
+      if (prefs.highContrast) return;
+      scorePill.classList.remove("pill-bump");
+      void scorePill.offsetWidth;
+      scorePill.classList.add("pill-bump");
+      if (bumpTimer) window.clearTimeout(bumpTimer);
+      bumpTimer = window.setTimeout(function () {
+        scorePill.classList.remove("pill-bump");
+      }, 380);
+    });
+    obs.observe(scorePill, { childList: true, characterData: true, subtree: true });
+  }
+
   function init() {
     applyPrefs();
+    initScoreBump();
 
     var homeLink = document.getElementById("homeLink");
     if (homeLink && window.location && /^https?:/i.test(window.location.protocol)) {
@@ -1206,7 +1527,7 @@ html.udl-contrast .offer-box strong {
     renderReflectionHtml: renderReflectionHtml,
     bindReflection: bindReflection,
     shortcutHintHtml: function () {
-      return '<div class="shortcut-hint" aria-hidden="true">Tastatur-Hilfe: Tasten <strong>1–4</strong> = Antwort wählen &middot; <strong>T</strong> = Tipp &middot; <strong>V</strong> = Vorlesen &middot; <strong>Enter</strong> = Weiter</div>';
+      return '<div class="shortcut-hint" aria-hidden="true"><span>Tastatur-Hilfe: Tasten <strong>1–4</strong> = Antwort wählen</span><span>&middot;</span><span><strong>T</strong> = Tipp</span><span>&middot;</span><span><strong>V</strong> = Vorlesen</span><span>&middot;</span><span><strong>Enter</strong> = Weiter</span></div>';
     }
   };
 
