@@ -737,6 +737,229 @@ select:focus-visible,
   align-items: center;
 }
 
+/* Individualized End-of-Game Feedback & Mnemonics */
+.diag-wrap {
+  margin: 1.35rem 0 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.diag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.diag-card {
+  border-radius: 16px;
+  padding: 1.05rem 1.15rem;
+  border: 1.5px solid var(--border-strong);
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+.diag-card.is-strong {
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+  border-color: #86efac;
+  border-top: 4px solid #16a34a;
+}
+
+.diag-card.is-practice {
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+  border-color: #fcd34d;
+  border-top: 4px solid #d97706;
+}
+
+.diag-card h3 {
+  margin: 0 0 0.72rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+}
+
+.diag-card.is-strong h3 {
+  color: #166534;
+}
+
+.diag-card.is-practice h3 {
+  color: #92400e;
+}
+
+.diag-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.diag-row {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  padding: 0.68rem 0.82rem;
+}
+
+.diag-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--text);
+}
+
+.diag-score {
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+  padding: 0.14rem 0.52rem;
+  border-radius: 999px;
+}
+
+.diag-score.is-strong {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.diag-score.is-practice {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.diag-meter {
+  height: 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  margin-top: 0.45rem;
+}
+
+.diag-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.diag-card.is-strong .diag-meter-fill {
+  background: linear-gradient(90deg, #16a34a, #22c55e);
+}
+
+.diag-card.is-practice .diag-meter-fill {
+  background: linear-gradient(90deg, #d97706, #f59e0b);
+}
+
+.diag-note {
+  margin: 0.36rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.diag-empty {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.mnemonic-card {
+  background: linear-gradient(135deg, #f8fbff 0%, #eef6ff 100%);
+  border: 1.5px solid #bfdbfe;
+  border-left: 5px solid var(--primary);
+  border-radius: 16px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 3px 12px rgba(15, 76, 129, 0.06);
+}
+
+.mnemonic-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mnemonic-intro {
+  margin: 0 0 0.85rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.mnemonic-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.mnemonic-item {
+  background: #ffffff;
+  border: 1.5px solid #dbeafe;
+  border-radius: 12px;
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mnemonic-item.is-focus {
+  border-color: #f59e0b;
+  border-left: 4px solid #d97706;
+  background: #fffdf7;
+}
+
+.mnemonic-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.mnemonic-area {
+  font-weight: 800;
+  font-size: 0.94rem;
+  color: var(--text);
+}
+
+.mnemonic-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.mnemonic-item.is-focus .mnemonic-tag {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.mnemonic-bridge {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.mnemonic-tip {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--muted);
+  line-height: 1.48;
+  border-top: 1px dashed #e2e8f0;
+  padding-top: 0.42rem;
+}
+
 /* LRS / Reading-Aid Mode (.udl-reading) */
 html.udl-reading body {
   line-height: 1.75;
@@ -750,6 +973,11 @@ html.udl-reading .feedback,
 html.udl-reading .tip-box,
 html.udl-reading .merksatz,
 html.udl-reading .reflection-card,
+html.udl-reading .diag-note,
+html.udl-reading .diag-empty,
+html.udl-reading .mnemonic-intro,
+html.udl-reading .mnemonic-bridge,
+html.udl-reading .mnemonic-tip,
 html.udl-reading p {
   line-height: 1.78;
   letter-spacing: 0.04em;
@@ -960,6 +1188,55 @@ html.udl-contrast .svg-frame {
   box-shadow: none !important;
 }
 
+html.udl-contrast .diag-card,
+html.udl-contrast .diag-row,
+html.udl-contrast .mnemonic-card,
+html.udl-contrast .mnemonic-item {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: none !important;
+}
+
+html.udl-contrast .diag-card.is-strong {
+  border-color: #4ade80 !important;
+}
+
+html.udl-contrast .diag-card.is-practice,
+html.udl-contrast .mnemonic-item.is-focus {
+  border-color: #ffe600 !important;
+}
+
+html.udl-contrast .diag-card h3,
+html.udl-contrast .mnemonic-card h3,
+html.udl-contrast .mnemonic-area {
+  color: #ffe600 !important;
+}
+
+html.udl-contrast .diag-row-head,
+html.udl-contrast .diag-note,
+html.udl-contrast .diag-empty,
+html.udl-contrast .mnemonic-intro,
+html.udl-contrast .mnemonic-bridge,
+html.udl-contrast .mnemonic-tip {
+  color: #ffffff !important;
+}
+
+html.udl-contrast .diag-score,
+html.udl-contrast .mnemonic-tag {
+  background: #ffe600 !important;
+  color: #000000 !important;
+}
+
+html.udl-contrast .diag-meter {
+  background: #222222 !important;
+  border: 1px solid #ffffff !important;
+}
+
+html.udl-contrast .diag-meter-fill {
+  background: #ffe600 !important;
+}
+
 html.udl-contrast *:focus-visible {
   outline: 4px solid #ffe600 !important;
   outline-offset: 2px;
@@ -1015,7 +1292,9 @@ html.udl-contrast *:focus-visible {
   .udl-bar {
     padding: 0.6rem 0.75rem;
   }
-  .options-grid {
+  .options-grid,
+  .diag-grid,
+  .mnemonic-list {
     grid-template-columns: 1fr;
   }
 }
@@ -1604,6 +1883,162 @@ html.udl-contrast .doc-box h3 {
     });
   }
 
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatInlineBold(str) {
+    return escapeHtml(str).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  }
+
+  function summarizeAreas(areaDefs, records) {
+    var list = Array.isArray(areaDefs) ? areaDefs : [];
+    var recs = Array.isArray(records) ? records : [];
+    var map = {};
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var def = list[i];
+      if (!def || !def.key) continue;
+      var entry = {
+        key: def.key,
+        label: def.label || def.key,
+        mnemonic: def.mnemonic || "",
+        studyTip: def.studyTip || "",
+        total: 0,
+        firstOk: 0,
+        solved: 0,
+        pct: 0
+      };
+      map[def.key] = entry;
+      out.push(entry);
+    }
+    for (var j = 0; j < recs.length; j++) {
+      var r = recs[j];
+      if (!r || !r.area || !map[r.area]) continue;
+      var bucket = map[r.area];
+      bucket.total += 1;
+      if (r.firstOk) bucket.firstOk += 1;
+      if (r.solved) bucket.solved += 1;
+    }
+    for (var k = 0; k < out.length; k++) {
+      var item = out[k];
+      item.pct = item.total > 0 ? Math.round((item.firstOk / item.total) * 100) : 0;
+    }
+    return out;
+  }
+
+  function renderDiagnosticFeedbackHtml(areaDefsOrStats, recordsOpt) {
+    var stats = Array.isArray(recordsOpt)
+      ? summarizeAreas(areaDefsOrStats, recordsOpt)
+      : (Array.isArray(areaDefsOrStats) ? areaDefsOrStats : []);
+
+    var played = stats.filter(function (a) { return a && a.total > 0; });
+    if (!played.length) return "";
+
+    var strong = played.filter(function (a) { return a.pct >= 80; });
+    var practice = played.filter(function (a) { return a.pct < 80; }).sort(function (a, b) {
+      return a.pct - b.pct;
+    });
+
+    var strongHtml = "";
+    if (strong.length) {
+      strongHtml = '<ul class="diag-list">' + strong.map(function (a) {
+        var note = a.firstOk === a.total
+          ? "Alle Aufgaben auf Anhieb sicher gelöst!"
+          : (a.firstOk + " von " + a.total + " direkt richtig – fast fehlerfrei!");
+        return (
+          '<li class="diag-row">' +
+            '<div class="diag-row-head">' +
+              '<span>' + escapeHtml(a.label) + '</span>' +
+              '<span class="diag-score is-strong">' + a.firstOk + '/' + a.total + ' direkt</span>' +
+            '</div>' +
+            '<div class="diag-meter" aria-hidden="true"><div class="diag-meter-fill" style="width:' + a.pct + '%"></div></div>' +
+            '<p class="diag-note">' + escapeHtml(note) + '</p>' +
+          '</li>'
+        );
+      }).join("") + '</ul>';
+    } else {
+      strongHtml = '<p class="diag-empty">Guter Start! Du hast alle Aufgaben durchgearbeitet. Mit den Eselsbrücken unten und einem kurzen zweiten Durchlauf sitzt das Thema bald ganz sicher.</p>';
+    }
+
+    var practiceHtml = "";
+    if (practice.length) {
+      practiceHtml = '<ul class="diag-list">' + practice.map(function (a) {
+        var withTip = Math.max(0, a.solved - a.firstOk);
+        var note = withTip > 0
+          ? (a.firstOk + " von " + a.total + " direkt richtig (" + withTip + "× mit Tipp geschafft) – schau dir die Merkhilfe unten an.")
+          : (a.firstOk + " von " + a.total + " direkt richtig – nutze die Eselsbrücke unten und übe diese Aufgaben nochmal.");
+        return (
+          '<li class="diag-row">' +
+            '<div class="diag-row-head">' +
+              '<span>' + escapeHtml(a.label) + '</span>' +
+              '<span class="diag-score is-practice">' + a.firstOk + '/' + a.total + ' direkt</span>' +
+            '</div>' +
+            '<div class="diag-meter" aria-hidden="true"><div class="diag-meter-fill" style="width:' + Math.max(8, a.pct) + '%"></div></div>' +
+            '<p class="diag-note">' + escapeHtml(note) + '</p>' +
+          '</li>'
+        );
+      }).join("") + '</ul>';
+    } else {
+      practiceHtml = '<p class="diag-empty">&#127881; Klasse &ndash; aktuell gibt es keinen offenen Übungsbereich! Teste dich gern im IHK-Check ohne Tipps, ob wirklich alles frei sitzt.</p>';
+    }
+
+    var cards = [];
+    var introText = "";
+    if (practice.length > 0) {
+      introText = "Diese Eselsbrücken und Lerntipps passen genau zu den Bereichen, in denen du noch Punkte holen kannst:";
+      for (var p = 0; p < practice.length; p++) {
+        cards.push({ item: practice[p], focus: true, tag: "Fokus-Tipp" });
+      }
+      if (practice.length === 1 && strong.length > 0) {
+        cards.push({ item: strong[0], focus: false, tag: "Bonus-Merkhilfe" });
+      }
+    } else {
+      introText = "Alle Bereiche saßen richtig sicher! Hier sind die wichtigsten Eselsbrücken als Spickzettel für Klassenarbeit &amp; IHK:";
+      for (var s = 0; s < strong.length; s++) {
+        cards.push({ item: strong[s], focus: false, tag: "Merkhilfe" });
+      }
+    }
+
+    var cardsHtml = cards.map(function (c) {
+      return (
+        '<article class="mnemonic-item' + (c.focus ? ' is-focus' : '') + '">' +
+          '<div class="mnemonic-head">' +
+            '<span class="mnemonic-area">' + escapeHtml(c.item.label) + '</span>' +
+            '<span class="mnemonic-tag">' + escapeHtml(c.tag) + '</span>' +
+          '</div>' +
+          '<p class="mnemonic-bridge"><strong>Eselsbrücke:</strong> ' + formatInlineBold(c.item.mnemonic) + '</p>' +
+          '<p class="mnemonic-tip"><strong>Lerntipp:</strong> ' + formatInlineBold(c.item.studyTip) + '</p>' +
+        '</article>'
+      );
+    }).join("");
+
+    return (
+      '<div class="diag-wrap" aria-label="Individuelles Feedback und Merkhilfen">' +
+        '<div class="diag-grid">' +
+          '<section class="diag-card is-strong" aria-labelledby="diagStrongHead">' +
+            '<h3 id="diagStrongHead">&#10003; Das sitzt schon richtig gut</h3>' +
+            strongHtml +
+          '</section>' +
+          '<section class="diag-card is-practice" aria-labelledby="diagPracticeHead">' +
+            '<h3 id="diagPracticeHead">&#8635; Hier lohnt sich noch Übung</h3>' +
+            practiceHtml +
+          '</section>' +
+        '</div>' +
+        '<section class="mnemonic-card" aria-labelledby="mnemonicHead">' +
+          '<h3 id="mnemonicHead">&#128161; Eselsbrücken &amp; Lerntipps für dich</h3>' +
+          '<p class="mnemonic-intro">' + introText + '</p>' +
+          '<div class="mnemonic-list">' + cardsHtml + '</div>' +
+        '</section>' +
+      '</div>'
+    );
+  }
+
   window.UDL = {
     getMode: function () { return prefs.mode; },
     isPractice: function () { return prefs.mode === "practice"; },
@@ -1613,6 +2048,8 @@ html.udl-contrast .doc-box h3 {
     autoSpeakIfEnabled: autoSpeakIfEnabled,
     announce: announce,
     setProgress: setProgress,
+    summarizeAreas: summarizeAreas,
+    renderDiagnosticFeedbackHtml: renderDiagnosticFeedbackHtml,
     renderReflectionHtml: renderReflectionHtml,
     bindReflection: bindReflection,
     shortcutHintHtml: function () {
@@ -1632,6 +2069,8 @@ html.udl-contrast .doc-box h3 {
 
 var STEPS_TARGET = [{"id": 1, "text": "Liefer-Schein & Fracht-Brief vom Fahrer annehmen"}, {"id": 2, "text": "Empfänger-Adresse (Speedbike GmbH) & Liefer-Termin prüfen"}, {"id": 3, "text": "Paletten zählen & Kartons außen auf Schäden prüfen"}, {"id": 4, "text": "Fracht-Brief unterschreiben (bei Mängeln mit Vermerk)"}, {"id": 5, "text": "Entladen, Paletten tauschen & Fahrer verabschieden"}, {"id": 6, "text": "Kartons im Prüf-Feld öffnen, Ware zählen & im LVS buchen"}];
 var BELEG_CASES = [{"id": "b1", "title": "Fall 1: LKW steht an Tor 2", "soll": ["Empfänger: Speedbike GmbH, Kanalstr. 12, 91522 Ansbach", "Liefer-Termin: Heute, 08:00–12:00 Uhr", "Ware: 20 Stk. E-Bike-Rahmen 28\""], "ist": ["Empfänger: Bike-Center Nord, Hauptstr. 9, 90402 Nürnberg", "Zustand außen: Paletten unbeschädigt", "Fahrer sagt: \"Ist für euch, steht nur falsch drauf.\""], "tip": "Vergleiche zuerst Empfänger-Name und Ort auf beiden Belegen genau.", "options": ["Annahme verweigern – falsche Empfänger-Adresse!", "Trotzdem entladen und im LVS buchen", "Nur 10 Rahmen annehmen und Rest mitgeben", "Ohne Vermerk auf dem Fracht-Brief unterschreiben"], "correct": 0, "explain": "Steht auf dem Beleg ein anderer Empfänger, musst du die Annahme verweigern. Sonst haftet Speedbike GmbH für fremde Ware!"}, {"id": "b2", "title": "Fall 2: Kartons im Prüf-Feld geöffnet", "soll": ["Artikel: E-Bike-Reifen 28\", Art.-Nr. 2080", "Bestellte Menge: 40 Stück", "Lieferant: Fahrrad-Teile Süd GmbH"], "ist": ["Artikel im Karton: E-Bike-Reifen 26\", Art.-Nr. 2082", "Gezählte Menge: 40 Stück", "Karton außen komplett trocken und heil"], "tip": "Prüfe Größe (Zoll) und Artikel-Nummer zwischen Bestellung und Paket-Inhalt.", "options": ["Art-Mangel (Falsch-Lieferung) – ins Sperr-Lager stellen & reklamieren", "Als 28\"-Reifen buchen, Größe ist fast gleich", "Dem Fahrer beim Wegfahren bar bezahlen", "Nur als offener Transport-Schaden melden"], "correct": 0, "explain": "Geliefert wurden 26\"-Reifen statt 28\"-Reifen. Das ist ein Art-Mangel (Falsch-Lieferung). Sofort ins Sperr-Lager legen und unverzüglich rügen!"}, {"id": "b3", "title": "Fall 3: Nachzählen im Wareneingang", "soll": ["Artikel: Hydraulik-Brems-Beläge, Art.-Nr. 4410", "Bestellte Menge: 50 Stück", "Auf dem Liefer-Schein gedruckt: 50 Stück"], "ist": ["Kartons außen komplett heil und versiegelt", "Jonas zählt genau nach: nur 35 Stück im Karton", "Fehlende Menge: 15 Stück"], "tip": "Vergleiche die bestellte Menge (50) mit der tatsächlich gezählten Menge (35).", "options": ["Unter-Lieferung! Nur 35 Stk. buchen und 15 Stk. sofort reklamieren", "50 Stück im LVS buchen, weil es auf dem Papier steht", "Ganzen Karton ungezählt ins Haupt-Lager fahren", "15 Stück selbst aus der Kaffeekasse ersetzen"], "correct": 0, "explain": "Bei einer Unter-Lieferung buchst du im LVS immer nur die wirklich gezählte Ist-Menge (35 Stk.) und reklamierst die fehlenden 15 Stk. sofort!"}, {"id": "b4", "title": "Fall 4: Kontrolle an der Rampe bei Regen", "soll": ["Artikel: Fahrrad-Helme City Pro, Art.-Nr. 7105", "Bestellte Menge: 24 Kartons", "Verpackung soll trocken und sauber sein"], "ist": ["2 Kartons sind außen stark durchnässt und aufgerissen", "Wasser tropft bereits aus der Pappe", "LKW-Fahrer drängelt: \"Unterschreib schnell, ich muss weiter!\""], "tip": "Der Schaden ist außen sichtbar, solange der Fahrer noch da ist. Was gehört auf den Fracht-Brief?", "options": ["Offenen Schaden + Datum auf Fracht-Brief vermerken & vom Fahrer gegenzeichnen lassen", "Blanko unterschreiben, damit der Fahrer schneller wegkommt", "Erst nächste Woche anrufen, heute nichts aufschreiben", "Kartons heimlich in die Sonne stellen"], "correct": 0, "explain": "Offene Schäden musst du vor der Unterschrift genau auf dem Fracht-Brief vermerken und vom Fahrer gegenzeichnen lassen – plus Foto machen!"}, {"id": "b5", "title": "Fall 5: Grenzüberschreitende Lieferung", "soll": ["Absender: Vélo-Tech SAS aus Lyon (Frankreich)", "Empfänger: Speedbike GmbH, Ansbach (Deutschland)", "Ware: 8 Paletten Alu-Gabeln"], "ist": ["Der Fahrer legt nur eine lose Kopie ohne Fracht-Papiere vor", "Ein internationaler Fracht-Brief liegt nicht bei", "Paletten sehen außen sauber aus"], "tip": "Die Sendung kommt aus Frankreich nach Deutschland. Welches Papier fehlt?", "options": ["Internationaler CMR-Fracht-Brief fehlt – vor Übernahme mit dem Büro klären", "Bei Lieferungen aus Frankreich braucht man nie Papiere", "Statt Fracht-Brief reicht eine SMS vom Fahrer", "Ware einfach ohne Beleg ins Regal fahren"], "correct": 0, "explain": "Bei Transporten über Landesgrenzen braucht man einen CMR-Fracht-Brief. Fehlt er, klärst du das vor dem Abzeichnen mit dem Vorgesetzten!"}, {"id": "b6", "title": "Fall 6: Letzte Kontrolle am Nachmittag", "soll": ["Empfänger: Speedbike GmbH, Kanalstr. 12, Ansbach", "Artikel: Montage-Ständer Pro, Art.-Nr. 9050", "Menge: 10 Stück (1 Palette)"], "ist": ["Empfänger, Artikel-Nummer und Menge (10 Stk.) stimmen exakt", "Keine äußeren und keine inneren Schäden erkennbar", "Palette ist eine heile Euro-Palette zum Tausch"], "tip": "Prüfe jede einzelne Zeile von Empfänger über Artikel-Nummer bis zur Menge.", "options": ["Alles in Ordnung – Palette tauschen & Zugang im LVS buchen", "Annahme verweigern, weil 10 Stück zu wenig sind", "Ohne Zählen einfach abwarten", "Sofort als verdeckten Mangel melden"], "correct": 0, "explain": "Wenn Empfänger, Art, Menge und Zustand komplett stimmen, quittierst du den Empfang, tauschst die Euro-Palette und buchst den Zugang im LVS!"}];
+var AREAS = [{"key": "ablauf", "label": "Ablauf der Warenannahme", "mnemonic": "**P-E-Z-U-E-B** – **P**apiere prüfen → **E**mpfänger checken → **Z**ählen & Schäden schauen → **U**nterschreiben (nur mit Vorbehalt!) → **E**ntladen → **B**uchen im LVS.", "studyTip": "Sprich dir die 6 Schritte einmal laut wie einen echten Tagesablauf an der Rampe vor und überlege, was passiert, wenn man erst unterschreibt und später prüft."}, {"key": "rampe", "label": "Kontrolle an der Rampe & Frachtpapiere", "mnemonic": "**Erst schauen, dann unterschreiben!** Und bei Auslandslieferungen gilt **CMR** (internationaler Frachtbrief).", "studyTip": "Prüfe bei jedem Lieferschein zuerst den Empfänger und achte auf nasse oder eingedrückte Kartons, bevor der Fahrer wegfährt – offene Schäden sofort vermerken!"}, {"key": "prueffeld", "label": "Prüffeld: Art, Menge & LVS-Buchung", "mnemonic": "**Ist-Menge ins LVS buchen, Falschware sofort ins Sperrlager!** Nie blind den Lieferschein abtippen.", "studyTip": "Vergleiche Bestellnummer, Artikelbezeichnung und gezählte Stückzahl immer direkt miteinander und melde Abweichungen sofort dem Einkauf."}];
+var AREA_BY_ID = {"b1": "rampe", "b2": "prueffeld", "b3": "prueffeld", "b4": "rampe", "b5": "rampe", "b6": "prueffeld"};
 
 var state = {
   phase: 1,
@@ -1647,6 +2086,7 @@ var state = {
   locked: false,
   tipVisible: false,
   missedIds: [],
+  diagRecords: [],
   retryMode: false
 };
 
@@ -1680,6 +2120,7 @@ function startGame() {
   state.locked = false;
   state.tipVisible = false;
   state.missedIds = [];
+  state.diagRecords = [];
   state.retryMode = false;
   render();
 }
@@ -1699,6 +2140,7 @@ function startMissedRetry() {
   state.locked = false;
   state.tipVisible = false;
   state.missedIds = [];
+  state.diagRecords = [];
   state.retryMode = true;
   render();
 }
@@ -1745,12 +2187,14 @@ function checkPhase1() {
 
   if (allRight) {
     state.phase1Locked = true;
+    state.diagRecords.push({ area: "ablauf", firstOk: state.phase1Attempts === 1, solved: true });
     var pts = state.phase1Attempts === 1 ? 60 : 40;
     state.score += pts;
     render();
     window.UDL.announce("Richtig! Alle 6 Ablauf-Schritte stimmen. Plus " + pts + " Punkte.");
   } else if (window.UDL.isExam()) {
     state.phase1Locked = true;
+    state.diagRecords.push({ area: "ablauf", firstOk: false, solved: false });
     state.stepOrder = STEPS_TARGET.slice();
     render();
     window.UDL.announce("Noch nicht ganz richtig. Die richtige Reihenfolge wird jetzt angezeigt.");
@@ -1772,9 +2216,11 @@ function pickCaseOption(optIdx) {
   state.attempts += 1;
   var isRight = optIdx === item.correct;
   var btn = document.querySelector('.option-btn[data-opt="' + optIdx + '"]');
+  var areaKey = AREA_BY_ID[item.id] || "rampe";
 
   if (isRight) {
     state.locked = true;
+    state.diagRecords.push({ area: areaKey, firstOk: state.attempts === 1, solved: true });
     var gained = state.attempts === 1 ? 10 : 5;
     state.score += gained;
     if (btn) {
@@ -1808,6 +2254,7 @@ function pickCaseOption(optIdx) {
   }
 
   state.locked = true;
+  state.diagRecords.push({ area: areaKey, firstOk: false, solved: false });
   var allBtns = document.querySelectorAll(".option-btn");
   for (var j = 0; j < allBtns.length; j++) {
     allBtns[j].disabled = true;
@@ -2012,6 +2459,7 @@ function render() {
     '<section class="summary" aria-labelledby="sumHead">' +
       '<h2 id="sumHead">&#127942; Schicht geschafft! Ergebnis: ' + state.score + ' Punkte</h2>' +
       '<p class="story-box">' + msg + '</p>' +
+      window.UDL.renderDiagnosticFeedbackHtml(AREAS, state.diagRecords) +
       '<div class="actions-row">' +
         (missedCount > 0 ? '<button type="button" class="btn-primary js-enter-next" id="retryMissedBtn">&#128257; Unsichere Aufgaben nochmal üben (' + missedCount + ')</button>' : '') +
         '<button type="button" class="btn-secondary" id="restartBtn">&#8635; Komplett neu starten</button>' +

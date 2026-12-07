@@ -737,6 +737,229 @@ select:focus-visible,
   align-items: center;
 }
 
+/* Individualized End-of-Game Feedback & Mnemonics */
+.diag-wrap {
+  margin: 1.35rem 0 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.diag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.diag-card {
+  border-radius: 16px;
+  padding: 1.05rem 1.15rem;
+  border: 1.5px solid var(--border-strong);
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+.diag-card.is-strong {
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+  border-color: #86efac;
+  border-top: 4px solid #16a34a;
+}
+
+.diag-card.is-practice {
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+  border-color: #fcd34d;
+  border-top: 4px solid #d97706;
+}
+
+.diag-card h3 {
+  margin: 0 0 0.72rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+}
+
+.diag-card.is-strong h3 {
+  color: #166534;
+}
+
+.diag-card.is-practice h3 {
+  color: #92400e;
+}
+
+.diag-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.diag-row {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  padding: 0.68rem 0.82rem;
+}
+
+.diag-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--text);
+}
+
+.diag-score {
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+  padding: 0.14rem 0.52rem;
+  border-radius: 999px;
+}
+
+.diag-score.is-strong {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.diag-score.is-practice {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.diag-meter {
+  height: 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  margin-top: 0.45rem;
+}
+
+.diag-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.diag-card.is-strong .diag-meter-fill {
+  background: linear-gradient(90deg, #16a34a, #22c55e);
+}
+
+.diag-card.is-practice .diag-meter-fill {
+  background: linear-gradient(90deg, #d97706, #f59e0b);
+}
+
+.diag-note {
+  margin: 0.36rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.diag-empty {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.mnemonic-card {
+  background: linear-gradient(135deg, #f8fbff 0%, #eef6ff 100%);
+  border: 1.5px solid #bfdbfe;
+  border-left: 5px solid var(--primary);
+  border-radius: 16px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 3px 12px rgba(15, 76, 129, 0.06);
+}
+
+.mnemonic-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mnemonic-intro {
+  margin: 0 0 0.85rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.mnemonic-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.mnemonic-item {
+  background: #ffffff;
+  border: 1.5px solid #dbeafe;
+  border-radius: 12px;
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mnemonic-item.is-focus {
+  border-color: #f59e0b;
+  border-left: 4px solid #d97706;
+  background: #fffdf7;
+}
+
+.mnemonic-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.mnemonic-area {
+  font-weight: 800;
+  font-size: 0.94rem;
+  color: var(--text);
+}
+
+.mnemonic-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.mnemonic-item.is-focus .mnemonic-tag {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.mnemonic-bridge {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.mnemonic-tip {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--muted);
+  line-height: 1.48;
+  border-top: 1px dashed #e2e8f0;
+  padding-top: 0.42rem;
+}
+
 /* LRS / Reading-Aid Mode (.udl-reading) */
 html.udl-reading body {
   line-height: 1.75;
@@ -750,6 +973,11 @@ html.udl-reading .feedback,
 html.udl-reading .tip-box,
 html.udl-reading .merksatz,
 html.udl-reading .reflection-card,
+html.udl-reading .diag-note,
+html.udl-reading .diag-empty,
+html.udl-reading .mnemonic-intro,
+html.udl-reading .mnemonic-bridge,
+html.udl-reading .mnemonic-tip,
 html.udl-reading p {
   line-height: 1.78;
   letter-spacing: 0.04em;
@@ -960,6 +1188,55 @@ html.udl-contrast .svg-frame {
   box-shadow: none !important;
 }
 
+html.udl-contrast .diag-card,
+html.udl-contrast .diag-row,
+html.udl-contrast .mnemonic-card,
+html.udl-contrast .mnemonic-item {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: none !important;
+}
+
+html.udl-contrast .diag-card.is-strong {
+  border-color: #4ade80 !important;
+}
+
+html.udl-contrast .diag-card.is-practice,
+html.udl-contrast .mnemonic-item.is-focus {
+  border-color: #ffe600 !important;
+}
+
+html.udl-contrast .diag-card h3,
+html.udl-contrast .mnemonic-card h3,
+html.udl-contrast .mnemonic-area {
+  color: #ffe600 !important;
+}
+
+html.udl-contrast .diag-row-head,
+html.udl-contrast .diag-note,
+html.udl-contrast .diag-empty,
+html.udl-contrast .mnemonic-intro,
+html.udl-contrast .mnemonic-bridge,
+html.udl-contrast .mnemonic-tip {
+  color: #ffffff !important;
+}
+
+html.udl-contrast .diag-score,
+html.udl-contrast .mnemonic-tag {
+  background: #ffe600 !important;
+  color: #000000 !important;
+}
+
+html.udl-contrast .diag-meter {
+  background: #222222 !important;
+  border: 1px solid #ffffff !important;
+}
+
+html.udl-contrast .diag-meter-fill {
+  background: #ffe600 !important;
+}
+
 html.udl-contrast *:focus-visible {
   outline: 4px solid #ffe600 !important;
   outline-offset: 2px;
@@ -1015,7 +1292,9 @@ html.udl-contrast *:focus-visible {
   .udl-bar {
     padding: 0.6rem 0.75rem;
   }
-  .options-grid {
+  .options-grid,
+  .diag-grid,
+  .mnemonic-list {
     grid-template-columns: 1fr;
   }
 }
@@ -1515,6 +1794,162 @@ html.udl-contrast .offer-box strong {
     });
   }
 
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatInlineBold(str) {
+    return escapeHtml(str).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  }
+
+  function summarizeAreas(areaDefs, records) {
+    var list = Array.isArray(areaDefs) ? areaDefs : [];
+    var recs = Array.isArray(records) ? records : [];
+    var map = {};
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var def = list[i];
+      if (!def || !def.key) continue;
+      var entry = {
+        key: def.key,
+        label: def.label || def.key,
+        mnemonic: def.mnemonic || "",
+        studyTip: def.studyTip || "",
+        total: 0,
+        firstOk: 0,
+        solved: 0,
+        pct: 0
+      };
+      map[def.key] = entry;
+      out.push(entry);
+    }
+    for (var j = 0; j < recs.length; j++) {
+      var r = recs[j];
+      if (!r || !r.area || !map[r.area]) continue;
+      var bucket = map[r.area];
+      bucket.total += 1;
+      if (r.firstOk) bucket.firstOk += 1;
+      if (r.solved) bucket.solved += 1;
+    }
+    for (var k = 0; k < out.length; k++) {
+      var item = out[k];
+      item.pct = item.total > 0 ? Math.round((item.firstOk / item.total) * 100) : 0;
+    }
+    return out;
+  }
+
+  function renderDiagnosticFeedbackHtml(areaDefsOrStats, recordsOpt) {
+    var stats = Array.isArray(recordsOpt)
+      ? summarizeAreas(areaDefsOrStats, recordsOpt)
+      : (Array.isArray(areaDefsOrStats) ? areaDefsOrStats : []);
+
+    var played = stats.filter(function (a) { return a && a.total > 0; });
+    if (!played.length) return "";
+
+    var strong = played.filter(function (a) { return a.pct >= 80; });
+    var practice = played.filter(function (a) { return a.pct < 80; }).sort(function (a, b) {
+      return a.pct - b.pct;
+    });
+
+    var strongHtml = "";
+    if (strong.length) {
+      strongHtml = '<ul class="diag-list">' + strong.map(function (a) {
+        var note = a.firstOk === a.total
+          ? "Alle Aufgaben auf Anhieb sicher gelöst!"
+          : (a.firstOk + " von " + a.total + " direkt richtig – fast fehlerfrei!");
+        return (
+          '<li class="diag-row">' +
+            '<div class="diag-row-head">' +
+              '<span>' + escapeHtml(a.label) + '</span>' +
+              '<span class="diag-score is-strong">' + a.firstOk + '/' + a.total + ' direkt</span>' +
+            '</div>' +
+            '<div class="diag-meter" aria-hidden="true"><div class="diag-meter-fill" style="width:' + a.pct + '%"></div></div>' +
+            '<p class="diag-note">' + escapeHtml(note) + '</p>' +
+          '</li>'
+        );
+      }).join("") + '</ul>';
+    } else {
+      strongHtml = '<p class="diag-empty">Guter Start! Du hast alle Aufgaben durchgearbeitet. Mit den Eselsbrücken unten und einem kurzen zweiten Durchlauf sitzt das Thema bald ganz sicher.</p>';
+    }
+
+    var practiceHtml = "";
+    if (practice.length) {
+      practiceHtml = '<ul class="diag-list">' + practice.map(function (a) {
+        var withTip = Math.max(0, a.solved - a.firstOk);
+        var note = withTip > 0
+          ? (a.firstOk + " von " + a.total + " direkt richtig (" + withTip + "× mit Tipp geschafft) – schau dir die Merkhilfe unten an.")
+          : (a.firstOk + " von " + a.total + " direkt richtig – nutze die Eselsbrücke unten und übe diese Aufgaben nochmal.");
+        return (
+          '<li class="diag-row">' +
+            '<div class="diag-row-head">' +
+              '<span>' + escapeHtml(a.label) + '</span>' +
+              '<span class="diag-score is-practice">' + a.firstOk + '/' + a.total + ' direkt</span>' +
+            '</div>' +
+            '<div class="diag-meter" aria-hidden="true"><div class="diag-meter-fill" style="width:' + Math.max(8, a.pct) + '%"></div></div>' +
+            '<p class="diag-note">' + escapeHtml(note) + '</p>' +
+          '</li>'
+        );
+      }).join("") + '</ul>';
+    } else {
+      practiceHtml = '<p class="diag-empty">&#127881; Klasse &ndash; aktuell gibt es keinen offenen Übungsbereich! Teste dich gern im IHK-Check ohne Tipps, ob wirklich alles frei sitzt.</p>';
+    }
+
+    var cards = [];
+    var introText = "";
+    if (practice.length > 0) {
+      introText = "Diese Eselsbrücken und Lerntipps passen genau zu den Bereichen, in denen du noch Punkte holen kannst:";
+      for (var p = 0; p < practice.length; p++) {
+        cards.push({ item: practice[p], focus: true, tag: "Fokus-Tipp" });
+      }
+      if (practice.length === 1 && strong.length > 0) {
+        cards.push({ item: strong[0], focus: false, tag: "Bonus-Merkhilfe" });
+      }
+    } else {
+      introText = "Alle Bereiche saßen richtig sicher! Hier sind die wichtigsten Eselsbrücken als Spickzettel für Klassenarbeit &amp; IHK:";
+      for (var s = 0; s < strong.length; s++) {
+        cards.push({ item: strong[s], focus: false, tag: "Merkhilfe" });
+      }
+    }
+
+    var cardsHtml = cards.map(function (c) {
+      return (
+        '<article class="mnemonic-item' + (c.focus ? ' is-focus' : '') + '">' +
+          '<div class="mnemonic-head">' +
+            '<span class="mnemonic-area">' + escapeHtml(c.item.label) + '</span>' +
+            '<span class="mnemonic-tag">' + escapeHtml(c.tag) + '</span>' +
+          '</div>' +
+          '<p class="mnemonic-bridge"><strong>Eselsbrücke:</strong> ' + formatInlineBold(c.item.mnemonic) + '</p>' +
+          '<p class="mnemonic-tip"><strong>Lerntipp:</strong> ' + formatInlineBold(c.item.studyTip) + '</p>' +
+        '</article>'
+      );
+    }).join("");
+
+    return (
+      '<div class="diag-wrap" aria-label="Individuelles Feedback und Merkhilfen">' +
+        '<div class="diag-grid">' +
+          '<section class="diag-card is-strong" aria-labelledby="diagStrongHead">' +
+            '<h3 id="diagStrongHead">&#10003; Das sitzt schon richtig gut</h3>' +
+            strongHtml +
+          '</section>' +
+          '<section class="diag-card is-practice" aria-labelledby="diagPracticeHead">' +
+            '<h3 id="diagPracticeHead">&#8635; Hier lohnt sich noch Übung</h3>' +
+            practiceHtml +
+          '</section>' +
+        '</div>' +
+        '<section class="mnemonic-card" aria-labelledby="mnemonicHead">' +
+          '<h3 id="mnemonicHead">&#128161; Eselsbrücken &amp; Lerntipps für dich</h3>' +
+          '<p class="mnemonic-intro">' + introText + '</p>' +
+          '<div class="mnemonic-list">' + cardsHtml + '</div>' +
+        '</section>' +
+      '</div>'
+    );
+  }
+
   window.UDL = {
     getMode: function () { return prefs.mode; },
     isPractice: function () { return prefs.mode === "practice"; },
@@ -1524,6 +1959,8 @@ html.udl-contrast .offer-box strong {
     autoSpeakIfEnabled: autoSpeakIfEnabled,
     announce: announce,
     setProgress: setProgress,
+    summarizeAreas: summarizeAreas,
+    renderDiagnosticFeedbackHtml: renderDiagnosticFeedbackHtml,
     renderReflectionHtml: renderReflectionHtml,
     bindReflection: bindReflection,
     shortcutHintHtml: function () {
@@ -1541,7 +1978,8 @@ html.udl-contrast .offer-box strong {
   </script>
   <script>
 
-var ROUND_CASES = [{"id": "u7_1", "phase": 1, "badge": "BImSchG", "title": "Fall 1: Lärm & Staub an Nachbar-Häusern", "text": "Welcher Fachbegriff beschreibt Lärm und Abgase, die VOM Lager ausgehen – und welcher beschreibt die Wirkung beim Nachbarn?", "tip": "Ex / E = hinausgehen (Emission); In / Im = beim Anwohner ankommen (Immission).", "options": ["Ausgang = Emission · Ankunft beim Nachbarn = Immission", "Ausgang = Immission · Ankunft = Emission", "Beides heißt immer Störung", "Nur bei Wasser relevant"], "correct": 0, "explain": "Nach BImSchG heißen austretende Störungen Emissionen, die Einwirkung vor Ort Immissionen.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u7_2", "phase": 1, "badge": "Umweltschutz", "title": "Fall 2: BImSchG im Lager umsetzen", "text": "Mit welcher Maßnahme senkt Speedbike Lärm- und Abgas-Emissionen am Wohngebiet spürbar?", "tip": "Leiser Elektro-Antrieb und geschlossene Hallentore.", "options": ["Leise Elektro-Stapler nutzen & Rolltore schließen", "Dieselstapler nachts durchgehend warmlaufen lassen", "Lkw mit offener Ladeklappe hupen lassen", "Staub mit Pressluft ins Freie blasen"], "correct": 0, "explain": "E-Stapler und geschlossene Tore schützen Anwohner wirksam nach BImSchG.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u7_3", "phase": 1, "badge": "GHS / CLP", "title": "Fall 3: H-Sätze vs. P-Sätze & Signalwörter", "text": "Auf dem Spray steht 'Gefahr', H222 und P210. Was bedeuten H-Sätze und P-Sätze nach GHS/CLP?", "tip": "H = Hazard (Gefahr); P = Precaution (Schutz-Maßnahme).", "options": ["H-Sätze = Gefahren-Hinweise · P-Sätze = Schutz-Maßnahmen", "H = Hersteller · P = Preis in Euro", "H = Haltbarkeit · P = Palette", "Nur Dekoration ohne Bedeutung"], "correct": 0, "explain": "H-Sätze nennen die Gefahr; P-Sätze geben Schutz- und Verhaltensregeln vor.", "offerA": "", "offerB": "", "svgHtml": "<svg width=\"320\" height=\"125\" viewBox=\"0 0 320 125\" role=\"img\" aria-label=\"Rotes Gefahrstoff-Etikett mit zwei Rauten\"><rect x=\"10\" y=\"8\" width=\"300\" height=\"110\" rx=\"8\" fill=\"#fff\" stroke=\"#cbd5e1\"/><polygon points=\"85,18 125,58 85,98 45,58\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"4\"/><text x=\"85\" y=\"67\" font-size=\"28\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#0f172a\">!</text><polygon points=\"215,18 255,58 215,98 175,58\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"4\"/><path d=\"M215,36 C225,50 227,63 215,76 C203,63 205,50 215,36 Z\" fill=\"#0f172a\"/><text x=\"160\" y=\"112\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#7f1d1d\">GHS / CLP Etikett (H- &amp; P-Sätze)</text></svg>"}, {"id": "u7_4", "phase": 1, "badge": "GHS-Piktogramme", "title": "Fall 4: Signalwort & SDB nachschlagen", "text": "Wo findet Jonas alle 16 verbindlichen Abschnitte zu Lagerung, Erster Hilfe und Löschmitteln eines Reinigers?", "tip": "Ein wichtiges Dokument des Herstellers – beginnt mit S.", "options": ["Im Sicherheitsdatenblatt (SDB)", "Auf dem leeren Frachtbrief", "Im Katalog für Fahrradklingeln", "Auf der Stempel-Uhr"], "correct": 0, "explain": "Das 16-teilige Sicherheitsdatenblatt (SDB) enthält alle detaillierten Schutz- und Lagerhinweise.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u7_5", "phase": 1, "badge": "GHS Symbole", "title": "Fall 5: Hand mit Tropfen vs. Toter Fisch", "text": "Welche Gefahren zeigen GHS05 (Tropfen auf Hand/Metall) und GHS09 (toter Fisch & Baum) an?", "tip": "Ätzwirkung auf Haut/Metall und Gefahr für Gewässer.", "options": ["GHS05 = Ätzend · GHS09 = Umwelt-/Gewässergefährdend", "GHS05 = Händewaschen · GHS09 = Fischfutter", "Beide bedeuten ungiftig", "GHS05 = Explosiv · GHS09 = Kalt"], "correct": 0, "explain": "GHS05 warnt vor Verätzung; GHS09 vor akuter Gefahr für Wasser-Organismen.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u7_6", "phase": 2, "badge": "IHK Wanne", "title": "Fall 6: Pflicht-Eigenschaften Auffangwanne", "text": "Welche 2 baulichen Anforderungen gelten laut IHK (WS 2025/26 GB Aufg. 9) für jede Auffangwanne?", "tip": "Auslaufende Flüssigkeit darf niemals durchsickern oder die Wanne zerfressen.", "options": ["Flüssigkeitsdicht & chemisch beständig gegen den Stoff", "Mit großem Gully-Abfluss zum Regenkanal", "Aus dünner, ungeschützter Wellpappe", "Mindestens 4 Meter tief"], "correct": 0, "explain": "Auffangwannen müssen flüssigkeitsdicht (ohne Ablauf) und chemikalienbeständig sein!", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u7_7", "phase": 2, "badge": "IHK Wannen-Rechnung", "title": "Fall 7: 10 % Gesamt vs. größtes Gebinde", "text": "Auf einer Wanne stehen 10 Kanister (je 25 L) + 1 großes Ölfass (60 L) = 310 L. Wie viel Liter muss die Wanne fassen?", "tip": "10 % von 310 = 31 L vs. größtes Einzelgebinde = 60 L. Der größere Wert gewinnt!", "options": ["Mindestens 60 Liter (größtes Einzelgebinde)", "31 Liter (10 % genügen immer)", "310 Liter in jedem Fall", "25 Liter"], "correct": 0, "explain": "Es gilt immer der höhere Wert: 60 L > 31 L → mind. 60 Liter!", "offerA": "", "offerB": "", "svgHtml": "<svg width=\"320\" height=\"125\" viewBox=\"0 0 320 125\" role=\"img\" aria-label=\"Stahl-Auffangwanne mit 10 Kanistern und einem 60-Liter-Fass\"><rect x=\"10\" y=\"8\" width=\"300\" height=\"110\" rx=\"8\" fill=\"#fff7ed\" stroke=\"#ea580c\"/><rect x=\"35\" y=\"78\" width=\"250\" height=\"30\" rx=\"4\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"50\" y=\"38\" width=\"28\" height=\"40\" rx=\"4\" fill=\"#2563eb\"/><rect x=\"84\" y=\"38\" width=\"28\" height=\"40\" rx=\"4\" fill=\"#2563eb\"/><rect x=\"118\" y=\"38\" width=\"28\" height=\"40\" rx=\"4\" fill=\"#2563eb\"/><text x=\"98\" y=\"62\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">10x25 L</text><rect x=\"180\" y=\"20\" width=\"70\" height=\"58\" rx=\"6\" fill=\"#ea580c\" stroke=\"#7c2d12\"/><text x=\"215\" y=\"54\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">60 L</text><text x=\"160\" y=\"98\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#0f172a\">Stahl-Auffangwanne (310 L Gesamt)</text></svg>"}, {"id": "u7_8", "phase": 2, "badge": "Wannen-Rechnung 2", "title": "Fall 8: Viele kleine Kanister (50 × 10 L)", "text": "Jetzt stehen 50 kleine Kanister zu je 10 L auf der Wanne (= 500 L Gesamt). Wie groß muss die Wanne diesmal mindestens sein?", "tip": "10 % von 500 L = 50 L vs. größtes Einzelgebinde = 10 L.", "options": ["Mindestens 50 Liter (hier sind 10 % größer als 10 L!)", "Nur 10 Liter", "5 Liter", "500 Liter zwingend"], "correct": 0, "explain": "Diesmal sind 10 % der Gesamtmenge (50 L) größer als ein Einzelkanister (10 L) → mind. 50 L!", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u7_9", "phase": 2, "badge": "IHK TRGS 510", "title": "Fall 9: Zusammenlagerung erlaubt wann?", "text": "Wann dürfen zwei Gefahrstoffe nach TRGS 510 in einem Raum zusammen lagern (IHK SoSe 2020 GB Aufg. 20)?", "tip": "Entscheidend sind Gefahrenart und fehlende chemische Reaktionen.", "options": ["Gleiche Gefahr & keine neuen Gefahren durch Zusammenlagerung", "Immer bei mindestens 1 Meter Lücke", "Immer, wenn eine Klimaanlage eingebaut ist", "Sobald Etiketten zweisprachig sind"], "correct": 0, "explain": "Gleiche Gefahreigenschaft ohne Reaktionsgefahr erlaubt gemeinsames Lagern; sonst Separation!", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u7_10", "phase": 2, "badge": "TRGS 510", "title": "Fall 10: Separation & Kleinmengenregelung", "text": "Was macht man bei sehr geringen Spray-Beständen – und wie trennt man größere Mengen unverträglicher Stoffe?", "tip": "Kleinmengenregelung nutzen bzw. durch eigene Brand-Abschnitte/Abstände separieren.", "options": ["Kleinmengenregelung prüfen bzw. räumliches Separationskonzept", "Alle Säuren & Lacke in eine offene Kiste kippen", "Im Flur neben dem Kaffeeautomaten lagern", "Ohne Sicherheitsdatenblatt auf Holz lagern"], "correct": 0, "explain": "TRGS 510 erlaubt Kleinmengen-Erleichterungen und schreibt bei größeren Mengen klare Separation vor.", "offerA": "", "offerB": "", "svgHtml": ""}];
+var AREAS = [{"key": "bimschg_ghs", "label": "BImSchG, GHS/CLP & SDB", "mnemonic": "**E**mission = **E**xit (geht raus) · **Im**mission = kommt **im** Nachbarhaus an. **H** = **H**azard (Gefahr) · **P** = **P**rotection (Schutz) · **SDB = 16 Abschnitte.**", "studyTip": "Merke dir H (Hazard = Gefahr) und P (Precaution = Schutzmaßnahme) über die englischen Anfangsbuchstaben – dann verwechselst du sie nie."}, {"key": "auffangwanne", "label": "Auffangwanne: Bauart & Berechnung", "mnemonic": "**Wanne = flüssigkeitsdicht + chemiebeständig** und fasst **MAX(10 % Gesamt | größtes Einzelgebinde)** – der höhere Wert gewinnt!", "studyTip": "Rechne immer erst BEIDE Werte aus (10 % der Gesamtmenge UND das größte Einzelgebinde) und wähle dann den größeren als Mindestvolumen."}, {"key": "trgs510", "label": "TRGS 510 & Zusammenlagerung", "mnemonic": "**TRGS 510: Gleiche Gefahr ohne Reaktion = zusammen erlaubt – sonst räumlich trennen (Separation)!**", "studyTip": "Prüfe bei Gefahrstoffen zuerst, ob die Kleinmengenregelung greift, und schau bei größeren Mengen immer ins Sicherheitsdatenblatt (SDB)."}];
+var ROUND_CASES = [{"id": "u7_1", "phase": 1, "badge": "BImSchG", "title": "Fall 1: Lärm & Staub an Nachbar-Häusern", "text": "Welcher Fachbegriff beschreibt Lärm und Abgase, die VOM Lager ausgehen – und welcher beschreibt die Wirkung beim Nachbarn?", "tip": "Ex / E = hinausgehen (Emission); In / Im = beim Anwohner ankommen (Immission).", "options": ["Ausgang = Emission · Ankunft beim Nachbarn = Immission", "Ausgang = Immission · Ankunft = Emission", "Beides heißt immer Störung", "Nur bei Wasser relevant"], "correct": 0, "explain": "Nach BImSchG heißen austretende Störungen Emissionen, die Einwirkung vor Ort Immissionen.", "offerA": "", "offerB": "", "svgHtml": "", "area": "bimschg_ghs"}, {"id": "u7_2", "phase": 1, "badge": "Umweltschutz", "title": "Fall 2: BImSchG im Lager umsetzen", "text": "Mit welcher Maßnahme senkt Speedbike Lärm- und Abgas-Emissionen am Wohngebiet spürbar?", "tip": "Leiser Elektro-Antrieb und geschlossene Hallentore.", "options": ["Leise Elektro-Stapler nutzen & Rolltore schließen", "Dieselstapler nachts durchgehend warmlaufen lassen", "Lkw mit offener Ladeklappe hupen lassen", "Staub mit Pressluft ins Freie blasen"], "correct": 0, "explain": "E-Stapler und geschlossene Tore schützen Anwohner wirksam nach BImSchG.", "offerA": "", "offerB": "", "svgHtml": "", "area": "bimschg_ghs"}, {"id": "u7_3", "phase": 1, "badge": "GHS / CLP", "title": "Fall 3: H-Sätze vs. P-Sätze & Signalwörter", "text": "Auf dem Spray steht 'Gefahr', H222 und P210. Was bedeuten H-Sätze und P-Sätze nach GHS/CLP?", "tip": "H = Hazard (Gefahr); P = Precaution (Schutz-Maßnahme).", "options": ["H-Sätze = Gefahren-Hinweise · P-Sätze = Schutz-Maßnahmen", "H = Hersteller · P = Preis in Euro", "H = Haltbarkeit · P = Palette", "Nur Dekoration ohne Bedeutung"], "correct": 0, "explain": "H-Sätze nennen die Gefahr; P-Sätze geben Schutz- und Verhaltensregeln vor.", "offerA": "", "offerB": "", "svgHtml": "<svg width=\"320\" height=\"125\" viewBox=\"0 0 320 125\" role=\"img\" aria-label=\"Rotes Gefahrstoff-Etikett mit zwei Rauten\"><rect x=\"10\" y=\"8\" width=\"300\" height=\"110\" rx=\"8\" fill=\"#fff\" stroke=\"#cbd5e1\"/><polygon points=\"85,18 125,58 85,98 45,58\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"4\"/><text x=\"85\" y=\"67\" font-size=\"28\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#0f172a\">!</text><polygon points=\"215,18 255,58 215,98 175,58\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"4\"/><path d=\"M215,36 C225,50 227,63 215,76 C203,63 205,50 215,36 Z\" fill=\"#0f172a\"/><text x=\"160\" y=\"112\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#7f1d1d\">GHS / CLP Etikett (H- &amp; P-Sätze)</text></svg>", "area": "bimschg_ghs"}, {"id": "u7_4", "phase": 1, "badge": "GHS-Piktogramme", "title": "Fall 4: Signalwort & SDB nachschlagen", "text": "Wo findet Jonas alle 16 verbindlichen Abschnitte zu Lagerung, Erster Hilfe und Löschmitteln eines Reinigers?", "tip": "Ein wichtiges Dokument des Herstellers – beginnt mit S.", "options": ["Im Sicherheitsdatenblatt (SDB)", "Auf dem leeren Frachtbrief", "Im Katalog für Fahrradklingeln", "Auf der Stempel-Uhr"], "correct": 0, "explain": "Das 16-teilige Sicherheitsdatenblatt (SDB) enthält alle detaillierten Schutz- und Lagerhinweise.", "offerA": "", "offerB": "", "svgHtml": "", "area": "bimschg_ghs"}, {"id": "u7_5", "phase": 1, "badge": "GHS Symbole", "title": "Fall 5: Hand mit Tropfen vs. Toter Fisch", "text": "Welche Gefahren zeigen GHS05 (Tropfen auf Hand/Metall) und GHS09 (toter Fisch & Baum) an?", "tip": "Ätzwirkung auf Haut/Metall und Gefahr für Gewässer.", "options": ["GHS05 = Ätzend · GHS09 = Umwelt-/Gewässergefährdend", "GHS05 = Händewaschen · GHS09 = Fischfutter", "Beide bedeuten ungiftig", "GHS05 = Explosiv · GHS09 = Kalt"], "correct": 0, "explain": "GHS05 warnt vor Verätzung; GHS09 vor akuter Gefahr für Wasser-Organismen.", "offerA": "", "offerB": "", "svgHtml": "", "area": "bimschg_ghs"}, {"id": "u7_6", "phase": 2, "badge": "IHK Wanne", "title": "Fall 6: Pflicht-Eigenschaften Auffangwanne", "text": "Welche 2 baulichen Anforderungen gelten laut IHK (WS 2025/26 GB Aufg. 9) für jede Auffangwanne?", "tip": "Auslaufende Flüssigkeit darf niemals durchsickern oder die Wanne zerfressen.", "options": ["Flüssigkeitsdicht & chemisch beständig gegen den Stoff", "Mit großem Gully-Abfluss zum Regenkanal", "Aus dünner, ungeschützter Wellpappe", "Mindestens 4 Meter tief"], "correct": 0, "explain": "Auffangwannen müssen flüssigkeitsdicht (ohne Ablauf) und chemikalienbeständig sein!", "offerA": "", "offerB": "", "svgHtml": "", "area": "auffangwanne"}, {"id": "u7_7", "phase": 2, "badge": "IHK Wannen-Rechnung", "title": "Fall 7: 10 % Gesamt vs. größtes Gebinde", "text": "Auf einer Wanne stehen 10 Kanister (je 25 L) + 1 großes Ölfass (60 L) = 310 L. Wie viel Liter muss die Wanne fassen?", "tip": "10 % von 310 = 31 L vs. größtes Einzelgebinde = 60 L. Der größere Wert gewinnt!", "options": ["Mindestens 60 Liter (größtes Einzelgebinde)", "31 Liter (10 % genügen immer)", "310 Liter in jedem Fall", "25 Liter"], "correct": 0, "explain": "Es gilt immer der höhere Wert: 60 L > 31 L → mind. 60 Liter!", "offerA": "", "offerB": "", "svgHtml": "<svg width=\"320\" height=\"125\" viewBox=\"0 0 320 125\" role=\"img\" aria-label=\"Stahl-Auffangwanne mit 10 Kanistern und einem 60-Liter-Fass\"><rect x=\"10\" y=\"8\" width=\"300\" height=\"110\" rx=\"8\" fill=\"#fff7ed\" stroke=\"#ea580c\"/><rect x=\"35\" y=\"78\" width=\"250\" height=\"30\" rx=\"4\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"50\" y=\"38\" width=\"28\" height=\"40\" rx=\"4\" fill=\"#2563eb\"/><rect x=\"84\" y=\"38\" width=\"28\" height=\"40\" rx=\"4\" fill=\"#2563eb\"/><rect x=\"118\" y=\"38\" width=\"28\" height=\"40\" rx=\"4\" fill=\"#2563eb\"/><text x=\"98\" y=\"62\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">10x25 L</text><rect x=\"180\" y=\"20\" width=\"70\" height=\"58\" rx=\"6\" fill=\"#ea580c\" stroke=\"#7c2d12\"/><text x=\"215\" y=\"54\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">60 L</text><text x=\"160\" y=\"98\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#0f172a\">Stahl-Auffangwanne (310 L Gesamt)</text></svg>", "area": "auffangwanne"}, {"id": "u7_8", "phase": 2, "badge": "Wannen-Rechnung 2", "title": "Fall 8: Viele kleine Kanister (50 × 10 L)", "text": "Jetzt stehen 50 kleine Kanister zu je 10 L auf der Wanne (= 500 L Gesamt). Wie groß muss die Wanne diesmal mindestens sein?", "tip": "10 % von 500 L = 50 L vs. größtes Einzelgebinde = 10 L.", "options": ["Mindestens 50 Liter (hier sind 10 % größer als 10 L!)", "Nur 10 Liter", "5 Liter", "500 Liter zwingend"], "correct": 0, "explain": "Diesmal sind 10 % der Gesamtmenge (50 L) größer als ein Einzelkanister (10 L) → mind. 50 L!", "offerA": "", "offerB": "", "svgHtml": "", "area": "auffangwanne"}, {"id": "u7_9", "phase": 2, "badge": "IHK TRGS 510", "title": "Fall 9: Zusammenlagerung erlaubt wann?", "text": "Wann dürfen zwei Gefahrstoffe nach TRGS 510 in einem Raum zusammen lagern (IHK SoSe 2020 GB Aufg. 20)?", "tip": "Entscheidend sind Gefahrenart und fehlende chemische Reaktionen.", "options": ["Gleiche Gefahr & keine neuen Gefahren durch Zusammenlagerung", "Immer bei mindestens 1 Meter Lücke", "Immer, wenn eine Klimaanlage eingebaut ist", "Sobald Etiketten zweisprachig sind"], "correct": 0, "explain": "Gleiche Gefahreigenschaft ohne Reaktionsgefahr erlaubt gemeinsames Lagern; sonst Separation!", "offerA": "", "offerB": "", "svgHtml": "", "area": "trgs510"}, {"id": "u7_10", "phase": 2, "badge": "TRGS 510", "title": "Fall 10: Separation & Kleinmengenregelung", "text": "Was macht man bei sehr geringen Spray-Beständen – und wie trennt man größere Mengen unverträglicher Stoffe?", "tip": "Kleinmengenregelung nutzen bzw. durch eigene Brand-Abschnitte/Abstände separieren.", "options": ["Kleinmengenregelung prüfen bzw. räumliches Separationskonzept", "Alle Säuren & Lacke in eine offene Kiste kippen", "Im Flur neben dem Kaffeeautomaten lagern", "Ohne Sicherheitsdatenblatt auf Holz lagern"], "correct": 0, "explain": "TRGS 510 erlaubt Kleinmengen-Erleichterungen und schreibt bei größeren Mengen klare Separation vor.", "offerA": "", "offerB": "", "svgHtml": "", "area": "trgs510"}];
 
 var state = {
   list: [],
@@ -1550,6 +1988,7 @@ var state = {
   attempts: 0,
   locked: false,
   missedIds: [],
+  diagRecords: [],
   retryMode: false,
   curOpts: [],
   curCorrect: 0
@@ -1574,6 +2013,7 @@ function startGame() {
   state.attempts = 0;
   state.locked = false;
   state.missedIds = [];
+  state.diagRecords = [];
   state.retryMode = false;
   render();
 }
@@ -1591,6 +2031,7 @@ function startMissedRetry() {
   state.attempts = 0;
   state.locked = false;
   state.missedIds = [];
+  state.diagRecords = [];
   state.retryMode = true;
   render();
 }
@@ -1639,6 +2080,7 @@ function pickChoice(optIdx) {
 
   if (isRight) {
     state.locked = true;
+    state.diagRecords.push({ area: item.area, firstOk: state.attempts === 1, solved: true });
     var pts = state.attempts === 1 ? 10 : 5;
     state.score += pts;
     if (btn) {
@@ -1670,6 +2112,7 @@ function pickChoice(optIdx) {
   }
 
   state.locked = true;
+  state.diagRecords.push({ area: item.area, firstOk: false, solved: false });
   var btns = document.querySelectorAll(".option-btn");
   for (var j = 0; j < btns.length; j++) {
     btns[j].disabled = true;
@@ -1707,6 +2150,7 @@ function render() {
       '<section aria-labelledby="sumHead">' +
         '<h2 id="sumHead">&#127942; Mission abgeschlossen! Ergebnis: ' + state.score + ' / ' + maxScore + ' Punkte</h2>' +
         '<p class="story-box">' + msg + '</p>' +
+        window.UDL.renderDiagnosticFeedbackHtml(AREAS, state.diagRecords) +
         '<div class="actions-row">' +
           (missedCount > 0 ? '<button type="button" class="btn-primary js-enter-next" id="retryMissedBtn">&#128257; Unsichere Aufgaben nochmal üben (' + missedCount + ')</button>' : '') +
           '<button type="button" class="btn-secondary" id="restartBtn">&#8635; Komplett neu starten</button>' +

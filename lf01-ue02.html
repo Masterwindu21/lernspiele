@@ -737,6 +737,229 @@ select:focus-visible,
   align-items: center;
 }
 
+/* Individualized End-of-Game Feedback & Mnemonics */
+.diag-wrap {
+  margin: 1.35rem 0 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.diag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.diag-card {
+  border-radius: 16px;
+  padding: 1.05rem 1.15rem;
+  border: 1.5px solid var(--border-strong);
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+.diag-card.is-strong {
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+  border-color: #86efac;
+  border-top: 4px solid #16a34a;
+}
+
+.diag-card.is-practice {
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+  border-color: #fcd34d;
+  border-top: 4px solid #d97706;
+}
+
+.diag-card h3 {
+  margin: 0 0 0.72rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+}
+
+.diag-card.is-strong h3 {
+  color: #166534;
+}
+
+.diag-card.is-practice h3 {
+  color: #92400e;
+}
+
+.diag-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.diag-row {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  padding: 0.68rem 0.82rem;
+}
+
+.diag-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--text);
+}
+
+.diag-score {
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+  padding: 0.14rem 0.52rem;
+  border-radius: 999px;
+}
+
+.diag-score.is-strong {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.diag-score.is-practice {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.diag-meter {
+  height: 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  margin-top: 0.45rem;
+}
+
+.diag-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.diag-card.is-strong .diag-meter-fill {
+  background: linear-gradient(90deg, #16a34a, #22c55e);
+}
+
+.diag-card.is-practice .diag-meter-fill {
+  background: linear-gradient(90deg, #d97706, #f59e0b);
+}
+
+.diag-note {
+  margin: 0.36rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.diag-empty {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.mnemonic-card {
+  background: linear-gradient(135deg, #f8fbff 0%, #eef6ff 100%);
+  border: 1.5px solid #bfdbfe;
+  border-left: 5px solid var(--primary);
+  border-radius: 16px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 3px 12px rgba(15, 76, 129, 0.06);
+}
+
+.mnemonic-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mnemonic-intro {
+  margin: 0 0 0.85rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.mnemonic-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.mnemonic-item {
+  background: #ffffff;
+  border: 1.5px solid #dbeafe;
+  border-radius: 12px;
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mnemonic-item.is-focus {
+  border-color: #f59e0b;
+  border-left: 4px solid #d97706;
+  background: #fffdf7;
+}
+
+.mnemonic-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.mnemonic-area {
+  font-weight: 800;
+  font-size: 0.94rem;
+  color: var(--text);
+}
+
+.mnemonic-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.mnemonic-item.is-focus .mnemonic-tag {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.mnemonic-bridge {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.mnemonic-tip {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--muted);
+  line-height: 1.48;
+  border-top: 1px dashed #e2e8f0;
+  padding-top: 0.42rem;
+}
+
 /* LRS / Reading-Aid Mode (.udl-reading) */
 html.udl-reading body {
   line-height: 1.75;
@@ -750,6 +973,11 @@ html.udl-reading .feedback,
 html.udl-reading .tip-box,
 html.udl-reading .merksatz,
 html.udl-reading .reflection-card,
+html.udl-reading .diag-note,
+html.udl-reading .diag-empty,
+html.udl-reading .mnemonic-intro,
+html.udl-reading .mnemonic-bridge,
+html.udl-reading .mnemonic-tip,
 html.udl-reading p {
   line-height: 1.78;
   letter-spacing: 0.04em;
@@ -960,6 +1188,55 @@ html.udl-contrast .svg-frame {
   box-shadow: none !important;
 }
 
+html.udl-contrast .diag-card,
+html.udl-contrast .diag-row,
+html.udl-contrast .mnemonic-card,
+html.udl-contrast .mnemonic-item {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: none !important;
+}
+
+html.udl-contrast .diag-card.is-strong {
+  border-color: #4ade80 !important;
+}
+
+html.udl-contrast .diag-card.is-practice,
+html.udl-contrast .mnemonic-item.is-focus {
+  border-color: #ffe600 !important;
+}
+
+html.udl-contrast .diag-card h3,
+html.udl-contrast .mnemonic-card h3,
+html.udl-contrast .mnemonic-area {
+  color: #ffe600 !important;
+}
+
+html.udl-contrast .diag-row-head,
+html.udl-contrast .diag-note,
+html.udl-contrast .diag-empty,
+html.udl-contrast .mnemonic-intro,
+html.udl-contrast .mnemonic-bridge,
+html.udl-contrast .mnemonic-tip {
+  color: #ffffff !important;
+}
+
+html.udl-contrast .diag-score,
+html.udl-contrast .mnemonic-tag {
+  background: #ffe600 !important;
+  color: #000000 !important;
+}
+
+html.udl-contrast .diag-meter {
+  background: #222222 !important;
+  border: 1px solid #ffffff !important;
+}
+
+html.udl-contrast .diag-meter-fill {
+  background: #ffe600 !important;
+}
+
 html.udl-contrast *:focus-visible {
   outline: 4px solid #ffe600 !important;
   outline-offset: 2px;
@@ -1015,7 +1292,9 @@ html.udl-contrast *:focus-visible {
   .udl-bar {
     padding: 0.6rem 0.75rem;
   }
-  .options-grid {
+  .options-grid,
+  .diag-grid,
+  .mnemonic-list {
     grid-template-columns: 1fr;
   }
 }
@@ -1447,6 +1726,162 @@ html.udl-contrast *:focus-visible {
     });
   }
 
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatInlineBold(str) {
+    return escapeHtml(str).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  }
+
+  function summarizeAreas(areaDefs, records) {
+    var list = Array.isArray(areaDefs) ? areaDefs : [];
+    var recs = Array.isArray(records) ? records : [];
+    var map = {};
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var def = list[i];
+      if (!def || !def.key) continue;
+      var entry = {
+        key: def.key,
+        label: def.label || def.key,
+        mnemonic: def.mnemonic || "",
+        studyTip: def.studyTip || "",
+        total: 0,
+        firstOk: 0,
+        solved: 0,
+        pct: 0
+      };
+      map[def.key] = entry;
+      out.push(entry);
+    }
+    for (var j = 0; j < recs.length; j++) {
+      var r = recs[j];
+      if (!r || !r.area || !map[r.area]) continue;
+      var bucket = map[r.area];
+      bucket.total += 1;
+      if (r.firstOk) bucket.firstOk += 1;
+      if (r.solved) bucket.solved += 1;
+    }
+    for (var k = 0; k < out.length; k++) {
+      var item = out[k];
+      item.pct = item.total > 0 ? Math.round((item.firstOk / item.total) * 100) : 0;
+    }
+    return out;
+  }
+
+  function renderDiagnosticFeedbackHtml(areaDefsOrStats, recordsOpt) {
+    var stats = Array.isArray(recordsOpt)
+      ? summarizeAreas(areaDefsOrStats, recordsOpt)
+      : (Array.isArray(areaDefsOrStats) ? areaDefsOrStats : []);
+
+    var played = stats.filter(function (a) { return a && a.total > 0; });
+    if (!played.length) return "";
+
+    var strong = played.filter(function (a) { return a.pct >= 80; });
+    var practice = played.filter(function (a) { return a.pct < 80; }).sort(function (a, b) {
+      return a.pct - b.pct;
+    });
+
+    var strongHtml = "";
+    if (strong.length) {
+      strongHtml = '<ul class="diag-list">' + strong.map(function (a) {
+        var note = a.firstOk === a.total
+          ? "Alle Aufgaben auf Anhieb sicher gelöst!"
+          : (a.firstOk + " von " + a.total + " direkt richtig – fast fehlerfrei!");
+        return (
+          '<li class="diag-row">' +
+            '<div class="diag-row-head">' +
+              '<span>' + escapeHtml(a.label) + '</span>' +
+              '<span class="diag-score is-strong">' + a.firstOk + '/' + a.total + ' direkt</span>' +
+            '</div>' +
+            '<div class="diag-meter" aria-hidden="true"><div class="diag-meter-fill" style="width:' + a.pct + '%"></div></div>' +
+            '<p class="diag-note">' + escapeHtml(note) + '</p>' +
+          '</li>'
+        );
+      }).join("") + '</ul>';
+    } else {
+      strongHtml = '<p class="diag-empty">Guter Start! Du hast alle Aufgaben durchgearbeitet. Mit den Eselsbrücken unten und einem kurzen zweiten Durchlauf sitzt das Thema bald ganz sicher.</p>';
+    }
+
+    var practiceHtml = "";
+    if (practice.length) {
+      practiceHtml = '<ul class="diag-list">' + practice.map(function (a) {
+        var withTip = Math.max(0, a.solved - a.firstOk);
+        var note = withTip > 0
+          ? (a.firstOk + " von " + a.total + " direkt richtig (" + withTip + "× mit Tipp geschafft) – schau dir die Merkhilfe unten an.")
+          : (a.firstOk + " von " + a.total + " direkt richtig – nutze die Eselsbrücke unten und übe diese Aufgaben nochmal.");
+        return (
+          '<li class="diag-row">' +
+            '<div class="diag-row-head">' +
+              '<span>' + escapeHtml(a.label) + '</span>' +
+              '<span class="diag-score is-practice">' + a.firstOk + '/' + a.total + ' direkt</span>' +
+            '</div>' +
+            '<div class="diag-meter" aria-hidden="true"><div class="diag-meter-fill" style="width:' + Math.max(8, a.pct) + '%"></div></div>' +
+            '<p class="diag-note">' + escapeHtml(note) + '</p>' +
+          '</li>'
+        );
+      }).join("") + '</ul>';
+    } else {
+      practiceHtml = '<p class="diag-empty">&#127881; Klasse &ndash; aktuell gibt es keinen offenen Übungsbereich! Teste dich gern im IHK-Check ohne Tipps, ob wirklich alles frei sitzt.</p>';
+    }
+
+    var cards = [];
+    var introText = "";
+    if (practice.length > 0) {
+      introText = "Diese Eselsbrücken und Lerntipps passen genau zu den Bereichen, in denen du noch Punkte holen kannst:";
+      for (var p = 0; p < practice.length; p++) {
+        cards.push({ item: practice[p], focus: true, tag: "Fokus-Tipp" });
+      }
+      if (practice.length === 1 && strong.length > 0) {
+        cards.push({ item: strong[0], focus: false, tag: "Bonus-Merkhilfe" });
+      }
+    } else {
+      introText = "Alle Bereiche saßen richtig sicher! Hier sind die wichtigsten Eselsbrücken als Spickzettel für Klassenarbeit &amp; IHK:";
+      for (var s = 0; s < strong.length; s++) {
+        cards.push({ item: strong[s], focus: false, tag: "Merkhilfe" });
+      }
+    }
+
+    var cardsHtml = cards.map(function (c) {
+      return (
+        '<article class="mnemonic-item' + (c.focus ? ' is-focus' : '') + '">' +
+          '<div class="mnemonic-head">' +
+            '<span class="mnemonic-area">' + escapeHtml(c.item.label) + '</span>' +
+            '<span class="mnemonic-tag">' + escapeHtml(c.tag) + '</span>' +
+          '</div>' +
+          '<p class="mnemonic-bridge"><strong>Eselsbrücke:</strong> ' + formatInlineBold(c.item.mnemonic) + '</p>' +
+          '<p class="mnemonic-tip"><strong>Lerntipp:</strong> ' + formatInlineBold(c.item.studyTip) + '</p>' +
+        '</article>'
+      );
+    }).join("");
+
+    return (
+      '<div class="diag-wrap" aria-label="Individuelles Feedback und Merkhilfen">' +
+        '<div class="diag-grid">' +
+          '<section class="diag-card is-strong" aria-labelledby="diagStrongHead">' +
+            '<h3 id="diagStrongHead">&#10003; Das sitzt schon richtig gut</h3>' +
+            strongHtml +
+          '</section>' +
+          '<section class="diag-card is-practice" aria-labelledby="diagPracticeHead">' +
+            '<h3 id="diagPracticeHead">&#8635; Hier lohnt sich noch Übung</h3>' +
+            practiceHtml +
+          '</section>' +
+        '</div>' +
+        '<section class="mnemonic-card" aria-labelledby="mnemonicHead">' +
+          '<h3 id="mnemonicHead">&#128161; Eselsbrücken &amp; Lerntipps für dich</h3>' +
+          '<p class="mnemonic-intro">' + introText + '</p>' +
+          '<div class="mnemonic-list">' + cardsHtml + '</div>' +
+        '</section>' +
+      '</div>'
+    );
+  }
+
   window.UDL = {
     getMode: function () { return prefs.mode; },
     isPractice: function () { return prefs.mode === "practice"; },
@@ -1456,6 +1891,8 @@ html.udl-contrast *:focus-visible {
     autoSpeakIfEnabled: autoSpeakIfEnabled,
     announce: announce,
     setProgress: setProgress,
+    summarizeAreas: summarizeAreas,
+    renderDiagnosticFeedbackHtml: renderDiagnosticFeedbackHtml,
     renderReflectionHtml: renderReflectionHtml,
     bindReflection: bindReflection,
     shortcutHintHtml: function () {
@@ -1475,6 +1912,8 @@ html.udl-contrast *:focus-visible {
 
 var SVG_SIGNS = {"warn": "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"Gelbes dreieckiges Sicherheits-Schild mit schwarzem Rand und schwarzem Ausrufe-Zeichen\"><polygon points=\"60,12 110,104 10,104\" fill=\"#facc15\" stroke=\"#111827\" stroke-width=\"6\" stroke-linejoin=\"round\"/><rect x=\"55\" y=\"42\" width=\"10\" height=\"34\" rx=\"4\" fill=\"#111827\"/><circle cx=\"60\" cy=\"89\" r=\"6\" fill=\"#111827\"/></svg>", "gebot": "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"Blaues rundes Sicherheits-Schild mit weißem Stiefel-Symbol\"><circle cx=\"60\" cy=\"60\" r=\"50\" fill=\"#2563eb\"/><path d=\"M40 34 h22 v34 h24 v16 h-46 z\" fill=\"#ffffff\"/></svg>", "verbot": "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"Weißes rundes Sicherheits-Schild mit rotem Rand und rotem Schräg-Balken über einer Zigarette\"><circle cx=\"60\" cy=\"60\" r=\"48\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"10\"/><rect x=\"34\" y=\"56\" width=\"52\" height=\"10\" fill=\"#111827\"/><rect x=\"74\" y=\"56\" width=\"12\" height=\"10\" fill=\"#f97316\"/><line x1=\"25\" y1=\"95\" x2=\"95\" y2=\"25\" stroke=\"#dc2626\" stroke-width=\"10\"/></svg>", "rettung": "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"Grünes viereckiges Sicherheits-Schild mit weißem Kreuz\"><rect x=\"10\" y=\"10\" width=\"100\" height=\"100\" rx=\"10\" fill=\"#16a34a\"/><rect x=\"50\" y=\"26\" width=\"20\" height=\"68\" fill=\"#ffffff\"/><rect x=\"26\" y=\"50\" width=\"68\" height=\"20\" fill=\"#ffffff\"/></svg>", "brandschutz": "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"Rotes viereckiges Sicherheits-Schild mit weißem Flaschen-Symbol und Flamme\"><rect x=\"10\" y=\"10\" width=\"100\" height=\"100\" rx=\"10\" fill=\"#dc2626\"/><rect x=\"44\" y=\"42\" width=\"24\" height=\"50\" rx=\"6\" fill=\"#ffffff\"/><path d=\"M50 42 V30 h18\" stroke=\"#ffffff\" stroke-width=\"6\" fill=\"none\"/><path d=\"M84 44 c6 8 6 16 0 22 c-6 -6 -6 -14 0 -22 z\" fill=\"#fde047\"/></svg>", "pallet_ok": "<svg viewBox=\"0 0 200 120\" role=\"img\" aria-label=\"Braune Holz-Palette mit drei ganzen Klötzen, geraden Brettern und EPAL-Kennzeichnung\"><rect x=\"15\" y=\"25\" width=\"170\" height=\"14\" fill=\"#d97706\" stroke=\"#78350f\" stroke-width=\"2\"/><rect x=\"15\" y=\"75\" width=\"170\" height=\"12\" fill=\"#d97706\" stroke=\"#78350f\" stroke-width=\"2\"/><rect x=\"20\" y=\"39\" width=\"28\" height=\"36\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/><rect x=\"86\" y=\"39\" width=\"28\" height=\"36\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/><rect x=\"152\" y=\"39\" width=\"28\" height=\"36\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/><text x=\"100\" y=\"61\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">EPAL</text></svg>", "pallet_bad": "<svg viewBox=\"0 0 200 120\" role=\"img\" aria-label=\"Braune Holz-Palette: ein Deck-Brett ist gebrochen und der mittlere Holz-Klotz fehlt\"><polygon points=\"15,25 95,25 90,39 15,39\" fill=\"#d97706\" stroke=\"#78350f\" stroke-width=\"2\"/><polygon points=\"108,30 185,20 185,34 105,42\" fill=\"#dc2626\" stroke=\"#7f1d1d\" stroke-width=\"2\"/><rect x=\"15\" y=\"75\" width=\"170\" height=\"12\" fill=\"#d97706\" stroke=\"#78350f\" stroke-width=\"2\"/><rect x=\"20\" y=\"39\" width=\"28\" height=\"36\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/><rect x=\"86\" y=\"39\" width=\"28\" height=\"36\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"4\"/><rect x=\"152\" y=\"39\" width=\"28\" height=\"36\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/></svg>"};
 var ROUNDS = [{"id": "u2_1", "cat": "Entladung & Recht", "q": "Wer muss laut Gesetz (§ 412 HGB) normalerweise die Ware vom LKW abladen?", "tip": "§ 412 HGB unterscheidet zwischen Absender, Fracht-Führer und Empfänger.", "options": ["Der Empfänger (Speedbike GmbH)", "Immer nur der LKW-Fahrer allein", "Die Berufs-Genossenschaft", "Der Zoll-Beamte"], "correct": 0, "explain": "Nach § 412 HGB lädt der Absender auf und der Empfänger (Speedbike GmbH) ab – außer im Vertrag steht etwas anderes."}, {"id": "u2_2", "cat": "Laderampe sichern", "q": "Bevor Tim mit dem Hubwagen auf die LKW-Ladefläche fährt, was muss gesichert sein?", "tip": "Was könnte passieren, wenn der LKW beim Hineinfahren ein Stück wegrollt?", "options": ["Feststell-Bremse ziehen und Unterleg-Keile unterlegen", "Nur Warn-Blinker anmachen", "Musik im Fahrerhaus leiser stellen", "Gar nichts, der LKW ist schwer genug"], "correct": 0, "explain": "Feststell-Bremse + Unterleg-Keile verhindern ein Wegrollen des LKW beim Befahren der Rampe."}, {"id": "u2_3", "cat": "PSA & Vorschriften", "q": "Wer zahlt die vorgeschriebene Persönliche Schutz-Ausrüstung (Sicherheitsschuhe S1P/S3)?", "tip": "Braucht Jonas die Sicherheitsschuhe privat oder für die Arbeit im Betrieb?", "options": ["Der Arbeitgeber (Speedbike GmbH) kostenlos", "Der Auszubildende vom ersten Lohn", "Der LKW-Fahrer der Spedition", "Die Berufsschule"], "correct": 0, "explain": "Vorgeschriebene PSA muss der Arbeitgeber kostenlos zur Verfügung stellen – du musst sie im Lager aber konsequent tragen."}, {"id": "u2_4", "cat": "PSA unterscheiden", "q": "Welcher Gegenstand gehört NICHT zur Persönlichen Schutz-Ausrüstung (PSA)?", "tip": "PSA trägt der Mensch direkt am Körper. Was steht fest am Boden in der Halle?", "options": ["Der Anfahr-Schutz am Lager-Regal", "Sicherheitsschuhe mit Stahl-Kappe", "Schnittschutz-Handschuhe", "Warn-Weste am Hof"], "correct": 0, "explain": "Der Anfahr-Schutz am Regal ist eine technische Schutz-Einrichtung im Gebäude, keine PSA am Körper."}, {"id": "u2_5", "cat": "Sicherheits-Schild", "svg": "warn", "q": "Welcher Schild-Art gehört dieses gelbe dreieckige Schild an?", "tip": "Dreieck + gelber Hintergrund + schwarzer Rand stehen immer vor einer Gefahr.", "options": ["Warn-Zeichen (warnt vor Gefahr)", "Gebots-Zeichen (Schutz-Pflicht)", "Verbots-Zeichen (verboten)", "Rettungs-Zeichen (Notfall)"], "correct": 0, "explain": "Gelbes Dreieck mit schwarzem Rand = Warn-Zeichen (z. B. Achtung Flurförderzeuge)."}, {"id": "u2_6", "cat": "Sicherheits-Schild", "svg": "gebot", "q": "Was bedeutet ein blaues rundes Sicherheits-Zeichen im Lager?", "tip": "Blau und rund gibt ein klares Gebot vor, was du tragen oder tun MUSST.", "options": ["Gebots-Zeichen (z. B. Sicherheitsschuhe tragen!)", "Verbots-Zeichen (Eintritt verboten)", "Brandschutz-Zeichen (Feuer-Löscher)", "Hinweis auf die Pausen-Ecke"], "correct": 0, "explain": "Blauer Kreis = Gebots-Zeichen. Es schreibt vor, welche PSA (Schuhe, Weste, Brille) du hier tragen musst."}, {"id": "u2_7", "cat": "Sicherheits-Schild", "svg": "verbot", "q": "Welche Bedeutung hat ein weißer Kreis mit rotem Rand und rotem Schräg-Balken?", "tip": "Der rote Schräg-Balken streicht etwas komplett durch.", "options": ["Verbots-Zeichen (z. B. Rauchen oder Zutritt verboten)", "Rettungs-Zeichen (Verband-Kasten)", "Warn-Zeichen (Rutsch-Gefahr)", "Gebots-Zeichen (Helm tragen)"], "correct": 0, "explain": "Roter Kreis mit Durchstreichung = Verbots-Zeichen. Dieses Verhalten ist im Bereich streng verboten!"}, {"id": "u2_8", "cat": "Sicherheits-Schild", "svg": "rettung", "q": "Wofür steht ein grünes Rechteck oder Quadrat mit weißem Symbol?", "tip": "Grün weist im Notfall immer den sicheren Weg oder zeigt Hilfe.", "options": ["Rettungs-Zeichen (Fluchtweg / Erste Hilfe)", "Brandschutz-Zeichen (Feuer-Melder)", "Warn-Zeichen (Hochspannung)", "Gebots-Zeichen (Gehör-Schutz)"], "correct": 0, "explain": "Grün mit weißem Symbol = Rettungs-Zeichen (Notausgang, Erste Hilfe, Sammelplatz)."}, {"id": "u2_9", "cat": "Sicherheits-Schild", "svg": "brandschutz", "q": "Wozu dienen rote viereckige Sicherheits-Schilder im Speedbike-Lager?", "tip": "Rot + Viereck hängt genau dort, wo Feuer bekämpft oder gemeldet wird.", "options": ["Brandschutz-Zeichen (z. B. Feuer-Löscher / Brand-Melder)", "Verbots-Zeichen (Nicht berühren)", "Parkplatz-Schild für LKW", "Rettungs-Zeichen (Notausgang)"], "correct": 0, "explain": "Rotes Viereck mit weißem Symbol = Brandschutz-Zeichen (Standort von Feuer-Löschern, Schläuchen, Meldern)."}, {"id": "u2_10", "cat": "Paletten-Prüfung", "svg": "pallet_ok", "q": "Prüfe diese Euro-Palette an der Rampe: Ist sie tausch-fähig?", "tip": "Schau auf alle 3 Klötze, die Bretter und das EPAL-Zeichen.", "options": ["Ja, tausch-fähig (EPAL-Zeichen da, Klötze und Bretter ganz)", "Nein, weil sie aus Holz besteht", "Nein, sofort zersägen", "Nur für Plastik-Flaschen erlaubt"], "correct": 0, "explain": "Alle Klötze fest, keine gebrochenen Bretter und EPAL/EUR-Brandzeichen vorhanden: diese Palette wird 1:1 getauscht."}, {"id": "u2_11", "cat": "Paletten-Prüfung", "svg": "pallet_bad", "q": "Bei dieser Palette fehlt ein Klotz und ein Brett ist gebrochen. Was gilt?", "tip": "Darf man eine kaputte Palette ins Hoch-Regal stellen oder 1:1 gegen eine gute tauschen?", "options": ["Nicht tausch-fähig – aussortieren und NICHT ins Hoch-Regal fahren!", "Egal, mit dem Stapler einfach weit nach oben stellen", "1:1 gegen eine nagelneue Palette eintauschen", "Mit Paket-Klebeband reparieren"], "correct": 0, "explain": "Eine defekte Palette ist nicht tausch-fähig (Sturz-Gefahr im Hoch-Regal!). Sie bleibt gesondert markiert."}, {"id": "u2_12", "cat": "Paletten-Konto", "q": "Ein LKW bringt 16 Euro-Paletten. Davon sind 3 kaputt. Wie viele gute tauscht Tim?", "tip": "Gezählt werden für den 1:1-Tausch nur die heilen, tausch-fähigen Paletten.", "options": ["13 gute Euro-Paletten tauschen und Beleg genau ausfüllen", "19 Paletten zurückgeben", "Gar keine Paletten tauschen", "Alle 16 kaputte ausgeben"], "correct": 0, "explain": "16 gelieferte minus 3 defekte = 13 tausch-fähige Euro-Paletten werden zurückgegeben und auf dem Paletten-Schein notiert!"}];
+var AREAS = [{"key": "entladung", "label": "Entladung & Rampensicherung", "mnemonic": "**Keil vor Rad, Brücke fest – erst dann rollt die Palette!** Entladen ist im Grundsatz Empfängersache.", "studyTip": "Geh die Rampe vor dem Entladen mental ab: Lkw-Motor aus, Unterlegkeile dran, Überladebrücke verriegeln – so gibt es keinen Absturz am Rampenspalt."}, {"key": "psa", "label": "PSA & Arbeitsschutz", "mnemonic": "**PSA = Persönlich am eigenen Körper!** (S3-Schuhe, Warnweste, Handschuhe, Brille – bezahlt immer der Arbeitgeber.)", "studyTip": "Frag dich bei jeder Schutzmaßnahme: „Ziehe ich das selbst an?“ Alles an Wand, Boden oder Regal ist technischer Schutz, keine PSA."}, {"key": "schilder", "label": "Sicherheitszeichen ASR A1.3", "mnemonic": "**Gelb-Dreieck = Warnung · Blau-Kreis = Gebot (Pflicht) · Rot-Kreis = Verbot · Grün = Rettung · Rot-Viereck = Brandschutz.**", "studyTip": "Lerne zuerst die 5 Formen und Farben auswendig – dann ordnest du in der Prüfung selbst unbekannte Symbole sofort richtig zu."}, {"key": "paletten", "label": "Europaletten prüfen & Palettenkonto", "mnemonic": "**EPAL/EUR-Zeichen + alle 9 Klötze heil + trocken & ohne Nagel = tauschfähig!**", "studyTip": "Präge dir die K.-o.-Kriterien ein (gebrochenes Brett, fehlender Klotz, Öl/Nässe, hervorstehende Nägel) und trage jeden Tausch direkt im Palettenkonto ein."}];
+var AREA_BY_ID = {"u2_1": "entladung", "u2_2": "entladung", "u2_3": "psa", "u2_4": "psa", "u2_5": "schilder", "u2_6": "schilder", "u2_7": "schilder", "u2_8": "schilder", "u2_9": "schilder", "u2_10": "paletten", "u2_11": "paletten", "u2_12": "paletten"};
 
 var state = {
   list: [],
@@ -1483,6 +1922,7 @@ var state = {
   attempts: 0,
   locked: false,
   missedIds: [],
+  diagRecords: [],
   retryMode: false,
   curOpts: [],
   curCorrect: 0
@@ -1507,6 +1947,7 @@ function startGame() {
   state.attempts = 0;
   state.locked = false;
   state.missedIds = [];
+  state.diagRecords = [];
   state.retryMode = false;
   render();
 }
@@ -1524,6 +1965,7 @@ function startMissedRetry() {
   state.attempts = 0;
   state.locked = false;
   state.missedIds = [];
+  state.diagRecords = [];
   state.retryMode = true;
   render();
 }
@@ -1551,9 +1993,11 @@ function pickOption(optIdx) {
   state.attempts += 1;
   var isRight = optIdx === state.curCorrect;
   var btn = document.querySelector('.option-btn[data-opt="' + optIdx + '"]');
+  var areaKey = AREA_BY_ID[round.id] || "entladung";
 
   if (isRight) {
     state.locked = true;
+    state.diagRecords.push({ area: areaKey, firstOk: state.attempts === 1, solved: true });
     var pts = state.attempts === 1 ? 10 : 5;
     state.score += pts;
     if (btn) {
@@ -1585,6 +2029,7 @@ function pickOption(optIdx) {
   }
 
   state.locked = true;
+  state.diagRecords.push({ area: areaKey, firstOk: false, solved: false });
   var btns = document.querySelectorAll(".option-btn");
   for (var j = 0; j < btns.length; j++) {
     btns[j].disabled = true;
@@ -1639,6 +2084,7 @@ function render() {
       '<section aria-labelledby="sumHead">' +
         '<h2 id="sumHead">&#127942; Inspektion beendet! Ergebnis: ' + state.score + ' Punkte</h2>' +
         '<p class="story-box">' + summaryMsg + '</p>' +
+        window.UDL.renderDiagnosticFeedbackHtml(AREAS, state.diagRecords) +
         '<div class="actions-row">' +
           (missedCount > 0 ? '<button type="button" class="btn-primary js-enter-next" id="retryMissedBtn">&#128257; Unsichere Aufgaben nochmal üben (' + missedCount + ')</button>' : '') +
           '<button type="button" class="btn-secondary" id="restartBtn">&#8635; Komplett neu starten</button>' +
