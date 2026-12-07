@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Traglast-Waage &amp; Raum-Checker (LF02 UE03)</title>
+  <title>Güter-Check, Veredelung & Volumen-Profi (LF02 UE03)</title>
   <style>
 
 :root {
@@ -762,13 +762,13 @@ html.udl-contrast *:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
 }
 .phase-pill {
-  padding: 0.45rem 0.85rem;
+  padding: 0.42rem 0.85rem;
   border-radius: 999px;
   font-weight: 800;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   background: #e2e8f0;
   color: #1e293b;
   border: 2px solid #94a3b8;
@@ -788,59 +788,38 @@ html.udl-contrast .phase-pill.active {
   color: #000000;
   border-color: #ffe600;
 }
-.spec-grid {
+.offers-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 10px;
-  margin: 0.75rem 0;
+  margin: 0.7rem 0 0.9rem;
 }
-.spec-pill {
+.offer-box {
   background: #f8fafc;
   border: 2px solid #94a3b8;
-  border-radius: 10px;
-  padding: 0.6rem 0.75rem;
-  font-size: 0.92rem;
+  border-radius: 12px;
+  padding: 0.78rem 0.95rem;
+  font-size: 0.95rem;
 }
-.spec-pill strong {
+.offer-box strong {
   display: block;
-  font-size: 0.78rem;
   color: #0f4c81;
-  text-transform: uppercase;
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.25rem;
 }
-html.udl-contrast .spec-pill {
+html.udl-contrast .offer-box {
   background: #000000;
   border-color: #ffe600;
   color: #ffffff;
 }
-html.udl-contrast .spec-pill strong {
+html.udl-contrast .offer-box strong {
   color: #ffe600;
 }
-.meter-card {
-  margin-top: 0.85rem;
-  background: #f8fafc;
-  border: 2px solid #94a3b8;
-  border-radius: 12px;
-  padding: 0.8rem 0.95rem;
+.svg-frame {
+  margin: 0.65rem 0 0.9rem;
 }
-.meter-label {
-  font-weight: 800;
-  font-size: 0.92rem;
-  margin-bottom: 0.4rem;
-}
-.meter-track {
-  height: 14px;
-  background: #cbd5e1;
-  border-radius: 999px;
-  overflow: hidden;
-}
-.meter-fill {
-  height: 100%;
-  border-radius: 999px;
-}
-html.udl-contrast .meter-track {
-  background: #222222;
-  border: 1px solid #ffffff;
+.svg-frame svg {
+  max-width: 100%;
+  height: auto;
 }
 
   </style>
@@ -853,10 +832,10 @@ html.udl-contrast .meter-track {
         <div class="topbar-brand">
           <a id="homeLink" class="home-link" href="ausbildung/" hidden>&larr; Alle Lernspiele (Ausbildung)</a>
           <div class="sub">Speedbike GmbH · LF02 – UE03</div>
-          <h1 class="title">Traglast-Waage &amp; Raum-Checker</h1>
+          <h1 class="title">Güter-Check, Veredelung &amp; Volumen-Profi</h1>
         </div>
         <div class="stats" aria-label="Spiel-Stand">
-          <span class="pill" id="checkPill">Check 1/8</span><span class="pill" id="scorePill">Punkte: 0</span>
+          <span class="pill" id="roundPill">Runde 1/10</span><span class="pill" id="scorePill">Punkte: 0</span>
         </div>
       </header>
 
@@ -1241,7 +1220,7 @@ html.udl-contrast .meter-track {
   </script>
   <script>
 
-var CHECKS = [{"id": "l2u3_1", "phase": 1, "title": "Traglast-Check 1: Brutto-Gewicht einer Palette", "text": "Auf einer Euro-Palette (Eigen-Gewicht 22 kg) liegen 20 Kartons Brems-Beläge à 24 kg. Wie hoch ist die Gesamt-Last fürs Regal?", "tip": "Rechne zuerst 20 × 24 kg für die Ware und zähle die 22 kg Palette (Tara) dazu!", "specs": [{"label": "Ware auf Palette", "val": "20 Kartons &times; 24 kg"}, {"label": "Paletten-Tara", "val": "22 kg (EPAL)"}, {"label": "Regal-Prüfgröße", "val": "Brutto-Gewicht"}], "options": ["480 kg (Palette weggelassen)", "502 kg (480 kg Ware + 22 kg Palette)", "458 kg (Ware minus Palette)", "524 kg"], "correct": 1, "meter": {"label": "Paletten-Anteil an 600 kg Max-Last: 502 kg (84 %)", "pct": 84, "color": "#15803d"}, "explain": "Immer das Brutto-Gewicht rechnen: (20 × 24 kg) + 22 kg = 502 kg."}, {"id": "l2u3_2", "phase": 1, "title": "Traglast-Check 2: Fach-Last im Paletten-Regal", "text": "Ein Regal-Fach trägt maximal 1.200 kg. Jonas möchte 2 Paletten à 572 kg Brutto in dieses Fach schieben. Geht das?", "tip": "Rechne 2 × 572 kg und vergleiche das Ergebnis mit 1.200 kg.", "specs": [{"label": "Max. Fach-Last", "val": "1.200 kg"}, {"label": "1 Palette (Brutto)", "val": "572 kg"}, {"label": "Anzahl im Fach", "val": "2 Paletten"}], "options": ["Ja! 2 × 572 kg = 1.144 kg (56 kg frei)", "Nein! Es fehlen 40 kg Tragkraft", "Ja! Beide zusammen wiegen nur 600 kg", "Nur ohne Palette (Tara zählt im Fach nicht)"], "correct": 0, "meter": {"label": "Fach-Auslastung: 1.144 / 1.200 kg (95 %)", "pct": 95, "color": "#15803d"}, "explain": "1.144 kg liegt unter 1.200 kg. Die einzelne Fach-Last ist eingehalten."}, {"id": "l2u3_3", "phase": 1, "title": "Traglast-Check 3: Die klassische IHK-Feldlast-Falle!", "text": "Dasselbe Regal hat 3 Ebenen (je 1.144 kg, also je Fach ok!). Auf dem Schild steht: max. Feld-Last = 3.000 kg. Darf Tim alle 3 Ebenen so füllen?", "tip": "Die Feld-Last ist die Summe ALLER 3 Ebenen zusammen: 3 × 1.144 kg.", "specs": [{"label": "Belastung je Ebene", "val": "1.144 kg (ok)"}, {"label": "Anzahl Ebenen", "val": "3 Ebenen"}, {"label": "Max. Feld-Last", "val": "3.000 kg"}], "options": ["Ja! Jede einzelne Ebene ist unter 1.200 kg", "Ja! 3 × 1.144 kg = 2.832 kg", "Nein! 3.432 kg > 3.000 kg (432 kg Überlast!)", "Unklar, weil nur der Stapler-Fahrer entscheidet"], "correct": 2, "meter": {"label": "Feld-Auslastung: 3.432 / 3.000 kg (114 % ÜBERLAST!)", "pct": 100, "color": "#b91c1c"}, "explain": "Obwohl jede einzelne Fach-Last passt, überschreitet die Summe (3.432 kg) die max. Feld-Last von 3.000 kg!"}, {"id": "l2u3_4", "phase": 1, "title": "Traglast-Check 4: Sicht-Schaden am Regal-Ständer", "text": "Beim Einlagern stößt ein Kollege mit der Gabel hart gegen den Regal-Ständer. Der Stahl ist sichtbar verbogen. Was macht Jonas sofort?", "tip": "Ein verbogener Ständer trägt keine Last mehr sicher – hier droht Einsturz-Gefahr!", "specs": [{"label": "Befund", "val": "Ständer verbogen"}, {"label": "Risiko", "val": "Einsturz-Gefahr"}, {"label": "Pflicht", "val": "Arbeits-Sicherheit"}], "options": ["Mit einem Hammer selbst wieder gerade klopfen", "Lauter Musik aufdrehen und normal weiterfahren", "Nur halb so schwere Kartons oben rauflegen", "Bereich sofort sperren & Ausbilder Tim melden"], "correct": 3, "meter": {"label": "Sicherheits-Stufe: SOFORT SPERREN", "pct": 100, "color": "#b91c1c"}, "explain": "Verbogene Regal-Ständer verlieren sofort ihre Traglast -> Bereich sperren und sofort melden!"}, {"id": "l2u3_5", "phase": 2, "title": "Raum-Check 5: Volumen mit cm-zu-m-Falle", "text": "Ein Ersatzteil-Karton ist 80 cm lang, 50 cm breit und 40 cm hoch. Wie groß ist sein Volumen in m³?", "tip": "Rechne zuerst in Meter um: 0,80 × 0,50 × 0,40.", "specs": [{"label": "Länge", "val": "80 cm (= 0,80 m)"}, {"label": "Breite", "val": "50 cm (= 0,50 m)"}, {"label": "Höhe", "val": "40 cm (= 0,40 m)"}], "options": ["1,60 m³", "0,16 m³", "160,00 m³", "0,80 m³"], "correct": 1, "meter": {"label": "Rechenweg: 0,80 × 0,50 × 0,40 = 0,16 m³", "pct": 60, "color": "#15803d"}, "explain": "Immer zuerst Zentimeter durch 100 teilen: 0,80 m × 0,50 m × 0,40 m = 0,16 m³."}, {"id": "l2u3_6", "phase": 2, "title": "Raum-Check 6: Stapel-Druck auf den Hallen-Boden", "text": "Eine schwere Euro-Palette (Fläche 0,96 m²) drückt mit 480 kg auf den Boden. Wie groß ist der Stapel-Druck (kg/m²)?", "tip": "Teile 480 durch 0,96 (fast wie durch 1 teilen – Ergebnis ist etwas größer als 480).", "specs": [{"label": "Brutto-Gewicht", "val": "480 kg"}, {"label": "Stand-Fläche", "val": "1,20 × 0,80 = 0,96 m²"}, {"label": "Formel", "val": "Gewicht &divide; Fläche"}], "options": ["500 kg/m²", "460,8 kg/m²", "250 kg/m²", "960 kg/m²"], "correct": 0, "meter": {"label": "Stapel-Druck = 480 ÷ 0,96 = 500 kg/m²", "pct": 75, "color": "#15803d"}, "explain": "480 kg ÷ 0,96 m² = 500 kg/m² Boden-Belastung."}, {"id": "l2u3_7", "phase": 2, "title": "Raum-Check 7: Flächen-Nutzungsgrad Halle 2", "text": "Halle 2 ist 20 m lang und 15 m breit. Davon sind 180 m² mit Paletten belegt. Berechne den Flächen-Nutzungsgrad!", "tip": "Gesamtfläche = 20 × 15 = 300 m². Wie viel Prozent sind 180 m² von 300 m²?", "specs": [{"label": "Hallen-Maße", "val": "20 m &times; 15 m"}, {"label": "Belegte Fläche", "val": "180 m²"}, {"label": "Formel", "val": "(Belegt &divide; Gesamt) &times; 100"}], "options": ["45,0 %", "75,0 %", "60,0 %", "30,0 %"], "correct": 2, "meter": {"label": "Flächen-Nutzungsgrad: 180 / 300 m² = 60,0 %", "pct": 60, "color": "#15803d"}, "explain": "Gesamtfläche = 20 × 15 = 300 m². (180 ÷ 300) × 100 = 60,0 %."}, {"id": "l2u3_8", "phase": 2, "title": "Raum-Check 8: Lkw-Laderaum mit Prozent-Anteil", "text": "Ein Lkw-Auflieger (12,0 m × 2,4 m × 2,5 m = 72 m³) ist zu 80 % mit Kartons gefüllt. Wie viele m³ sind beladen?", "tip": "Rechne 72 × 0,80 (oder 10 % = 7,2 m³, und dann mal 8!).", "specs": [{"label": "Gesamt-Volumen", "val": "72,0 m³"}, {"label": "Auslastung", "val": "80 %"}, {"label": "Rechnung", "val": "72,0 &times; 0,80"}], "options": ["60,0 m³", "72,0 m³", "48,0 m³", "57,6 m³"], "correct": 3, "meter": {"label": "Laderaum-Auslastung: 57,6 / 72,0 m³ (80 %)", "pct": 80, "color": "#15803d"}, "explain": "72,0 m³ × 80 ÷ 100 = 57,6 m³ beladenes Volumen."}];
+var ROUND_CASES = [{"id": "u3_1", "phase": 1, "badge": "Güter-Art", "title": "Fall 1: Loses Granulat im Silo-Lkw", "text": "Ein Silo-Fahrzeug liefert 12 Tonnen loses Kunststoff-Granulat ohne Kartons an. Wie heißt diese Güter-Art und wie prüfst du?", "tip": "Streu- oder Granulat-Massen prüft man nicht Körnchen für Körnchen!", "options": ["Schütt-Gut → Stichproben-Kontrolle", "Stück-Gut → 100-%-Zählen jedes Korns", "Gas-Gut → Wiegen per Augenmaß", "Lang-Gut → Ins Kragarm-Regal"], "correct": 0, "explain": "Schütt-Gut prüft man per Stichprobe (IHK SoSe 2024 GB Aufg. 19).", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u3_2", "phase": 1, "badge": "Güter-Zustand", "title": "Fall 2: 3 Aggregat-Zustände im Lager", "text": "Bei Speedbike lagern Fahrrad-Kartons, flüssiger Bremsen-Reiniger und CO₂-Patronen. Welche drei Zustände sind das?", "tip": "Fester Stoff, flüssiger Stoff und Gas.", "options": ["Fest, flüssig und gasförmig", "Schwer, leicht und rund", "Kalt, warm und heiß", "Klein, mittel und groß"], "correct": 0, "explain": "Alle Güter liegen entweder fest, flüssig oder gasförmig vor.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u3_3", "phase": 1, "badge": "Haltbarkeit (IHK)", "title": "Fall 3: Empfindliche Dichtmilch & Kühl-Kette", "text": "Reifen-Dichtmilch und Bio-Fette sind verderblich. Worauf achtet Jonas vor und bei der Einlagerung besonders?", "tip": "Temperatur, Luft-Feuchtigkeit und Ablauf-Datum (MHD) kontrollieren.", "options": ["Kühl-Kette, Raum-Temperatur, Luft-Feuchte & MHD prüfen", "MHD-Aufkleber sofort abziehen", "Direkt auf die warme Heizung legen", "Ohne Sicht-Prüfung im Frei-Lager abstellen"], "correct": 0, "explain": "Bei verderblicher Ware stehen Temperatur, Feuchte und MHD-Prüfung an erster Stelle (SoSe 2025 GB Aufg. 10).", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u3_4", "phase": 1, "badge": "Wert-Schöpfung (IHK)", "title": "Fall 4: Helme verkaufs-fertig machen", "text": "Vor dem Einlagern klebt Jonas EAN-Etiketten sowie Preis-Schilder auf Helm-Kartons und packt Visiere dazu. Fach-Begriffe?", "tip": "Veredeln vor Einlagerung: Komplettierung, Vorverpackung, Etikettierung & Preis-Auszeichnung.", "options": ["Wert-Schöpfung (Etikettierung, Komplettierung, Preisauszeichnung)", "Schwund-Vernichtung", "Reklamations-Abwicklung", "Gabelstapler-Prüfung"], "correct": 0, "explain": "Preis-Auszeichnung, Etikettieren und Set-Bildung machen Ware vor Einlagerung verkaufsfähig (SoSe 2023 LP 1.6.1).", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u3_5", "phase": 1, "badge": "IHK Begründung", "title": "Fall 5: Warum vorher vorverpacken?", "text": "Warum lässt Speedbike Kleinteile schon vor der Einlagerung in Verkaufs-Beutel vorverpacken?", "tip": "Schützt die Teile UND spart später viel Pick-Zeit.", "options": ["Schutz vor Staub/Schäden & schnelleres Kommissionieren", "Um mehr Plastikmüll zu erzeugen", "Damit Kartons schwerer wiegen", "Damit kein Barcode klebt"], "correct": 0, "explain": "Vorverpackung schützt Ware und beschleunigt späteren Versand (SoSe 2023 LP 1.6.2).", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u3_6", "phase": 2, "badge": "Volumen-Falle", "title": "Fall 6: Zentimeter richtig umrechnen!", "text": "Ein Karton ist 80 cm × 50 cm × 40 cm groß. Wie vermeidest du die 100-fach-IHK-Falle bei der Berechnung in m³?", "tip": "Erst jede Seite durch 100 in Meter (m) umrechnen!", "options": ["Erst cm ÷ 100: 0,80 m × 0,50 m × 0,40 m = 0,16 m³", "Direkt 80 × 50 × 40 = 160.000 m³", "Seiten addieren: 80 + 50 + 40 = 170 m³", "Nur mit 10 malnehmen"], "correct": 0, "explain": "0,80 × 0,50 × 0,40 = 0,16 m³ (= 160 Liter)!", "offerA": "", "offerB": "", "svgHtml": "<svg width=\"320\" height=\"125\" viewBox=\"0 0 320 125\" role=\"img\" aria-label=\"Skizze eines Kartons 80 mal 50 mal 40 cm\"><rect x=\"15\" y=\"8\" width=\"290\" height=\"108\" rx=\"8\" fill=\"#fffbeb\" stroke=\"#d97706\"/><polygon points=\"85,42 185,42 220,20 120,20\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><polygon points=\"85,42 185,42 185,92 85,92\" fill=\"#fbbf24\" stroke=\"#b45309\" stroke-width=\"2\"/><polygon points=\"185,42 220,20 220,70 185,92\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><text x=\"135\" y=\"108\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#0f172a\">80 cm &times; 50 cm &times; 40 cm</text></svg>"}, {"id": "u3_7", "phase": 2, "badge": "Umrechnung", "title": "Fall 7: Kubikmeter in Liter!", "text": "Eine Akku-Schutzbox misst 100 cm × 50 cm × 50 cm (= 0,25 m³). Wie viele Liter fasst sie?", "tip": "1 Kubikmeter (1 m³) = 1.000 Liter.", "options": ["250 Liter (0,25 × 1.000)", "25 Liter", "2.500 Liter", "2,5 Liter"], "correct": 0, "explain": "1 m³ entspricht genau 1.000 Litern → 0,25 m³ = 250 Liter.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u3_8", "phase": 2, "badge": "IHK Prozent", "title": "Fall 8: Neue Behälter + 25 % größer", "text": "Alte Behälter fassen 0,40 m³. Neue sollen genau 25 % mehr Lade-Volumen bieten (IHK SoSe 2024 GB Aufg. 3). Volumen?", "tip": "Rechne 0,40 × 1,25 (oder + ein Viertel von 0,40).", "options": ["0,50 m³ (= 500 Liter)", "0,65 m³", "0,45 m³", "0,80 m³"], "correct": 0, "explain": "25 % von 0,40 sind 0,10 → 0,40 + 0,10 = 0,50 m³!", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u3_9", "phase": 2, "badge": "Pack-Maß", "title": "Fall 9: Kartons auf Euro-Palette", "text": "Auf eine Europalette (120 × 80 cm) stellt Jonas Kartons mit 40 × 40 cm Bodenfläche (nicht drehen). Wie viele Kartons in 3 Lagen?", "tip": "1. Lage = (120 ÷ 40) × (80 ÷ 40) = 3 × 2 = 6 Kartons. Dann × 3 Lagen.", "options": ["18 Kartons (6 pro Lage × 3)", "6 Kartons gesamt", "12 Kartons", "24 Kartons"], "correct": 0, "explain": "6 Kartons pro Lage × 3 Lagen ergeben 18 Kartons ohne Überstand.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u3_10", "phase": 2, "badge": "Prüfung", "title": "Fall 10: Check VOR dem Einlagern", "text": "Eine Lieferung Jerseys kommt direkt nach Regen feucht am Prüf-Feld an. Was passiert VOR der Einlagerung?", "tip": "Nasse Kartons niemals sofort ins trockene Regal fahren!", "options": ["Trocknen / Mangel prüfen & ggf. sperren vor Einlagerung", "Sofort tief ins Regal stecken", "Mit Etiketten überkleben", "Ohne Prüfung buchen"], "correct": 0, "explain": "Erst Zustand prüfen! Feuchte Kartons würden im Regal schimmeln und nachgeben.", "offerA": "", "offerB": "", "svgHtml": ""}];
 
 var state = {
   list: [],
@@ -1268,7 +1247,7 @@ function rotatedOptions(item, seed) {
 }
 
 function startGame() {
-  state.list = CHECKS.slice();
+  state.list = ROUND_CASES.slice();
   state.idx = 0;
   state.score = 0;
   state.attempts = 0;
@@ -1279,7 +1258,7 @@ function startGame() {
 }
 
 function startMissedRetry() {
-  var missed = CHECKS.filter(function (c) {
+  var missed = ROUND_CASES.filter(function (c) {
     return state.missedIds.indexOf(c.id) !== -1;
   });
   if (!missed.length) {
@@ -1300,12 +1279,12 @@ function addMissed(id) {
 }
 
 function updateHeader() {
-  var cp = document.getElementById("checkPill");
+  var rp = document.getElementById("roundPill");
   var sp = document.getElementById("scorePill");
   var total = Math.max(1, state.list.length);
-  if (cp) {
-    if (state.idx < total) cp.textContent = (state.retryMode ? "Übung " : "Check ") + (state.idx + 1) + "/" + total;
-    else cp.textContent = "Auswertung";
+  if (rp) {
+    if (state.idx < total) rp.textContent = (state.retryMode ? "Übung " : "Runde ") + (state.idx + 1) + "/" + total;
+    else rp.textContent = "Auswertung";
   }
   if (sp) sp.textContent = "Punkte: " + state.score;
   var pct = state.idx >= total ? 100 : Math.round(((state.idx + (state.locked ? 1 : 0)) / total) * 100);
@@ -1317,7 +1296,7 @@ function revealTip(tipText) {
   var btn = document.getElementById("tipBtn");
   if (box) {
     box.hidden = false;
-    box.textContent = "💡 Rechen-Tipp: " + tipText;
+    box.textContent = "💡 Tipp: " + tipText;
   }
   if (btn) btn.hidden = true;
 }
@@ -1332,7 +1311,7 @@ function showFeedback(ok, text) {
 
 function pickChoice(optIdx) {
   if (state.locked) return;
-  var c = state.list[state.idx];
+  var item = state.list[state.idx];
   state.attempts += 1;
   var isRight = optIdx === state.curCorrect;
   var btn = document.querySelector('.option-btn[data-opt="' + optIdx + '"]');
@@ -1343,29 +1322,29 @@ function pickChoice(optIdx) {
     state.score += pts;
     if (btn) {
       btn.classList.add("is-correct");
-      btn.querySelector(".opt-state").textContent = "✓ Richtig";
+      var sp = btn.querySelector(".opt-state");
+      if (sp) sp.textContent = "✓ Richtig";
     }
     var all = document.querySelectorAll(".option-btn");
     for (var i = 0; i < all.length; i++) all[i].disabled = true;
-    showFeedback(true, "+" + pts + " Punkte! " + c.explain);
-    var mb = document.getElementById("meterBox");
-    if (mb) mb.hidden = false;
+    showFeedback(true, "+" + pts + " Punkte! " + item.explain);
     document.getElementById("nextBtn").hidden = false;
     updateHeader();
-    window.UDL.announce("Richtig! " + c.explain);
+    window.UDL.announce("Richtig! " + item.explain);
     return;
   }
 
-  addMissed(c.id);
+  addMissed(item.id);
   if (window.UDL.isPractice() && state.attempts === 1) {
     if (btn) {
       btn.classList.add("is-wrong");
       btn.disabled = true;
-      btn.querySelector(".opt-state").textContent = "✗ Noch nicht richtig";
+      var sp2 = btn.querySelector(".opt-state");
+      if (sp2) sp2.textContent = "✗ Noch nicht richtig";
     }
-    revealTip(c.tip);
-    showFeedback(false, "✗ Noch nicht richtig. Schau auf den Rechen-Tipp und probiere es noch einmal!");
-    window.UDL.announce("Noch nicht richtig. Tipp: " + c.tip);
+    revealTip(item.tip);
+    showFeedback(false, "✗ Noch nicht richtig. Schau dir den Tipp an und wähle noch einmal!");
+    window.UDL.announce("Noch nicht richtig. Tipp: " + item.tip);
     return;
   }
 
@@ -1383,12 +1362,10 @@ function pickChoice(optIdx) {
       if (st) st.textContent = "✗ Falsch";
     }
   }
-  showFeedback(false, "✗ Noch nicht richtig. " + c.explain);
-  var mb2 = document.getElementById("meterBox");
-  if (mb2) mb2.hidden = false;
+  showFeedback(false, "✗ Noch nicht richtig. " + item.explain);
   document.getElementById("nextBtn").hidden = false;
   updateHeader();
-  window.UDL.announce("Noch nicht richtig. " + c.explain);
+  window.UDL.announce("Noch nicht richtig. " + item.explain);
 }
 
 function render() {
@@ -1398,15 +1375,16 @@ function render() {
 
   if (state.idx >= state.list.length) {
     var missedCount = state.missedIds.length;
-    var msg = state.score >= 70
-      ? "Rechen-Ass! Traglast, Feld-Last, Stapel-Druck und Nutzungsgrad hast du drauf."
-      : state.score >= 45
-        ? "Gute Leistung! Rechne gern noch die unsicheren Aufgaben durch."
-        : "Gut geübt! Nutze die Rechen-Tipps im Übungs-Modus Schritt für Schritt.";
+    var maxScore = ROUND_CASES.length * 10;
+    var msg = state.score >= maxScore * 0.8
+      ? "Klasse! Du erkennst Güter-Eigenschaften, Wert-Schöpfung und rechnest Volumen fehlerfrei."
+      : state.score >= maxScore * 0.55
+        ? "Gute Leistung! Übe noch die unsicheren Fälle."
+        : "Gut gestartet! Schau dir die Tipps im Übungs-Modus noch einmal in Ruhe an.";
 
     main.innerHTML =
       '<section aria-labelledby="sumHead">' +
-        '<h2 id="sumHead">&#127942; Lager-Check abgeschlossen! Ergebnis: ' + state.score + ' Punkte</h2>' +
+        '<h2 id="sumHead">&#127942; Mission abgeschlossen! Ergebnis: ' + state.score + ' / ' + maxScore + ' Punkte</h2>' +
         '<p class="story-box">' + msg + '</p>' +
         '<div class="actions-row">' +
           (missedCount > 0 ? '<button type="button" class="btn-primary js-enter-next" id="retryMissedBtn">&#128257; Unsichere Aufgaben nochmal üben (' + missedCount + ')</button>' : '') +
@@ -1423,14 +1401,19 @@ function render() {
     return;
   }
 
-  var c = state.list[state.idx];
-  var rotated = rotatedOptions(c, state.idx);
+  var item = state.list[state.idx];
+  var rotated = rotatedOptions(item, state.idx);
   state.curOpts = rotated;
   state.curCorrect = rotated.findIndex(function (o) { return o.isRight; });
 
-  var specsHtml = c.specs.map(function (s) {
-    return '<div class="spec-pill"><strong>' + s.label + '</strong>' + s.val + '</div>';
-  }).join("");
+  var offersHtml = item.offerA ? (
+    '<div class="offers-grid">' +
+      '<div class="offer-box"><strong>Option A</strong>' + item.offerA + '</div>' +
+      '<div class="offer-box"><strong>Option B</strong>' + item.offerB + '</div>' +
+    '</div>'
+  ) : '';
+
+  var svgBlock = item.svgHtml ? ('<div class="svg-frame">' + item.svgHtml + '</div>') : '';
 
   var optsHtml = rotated.map(function (o, i) {
     return (
@@ -1444,24 +1427,22 @@ function render() {
 
   main.innerHTML =
     '<div class="phase-tabs" aria-hidden="true">' +
-      '<span class="phase-pill' + (c.phase === 1 ? ' active' : '') + '">Teil 1: Traglast-Waage</span>' +
-      '<span class="phase-pill' + (c.phase === 2 ? ' active' : '') + '">Teil 2: Volumen &amp; Nutzung</span>' +
+      '<span class="phase-pill' + (item.phase === 1 ? ' active' : '') + '">Teil 1: Güter & Wert-Schöpfung</span>' +
+      '<span class="phase-pill' + (item.phase === 2 ? ' active' : '') + '">Teil 2: Lade-Maße & Volumen (m³)</span>' +
     '</div>' +
-    '<span class="badge">' + c.title + '</span>' +
-    '<div class="story-box">' + c.text + '</div>' +
-    '<div class="spec-grid">' + specsHtml + '</div>' +
+    '<span class="badge">' + item.badge + ' &middot; ' + item.title + '</span>' +
+    '<div class="story-box">' + item.text + '</div>' +
+    svgBlock +
+    offersHtml +
+    '<h2 class="question">Welche Antwort passt am besten?</h2>' +
     (window.UDL.isPractice() ? (
-      '<div class="tip-row"><button type="button" class="btn-tip" id="tipBtn">&#128161; Rechen-Tipp anzeigen</button></div>' +
+      '<div class="tip-row"><button type="button" class="btn-tip" id="tipBtn">&#128161; Tipp anzeigen</button></div>' +
       '<div id="tipBox" class="tip-box" hidden></div>'
     ) : '') +
     '<div class="options-grid">' + optsHtml + '</div>' +
-    '<div id="meterBox" class="meter-card" hidden>' +
-      '<div class="meter-label">' + c.meter.label + '</div>' +
-      '<div class="meter-track"><div class="meter-fill" style="width:' + c.meter.pct + '%;background:' + c.meter.color + '"></div></div>' +
-    '</div>' +
     '<div id="feedback" class="feedback" hidden aria-live="polite"></div>' +
     '<div class="actions-row">' +
-      '<button type="button" class="btn-primary js-enter-next" id="nextBtn" hidden>' + (state.idx + 1 < state.list.length ? 'Nächster Check &rarr;' : 'Auswertung anzeigen &rarr;') + '</button>' +
+      '<button type="button" class="btn-primary js-enter-next" id="nextBtn" hidden>' + (state.idx + 1 < state.list.length ? 'Nächste Runde &rarr;' : 'Auswertung anzeigen &rarr;') + '</button>' +
       '<button type="button" class="btn-secondary" id="restartBtn">&#8635; Neu starten</button>' +
     '</div>' +
     window.UDL.shortcutHintHtml();
@@ -1475,8 +1456,8 @@ function render() {
   var tipBtn = document.getElementById("tipBtn");
   if (tipBtn) {
     tipBtn.addEventListener("click", function () {
-      revealTip(c.tip);
-      window.UDL.announce("Tipp: " + c.tip);
+      revealTip(item.tip);
+      window.UDL.announce("Tipp: " + item.tip);
     });
   }
   document.getElementById("nextBtn").addEventListener("click", function () {

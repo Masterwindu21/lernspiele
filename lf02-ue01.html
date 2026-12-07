@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lager-Architekt &amp; Kosten-Duell (LF02 UE01)</title>
+  <title>Lager-Architekt & Kosten-Duell (LF02 UE01)</title>
   <style>
 
 :root {
@@ -762,13 +762,13 @@ html.udl-contrast *:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
 }
 .phase-pill {
-  padding: 0.45rem 0.85rem;
+  padding: 0.42rem 0.85rem;
   border-radius: 999px;
   font-weight: 800;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   background: #e2e8f0;
   color: #1e293b;
   border: 2px solid #94a3b8;
@@ -792,14 +792,14 @@ html.udl-contrast .phase-pill.active {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 10px;
-  margin: 0.75rem 0 0.95rem;
+  margin: 0.7rem 0 0.9rem;
 }
 .offer-box {
   background: #f8fafc;
   border: 2px solid #94a3b8;
   border-radius: 12px;
-  padding: 0.8rem 0.95rem;
-  font-size: 0.96rem;
+  padding: 0.78rem 0.95rem;
+  font-size: 0.95rem;
 }
 .offer-box strong {
   display: block;
@@ -813,6 +813,13 @@ html.udl-contrast .offer-box {
 }
 html.udl-contrast .offer-box strong {
   color: #ffe600;
+}
+.svg-frame {
+  margin: 0.65rem 0 0.9rem;
+}
+.svg-frame svg {
+  max-width: 100%;
+  height: auto;
 }
 
   </style>
@@ -1213,7 +1220,7 @@ html.udl-contrast .offer-box strong {
   </script>
   <script>
 
-var ROUND_CASES = [{"id": "l2u1_1", "phase": 1, "badge": "Lager-Funktion", "title": "Fall 1: Puffer für die Fahrrad-Montage", "text": "Bei der Speedbike GmbH liegen immer 400 Brems-Scheiben auf Reserve bereit. So steht die Montage auch bei Liefer-Verzug nicht still.", "tip": "Diese Funktion schützt und sichert den laufenden Betrieb vor Engpässen.", "options": ["Sicherungs-Funktion", "Veredelungs-Funktion", "Umformungs-Funktion", "Spekulations-Funktion"], "correct": 0, "explain": "Die Sicherungs-Funktion schützt den Betrieb vor Liefer-Engpässen."}, {"id": "l2u1_2", "phase": 1, "badge": "Lager-Funktion", "title": "Fall 2: Großes Fass wird zu kleinen Flaschen", "text": "Jonas erhält 50-Liter-Fässer mit Ketten-Öl. Im Lager füllt er das Öl in handliche 100-ml-Flaschen für den Verkauf um.", "tip": "Die Ware verändert während der Lagerung ihre äußere Form bzw. Pack-Größe.", "options": ["Spekulations-Funktion", "Umformungs-Funktion", "Ausgleichs-Funktion", "Sicherungs-Funktion"], "correct": 1, "explain": "Bei der Umformungs-Funktion ändert das Lager Pack-Größe, Mischungen oder Gebinde."}, {"id": "l2u1_3", "phase": 1, "badge": "Lager-Funktion", "title": "Fall 3: Günstiger Mengen-Kauf vor Preisanstieg", "text": "Ein Hersteller senkt vorübergehend die Preise für Rennrad-Schläuche. Der Einkauf ordert extra 2.000 Stück auf Vorrat.", "tip": "Man kauft billig ein und wartet auf steigende Preise.", "options": ["Veredelungs-Funktion", "Sicherungs-Funktion", "Spekulations-Funktion", "Entsorgungs-Funktion"], "correct": 2, "explain": "Niedrige Einkaufs-Preise auf Vorrat nutzen ist typisch für die Spekulations-Funktion."}, {"id": "l2u1_4", "phase": 1, "badge": "Lager-Bauweise", "title": "Fall 4: E-Bike-Bordcomputer sicher lagern", "text": "Neue E-Bike-Displays sind teuer und empfindlich gegen Regen, Frost und Diebstahl. Wo lagert Jonas sie?", "tip": "Empfindliche Elektronik braucht geschlossene Wände, ein Dach und eine abschließbare Tür.", "options": ["Im offenen Frei-Lager am Zaun", "Unter einem offenen Schlepp-Dach", "Im Zelt ohne Schloss", "Im geschlossenen Lager (Halle)"], "correct": 3, "explain": "Vollen Nässe-, Frost- und Diebstahl-Schutz bietet nur eine geschlossene Lager-Halle."}, {"id": "l2u1_5", "phase": 1, "badge": "Lager-Bauweise", "title": "Fall 5: Imprägnierte Holz-Paletten stapeln", "text": "Leere Paletten brauchen nur Schutz vor direktem Regen von oben, sollen aber rundum gut durchlüftet bleiben.", "tip": "Es hat ein festes Dach gegen Regen, aber offene Seitenwände.", "options": ["Halboffenes Lager (mit Dach)", "Tiefkühl-Spezial-Lager", "Geschlossener Sicherheits-Tresor", "Ohne Dach in einer Pfütze"], "correct": 0, "explain": "Ein halboffenes Lager schützt vor Regen von oben und lässt frische Luft hindurch."}, {"id": "l2u1_6", "phase": 1, "badge": "Lager-Standort & System", "title": "Fall 6: Ruhende Regale gegen Strom-Ausfall", "text": "Tim will ein einfaches System mit geringen Kauf-Kosten, bei dem Mitarbeitende auch ohne Strom jederzeit an jede Palette kommen.", "tip": "Die Regale bewegen sich nicht selbst – das Gegenteil von 'dynamisch'.", "options": ["Vollautomatisches Turm-Regal", "Statische Lagerung (Paletten-Regal)", "Fremd-Lager im Ausland", "Dynamisches Förderband-Lager"], "correct": 1, "explain": "Statische Lagerung ist günstig in der Anschaffung, braucht wenig Technik und bleibt auch ohne Strom nutzbar."}, {"id": "l2u1_7", "phase": 2, "badge": "IHK Kosten-Duell", "title": "Duell 1: Kurzer Engpass (2 Monate, 80 Paletten)", "text": "Rechne beide Angebote sauber aus und wähle die günstigere Lösung für die Speedbike GmbH:", "offerA": "Fremd-Lager: 9,00 € je Palette und Monat (keine Grundgebühr).", "offerB": "Eigen-Zelt: 1.200,00 € Aufbau (1x) + 450,00 € je Monat.", "tip": "Angebot A = 80 × 9 × 2. Angebot B = 1.200 + 2 × 450. Vergleiche beide Summen!", "options": ["Angebot A spart 660,00 € (1.440 € vs. 2.100 €)", "Angebot B spart 660,00 € (2.100 € vs. 1.440 €)", "Angebot A spart 200,00 € (1.600 € vs. 1.800 €)", "Beide kosten gleich viel (1.800,00 €)"], "correct": 0, "explain": "Angebot A: 80 × 9 × 2 = 1.440 €. Angebot B: 1.200 + 2 × 450 = 2.100 €. Angebot A spart 660 €!"}, {"id": "l2u1_8", "phase": 2, "badge": "IHK Kosten-Duell", "title": "Duell 2: Lange Saison (4 Monate, 120 Paletten)", "text": "Vergleiche erneut Fremd-Lager und eigenes Lager-Zelt für das große Frühjahrs-Geschäft:", "offerA": "Fremd-Lager: 8,50 € je Palette und Monat.", "offerB": "Eigen-Zelt: 1.800,00 € Aufbau (1x) + 480,00 € je Monat.", "tip": "Angebot A = 120 × 8,50 × 4. Angebot B = 1.800 + 4 × 480.", "options": ["Angebot A ist um 360,00 € günstiger", "Angebot B ist um 360,00 € günstiger", "Angebot B kostet 4.800,00 € und verliert", "Angebot A kostet genau 3.200,00 €"], "correct": 1, "explain": "A: 120 × 8,50 × 4 = 4.080 €. B: 1.800 + 4 × 480 = 3.720 €. Eigen-Zelt B spart 360 €!"}, {"id": "l2u1_9", "phase": 2, "badge": "Standort-Strategie", "title": "Duell 3: Zentral-Lager vs. Dezentrale Lager", "text": "Die Geschäftsführung will doppelte Miete sparen und den Gesamt-Bestand einfacher überblicken. Welches System passt?", "offerA": "Zentral-Lager in Ansbach: alle Bestände unter einem Dach.", "offerB": "5 kleine dezentrale Lager in ganz Deutschland.", "tip": "Unter einem einzigen Dach fallen Gebäude-Miete und Personal nur einmal an.", "options": ["Dezentrale Lager, weil Personal überall günstiger ist", "Dezentrale Lager, weil Gebäude dort gratis sind", "Zentral-Lager: spart Bau-/Personal-Kosten & gibt Übersicht", "Kein Lager: Lieferanten liefern einzeln ans Privat-Haus"], "correct": 2, "explain": "Ein Zentral-Lager senkt Gebäude- und Personal-Kosten und erleichtert die Bestands-Übersicht."}, {"id": "l2u1_10", "phase": 2, "badge": "IHK Rechts-Check", "title": "Duell 4: Haftung beim Fremd-Lager (§§ 467 ff. HGB)", "text": "Die Speedbike GmbH lagert 100 Räder bei einer fremden Logistik-Firma gegen Gebühr ein. Wer haftet für ordentliche Aufbewahrung?", "offerA": "Vertrag: Lager-Geschäft nach Handels-Gesetzbuch (HGB).", "offerB": "Schaden entsteht während der Lager-Zeit durch Nässe.", "tip": "Wer gewerblich gegen Geld fremde Ware einlagert, heißt im HGB 'Lager-Halter'.", "options": ["Immer Azubi Jonas privat mit seinem Gehalt", "Niemand – im Fremd-Lager gilt null Verantwortung", "Die örtliche Berufs-Schule in Ansbach", "Der Lager-Halter nach §§ 467 ff. HGB"], "correct": 3, "explain": "Nach §§ 467 ff. HGB trägt der gewerbliche Lager-Halter die Sorgfalts-Pflicht für das Lagergut."}];
+var ROUND_CASES = [{"id": "u1_1", "phase": 1, "badge": "Lager-Funktion", "title": "Fall 1: Puffer für die Fahrrad-Montage", "text": "Bei der Speedbike GmbH liegen immer 400 Brems-Scheiben auf Reserve. So steht die Montage auch bei Liefer-Verzug nie still.", "tip": "Diese Funktion schützt und sichert den Betrieb vor Liefer-Engpässen.", "options": ["Sicherungs-Funktion", "Veredelungs-Funktion", "Umformungs-Funktion", "Spekulations-Funktion"], "correct": 0, "explain": "Die Sicherungs-Funktion schützt vor Engpässen in Einkauf oder Montage.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u1_2", "phase": 1, "badge": "Lager-Funktion", "title": "Fall 2: 50-L-Fass wird zu 100-ml-Flaschen", "text": "Jonas erhält 50-Liter-Fässer mit Ketten-Öl und füllt im Lager kleine 100-ml-Flaschen für den Einzel-Verkauf ab.", "tip": "Die Ware ändert ihre Verpackungs-Größe und Form.", "options": ["Spekulations-Funktion", "Umformungs-Funktion", "Ausgleichs-Funktion", "Sicherungs-Funktion"], "correct": 1, "explain": "Das Aufteilen in verkaufsgerechte Gebinde gehört zur Umformungs-Funktion.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u1_3", "phase": 1, "badge": "Lager-Funktion (IHK)", "title": "Fall 3: Günstig auf Vorrat kaufen", "text": "Ein Reifen-Hersteller senkt kurz die Preise. Der Einkauf ordert extra 2.000 Schläuche vor einem erwarteten Preisanstieg.", "tip": "Man kauft billig ein und wartet auf höhere Markt-Preise.", "options": ["Veredelungs-Funktion", "Sicherungs-Funktion", "Spekulations-Funktion", "Entsorgungs-Funktion"], "correct": 2, "explain": "Günstig einkaufen auf Vorrat ist klassische Spekulations-Funktion (WS 2023/24 GB Aufg. 16).", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u1_4", "phase": 1, "badge": "Lager-Bauweise", "title": "Fall 4: E-Bike-Displays & Akkus sichern", "text": "Teure E-Bike-Bordcomputer sind empfindlich gegen Nässe, Frost und Diebstahl. Welche Bauweise braucht die Speedbike GmbH?", "tip": "Empfindliche Technik braucht rundum feste Wände, ein Dach und eine abgeschlossene Tür.", "options": ["Offenes Frei-Lager am Zaun", "Halboffenes Schlepp-Dach", "Zelt ohne Schloss", "Geschlossenes Lager (Halle)"], "correct": 3, "explain": "Vollen Schutz vor Witterung und Diebstahl bietet nur ein geschlossenes Lager.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u1_5", "phase": 1, "badge": "Lager-Bauweise", "title": "Fall 5: Imprägnierte Holz-Paletten stapeln", "text": "Leere Paletten brauchen nur Schutz vor Regen von oben, sollen aber rundum frische Luft gegen Schimmel bekommen.", "tip": "Dach von oben vorhanden, Seitenwände offen.", "options": ["Halboffenes Lager", "Kühl-Speziallager", "Tresor-Lager", "Freilager im Sumpf"], "correct": 0, "explain": "Ein halboffenes Lager hat ein Dach, bleibt seitlich aber für Luft offen.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u1_6", "phase": 1, "badge": "Lagersystem", "title": "Fall 6: Strom-unabhängige, günstige Regale", "text": "Ausbilder Tim sucht ein System mit niedrigen Kauf-Kosten, bei dem Fahrer auch bei einem Strom-Ausfall an jede Palette kommen.", "tip": "Die Regale bewegen sich selbst gar nicht – das Gegenteil von dynamisch.", "options": ["Vollautomatisches Umlauf-Regal", "Statische Lagerung (z. B. Palettenregal)", "Verschiebe-Regal mit Elektro-Motor", "Hochregal ohne Strom-Notplan"], "correct": 1, "explain": "Statische Lagerung hat geringe Anschaffungs-Kosten und bleibt ohne Strom bedienbar.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u1_7", "phase": 2, "badge": "IHK Kosten-Duell", "title": "Duell 1: Kurzer Engpass (2 Mon., 80 Pal.)", "text": "Vergleiche beide Angebote für einen kurzen Sommer-Stau bei der Speedbike GmbH:", "tip": "Angebot A = 80 × 9 × 2. Angebot B = 1.200 + 2 × 450.", "options": ["Angebot A spart 660,00 € (1.440 vs. 2.100 €)", "Angebot B spart 660,00 €", "Angebot A spart 200,00 €", "Beide kosten genau 1.800,00 €"], "correct": 0, "explain": "Fremd-Lager A: 1.440 €. Eigen-Zelt B: 1.200 + 900 = 2.100 €. Fremd-Lager A spart 660 €!", "offerA": "Fremd-Lager: 9,00 € je Palette/Monat (keine Grundgebühr).", "offerB": "Eigenes Lager-Zelt: 1.200 € Aufbau (1x) + 450 €/Monat.", "svgHtml": ""}, {"id": "u1_8", "phase": 2, "badge": "IHK Kosten-Duell", "title": "Duell 2: Lange Saison (4 Mon., 120 Pal.)", "text": "Rechne den klassischen IHK-Fall (SoSe 2025 LP Aufg. 1.3.1) für 4 Monate nach:", "tip": "A = 120 × 8,50 × 4. B = 1.800 + 4 × 480.", "options": ["Angebot A ist um 360,00 € günstiger", "Angebot B spart 360,00 € (3.720 vs. 4.080 €)", "Angebot B kostet 4.800,00 €", "Angebot A kostet genau 3.200,00 €"], "correct": 1, "explain": "A = 4.080 €; B = 1.800 + 1.920 = 3.720 €. Eigen-Zelt B spart 360,00 €!", "offerA": "Fremd-Lager: 8,50 € je Palette und Monat.", "offerB": "Eigen-Zelt: 1.800 € Aufbau (1x) + 480 €/Monat.", "svgHtml": ""}, {"id": "u1_9", "phase": 2, "badge": "Standort", "title": "Duell 3: Zentral-Lager vs. Dezentral", "text": "Speedbike will Miete sparen und alle Bestände an einem Ort klar überblicken. Was passt besser?", "tip": "Unter einem einzigen Dach fallen Gebäude-Miete und Leitungs-Personal nur 1x an.", "options": ["5 kleine dezentrale Lager", "Zentral-Lager am Haupt-Standort", "Ware offen am Straßenrand", "Keine Lagerung weltweit"], "correct": 1, "explain": "Ein Zentral-Lager senkt Bau- und Personal-Kosten und erleichtert den Gesamt-Überblick.", "offerA": "Zentral-Lager Ansbach: alle Artikel gebündelt.", "offerB": "Dezentrale Lager in 5 Städten verteilt.", "svgHtml": ""}, {"id": "u1_10", "phase": 2, "badge": "IHK Recht", "title": "Duell 4: Haftung beim Fremd-Lager", "text": "Speedbike lagert 100 Räder bei einer Spedition gegen Gebühr ein. Wer haftet nach §§ 467 ff. HGB für ordentliche Aufbewahrung?", "tip": "Wer gewerblich gegen Bezahlung fremde Ware lagert, heißt im HGB 'Lager-Halter'.", "options": ["Azubi Jonas privat", "Niemand bei Nässe", "Die Berufs-Schule Ansbach", "Der gewerbliche Lager-Halter"], "correct": 3, "explain": "Nach §§ 467 ff. HGB haftet der gewerbliche Lager-Halter für die ordentliche Aufbewahrung.", "offerA": "Vertrag: gewerbliches Lagergeschäft nach HGB.", "offerB": "Regen tropft durch ein kaputtes Speditions-Dach.", "svgHtml": ""}];
 
 var state = {
   list: [],
@@ -1368,15 +1375,16 @@ function render() {
 
   if (state.idx >= state.list.length) {
     var missedCount = state.missedIds.length;
-    var msg = state.score >= 85
-      ? "Lager-Architekt! Funktionen, Bauweisen und Kosten-Vergleich sitzen perfekt."
-      : state.score >= 60
+    var maxScore = ROUND_CASES.length * 10;
+    var msg = state.score >= maxScore * 0.8
+      ? "Lager-Architekt! Funktionen, Bauweisen, Lagersysteme und Kosten-Vergleich sitzen perfekt."
+      : state.score >= maxScore * 0.55
         ? "Gute Leistung! Übe noch die unsicheren Fälle."
-        : "Gut gestartet! Schau dir die Rechen-Tipps im Übungs-Modus noch einmal an.";
+        : "Gut gestartet! Schau dir die Tipps im Übungs-Modus noch einmal in Ruhe an.";
 
     main.innerHTML =
       '<section aria-labelledby="sumHead">' +
-        '<h2 id="sumHead">&#127942; Kosten-Duell abgeschlossen! Ergebnis: ' + state.score + ' Punkte</h2>' +
+        '<h2 id="sumHead">&#127942; Mission abgeschlossen! Ergebnis: ' + state.score + ' / ' + maxScore + ' Punkte</h2>' +
         '<p class="story-box">' + msg + '</p>' +
         '<div class="actions-row">' +
           (missedCount > 0 ? '<button type="button" class="btn-primary js-enter-next" id="retryMissedBtn">&#128257; Unsichere Aufgaben nochmal üben (' + missedCount + ')</button>' : '') +
@@ -1405,6 +1413,8 @@ function render() {
     '</div>'
   ) : '';
 
+  var svgBlock = item.svgHtml ? ('<div class="svg-frame">' + item.svgHtml + '</div>') : '';
+
   var optsHtml = rotated.map(function (o, i) {
     return (
       '<button type="button" class="option-btn" data-opt="' + i + '" data-key="' + (i + 1) + '">' +
@@ -1417,11 +1427,12 @@ function render() {
 
   main.innerHTML =
     '<div class="phase-tabs" aria-hidden="true">' +
-      '<span class="phase-pill' + (item.phase === 1 ? ' active' : '') + '">Teil 1: Lager-Architekt</span>' +
+      '<span class="phase-pill' + (item.phase === 1 ? ' active' : '') + '">Teil 1: Aufgaben, Arten & Systeme</span>' +
       '<span class="phase-pill' + (item.phase === 2 ? ' active' : '') + '">Teil 2: Kosten-Duell Eigen vs. Fremd</span>' +
     '</div>' +
     '<span class="badge">' + item.badge + ' &middot; ' + item.title + '</span>' +
     '<div class="story-box">' + item.text + '</div>' +
+    svgBlock +
     offersHtml +
     '<h2 class="question">Welche Antwort passt am besten?</h2>' +
     (window.UDL.isPractice() ? (

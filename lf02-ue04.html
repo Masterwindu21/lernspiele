@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gefahrstoff-Detektiv &amp; Brand-Einsatz (LF02 UE04)</title>
+  <title>LVS-Lotse & Einlagerungs-Profi (LF02 UE04)</title>
   <style>
 
 :root {
@@ -762,13 +762,13 @@ html.udl-contrast *:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
 }
 .phase-pill {
-  padding: 0.45rem 0.85rem;
+  padding: 0.42rem 0.85rem;
   border-radius: 999px;
   font-weight: 800;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   background: #e2e8f0;
   color: #1e293b;
   border: 2px solid #94a3b8;
@@ -788,25 +788,38 @@ html.udl-contrast .phase-pill.active {
   color: #000000;
   border-color: #ffe600;
 }
-.case-box {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  align-items: center;
-  margin-bottom: 0.85rem;
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  margin: 0.7rem 0 0.9rem;
 }
-.case-svg {
-  flex: 0 0 auto;
-  width: 96px;
-  height: 96px;
+.offer-box {
+  background: #f8fafc;
+  border: 2px solid #94a3b8;
+  border-radius: 12px;
+  padding: 0.78rem 0.95rem;
+  font-size: 0.95rem;
 }
-.case-svg svg {
-  width: 72px;
-  height: 72px;
+.offer-box strong {
   display: block;
+  color: #0f4c81;
+  margin-bottom: 0.25rem;
 }
-.case-body {
-  flex: 1 1 260px;
+html.udl-contrast .offer-box {
+  background: #000000;
+  border-color: #ffe600;
+  color: #ffffff;
+}
+html.udl-contrast .offer-box strong {
+  color: #ffe600;
+}
+.svg-frame {
+  margin: 0.65rem 0 0.9rem;
+}
+.svg-frame svg {
+  max-width: 100%;
+  height: auto;
 }
 
   </style>
@@ -819,10 +832,10 @@ html.udl-contrast .phase-pill.active {
         <div class="topbar-brand">
           <a id="homeLink" class="home-link" href="ausbildung/" hidden>&larr; Alle Lernspiele (Ausbildung)</a>
           <div class="sub">Speedbike GmbH · LF02 – UE04</div>
-          <h1 class="title">Gefahrstoff-Detektiv &amp; Brand-Einsatz</h1>
+          <h1 class="title">LVS-Lotse &amp; Einlagerungs-Profi</h1>
         </div>
         <div class="stats" aria-label="Spiel-Stand">
-          <span class="pill" id="missionPill">Einsatz 1/8</span><span class="pill" id="scorePill">Punkte: 0</span>
+          <span class="pill" id="roundPill">Runde 1/10</span><span class="pill" id="scorePill">Punkte: 0</span>
         </div>
       </header>
 
@@ -1207,7 +1220,7 @@ html.udl-contrast .phase-pill.active {
   </script>
   <script>
 
-var MISSIONS = [{"id": "l2u4_1", "phase": 1, "svg": "<svg width=\"72\" height=\"72\" viewBox=\"0 0 40 40\" role=\"img\" aria-label=\"GHS-Raute mit schwarzer Flamme auf weißem Grund\"><polygon points=\"20,3 37,20 20,37 3,20\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><path d=\"M20 11 C23 15 25 18 24 22 C24 25 22 27 20 27 C17 27 16 24 16 21 C16 18 18 15 20 11 Z\" fill=\"#0f172a\"/><line x1=\"13\" y1=\"28\" x2=\"27\" y2=\"28\" stroke=\"#0f172a\" stroke-width=\"2\"/></svg>", "title": "Einsatz 1: Spraydose Bremsen-Reiniger", "text": "Auf den Kartons klebt diese rote Raute mit der Flamme. Was zeigt das GHS-Piktogramm?", "tip": "Die Flamme warnt vor Stoffen, die sich durch Funken oder Hitze leicht entzünden.", "options": ["Entzündbar – Abstand zu Funken und offenen Flammen halten!", "Umwelt-gefährdend für Fische", "Darf man unbesorgt im Büro-Regal erhitzen", "Tiefkühl-Produkt (-18 Grad)"], "correct": 0, "explain": "Die GHS-Flamme warnt vor leicht entzündbaren Stoffen (Abstand zu Funken und Zündquellen!)."}, {"id": "l2u4_2", "phase": 1, "svg": "<svg width=\"72\" height=\"72\" viewBox=\"0 0 40 40\" role=\"img\" aria-label=\"GHS-Raute mit Reagenz-Glas, Tropfen und Metall-Stück\"><polygon points=\"20,3 37,20 20,37 3,20\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"13\" y=\"12\" width=\"5\" height=\"9\" transform=\"rotate(-30 15 16)\" fill=\"#0f172a\"/><circle cx=\"17\" cy=\"24\" r=\"1.5\" fill=\"#0f172a\"/><line x1=\"12\" y1=\"28\" x2=\"28\" y2=\"28\" stroke=\"#0f172a\" stroke-width=\"2.5\"/></svg>", "title": "Einsatz 2: Saurer Felgen-Reiniger ausgelaufen", "text": "Ein Kanister mit diesem Zeichen tropft. Was droht laut Symbol – und darf man ihn zu brennbaren Lacken stellen?", "tip": "Die Tropfen greifen Werkstoffe und Haut stark an; manche Stoffe dürfen nicht im selben Fach stehen.", "options": ["Harmlose Seife; steht gern neben Lacken", "Ätzend auf Haut/Metall; Zusammen-Lagerungs-Verbot beachten!", "Explosiv bei Kälte; direkt auf die Heizung stellen", "Nur reizend beim Niesen"], "correct": 1, "explain": "Ätzende Säuren zerstören Haut und Metall und müssen getrennt gelagert werden."}, {"id": "l2u4_3", "phase": 1, "svg": "<svg width=\"72\" height=\"72\" viewBox=\"0 0 40 40\" role=\"img\" aria-label=\"GHS-Raute mit kahlem Baum und liegendem Fisch\"><polygon points=\"20,3 37,20 20,37 3,20\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><line x1=\"15\" y1=\"27\" x2=\"15\" y2=\"16\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"15\" y1=\"21\" x2=\"11\" y2=\"17\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"15\" y1=\"20\" x2=\"19\" y2=\"16\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><ellipse cx=\"24\" cy=\"26\" rx=\"4\" ry=\"2\" fill=\"#0f172a\"/></svg>", "title": "Einsatz 3: Ketten-Öl für das Lager", "text": "Ketten-Öl trägt dieses Symbol und weiße Etikett-Regeln namens P-Sätze. Wofür stehen P-Sätze?", "tip": "Das 'P' kommt vom englischen Wort 'Precaution' (= Vorsorge / Schutz-Maßnahme).", "options": ["Für Paket-Gewicht in Tonnen", "Für die Privat-Adresse des Lkw-Fahrers", "Für Schutz- & Sicherheits-Hinweise (Precaution)", "Für reine Einkaufs-Preise"], "correct": 2, "explain": "H-Sätze beschreiben Gefahren (Hazard), P-Sätze geben Schutz-Maßnahmen vor (Precaution)."}, {"id": "l2u4_4", "phase": 1, "svg": "<svg width=\"72\" height=\"72\" viewBox=\"0 0 40 40\" role=\"img\" aria-label=\"GHS-Raute mit schwarzem Ausrufe-Zeichen\"><polygon points=\"20,3 37,20 20,37 3,20\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><text x=\"20\" y=\"26\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#0f172a\">!</text></svg>", "title": "Einsatz 4: Unterweisung & Betriebs-Anweisung", "text": "Montage-Paste trägt das Ausrufezeichen (Reizend). Welche Farbe hat die Betriebs-Anweisung für Gefahr-Stoffe – und wie oft erfolgt die Unterweisung?", "tip": "Gefahrstoff-Betriebsanweisungen haben eine auffällige Signalfarbe (wie eine Warn-Weste) und wiederholen sich jedes Jahr.", "options": ["Grün / nur alle 10 Jahre mündlich", "Blau / nur bei einem echten Brand", "Gelb / nur einmal im Leben", "Orange / vor Arbeits-Start + mindestens 1x jährlich mit Unterschrift"], "correct": 3, "explain": "Orange Betriebs-Anweisung für Gefahr-Stoffe + jährliche dokumentierte Unterweisung mit Unterschrift!"}, {"id": "l2u4_5", "phase": 2, "svg": "<svg width=\"72\" height=\"72\" viewBox=\"0 0 40 40\" role=\"img\" aria-label=\"Blaue Auffang-Wanne unter drei Fässern und Kanistern\"><rect x=\"4\" y=\"24\" width=\"32\" height=\"11\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"7\" y=\"13\" width=\"7\" height=\"11\" fill=\"#94a3b8\" stroke=\"#334155\"/><rect x=\"16\" y=\"13\" width=\"7\" height=\"11\" fill=\"#94a3b8\" stroke=\"#334155\"/><rect x=\"25\" y=\"9\" width=\"9\" height=\"15\" fill=\"#d97706\" stroke=\"#92400e\"/></svg>", "title": "Einsatz 5: IHK-Falle Auffang-Wanne", "text": "Auf der Stahl-Wanne stehen 10 Kanister Öl à 25 L (= 250 L) plus 1 Fass à 60 L (Gesamt 310 L). Wie groß muss die Wanne mindestens sein?", "tip": "Regel: Mindestens 10 % der Gesamt-Menge (31 L), ABER mindestens so groß wie das größte Einzel-Gefäß (60 L)!", "options": ["31 Liter (nur 10 % der Gesamt-Menge)", "60 Liter (größtes Einzel-Gebinde gilt!)", "25 Liter", "310 Liter (volle 100 %)"], "correct": 1, "explain": "10 % wären 31 L, aber das größte Einzel-Gebinde (60 L) ist größer -> mindestens 60 L Pflicht!"}, {"id": "l2u4_6", "phase": 2, "svg": "<svg width=\"72\" height=\"72\" viewBox=\"0 0 40 40\" role=\"img\" aria-label=\"Rotes Viereck mit weißem Lösch-Flaschen-Symbol\"><rect x=\"4\" y=\"4\" width=\"32\" height=\"32\" rx=\"4\" fill=\"#dc2626\"/><rect x=\"15\" y=\"12\" width=\"10\" height=\"18\" rx=\"2\" fill=\"#ffffff\"/><rect x=\"17\" y=\"9\" width=\"6\" height=\"3\" fill=\"#ffffff\"/></svg>", "title": "Einsatz 6: Brand im Lager – Ketten-Öl brennt!", "text": "Ein offener Öl-Behälter brennt (Brand-Klasse B). Welches Lösch-Mittel darf Jonas NIEMALS einsetzen?", "tip": "Öl schwimmt oben auf diesem Lösch-Mittel und spritzt als Feuer-Wolke auseinander!", "options": ["Reines Wasser im Voll-Strahl", "Schaum-Löscher", "CO2-Löscher", "ABC-Pulver-Löscher"], "correct": 0, "explain": "Brennt Öl oder Benzin (Klasse B), verteilt ein Wasser-Strahl das brennende Öl schlagartig."}, {"id": "l2u4_7", "phase": 2, "svg": "<svg width=\"72\" height=\"72\" viewBox=\"0 0 40 40\" role=\"img\" aria-label=\"Rotes Viereck mit weißem Lösch-Flaschen-Symbol\"><rect x=\"4\" y=\"4\" width=\"32\" height=\"32\" rx=\"4\" fill=\"#dc2626\"/><rect x=\"15\" y=\"12\" width=\"10\" height=\"18\" rx=\"2\" fill=\"#ffffff\"/><rect x=\"17\" y=\"9\" width=\"6\" height=\"3\" fill=\"#ffffff\"/></svg>", "title": "Einsatz 7: Brand an der Elektro-Ladestation", "text": "Im Prüf-Feld schmort ein elektrischer Server- und Akku-Schalt-Schrank. Was schützt die Technik ohne Wasser-Schaden?", "tip": "Dieses Gas erstickt die Flammen komplett ohne Nässe und ohne Pulver-Staub.", "options": ["Gartenschlauch mit voller Kraft", "Alten Öl-Lappen draufwerfen", "Strom abschalten & CO2-Löscher einsetzen", "Einfach warten bis es ausgeht"], "correct": 2, "explain": "CO2 erstickt das Feuer komplett rückstandsfrei ohne Elektronik-Schaden durch Wasser oder Pulver."}, {"id": "l2u4_8", "phase": 2, "svg": "<svg width=\"72\" height=\"72\" viewBox=\"0 0 40 40\" role=\"img\" aria-label=\"GHS-Raute mit schwarzem Ausrufe-Zeichen\"><polygon points=\"20,3 37,20 20,37 3,20\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><text x=\"20\" y=\"26\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#0f172a\">!</text></svg>", "title": "Einsatz 8: Kühl-Güter & Diebstahl-Schutz", "text": "Im Spezial-Bereich liegen teure E-Bike-Displays (Wert je 350 €) und Kleber mit Haltbarkeits-Datum (Kühlung 8 °C). Was tut Jonas?", "tip": "Schütze teure Ware durch Abschließen und halte die vorgegebene Kühl-Temperatur ein!", "options": ["Alles offen neben das offene Haupt-Tor legen", "Displays in Wert-Schrank einschließen & Kühl-Temperatur prüfen", "Heizung auf 30 °C hochdrehen", "Preisschilder über das GHS-Etikett kleben"], "correct": 1, "explain": "Wert-Teile vor Diebstahl einschließen und Kühl-Temperatur sowie Haltbarkeits-Datum (MHD) regelmäßig kontrollieren."}];
+var ROUND_CASES = [{"id": "u4_1", "phase": 1, "badge": "IHK Ordnung", "title": "Fall 1: Chaotisch (Freiplatz) Vorteil", "text": "Halle 2 stellt aufs Frei-Platz-System um (IHK SoSe 2026 LP 1.2.2). Was spart das System sofort ein?", "tip": "Es gibt keine reservierten, ungenutzten Stamm-Fächer mehr.", "options": ["Hohe Raum-Ausnutzung (keine leeren Stammplätze)", "Das LVS kann komplett ausgeschaltet bleiben", "Jeder merkt sich 5.000 Plätze im Kopf", "Mitarbeiter laufen langsamer"], "correct": 0, "explain": "Das Freiplatz-System füllt jedes leere Fach optimal und spart bis zu 30 % Platz.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u4_2", "phase": 1, "badge": "IHK Ordnung", "title": "Fall 2: Festplatz Vorteil bei Störung", "text": "Wann punktet das klassische Festplatz-System gegenüber der chaotischen Lagerung eindeutig?", "tip": "Denk an einen Strom- oder Server-Ausfall im Lager.", "options": ["Man findet Artikel auch bei PC-/EDV-Ausfall weiter", "Es braucht 0 m² Bodenfläche", "Ware sortiert sich von allein nach MHD", "Niemand kennt den Stammplatz"], "correct": 0, "explain": "Beim Festplatzsystem kennen die Kollegen feste Stammplätze auch ohne laufendes LVS (SoSe 2026 LP 1.2.2).", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u4_3", "phase": 1, "badge": "Einlager-Prinzip", "title": "Fall 3: Kleber mit Ablauf-Datum (MHD)", "text": "Dichtmilch und Montage-Kleber tragen ein Mindesthaltbarkeits-Datum. Welches Auslagerungs-Prinzip schützt vor Verderb?", "tip": "Suche das E wie 'Expired' (Ablauf-Datum).", "options": ["FEFO (First Expired – First Out)", "LIFO (Last In – First Out)", "Zufalls-Griff", "HIFO nach Wert"], "correct": 0, "explain": "Bei FEFO verlässt die Ware mit dem frühesten Verfallsdatum zuerst das Lager.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u4_4", "phase": 1, "badge": "Einlager-Prinzip", "title": "Fall 4: Gummi-Reifen ohne Verfallsdatum", "text": "Gummi-Reifen altern mit den Jahren leicht. Die zuerst angelieferte Palette soll deshalb als Erste wieder verkauft werden.", "tip": "Das älteste Eingangs-Datum zuerst auslagern.", "options": ["FIFO (First In – First Out)", "LIFO (Last In – First Out)", "FEFO ohne Datum", "Kein Prinzip"], "correct": 0, "explain": "FIFO (First In – First Out) verhindert Überalterung normaler Güter.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u4_5", "phase": 1, "badge": "Einlager-Prinzip", "title": "Fall 5: Lose Schrauben & Bewertung", "text": "Was unterscheidet LIFO (z. B. Schüttgut obenauf) von HIFO in der Betriebswirtschaft?", "tip": "LIFO = Last In First Out (neuste zuerst); HIFO = Highest In First Out (teuerste zuerst).", "options": ["LIFO = zuletzt rein, zuerst raus; HIFO = teuerste zuerst", "LIFO und FEFO bedeuten dasselbe", "HIFO gilt nur für schwere Paletten", "LIFO heißt immer erstes Ablaufdatum"], "correct": 0, "explain": "LIFO nimmt das oberste/neuste Gut weg; HIFO bewertet bzw. entnimmt zuerst den höchsten Einkaufspreis.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u4_6", "phase": 2, "badge": "Datenerfassung", "title": "Fall 6: RFID-Lesetor vs. Barcode", "text": "Am Tor rollt eine Palette durch ein Funk-Lesetor; alle 40 Kartons werden in 1 Sekunde erfasst. Vorteil von RFID?", "tip": "RFID funkt durch Pappe hindurch ohne Laser-Sichtkontakt.", "options": ["Automatische Funk-Erkennung ohne direkten Sicht-Kontakt", "Man muss jedes Etikett einzeln per Hand abtippen", "RFID funktioniert nur bei schwarzer Schrift", "Es braucht kein Computersystem"], "correct": 0, "explain": "RFID liest viele Transponder gleichzeitig durch Verpackungen hindurch ohne Sichtkontakt.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u4_7", "phase": 2, "badge": "IHK Software", "title": "Fall 7: LVS & Schnittstelle zur WaWi", "text": "Wofür benutzt das Team bei Speedbike hauptsächlich das Lager-Verwaltungs-System (WS 2025/26 GB Aufg. 8)?", "tip": "Es verwaltet Plätze, Bestände und kommuniziert mit der Warenwirtschaft (WaWi).", "options": ["Bestände buchen, Plätze zuweisen & mit WaWi abgleichen", "Rechnungen privat per Online-Banking zahlen", "Pausenzeiten am Kicker stoppen", "Bild-Bearbeitung von Urlaubsfotos"], "correct": 0, "explain": "Das LVS steuert Lagerplätze, Ein-/Auslagerungen und überträgt Bestände per Schnittstelle zur WaWi.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u4_8", "phase": 2, "badge": "ABC-Koordinate", "title": "Fall 8: Schweres A-Gut einlagern!", "text": "Jonas hat 700 kg schwere E-Bike-Motoren (A-Schnelldreher). Welcher freie Platz im Regal passt nach Reihe–Feld–Ebene?", "tip": "Schwer & A-Gut = ganz unten (Ebene 01) UND ganz vorn am Gang (Feld 01).", "options": ["02-01-01", "02-04-03", "02-02-02", "02-01-03"], "correct": 0, "explain": "02-01-01 liegt direkt am Gang (Feld 01) und sicher auf der Boden-Ebene 01!", "offerA": "", "offerB": "", "svgHtml": "<svg width=\"320\" height=\"125\" viewBox=\"0 0 320 125\" role=\"img\" aria-label=\"Regal-Skizze mit 4 Feldern und 3 Ebenen\"><rect x=\"10\" y=\"8\" width=\"300\" height=\"110\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/><rect x=\"30\" y=\"18\" width=\"60\" height=\"24\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"60\" y=\"34\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#7f1d1d\">02-01-03</text><rect x=\"230\" y=\"18\" width=\"60\" height=\"24\" fill=\"#dcfce7\" stroke=\"#15803d\"/><text x=\"260\" y=\"34\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#14532d\">02-04-03</text><rect x=\"96\" y=\"48\" width=\"60\" height=\"24\" fill=\"#fef3c7\" stroke=\"#d97706\"/><text x=\"126\" y=\"64\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#78350f\">02-02-02</text><rect x=\"30\" y=\"78\" width=\"60\" height=\"24\" fill=\"#dbeafe\" stroke=\"#1d4ed8\"/><text x=\"60\" y=\"94\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e3a8a\">02-01-01</text><text x=\"160\" y=\"114\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#334155\">Reihe 02 &bull; Feld 01 (vorn) .. 04 (hinten)</text></svg>"}, {"id": "u4_9", "phase": 2, "badge": "ABC-Koordinate", "title": "Fall 9: Leichte C-Klingeln (45 kg)", "text": "Jetzt kommen 45 kg seltene Retro-Klingeln (C-Langsamdreher). Welches Fach lässt vorn am Gang Platz für A-Artikel?", "tip": "Leicht & selten gebraucht = weit hinten (Feld 04) und ganz oben (Ebene 03).", "options": ["02-04-03", "02-01-01", "02-02-02", "02-03-01"], "correct": 0, "explain": "Leichte C-Ware kommt nach oben hinten (02-04-03), damit A-Ware kurze Wege hat.", "offerA": "", "offerB": "", "svgHtml": "<svg width=\"320\" height=\"125\" viewBox=\"0 0 320 125\" role=\"img\" aria-label=\"Regal-Skizze mit 4 Feldern und 3 Ebenen\"><rect x=\"10\" y=\"8\" width=\"300\" height=\"110\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/><rect x=\"30\" y=\"18\" width=\"60\" height=\"24\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"60\" y=\"34\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#7f1d1d\">02-01-03</text><rect x=\"230\" y=\"18\" width=\"60\" height=\"24\" fill=\"#dcfce7\" stroke=\"#15803d\"/><text x=\"260\" y=\"34\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#14532d\">02-04-03</text><rect x=\"96\" y=\"48\" width=\"60\" height=\"24\" fill=\"#fef3c7\" stroke=\"#d97706\"/><text x=\"126\" y=\"64\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#78350f\">02-02-02</text><rect x=\"30\" y=\"78\" width=\"60\" height=\"24\" fill=\"#dbeafe\" stroke=\"#1d4ed8\"/><text x=\"60\" y=\"94\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e3a8a\">02-01-01</text><text x=\"160\" y=\"114\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#334155\">Reihe 02 &bull; Feld 01 (vorn) .. 04 (hinten)</text></svg>"}, {"id": "u4_10", "phase": 2, "badge": "Fallstudie", "title": "Fall 10: Komplett-Ablauf vor Schulaufgabe", "text": "In welcher korrekten Reihenfolge läuft die Einlagerung vom Tor bis ins LVS ab?", "tip": "Erst prüfen & veredeln, dann Platz abrufen, fahren und final buchen.", "options": ["Annahme → Prüfen/Etikett → LVS-Platz → Einlagern → WaWi-Buchung", "WaWi-Buchung → Abladen → Etikett abziehen → Chaos", "Einlagern → erst 3 Tage später Lieferschein anschauen", "Ohne Prüfung direkt verkaufen"], "correct": 0, "explain": "Sauberer Prozess: Annahme → Qualitäts-/Etikettier-Check → LVS-Zuweisung → Einlagerung → Buchung.", "offerA": "", "offerB": "", "svgHtml": ""}];
 
 var state = {
   list: [],
@@ -1234,7 +1247,7 @@ function rotatedOptions(item, seed) {
 }
 
 function startGame() {
-  state.list = MISSIONS.slice();
+  state.list = ROUND_CASES.slice();
   state.idx = 0;
   state.score = 0;
   state.attempts = 0;
@@ -1245,8 +1258,8 @@ function startGame() {
 }
 
 function startMissedRetry() {
-  var missed = MISSIONS.filter(function (m) {
-    return state.missedIds.indexOf(m.id) !== -1;
+  var missed = ROUND_CASES.filter(function (c) {
+    return state.missedIds.indexOf(c.id) !== -1;
   });
   if (!missed.length) {
     startGame();
@@ -1266,12 +1279,12 @@ function addMissed(id) {
 }
 
 function updateHeader() {
-  var mp = document.getElementById("missionPill");
+  var rp = document.getElementById("roundPill");
   var sp = document.getElementById("scorePill");
   var total = Math.max(1, state.list.length);
-  if (mp) {
-    if (state.idx < total) mp.textContent = (state.retryMode ? "Übung " : "Einsatz ") + (state.idx + 1) + "/" + total;
-    else mp.textContent = "Auswertung";
+  if (rp) {
+    if (state.idx < total) rp.textContent = (state.retryMode ? "Übung " : "Runde ") + (state.idx + 1) + "/" + total;
+    else rp.textContent = "Auswertung";
   }
   if (sp) sp.textContent = "Punkte: " + state.score;
   var pct = state.idx >= total ? 100 : Math.round(((state.idx + (state.locked ? 1 : 0)) / total) * 100);
@@ -1298,7 +1311,7 @@ function showFeedback(ok, text) {
 
 function pickChoice(optIdx) {
   if (state.locked) return;
-  var m = state.list[state.idx];
+  var item = state.list[state.idx];
   state.attempts += 1;
   var isRight = optIdx === state.curCorrect;
   var btn = document.querySelector('.option-btn[data-opt="' + optIdx + '"]');
@@ -1309,27 +1322,29 @@ function pickChoice(optIdx) {
     state.score += pts;
     if (btn) {
       btn.classList.add("is-correct");
-      btn.querySelector(".opt-state").textContent = "✓ Richtig";
+      var sp = btn.querySelector(".opt-state");
+      if (sp) sp.textContent = "✓ Richtig";
     }
     var all = document.querySelectorAll(".option-btn");
     for (var i = 0; i < all.length; i++) all[i].disabled = true;
-    showFeedback(true, "+" + pts + " Punkte! " + m.explain);
+    showFeedback(true, "+" + pts + " Punkte! " + item.explain);
     document.getElementById("nextBtn").hidden = false;
     updateHeader();
-    window.UDL.announce("Richtig! " + m.explain);
+    window.UDL.announce("Richtig! " + item.explain);
     return;
   }
 
-  addMissed(m.id);
+  addMissed(item.id);
   if (window.UDL.isPractice() && state.attempts === 1) {
     if (btn) {
       btn.classList.add("is-wrong");
       btn.disabled = true;
-      btn.querySelector(".opt-state").textContent = "✗ Noch nicht richtig";
+      var sp2 = btn.querySelector(".opt-state");
+      if (sp2) sp2.textContent = "✗ Noch nicht richtig";
     }
-    revealTip(m.tip);
-    showFeedback(false, "✗ Noch nicht richtig. Schau auf den Tipp und nutze deinen zweiten Versuch!");
-    window.UDL.announce("Noch nicht richtig. Tipp: " + m.tip);
+    revealTip(item.tip);
+    showFeedback(false, "✗ Noch nicht richtig. Schau dir den Tipp an und wähle noch einmal!");
+    window.UDL.announce("Noch nicht richtig. Tipp: " + item.tip);
     return;
   }
 
@@ -1347,10 +1362,10 @@ function pickChoice(optIdx) {
       if (st) st.textContent = "✗ Falsch";
     }
   }
-  showFeedback(false, "✗ Noch nicht richtig. " + m.explain);
+  showFeedback(false, "✗ Noch nicht richtig. " + item.explain);
   document.getElementById("nextBtn").hidden = false;
   updateHeader();
-  window.UDL.announce("Noch nicht richtig. " + m.explain);
+  window.UDL.announce("Noch nicht richtig. " + item.explain);
 }
 
 function render() {
@@ -1360,15 +1375,16 @@ function render() {
 
   if (state.idx >= state.list.length) {
     var missedCount = state.missedIds.length;
-    var msg = state.score >= 70
-      ? "Sicherheits-Chef! Gefahr-Stoffe, Auffang-Wanne und Brand-Schutz hast du voll im Griff."
-      : state.score >= 45
-        ? "Gute Leistung! Übe noch die unsicheren Einsätze."
-        : "Gut geübt! Schau dir im Übungs-Modus die Hinweise zu Piktogrammen und Lösch-Mitteln an.";
+    var maxScore = ROUND_CASES.length * 10;
+    var msg = state.score >= maxScore * 0.8
+      ? "Top vorbereitet für die 1. Schulaufgabe! Lager-Ordnung, Prinzipien und LVS sitzen."
+      : state.score >= maxScore * 0.55
+        ? "Gute Leistung! Übe noch die unsicheren Fälle."
+        : "Gut gestartet! Schau dir die Tipps im Übungs-Modus noch einmal in Ruhe an.";
 
     main.innerHTML =
       '<section aria-labelledby="sumHead">' +
-        '<h2 id="sumHead">&#127942; Einsatz beendet! Ergebnis: ' + state.score + ' Punkte</h2>' +
+        '<h2 id="sumHead">&#127942; Mission abgeschlossen! Ergebnis: ' + state.score + ' / ' + maxScore + ' Punkte</h2>' +
         '<p class="story-box">' + msg + '</p>' +
         '<div class="actions-row">' +
           (missedCount > 0 ? '<button type="button" class="btn-primary js-enter-next" id="retryMissedBtn">&#128257; Unsichere Aufgaben nochmal üben (' + missedCount + ')</button>' : '') +
@@ -1385,10 +1401,19 @@ function render() {
     return;
   }
 
-  var m = state.list[state.idx];
-  var rotated = rotatedOptions(m, state.idx);
+  var item = state.list[state.idx];
+  var rotated = rotatedOptions(item, state.idx);
   state.curOpts = rotated;
   state.curCorrect = rotated.findIndex(function (o) { return o.isRight; });
+
+  var offersHtml = item.offerA ? (
+    '<div class="offers-grid">' +
+      '<div class="offer-box"><strong>Option A</strong>' + item.offerA + '</div>' +
+      '<div class="offer-box"><strong>Option B</strong>' + item.offerB + '</div>' +
+    '</div>'
+  ) : '';
+
+  var svgBlock = item.svgHtml ? ('<div class="svg-frame">' + item.svgHtml + '</div>') : '';
 
   var optsHtml = rotated.map(function (o, i) {
     return (
@@ -1402,16 +1427,14 @@ function render() {
 
   main.innerHTML =
     '<div class="phase-tabs" aria-hidden="true">' +
-      '<span class="phase-pill' + (m.phase === 1 ? ' active' : '') + '">Teil 1: GHS-Scanner &amp; Pflichten</span>' +
-      '<span class="phase-pill' + (m.phase === 2 ? ' active' : '') + '">Teil 2: Brand-Schutz &amp; Wanne</span>' +
+      '<span class="phase-pill' + (item.phase === 1 ? ' active' : '') + '">Teil 1: Lager-Ordnung & Prinzipien</span>' +
+      '<span class="phase-pill' + (item.phase === 2 ? ' active' : '') + '">Teil 2: LVS, RFID & Fallstudie</span>' +
     '</div>' +
-    '<div class="case-box">' +
-      '<div class="case-svg">' + m.svg + '</div>' +
-      '<div class="case-body">' +
-        '<span class="badge">' + m.title + '</span>' +
-        '<h2 class="question" style="margin-bottom:0;">' + m.text + '</h2>' +
-      '</div>' +
-    '</div>' +
+    '<span class="badge">' + item.badge + ' &middot; ' + item.title + '</span>' +
+    '<div class="story-box">' + item.text + '</div>' +
+    svgBlock +
+    offersHtml +
+    '<h2 class="question">Welche Antwort passt am besten?</h2>' +
     (window.UDL.isPractice() ? (
       '<div class="tip-row"><button type="button" class="btn-tip" id="tipBtn">&#128161; Tipp anzeigen</button></div>' +
       '<div id="tipBox" class="tip-box" hidden></div>'
@@ -1419,7 +1442,7 @@ function render() {
     '<div class="options-grid">' + optsHtml + '</div>' +
     '<div id="feedback" class="feedback" hidden aria-live="polite"></div>' +
     '<div class="actions-row">' +
-      '<button type="button" class="btn-primary js-enter-next" id="nextBtn" hidden>' + (state.idx + 1 < state.list.length ? 'Nächster Einsatz &rarr;' : 'Auswertung anzeigen &rarr;') + '</button>' +
+      '<button type="button" class="btn-primary js-enter-next" id="nextBtn" hidden>' + (state.idx + 1 < state.list.length ? 'Nächste Runde &rarr;' : 'Auswertung anzeigen &rarr;') + '</button>' +
       '<button type="button" class="btn-secondary" id="restartBtn">&#8635; Neu starten</button>' +
     '</div>' +
     window.UDL.shortcutHintHtml();
@@ -1433,8 +1456,8 @@ function render() {
   var tipBtn = document.getElementById("tipBtn");
   if (tipBtn) {
     tipBtn.addEventListener("click", function () {
-      revealTip(m.tip);
-      window.UDL.announce("Tipp: " + m.tip);
+      revealTip(item.tip);
+      window.UDL.announce("Tipp: " + item.tip);
     });
   }
   document.getElementById("nextBtn").addEventListener("click", function () {

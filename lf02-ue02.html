@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Regal-Lotse &amp; ABC-Einlagerungs-Profi (LF02 UE02)</title>
+  <title>Regal-Lotse & DGUV-Inspektor (LF02 UE02)</title>
   <style>
 
 :root {
@@ -762,13 +762,13 @@ html.udl-contrast *:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
 }
 .phase-pill {
-  padding: 0.45rem 0.85rem;
+  padding: 0.42rem 0.85rem;
   border-radius: 999px;
   font-weight: 800;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   background: #e2e8f0;
   color: #1e293b;
   border: 2px solid #94a3b8;
@@ -788,90 +788,38 @@ html.udl-contrast .phase-pill.active {
   color: #000000;
   border-color: #ffe600;
 }
-.rack-wrap {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: stretch;
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  margin: 0.7rem 0 0.9rem;
+}
+.offer-box {
   background: #f8fafc;
   border: 2px solid #94a3b8;
-  border-radius: 14px;
-  padding: 0.9rem;
-  margin-top: 0.75rem;
+  border-radius: 12px;
+  padding: 0.78rem 0.95rem;
+  font-size: 0.95rem;
 }
-html.udl-contrast .rack-wrap {
+.offer-box strong {
+  display: block;
+  color: #0f4c81;
+  margin-bottom: 0.25rem;
+}
+html.udl-contrast .offer-box {
   background: #000000;
-  border-color: #ffffff;
-}
-.gang-banner {
-  background: #0f4c81;
+  border-color: #ffe600;
   color: #ffffff;
-  border-radius: 10px;
-  padding: 0.65rem 0.75rem;
-  font-weight: 800;
-  font-size: 0.92rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  min-width: 110px;
 }
-html.udl-contrast .gang-banner {
-  background: #ffe600;
-  color: #000000;
+html.udl-contrast .offer-box strong {
+  color: #ffe600;
 }
-.rack-grid {
-  flex: 1 1 320px;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(110px, 1fr));
-  gap: 8px;
+.svg-frame {
+  margin: 0.65rem 0 0.9rem;
 }
-.slot-btn {
-  min-height: 68px;
-  border-radius: 10px;
-  padding: 0.45rem 0.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  font-family: inherit;
-  font-weight: 800;
-  font-size: 0.9rem;
-  cursor: pointer;
-  text-align: center;
-}
-.slot-btn.free {
-  background: #ffffff;
-  color: #0f172a;
-  border: 2px solid #0f4c81;
-}
-.slot-btn.free:hover:not(:disabled) {
-  background: #dbeafe;
-  transform: translateY(-1px);
-}
-.slot-btn.used {
-  background: #e2e8f0;
-  color: #475569;
-  border: 2px dashed #94a3b8;
-  cursor: not-allowed;
-}
-html.udl-contrast .slot-btn.used {
-  background: #1f2937 !important;
-  color: #cbd5e1 !important;
-  border: 2px dashed #64748b !important;
-}
-.slot-sub {
-  font-size: 0.76rem;
-  font-weight: 700;
-}
-@media (max-width: 680px) {
-  .rack-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .gang-banner {
-    width: 100%;
-  }
+.svg-frame svg {
+  max-width: 100%;
+  height: auto;
 }
 
   </style>
@@ -884,10 +832,10 @@ html.udl-contrast .slot-btn.used {
         <div class="topbar-brand">
           <a id="homeLink" class="home-link" href="ausbildung/" hidden>&larr; Alle Lernspiele (Ausbildung)</a>
           <div class="sub">Speedbike GmbH · LF02 – UE02</div>
-          <h1 class="title">Regal-Lotse &amp; ABC-Einlagerungs-Profi</h1>
+          <h1 class="title">Regal-Lotse &amp; DGUV-Inspektor</h1>
         </div>
         <div class="stats" aria-label="Spiel-Stand">
-          <span class="pill" id="orderPill">Auftrag 1/8</span><span class="pill" id="scorePill">Punkte: 0</span>
+          <span class="pill" id="roundPill">Runde 1/10</span><span class="pill" id="scorePill">Punkte: 0</span>
         </div>
       </header>
 
@@ -1272,8 +1220,7 @@ html.udl-contrast .slot-btn.used {
   </script>
   <script>
 
-var ROUNDS = [{"id": "l2u2_1", "kind": "zone", "title": "Auftrag 1: Lang-Gut verstauen", "text": "Ein Lkw bringt 6 Meter lange Aluminium-Rohre für neue Speedbike-Rahmen. Welches Regal wählt Jonas?", "tip": "Für 6 Meter lange Stangen braucht man freie Tragarme ohne störende Zwischen-Stützen.", "options": ["Kragarm-Regal", "Durchlauf-Regal", "Fachboden-Regal", "Block-Lagerung"], "correct": 0, "explain": "Für lange Rohre, Stangen und Bretter nutzt man ein Kragarm-Regal."}, {"id": "l2u2_2", "kind": "zone", "title": "Auftrag 2: Haltbarkeit strikt einhalten", "text": "Dicht-Milch mit Ablauf-Datum soll hinten eingeschoben und vorn zuerst entnommen werden (100 % FiFo).", "tip": "Hier bewegen sich die Kartons oder Paletten auf leicht geneigten Rollen-Bahnen.", "options": ["Paletten-Standregal", "Durchlauf-Regal mit Rollen", "Kragarm-Regal", "Boden-Blocklagerung"], "correct": 1, "explain": "Im Durchlauf-Regal rutscht ältere Ware automatisch nach vorn (strenges FiFo)."}, {"id": "l2u2_3", "kind": "zone", "title": "Auftrag 3: Wo stehen frisch entladene Paletten?", "text": "Jonas entlädt 10 Paletten von der Rampe und kontrolliert kurz Stück-Zahl und Schäden vor dem Einlagern. Welche Zone?", "tip": "Dort stehen Paletten direkt nach dem Abladen bereit zur Kontrolle.", "options": ["Güter-Bearbeitungs-Fläche", "Wege-Fläche am Ausgang", "Anstell-Fläche (Prüf-Feld)", "Verwaltungs-Büro"], "correct": 2, "explain": "Auf der Anstell-Fläche warten Waren kurz zur Prüfung vor der Einlagerung."}, {"id": "l2u2_4", "kind": "zone", "title": "Auftrag 4: Chaotische Lagerung (Frei-Platz)", "text": "Halle B wechselt aufs Frei-Platz-System (chaotisch), um bis zu 30 % Platz zu sparen. Was ist zwingend nötig?", "tip": "Ohne digitale Speicherung der Fach-Nummern fände niemand die Artikel wieder.", "options": ["Jeder Fahrer merkt sich alles im Kopf", "Alle Waren bleiben im Regen draußen", "Jeder Artikel behält für immer dasselbe Fach", "Ein Lager-Verwaltungs-System (LVS)"], "correct": 3, "explain": "Ohne LVS (EDV-Buchung) fände man bei chaotischer Lagerung keinen Artikel wieder."}, {"id": "l2u2_5", "kind": "rack", "title": "Regal-Auftrag 5: Schweres A-Gut einlagern!", "text": "Jonas fährt eine <strong>650 kg schwere Palette</strong> mit schnelldrehenden Brems-Belägen (<strong>A-Ware</strong>). Wähle das beste freie Fach! (Reihe 02 – Feld – Ebene)", "tip": "A-Ware gehört weit nach vorn (Feld 01 am Gang), 650 kg ganz nach unten auf den Boden (Ebene 01).", "freeSlots": ["02-01-01", "02-02-02", "02-03-01", "02-04-03"], "correctSlot": "02-01-01", "explain": "02-01-01 liegt ganz unten (Ebene 01 für 650 kg) UND ganz vorn am Haupt-Gang (Feld 01 für A-Ware)."}, {"id": "l2u2_6", "kind": "rack", "title": "Regal-Auftrag 6: Leichtes C-Gut einlagern!", "text": "Jetzt kommt eine leichte <strong>45 kg Palette</strong> mit seltenen Retro-Klingeln (<strong>C-Ware</strong>, wird kaum gebraucht). Wähle das ideale freie Fach!", "tip": "Leichte C-Ware (nur 45 kg, selten gebraucht) gehört nach oben (Ebene 03) und ganz nach hinten (Feld 04).", "freeSlots": ["02-01-01", "02-02-02", "02-03-01", "02-04-03"], "correctSlot": "02-04-03", "explain": "Leichte C-Ware kommt nach oben (Ebene 03) und ganz nach hinten ins Feld 04, damit vorn Platz bleibt."}, {"id": "l2u2_7", "kind": "rack", "title": "Regal-Auftrag 7: Mittelschwere B-Ware (280 kg)", "text": "Wo passt eine <strong>280 kg schwere B-Ware</strong> am besten, wenn der vordere Bodenplatz 02-01-01 für schwere A-Ware frei bleiben soll?", "tip": "B-Ware und 280 kg passen perfekt in die mittlere Feld- und Höhen-Zone (Feld 02, Ebene 02).", "freeSlots": ["02-01-01", "02-02-02", "02-03-01", "02-04-03"], "correctSlot": "02-02-02", "explain": "02-02-02 liegt im mittleren Bereich (B-Zone, Ebene 02) und blockiert keinen A-Bodenplatz direkt am Gang."}, {"id": "l2u2_8", "kind": "rack", "title": "Regal-Auftrag 8: Zweite schwere Palette (580 kg)", "text": "Frei sind noch 02-02-02 (Ebene 02), 02-03-01 (Boden-Ebene 01) und 02-04-03 (Ebene 03 ganz oben). Wohin mit <strong>580 kg E-Bike-Motoren</strong>?", "tip": "Sehr schwere Lasten (580 kg) gehören aus Sicherheits-Gründen zwingend auf die Boden-Ebene 01!", "freeSlots": ["02-02-02", "02-03-01", "02-04-03"], "correctSlot": "02-03-01", "explain": "580 kg sind sehr schwer und gehören aus Sicherheits-Gründen zwingend auf Boden-Ebene 01 (02-03-01)."}];
-var ALL_SLOTS_ORDER = [["02-01-03", "02-02-03", "02-03-03", "02-04-03"], ["02-01-02", "02-02-02", "02-03-02", "02-04-02"], ["02-01-01", "02-02-01", "02-03-01", "02-04-01"]];
+var ROUND_CASES = [{"id": "u2_1", "phase": 1, "badge": "Boden-Lagerung", "title": "Fall 1: 500 gleiche Reifen-Paletten", "text": "500 gleiche, stabile Paletten-Boxen sollen ohne Gänge dazwischen extrem flächen-sparend auf dem Boden stehen.", "tip": "Paletten stehen dicht an dicht im kompakten Block.", "options": ["Block-Lagerung", "Kragarm-Regal", "Paternoster-Regal", "Einzel-Schrank"], "correct": 0, "explain": "Block-Lagerung spart Verkehrs-Gänge, klappt aber nur bei stapelfähigen gleichen Gütern.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u2_2", "phase": 1, "badge": "Boden-Lagerung", "title": "Fall 2: Jede Boden-Palette direkt greifen", "text": "Tim möchte Boden-Lagerung, aber jede einzelne Palette direkt per Stapler ohne Umräumen erreichen können.", "tip": "Zwischen den Reihen bleiben schmale Fahrgassen.", "options": ["Zeilen-Lagerung", "Tiefe Block-Lagerung ohne Gang", "Schütt-Silo", "Verbotene Fluchtweg-Lagerung"], "correct": 0, "explain": "In der Zeilen-Lagerung bleibt jede Reihe direkt über einen Arbeits-Gang zugänglich.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u2_3", "phase": 1, "badge": "Spezial-Regal", "title": "Fall 3: 6-Meter-Alu-Rohre lagern", "text": "Welche Regal-Art nimmt lange Alu-Rahmenrohre waagerecht auf, weil sie keine störenden Front-Stützen besitzt?", "tip": "Sieh dir die Skizze genau an: Ausleger-Arme stehen nach vorn heraus.", "options": ["Kragarm-Regal", "Paternoster-Regal", "Durchlauf-Regal", "Fachboden-Regal"], "correct": 0, "explain": "Kragarm-Regale besitzen freie Tragarme ohne vordere Stützen – ideal für Lang-Gut.", "offerA": "", "offerB": "", "svgHtml": "<svg width=\"320\" height=\"125\" viewBox=\"0 0 320 125\" role=\"img\" aria-label=\"Skizze eines Spezial-Regals mit waagerechten Armen ohne Frontstuetzen\"><rect x=\"15\" y=\"10\" width=\"290\" height=\"105\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"65\" y=\"20\" width=\"12\" height=\"86\" fill=\"#0f4c81\"/><rect x=\"200\" y=\"20\" width=\"12\" height=\"86\" fill=\"#0f4c81\"/><rect x=\"77\" y=\"34\" width=\"60\" height=\"8\" fill=\"#d97706\"/><rect x=\"77\" y=\"64\" width=\"60\" height=\"8\" fill=\"#d97706\"/><rect x=\"212\" y=\"34\" width=\"60\" height=\"8\" fill=\"#d97706\"/><rect x=\"212\" y=\"64\" width=\"60\" height=\"8\" fill=\"#d97706\"/><rect x=\"40\" y=\"26\" width=\"250\" height=\"7\" rx=\"3\" fill=\"#64748b\"/><text x=\"160\" y=\"108\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#0f172a\">6-m-Alu-Rohre waagerecht (keine Frontstützen)</text></svg>"}, {"id": "u2_4", "phase": 1, "badge": "Dynamisches Regal", "title": "Fall 4: Kleinteile fahren elektrisch vor", "text": "Kleine Brems-Nippel und Schalt-Züge fahren per Knopfdruck auf einem umlaufenden Band automatisch in Greifhöhe (Ware zum Mann).", "tip": "Wie ein Riesenrad im Regal – schont Rücken und spart Fläche.", "options": ["Paternoster- / Umlauf-Regal", "Offenes Frei-Lager", "Kragarm-Regal", "Block-Lagerung"], "correct": 0, "explain": "Paternoster-Regale bringen Kleinteile ergonomisch direkt zur Entnahme-Öffnung.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u2_5", "phase": 1, "badge": "Dynamisches Regal", "title": "Fall 5: Automatisch FiFo durch Rollen", "text": "Dichtmilch-Kartons rollen von hinten schräg nach vorn zur Entnahme-Seite. So rutscht immer die älteste Ware nach.", "tip": "Geneigte Rollenbahnen von der Einlager- zur Auslager-Seite.", "options": ["Durchlauf-Regal", "Verschiebe-Regal", "Kragarm-Regal", "Zeilen-Lagerung"], "correct": 0, "explain": "Im Durchlauf-Regal sorgt Schwerkraft auf Rollen automatisch für das FIFO-Prinzip.", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u2_6", "phase": 1, "badge": "IHK Vergleich", "title": "Fall 6: Fachboden vs. Verschiebe-Regal", "text": "Warum baut eine Firma bei sehr hoher Hallen-Miete ganze Regal-Blöcke auf Schienen (Verschiebe-Regal)?", "tip": "Es bleibt jeweils nur ein einziger offener Arbeits-Gang statt vieler fester Gänge.", "options": ["Weil nur 1 Gang geöffnet wird (sehr hoher Flächen-Nutzungsgrad)", "Weil es 10x schneller geht als Blocklager", "Weil es keinen Motor und keine Schienen hat", "Weil man damit Lkw belädt ohne Rampe"], "correct": 0, "explain": "Verschiebe-Regale sparen Gang-Fläche ein, kosten aber mehr Technik & Verfahren-Zeit (SoSe 2023 LP 1.5).", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u2_7", "phase": 2, "badge": "IHK Vorteil", "title": "Fall 7: Warum oft lieber Fachboden-Regale?", "text": "Warum nutzt die Speedbike GmbH für normale Hand-Kartons meist schlichte Fachboden-Regale statt eines teuren Paternosters?", "tip": "Denk an Kauf-Preis, Wartung und gleichzeitigen Zugriff vieler Personen.", "options": ["Viel günstigere Kosten & mehrere Personen können zugleich greifen", "Sie fahren von selbst zu den Kunden", "Sie kühlen Ware auf minus 25 Grad", "Sie brauchen täglich einen Starkstrom-Motor"], "correct": 0, "explain": "Fachbodenregale sind günstig, wartungsarm und erlauben paralleles Kommissionieren (SoSe 2023 LP 1.4.1).", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u2_8", "phase": 2, "badge": "Vorschrift", "title": "Fall 8: Eingedellter Regal-Ständer!", "text": "Jonas entdeckt am Regal eine tiefe Delle vom Stapler-Zusammenstoß. Was ist nach DGUV 108-007 & DIN EN 15635 Pflicht?", "tip": "Ein verformter Ständer kann unter der Feldlast sofort einknicken!", "options": ["Regal-Feld sofort sperren, entlasten & befähigtem Prüfer melden", "Mit dem großen Hammer selbst wieder gerade klopfen", "Schwere Palette oben draufstellen zum Gegendrücken", "Erst in 3 Jahren beim Umzug erwähnen"], "correct": 0, "explain": "Verformte Stützen sind akut einsturzgefährdet: sofort sperren und fachgerecht prüfen lassen!", "offerA": "", "offerB": "", "svgHtml": ""}, {"id": "u2_9", "phase": 2, "badge": "Vorschrift", "title": "Fall 9: Anfahr-Schutz & Prüf-Frist", "text": "Wie oft muss eine jährliche Regal-Inspektion (DIN EN 15635) erfolgen – und wie hoch ist der Eck-Anfahrschutz?", "tip": "Jedes Jahr einmal Experte + 40 cm gelb-schwarzer Eckschutz.", "options": ["Mind. 1x jährlich prüfen & Anfahrschutz mind. 400 mm hoch", "Alle 10 Jahre prüfen & 2 cm Klebeband", "Jeden Tag prüfen & 5 Meter hoher Zaun", "Nie prüfen bei neuen Regalen"], "correct": 0, "explain": "DIN EN 15635 verlangt mind. 1x jährlich Inspektion; Anfahrschutz an Ecken mind. 400 mm (DGUV 108-007).", "offerA": "", "offerB": "", "svgHtml": "<svg width=\"320\" height=\"125\" viewBox=\"0 0 320 125\" role=\"img\" aria-label=\"Skizze einer eingedellten Regalstuetze mit Ausrufezeichen\"><rect x=\"15\" y=\"10\" width=\"290\" height=\"105\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\"/><path d=\"M90,22 L90,54 L106,68 L90,82 L90,104\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"9\" stroke-linecap=\"round\"/><polygon points=\"210,28 242,84 178,84\" fill=\"#facc15\" stroke=\"#0f172a\" stroke-width=\"3\"/><text x=\"210\" y=\"75\" font-size=\"28\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#0f172a\">!</text><text x=\"160\" y=\"108\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#991b1b\">Delle am Regal-Ständer erkannt</text></svg>"}, {"id": "u2_10", "phase": 2, "badge": "IHK Vorschrift", "title": "Fall 10: Gitterboxen auf Boden stapeln", "text": "Was besagt DGUV 108-007 Ziffer 5.3.6 (IHK SoSe 2024 GB Aufg. 10) für Gitterbox-Paletten auf festem Boden?", "tip": "Schau auf Beschädigung, gerade Ausrichtung und Stapel-Höhe.", "options": ["Nur unbeschädigte, tragfähige Boxen gerade bis zur max. Höhe stapeln", "Kaputte Boxen nach ganz unten stellen", "Vorderwand-Klappen weit offen stehen lassen", "Stapel bis zu 15 Grad schief an die Wand lehnen"], "correct": 0, "explain": "Nur intakte Gitterboxen dürfen gerade und innerhalb des zulässigen Limits gestapelt werden.", "offerA": "", "offerB": "", "svgHtml": ""}];
 
 var state = {
   list: [],
@@ -1287,9 +1234,9 @@ var state = {
   curCorrect: 0
 };
 
-function rotatedOptions(round, seed) {
-  var wrapped = round.options.map(function (txt, i) {
-    return { txt: txt, isRight: i === round.correct };
+function rotatedOptions(item, seed) {
+  var wrapped = item.options.map(function (txt, i) {
+    return { txt: txt, isRight: i === item.correct };
   });
   var shift = seed % wrapped.length;
   var out = [];
@@ -1300,7 +1247,7 @@ function rotatedOptions(round, seed) {
 }
 
 function startGame() {
-  state.list = ROUNDS.slice();
+  state.list = ROUND_CASES.slice();
   state.idx = 0;
   state.score = 0;
   state.attempts = 0;
@@ -1311,8 +1258,8 @@ function startGame() {
 }
 
 function startMissedRetry() {
-  var missed = ROUNDS.filter(function (r) {
-    return state.missedIds.indexOf(r.id) !== -1;
+  var missed = ROUND_CASES.filter(function (c) {
+    return state.missedIds.indexOf(c.id) !== -1;
   });
   if (!missed.length) {
     startGame();
@@ -1332,12 +1279,12 @@ function addMissed(id) {
 }
 
 function updateHeader() {
-  var op = document.getElementById("orderPill");
+  var rp = document.getElementById("roundPill");
   var sp = document.getElementById("scorePill");
   var total = Math.max(1, state.list.length);
-  if (op) {
-    if (state.idx < total) op.textContent = (state.retryMode ? "Übung " : "Auftrag ") + (state.idx + 1) + "/" + total;
-    else op.textContent = "Auswertung";
+  if (rp) {
+    if (state.idx < total) rp.textContent = (state.retryMode ? "Übung " : "Runde ") + (state.idx + 1) + "/" + total;
+    else rp.textContent = "Auswertung";
   }
   if (sp) sp.textContent = "Punkte: " + state.score;
   var pct = state.idx >= total ? 100 : Math.round(((state.idx + (state.locked ? 1 : 0)) / total) * 100);
@@ -1362,9 +1309,9 @@ function showFeedback(ok, text) {
   fb.innerHTML = '<span class="feedback-head">' + (ok ? "✓ Richtig" : "✗ Noch nicht richtig") + '</span>' + text;
 }
 
-function pickZoneOption(optIdx) {
+function pickChoice(optIdx) {
   if (state.locked) return;
-  var r = state.list[state.idx];
+  var item = state.list[state.idx];
   state.attempts += 1;
   var isRight = optIdx === state.curCorrect;
   var btn = document.querySelector('.option-btn[data-opt="' + optIdx + '"]');
@@ -1375,27 +1322,29 @@ function pickZoneOption(optIdx) {
     state.score += pts;
     if (btn) {
       btn.classList.add("is-correct");
-      btn.querySelector(".opt-state").textContent = "✓ Richtig";
+      var sp = btn.querySelector(".opt-state");
+      if (sp) sp.textContent = "✓ Richtig";
     }
     var all = document.querySelectorAll(".option-btn");
     for (var i = 0; i < all.length; i++) all[i].disabled = true;
-    showFeedback(true, "+" + pts + " Punkte! " + r.explain);
+    showFeedback(true, "+" + pts + " Punkte! " + item.explain);
     document.getElementById("nextBtn").hidden = false;
     updateHeader();
-    window.UDL.announce("Richtig! " + r.explain);
+    window.UDL.announce("Richtig! " + item.explain);
     return;
   }
 
-  addMissed(r.id);
+  addMissed(item.id);
   if (window.UDL.isPractice() && state.attempts === 1) {
     if (btn) {
       btn.classList.add("is-wrong");
       btn.disabled = true;
-      btn.querySelector(".opt-state").textContent = "✗ Noch nicht richtig";
+      var sp2 = btn.querySelector(".opt-state");
+      if (sp2) sp2.textContent = "✗ Noch nicht richtig";
     }
-    revealTip(r.tip);
-    showFeedback(false, "✗ Noch nicht richtig. Nutze den Tipp für deinen zweiten Versuch!");
-    window.UDL.announce("Noch nicht richtig. Tipp: " + r.tip);
+    revealTip(item.tip);
+    showFeedback(false, "✗ Noch nicht richtig. Schau dir den Tipp an und wähle noch einmal!");
+    window.UDL.announce("Noch nicht richtig. Tipp: " + item.tip);
     return;
   }
 
@@ -1413,69 +1362,10 @@ function pickZoneOption(optIdx) {
       if (st) st.textContent = "✗ Falsch";
     }
   }
-  showFeedback(false, "✗ Noch nicht richtig. " + r.explain);
+  showFeedback(false, "✗ Noch nicht richtig. " + item.explain);
   document.getElementById("nextBtn").hidden = false;
   updateHeader();
-  window.UDL.announce("Noch nicht richtig. " + r.explain);
-}
-
-function pickRackSlot(coord) {
-  if (state.locked) return;
-  var r = state.list[state.idx];
-  state.attempts += 1;
-  var isRight = coord === r.correctSlot;
-  var btn = document.querySelector('.slot-btn[data-coord="' + coord + '"]');
-
-  if (isRight) {
-    state.locked = true;
-    var pts = state.attempts === 1 ? 10 : 5;
-    state.score += pts;
-    if (btn) {
-      btn.classList.add("is-correct");
-      var sub = btn.querySelector(".slot-sub");
-      if (sub) sub.textContent = "✓ Richtig";
-    }
-    var allFree = document.querySelectorAll(".slot-btn.free");
-    for (var i = 0; i < allFree.length; i++) allFree[i].disabled = true;
-    showFeedback(true, "+" + pts + " Punkte! " + r.explain);
-    document.getElementById("nextBtn").hidden = false;
-    updateHeader();
-    window.UDL.announce("Richtig! Fach " + coord + ". " + r.explain);
-    return;
-  }
-
-  addMissed(r.id);
-  if (window.UDL.isPractice() && state.attempts === 1) {
-    if (btn) {
-      btn.classList.add("is-wrong");
-      btn.disabled = true;
-      var subWrong = btn.querySelector(".slot-sub");
-      if (subWrong) subWrong.textContent = "✗ Falsch";
-    }
-    revealTip(r.tip);
-    showFeedback(false, "✗ Fach " + coord + " ist nicht optimal. Schau auf den Tipp und wähle ein anderes freies Fach!");
-    window.UDL.announce("Noch nicht richtig. Tipp: " + r.tip);
-    return;
-  }
-
-  state.locked = true;
-  var frees = document.querySelectorAll(".slot-btn.free");
-  for (var j = 0; j < frees.length; j++) {
-    frees[j].disabled = true;
-    var fc = frees[j].getAttribute("data-coord");
-    var sub2 = frees[j].querySelector(".slot-sub");
-    if (fc === r.correctSlot) {
-      frees[j].classList.add("is-correct");
-      if (sub2) sub2.textContent = "✓ Richtig";
-    } else if (fc === coord) {
-      frees[j].classList.add("is-wrong");
-      if (sub2) sub2.textContent = "✗ Falsch";
-    }
-  }
-  showFeedback(false, "✗ Noch nicht richtig. " + r.explain);
-  document.getElementById("nextBtn").hidden = false;
-  updateHeader();
-  window.UDL.announce("Noch nicht richtig. Richtiges Fach: " + r.correctSlot + ". " + r.explain);
+  window.UDL.announce("Noch nicht richtig. " + item.explain);
 }
 
 function render() {
@@ -1485,15 +1375,16 @@ function render() {
 
   if (state.idx >= state.list.length) {
     var missedCount = state.missedIds.length;
-    var msg = state.score >= 70
-      ? "Regal-Lotse! Lager-Zonen, FiFo und ABC-Einlagerung sitzen sicher."
-      : state.score >= 45
-        ? "Gute Leistung! Übe noch die unsicheren Aufträge."
-        : "Gut gestartet! Schau dir im Übungs-Modus die Hinweise zu Gewicht und Feld-Nummer an.";
+    var maxScore = ROUND_CASES.length * 10;
+    var msg = state.score >= maxScore * 0.8
+      ? "Perfekt! Du kennst alle Boden- und Regal-Systeme sowie die DGUV-Prüf-Pflichten."
+      : state.score >= maxScore * 0.55
+        ? "Gute Leistung! Übe noch die unsicheren Fälle."
+        : "Gut gestartet! Schau dir die Tipps im Übungs-Modus noch einmal in Ruhe an.";
 
     main.innerHTML =
       '<section aria-labelledby="sumHead">' +
-        '<h2 id="sumHead">&#127942; Schicht geschafft! Ergebnis: ' + state.score + ' Punkte</h2>' +
+        '<h2 id="sumHead">&#127942; Mission abgeschlossen! Ergebnis: ' + state.score + ' / ' + maxScore + ' Punkte</h2>' +
         '<p class="story-box">' + msg + '</p>' +
         '<div class="actions-row">' +
           (missedCount > 0 ? '<button type="button" class="btn-primary js-enter-next" id="retryMissedBtn">&#128257; Unsichere Aufgaben nochmal üben (' + missedCount + ')</button>' : '') +
@@ -1510,102 +1401,65 @@ function render() {
     return;
   }
 
-  var r = state.list[state.idx];
-  var bodyHtml = "";
+  var item = state.list[state.idx];
+  var rotated = rotatedOptions(item, state.idx);
+  state.curOpts = rotated;
+  state.curCorrect = rotated.findIndex(function (o) { return o.isRight; });
 
-  if (r.kind === "zone") {
-    var rotated = rotatedOptions(r, state.idx);
-    state.curOpts = rotated;
-    state.curCorrect = rotated.findIndex(function (o) { return o.isRight; });
-    bodyHtml = '<div class="options-grid">' + rotated.map(function (o, i) {
-      return (
-        '<button type="button" class="option-btn" data-opt="' + i + '" data-key="' + (i + 1) + '">' +
-          '<span class="opt-key" aria-hidden="true">' + (i + 1) + '</span>' +
-          '<span>' + o.txt + '</span>' +
-          '<span class="opt-state" aria-hidden="true"></span>' +
-        '</button>'
-      );
-    }).join("") + '</div>';
-  } else {
-    var freeKeyNum = 0;
-    var gridHtml = ALL_SLOTS_ORDER.map(function (row) {
-      return row.map(function (coord) {
-        var isFree = r.freeSlots.indexOf(coord) !== -1;
-        var parts = coord.split("-");
-        var feld = parts[1];
-        var ebene = parts[2];
-        var ebeneLabel = ebene === "01" ? "Boden-Ebene 01" : (ebene === "02" ? "Mittel-Ebene 02" : "Ober-Ebene 03");
-        if (isFree) {
-          freeKeyNum += 1;
-          var keyAttr = freeKeyNum <= 6 ? ' data-key="' + freeKeyNum + '"' : '';
-          var keyTag = freeKeyNum <= 6 ? '[' + freeKeyNum + '] ' : '';
-          var aria = "Fach " + coord + ", Reihe 02 Feld " + feld + " " + ebeneLabel + ", frei" + (freeKeyNum <= 6 ? ", Taste " + freeKeyNum : "");
-          return (
-            '<button type="button" class="slot-btn free" data-coord="' + coord + '"' + keyAttr + ' aria-label="' + aria + '">' +
-              '<span>' + keyTag + coord + '</span>' +
-              '<span class="slot-sub">Frei (' + ebeneLabel + ')</span>' +
-            '</button>'
-          );
-        }
-        return (
-          '<button type="button" class="slot-btn used" disabled aria-label="Fach ' + coord + ', Reihe 02 Feld ' + feld + ' ' + ebeneLabel + ', belegt">' +
-            '<span>' + coord + '</span>' +
-            '<span class="slot-sub">Belegt</span>' +
-          '</button>'
-        );
-      }).join("");
-    }).join("");
+  var offersHtml = item.offerA ? (
+    '<div class="offers-grid">' +
+      '<div class="offer-box"><strong>Option A</strong>' + item.offerA + '</div>' +
+      '<div class="offer-box"><strong>Option B</strong>' + item.offerB + '</div>' +
+    '</div>'
+  ) : '';
 
-    bodyHtml =
-      '<div class="rack-wrap" role="region" aria-label="Paletten-Regal Reihe 02">' +
-        '<div class="gang-banner">&#128682; Haupt-Gang<br>(Feld 01 vorn)</div>' +
-        '<div class="rack-grid">' + gridHtml + '</div>' +
-      '</div>';
-  }
+  var svgBlock = item.svgHtml ? ('<div class="svg-frame">' + item.svgHtml + '</div>') : '';
+
+  var optsHtml = rotated.map(function (o, i) {
+    return (
+      '<button type="button" class="option-btn" data-opt="' + i + '" data-key="' + (i + 1) + '">' +
+        '<span class="opt-key" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<span>' + o.txt + '</span>' +
+        '<span class="opt-state" aria-hidden="true"></span>' +
+      '</button>'
+    );
+  }).join("");
 
   main.innerHTML =
     '<div class="phase-tabs" aria-hidden="true">' +
-      '<span class="phase-pill' + (r.kind === 'zone' ? ' active' : '') + '">Teil 1: Zonen &amp; Regale</span>' +
-      '<span class="phase-pill' + (r.kind === 'rack' ? ' active' : '') + '">Teil 2: Paletten-Regal ABC</span>' +
+      '<span class="phase-pill' + (item.phase === 1 ? ' active' : '') + '">Teil 1: Boden- & Regal-Systeme</span>' +
+      '<span class="phase-pill' + (item.phase === 2 ? ' active' : '') + '">Teil 2: Vorschriften & DGUV 108-007</span>' +
     '</div>' +
-    '<span class="badge">' + r.title + '</span>' +
-    '<h2 class="question">' + r.text + '</h2>' +
+    '<span class="badge">' + item.badge + ' &middot; ' + item.title + '</span>' +
+    '<div class="story-box">' + item.text + '</div>' +
+    svgBlock +
+    offersHtml +
+    '<h2 class="question">Welche Antwort passt am besten?</h2>' +
     (window.UDL.isPractice() ? (
       '<div class="tip-row"><button type="button" class="btn-tip" id="tipBtn">&#128161; Tipp anzeigen</button></div>' +
       '<div id="tipBox" class="tip-box" hidden></div>'
     ) : '') +
-    bodyHtml +
+    '<div class="options-grid">' + optsHtml + '</div>' +
     '<div id="feedback" class="feedback" hidden aria-live="polite"></div>' +
     '<div class="actions-row">' +
-      '<button type="button" class="btn-primary js-enter-next" id="nextBtn" hidden>' + (state.idx + 1 < state.list.length ? 'Nächster Auftrag &rarr;' : 'Auswertung anzeigen &rarr;') + '</button>' +
+      '<button type="button" class="btn-primary js-enter-next" id="nextBtn" hidden>' + (state.idx + 1 < state.list.length ? 'Nächste Runde &rarr;' : 'Auswertung anzeigen &rarr;') + '</button>' +
       '<button type="button" class="btn-secondary" id="restartBtn">&#8635; Neu starten</button>' +
     '</div>' +
     window.UDL.shortcutHintHtml();
 
+  var btns = main.querySelectorAll(".option-btn");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener("click", function () {
+      pickChoice(Number(this.getAttribute("data-opt")));
+    });
+  }
   var tipBtn = document.getElementById("tipBtn");
   if (tipBtn) {
     tipBtn.addEventListener("click", function () {
-      revealTip(r.tip);
-      window.UDL.announce("Tipp: " + r.tip);
+      revealTip(item.tip);
+      window.UDL.announce("Tipp: " + item.tip);
     });
   }
-
-  if (r.kind === "zone") {
-    var btns = main.querySelectorAll(".option-btn");
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].addEventListener("click", function () {
-        pickZoneOption(Number(this.getAttribute("data-opt")));
-      });
-    }
-  } else {
-    var freeBtns = main.querySelectorAll(".slot-btn.free");
-    for (var j = 0; j < freeBtns.length; j++) {
-      freeBtns[j].addEventListener("click", function () {
-        pickRackSlot(this.getAttribute("data-coord"));
-      });
-    }
-  }
-
   document.getElementById("nextBtn").addEventListener("click", function () {
     state.idx += 1;
     state.attempts = 0;
