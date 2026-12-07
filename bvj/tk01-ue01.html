@@ -2,216 +2,609 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#163252">
   <title>Lager-Sorter – Speedbike GmbH (TK01 UE01)</title>
   <style>
     :root {
-      --primary: #1e3a5f;
-      --primary-light: #e0f2fe;
+      --font-scale: 1;
+      --primary: #163252;
+      --primary-deep: #0f233b;
+      --primary-soft: #e0f2fe;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --focus: #d97706;
       --lager: #0f766e;
       --lager-bg: #f0fdfa;
-      --verkauf: #b45309;
-      --verkauf-bg: #fffbeb;
-      --ok: #15803d;
+      --verkauf: #9a3412;
+      --verkauf-bg: #fff7ed;
+      --ok: #14532d;
+      --ok-border: #15803d;
       --ok-bg: #dcfce7;
-      --err: #b91c1c;
+      --err: #7f1d1d;
+      --err-border: #b91c1c;
       --err-bg: #fee2e2;
+      --info: #713f12;
+      --info-border: #ca8a04;
+      --info-bg: #fef9c3;
       --bg: #f1f5f9;
       --card: #ffffff;
+      --surface: #f8fafc;
       --text: #0f172a;
-      --border: #cbd5e1;
+      --muted: #334155;
+      --border: #94a3b8;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html { overflow-x: clip; }
 
     body {
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       margin: 0;
-      padding: 16px;
+      padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      font-size: calc(16px * var(--font-scale));
       line-height: 1.5;
       -webkit-tap-highlight-color: transparent;
+      overflow-x: clip;
+    }
+
+    body.hc-mode {
+      --primary: #000000;
+      --primary-deep: #000000;
+      --primary-soft: #111827;
+      --accent: #facc15;
+      --accent-soft: #1e293b;
+      --focus: #facc15;
+      --lager: #5eead4;
+      --lager-bg: #042f2e;
+      --verkauf: #fdba74;
+      --verkauf-bg: #2e1503;
+      --ok: #ffffff;
+      --ok-border: #4ade80;
+      --ok-bg: #052e16;
+      --err: #ffffff;
+      --err-border: #f87171;
+      --err-bg: #450a0a;
+      --info: #ffffff;
+      --info-border: #facc15;
+      --info-bg: #1e1b08;
+      --bg: #000000;
+      --card: #0f172a;
+      --surface: #1e293b;
+      --text: #ffffff;
+      --muted: #f1f5f9;
+      --border: #facc15;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 12px;
+      z-index: 1000;
+      background: var(--primary);
+      color: #ffffff;
+      border: 3px solid var(--focus);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+      cursor: pointer;
     }
 
     .app {
-      max-width: 960px;
+      max-width: 920px;
       margin: 0 auto;
     }
 
     .header-card {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
       color: #ffffff;
+      border: 2px solid transparent;
       border-radius: 14px;
-      padding: 18px 20px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-      margin-bottom: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
     }
+
+    body.hc-mode .header-card { border-color: var(--border); }
 
     .header-top {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
+    }
+
+    .portal-back-link {
+      color: #ffffff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
     }
 
     .badge {
       background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     h1 {
       margin: 8px 0 4px 0;
-      font-size: 22px;
+      font-size: clamp(1.12rem, 3.6vw, 1.45rem);
+      line-height: 1.25;
+      overflow-wrap: break-word;
     }
 
     .sub {
       margin: 0;
-      font-size: 15px;
+      font-size: 0.9rem;
       color: #e2e8f0;
     }
 
-    .status-bar {
+    /* Sticky HUD */
+    .sticky-hud {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+    }
+
+    .hud-status {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 8px;
     }
 
     .score-pill {
-      font-size: 17px;
-      font-weight: 700;
+      font-size: 0.92rem;
+      font-weight: 800;
       color: var(--primary);
-      background: var(--primary-light);
-      padding: 6px 14px;
+      background: var(--primary-soft);
+      border: 1.5px solid var(--border);
+      padding: 5px 12px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
-    .progress-wrap {
-      flex: 1;
-      min-width: 180px;
-    }
+    body.hc-mode .score-pill { color: #facc15; }
+
+    .progress-wrap { flex: 1; min-width: 140px; }
 
     .progress-label {
-      font-size: 13px;
-      color: #475569;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
       margin-bottom: 4px;
-      font-weight: 600;
     }
 
     .progress-track {
       width: 100%;
       height: 12px;
-      background: #e2e8f0;
+      background: #cbd5e1;
       border-radius: 999px;
       overflow: hidden;
+      border: 1px solid var(--border);
     }
+
+    body.hc-mode .progress-track { background: #000000; }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: #22c55e;
+      background: #16a34a;
       transition: width 0.25s ease;
     }
 
-    .btn-restart {
-      background: #0f172a;
-      color: #ffffff;
-      border: none;
+    body.hc-mode .progress-fill { background: #facc15; }
+
+    .hud-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tool-btn {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 46px;
+      padding: 8px 10px;
       border-radius: 10px;
-      padding: 12px 18px;
-      font-size: 15px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: clamp(13px, calc(13.5px * var(--font-scale)), 17px);
       font-weight: 700;
-      cursor: pointer;
-      touch-action: manipulation;
-      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
     }
 
-    .btn-restart:hover {
-      background: #334155;
+    .tool-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
+    .tool-btn[aria-pressed="true"],
+    .tool-btn[aria-expanded="true"] {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    body.hc-mode .tool-btn[aria-pressed="true"],
+    body.hc-mode .tool-btn[aria-expanded="true"] {
+      background: #facc15;
+      color: #000000;
+      border-color: #facc15;
+    }
+
+    .udl-drawer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+
+    .udl-drawer[hidden] { display: none; }
+
+    .udl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .udl-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .udl-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .udl-chip {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .udl-chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    body.hc-mode .udl-chip[aria-pressed="true"] {
+      background: #facc15;
+      color: #000000;
+      border-color: #facc15;
+    }
+
+    .udl-privacy {
+      margin: 2px 0 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Mode Switch */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .mode-btn {
+      flex: 1 1 140px;
+      min-height: 46px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    body.hc-mode .mode-btn[aria-pressed="true"] {
+      background: #facc15;
+      color: #000000;
+      border-color: #facc15;
+    }
+
+    /* Feedback */
     .feedback {
       border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      font-size: 16px;
-      font-weight: 600;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
       display: none;
+      overflow-wrap: break-word;
     }
 
     .feedback.show { display: block; }
-    .feedback.ok { background: var(--ok-bg); color: var(--ok); border: 2px solid #86efac; }
-    .feedback.err { background: var(--err-bg); color: var(--err); border: 2px solid #fca5a5; }
-    .feedback.info { background: #fef9c3; color: #854d0e; border: 2px solid #fde047; }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok); border: 3px solid var(--ok-border); }
+    .feedback.err { background: var(--err-bg); color: var(--err); border: 3px dashed var(--err-border); }
+    .feedback.info { background: var(--info-bg); color: var(--info); border: 3px solid var(--info-border); }
 
-    .section-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--primary);
-      margin: 0 0 10px 0;
+    /* Focus Card Mode */
+    .focus-card-box {
+      background: var(--card);
+      border: 3px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
     }
 
+    body.hc-mode .focus-card-box {
+      border-color: #facc15;
+    }
+
+    .focus-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-counter {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1.5px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    body.hc-mode .card-counter { color: #facc15; }
+
+    .focus-body {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .focus-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .focus-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    /* All Cards Mode */
     .cards-pool {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 660px) {
+      .cards-pool {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .card-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
     }
 
     .task-card {
+      flex: 1 1 auto;
+      min-width: 0;
       background: var(--card);
       border: 2.5px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
-      font-size: 15px;
-      font-weight: 600;
+      padding: 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
       text-align: left;
-      cursor: pointer;
-      min-height: 68px;
-      touch-action: manipulation;
-      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+      min-height: 60px;
       display: flex;
       align-items: center;
       gap: 10px;
+      overflow-wrap: break-word;
     }
 
-    .task-card:hover {
-      border-color: #60a5fa;
+    .task-card:hover { border-color: var(--accent); }
+
+    .task-card[aria-pressed="true"] {
+      border-color: var(--accent);
+      border-width: 3.5px;
+      background: var(--accent-soft);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
     }
 
-    .task-card.selected {
-      border-color: #2563eb;
-      background: #dbeafe;
-      transform: scale(1.02);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    .selected-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 6px;
     }
 
+    body.hc-mode .selected-tag {
+      background: #facc15;
+      color: #000000;
+    }
+
+    .speak-btn {
+      min-width: 46px;
+      min-height: 46px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .speak-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Hint Bar */
+    .hint-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-hint {
+      min-height: 46px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--info-border);
+      background: var(--info-bg);
+      color: var(--info);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .btn-hint[hidden] { display: none; }
+
+    .hint-box {
+      width: 100%;
+      background: var(--info-bg);
+      color: var(--info);
+      border: 2px solid var(--info-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: none;
+      overflow-wrap: break-word;
+    }
+
+    .hint-box.show { display: block; }
+
+    /* Target Zones */
     .zones {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 339px) {
+      .zones {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .zones.sticky-bottom {
+      position: sticky;
+      bottom: max(8px, env(safe-area-inset-bottom));
+      z-index: 20;
+      background: var(--bg);
+      padding: 6px 0;
+      border-radius: 14px;
     }
 
     .zone-box {
       background: var(--card);
       border-radius: 14px;
-      padding: 16px;
-      min-height: 210px;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: transform 0.12s, box-shadow 0.15s;
+      padding: 12px;
+      min-height: 86px;
       text-align: left;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+      overflow-wrap: break-word;
     }
 
     .zone-box.lager {
@@ -220,153 +613,687 @@
     }
 
     .zone-box.verkauf {
-      border: 3px dashed var(--verkauf);
+      border: 3px solid var(--verkauf);
       background: var(--verkauf-bg);
     }
 
-    .zone-box:hover {
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
-    }
-
     .zone-header {
-      font-size: 19px;
+      font-size: 1.05rem;
       font-weight: 800;
-      margin-bottom: 4px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .zone-box.lager .zone-header { color: var(--lager); }
     .zone-box.verkauf .zone-header { color: var(--verkauf); }
 
     .zone-sub {
-      font-size: 14px;
-      color: #475569;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .zone-count {
+      align-self: flex-start;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Sorted Drawer */
+    .sorted-drawer {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
       margin-bottom: 12px;
+    }
+
+    .sorted-drawer summary {
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      color: var(--primary);
+    }
+
+    body.hc-mode .sorted-drawer summary { color: #facc15; }
+
+    .sorted-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .sorted-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .sorted-col-title {
+      margin: 0 0 6px 0;
+      font-size: 0.92rem;
+      font-weight: 800;
     }
 
     .sorted-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .sorted-chip {
-      background: #ffffff;
-      border: 1.5px solid #86efac;
-      color: #14532d;
+      background: var(--ok-bg);
+      border: 2px solid var(--ok-border);
+      color: var(--ok);
       border-radius: 8px;
       padding: 8px 10px;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
+      overflow-wrap: break-word;
+    }
+
+    .btn-primary, .btn-secondary {
+      min-height: 50px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      border: 2px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    body.hc-mode .btn-primary {
+      background: #facc15;
+      color: #000000;
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
     }
 
     .end-screen {
       display: none;
       background: var(--card);
-      border: 3px solid #22c55e;
+      border: 3px solid var(--ok-border);
       border-radius: 16px;
-      padding: 26px 20px;
+      padding: 20px 16px;
       text-align: center;
-      margin-top: 18px;
-      box-shadow: 0 6px 20px rgba(21, 128, 61, 0.14);
+      margin-bottom: 12px;
     }
 
     .end-screen.show { display: block; }
+    .stars { font-size: 2.2rem; margin: 4px 0; }
+    .end-screen h2 { margin: 4px 0 8px 0; color: var(--ok); font-size: 1.35rem; }
 
-    .stars {
-      font-size: 40px;
-      margin: 6px 0;
+    .team-box {
+      background: var(--primary-soft);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      margin: 14px 0;
+      font-size: 0.95rem;
     }
 
-    .end-screen h2 {
-      margin: 6px 0;
-      color: var(--ok);
-      font-size: 24px;
+    body.hc-mode .team-box { border-left-color: #facc15; }
+
+    .end-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.72);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop[hidden] { display: none; }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
+    }
+
+    .modal-sheet {
+      background: var(--card);
+      color: var(--text);
+      border: 3px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    body.hc-mode .modal-header h2 { color: #facc15; }
+
+    .close-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .glossary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .glossary-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .glossary-term {
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    body.hc-mode .glossary-term { color: #facc15; }
+
+    .glossary-def { font-size: 0.92rem; color: var(--text); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    body.reduced-motion *,
+    body.reduced-motion *::before,
+    body.reduced-motion *::after {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">Zum Spiel springen</a>
+
   <div class="app">
     <header class="header-card">
       <div class="header-top">
-        <a href="index.html" style="color:#ffffff;text-decoration:none;background:rgba(255,255,255,0.22);padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;">← Alle BVJ-Spiele</a>
-        <span class="badge">🚲 Speedbike GmbH Ansbach</span>
-        <span class="badge">📦 Spiel-Typ: Lager-Sorter</span>
+        <a href="index.html" class="portal-back-link" aria-label="Zurück zur Übersicht aller BVJ-Spiele" style="color:#ffffff;text-decoration:none;background:rgba(255,255,255,0.22);border:1.5px solid rgba(255,255,255,0.45);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;min-height:38px;display:inline-flex;align-items:center;">&#8592; Alle BVJ-Spiele</a>
+        <span class="badge"><span aria-hidden="true">🚲</span> Speedbike GmbH Ansbach</span>
+        <span class="badge"><span aria-hidden="true">📦</span> Lager-Sorter</span>
       </div>
       <h1>Lager-Sorter: Wer macht was bei der Speedbike GmbH?</h1>
-      <p class="sub">Tippe zuerst eine Karte an. Tippe danach unten auf <strong>Lager</strong> oder <strong>Verkauf</strong>.</p>
+      <p class="sub">Ordne jede Aufgabe dem richtigen Bereich zu: <strong>Lager (Tim)</strong> oder <strong>Verkauf (Lena)</strong>.</p>
     </header>
 
-    <div class="status-bar">
-      <div class="score-pill" id="scoreDisplay">Punkte: 0 / 8</div>
-      <div class="progress-wrap">
-        <div class="progress-label" id="progressLabel">Sortiert: 0 von 8 Karten</div>
-        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <nav class="sticky-hud" aria-label="Lern-Hilfen und Fortschritt">
+      <div class="hud-status">
+        <div class="score-pill" id="scoreDisplay"><span aria-hidden="true">⭐</span> Punkte: 0 / 8</div>
+        <div class="progress-wrap">
+          <div class="progress-label" id="progressLabel">Sortiert: 0 von 8 Karten</div>
+          <div class="progress-track" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-valuetext="0 von 8 Karten sortiert">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
       </div>
-      <button type="button" class="btn-restart" id="topRestartBtn">🔄 Neu starten</button>
+
+      <div class="hud-toolbar" role="toolbar" aria-label="Lern-Hilfen">
+        <button type="button" class="tool-btn" id="btnAutoSpeak" aria-pressed="false">
+          <span aria-hidden="true">🔊</span><span>Vorlesen</span>
+        </button>
+        <button type="button" class="tool-btn" id="btnGlossary" aria-haspopup="dialog" aria-controls="glossaryDialog">
+          <span aria-hidden="true">📖</span><span>Wörter</span>
+        </button>
+        <button type="button" class="tool-btn" id="btnSettings" aria-expanded="false" aria-controls="udlDrawer">
+          <span aria-hidden="true">⚙️</span><span>Hilfen</span>
+        </button>
+      </div>
+
+      <div class="udl-drawer" id="udlDrawer" hidden>
+        <div class="udl-row">
+          <span class="udl-label"><span aria-hidden="true">🔤</span> Schrift-Größe:</span>
+          <div class="udl-choices" role="group" aria-label="Schrift-Größe wählen">
+            <button type="button" class="udl-chip" data-scale="1" aria-pressed="true">Normal</button>
+            <button type="button" class="udl-chip" data-scale="1.16" aria-pressed="false">Groß</button>
+            <button type="button" class="udl-chip" data-scale="1.32" aria-pressed="false">Sehr groß</button>
+          </div>
+        </div>
+        <div class="udl-row">
+          <span class="udl-label"><span aria-hidden="true">◐</span> Anzeige:</span>
+          <div class="udl-choices">
+            <button type="button" class="udl-chip" id="btnHighContrast" aria-pressed="false">Hoher Kontrast</button>
+            <button type="button" class="udl-chip" id="btnReducedMotion" aria-pressed="false">Ruhige Ansicht</button>
+          </div>
+        </div>
+        <div class="udl-row">
+          <span class="udl-label"><span aria-hidden="true">💡</span> Lern-Weg:</span>
+          <div class="udl-choices">
+            <button type="button" class="udl-chip" id="btnHintsMode" aria-pressed="true">Mit Tipps üben</button>
+          </div>
+        </div>
+        <p class="udl-privacy"><span aria-hidden="true">🔒</span> Ohne Anmeldung · Läuft auch offline · Einstellungen bleiben auf diesem Gerät.</p>
+      </div>
+    </nav>
+
+    <main id="mainContent">
+      <div class="mode-bar" id="modeBar">
+        <div class="mode-switch" role="group" aria-label="Karten-Ansicht wählen">
+          <button type="button" class="mode-btn" id="btnModeFocus" aria-pressed="true">
+            <span aria-hidden="true">🃏</span><span>1 Karte (Fokus)</span>
+          </button>
+          <button type="button" class="mode-btn" id="btnModeAll" aria-pressed="false">
+            <span aria-hidden="true">🗂️</span><span>Alle Karten</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="feedback" id="feedbackBox" role="status" aria-live="polite" aria-atomic="true"></div>
+
+      <div id="gameBoard">
+        <!-- Fokus-Ansicht: 1 aktive Karte -->
+        <section class="focus-card-box" id="focusView" aria-labelledby="focusHeading">
+          <div class="focus-top">
+            <span class="card-counter" id="focusCounter">Karte 1 von 8</span>
+            <button type="button" class="speak-btn" id="btnSpeakActive" aria-label="Aktuelle Aufgabe vorlesen">
+              <span aria-hidden="true">🔊</span>
+            </button>
+          </div>
+          <div class="focus-body">
+            <span class="focus-icon" id="focusIcon" aria-hidden="true">📦</span>
+            <h2 class="focus-text" id="focusHeading" tabindex="-1">Aufgabe wird geladen</h2>
+          </div>
+          <div class="hint-bar">
+            <button type="button" class="btn-hint" id="btnFocusHint"><span aria-hidden="true">💡</span> Tipp anzeigen</button>
+            <div class="hint-box" id="focusHintBox"></div>
+          </div>
+        </section>
+
+        <!-- Alle-Karten-Ansicht -->
+        <section id="allView" hidden aria-labelledby="poolHeading">
+          <h2 id="poolHeading" style="font-size:1rem; margin:0 0 8px 0; color:var(--primary);">1. Wähle eine Aufgaben-Karte:</h2>
+          <div class="cards-pool" id="cardsPool"></div>
+          <div class="hint-bar" style="margin-bottom:10px;">
+            <button type="button" class="btn-hint" id="btnAllHint"><span aria-hidden="true">💡</span> Tipp zur gewählten Karte</button>
+            <div class="hint-box" id="allHintBox"></div>
+          </div>
+        </section>
+
+        <!-- Ziel-Bereiche -->
+        <div class="zones" id="zonesWrap" role="group" aria-label="Bereich wählen">
+          <button type="button" class="zone-box lager" id="zoneLager">
+            <div>
+              <div class="zone-header"><span aria-hidden="true">📦</span> Lager (Tim)</div>
+              <div class="zone-sub">Waren-Eingang, Hochregal, Versand</div>
+            </div>
+            <span class="zone-count" id="countLager">0 sortiert</span>
+          </button>
+
+          <button type="button" class="zone-box verkauf" id="zoneVerkauf">
+            <div>
+              <div class="zone-header"><span aria-hidden="true">🏪</span> Verkauf (Lena)</div>
+              <div class="zone-sub">Laden, Beratung, Kunden-Kasse</div>
+            </div>
+            <span class="zone-count" id="countVerkauf">0 sortiert</span>
+          </button>
+        </div>
+
+        <!-- Einklappbare Liste der sortierten Karten -->
+        <details class="sorted-drawer" id="sortedDrawer">
+          <summary id="sortedSummary">📋 Schon sortierte Karten ansehen (0)</summary>
+          <div class="sorted-columns">
+            <div>
+              <h3 class="sorted-col-title"><span aria-hidden="true">📦</span> Lager (bei Tim)</h3>
+              <div class="sorted-list" id="listLager"></div>
+            </div>
+            <div>
+              <h3 class="sorted-col-title"><span aria-hidden="true">🏪</span> Verkauf (bei Lena)</h3>
+              <div class="sorted-list" id="listVerkauf"></div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <section class="end-screen" id="endScreen" aria-labelledby="endHeading">
+        <div class="stars" id="starsDisplay" aria-hidden="true">⭐⭐⭐</div>
+        <h2 id="endHeading" tabindex="-1">Super gemacht!</h2>
+        <p id="endSummary" style="font-weight:700;"></p>
+        <div class="team-box">
+          <strong><span aria-hidden="true">💬</span> Team-Impuls &amp; Praxis-Tipp:</strong><br>
+          Überlege für Betrieb und Fachraum: Warum hat jedes Werkzeug einen festen Platz und warum arbeiten Lager und Verkauf Hand in Hand? Tausche dich aus!
+        </div>
+        <div class="end-actions">
+          <button type="button" class="btn-primary" id="btnRetryMissed" hidden>🎯 Fehler nochmal üben</button>
+          <button type="button" class="btn-secondary" id="endRestartBtn">🔄 Alle nochmal starten</button>
+        </div>
+      </section>
+
+      <div class="footer-actions">
+        <button type="button" class="btn-secondary" id="topRestartBtn">🔄 Neu starten</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Wort-Speicher Dialog -->
+  <div class="modal-backdrop" id="glossaryDialog" role="dialog" aria-modal="true" aria-labelledby="glossaryTitle" hidden>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="glossaryTitle"><span aria-hidden="true">📖</span> Wort-Speicher</h2>
+        <button type="button" class="close-btn" id="btnCloseGlossary">✕ Schließen</button>
+      </div>
+      <div class="glossary-list" id="glossaryList"></div>
     </div>
-
-    <div class="feedback" id="feedbackBox" aria-live="polite"></div>
-
-    <div id="poolSection">
-      <p class="section-title">1️⃣ Wähle eine Aufgaben-Karte aus:</p>
-      <div class="cards-pool" id="cardsPool"></div>
-    </div>
-
-    <p class="section-title">2️⃣ Tippe auf den richtigen Bereich:</p>
-    <div class="zones">
-      <button type="button" class="zone-box lager" id="zoneLager">
-        <div class="zone-header">📦 Lager (bei Tim)</div>
-        <div class="zone-sub">Waren-Eingang, Hochregal, Kleinteile &amp; Versand</div>
-        <div class="sorted-list" id="listLager"></div>
-      </button>
-
-      <button type="button" class="zone-box verkauf" id="zoneVerkauf">
-        <div class="zone-header">🏪 Verkauf (bei Lena)</div>
-        <div class="zone-sub">Verkaufs-Raum, Beratung &amp; Kunden-Kasse</div>
-        <div class="sorted-list" id="listVerkauf"></div>
-      </button>
-    </div>
-
-    <section class="end-screen" id="endScreen">
-      <div class="stars" id="starsDisplay">⭐⭐⭐</div>
-      <h2>Super gemacht!</h2>
-      <p id="endSummary" style="font-size: 17px; font-weight: 600;"></p>
-      <button type="button" class="btn-restart" id="endRestartBtn" style="font-size: 17px; padding: 14px 26px;">🔄 Neu starten</button>
-    </section>
   </div>
 
   <script>
     const TASKS = [
-      { id: 1, icon: "🚚", text: "Pakete vom Lkw am Waren-Eingang zählen", target: "lager", info: "Richtig! Tim prüft am Waren-Eingang alle Pakete." },
-      { id: 2, icon: "🛒", text: "Kunden freundlich beim Helm-Kauf beraten", target: "verkauf", info: "Genau! Lena berät die Kunden vorne im Verkaufs-Raum." },
-      { id: 3, icon: "📦", text: "Neue E-Bike-Kartons ins Hochregal stellen", target: "lager", info: "Stimmt! Große Kartons stehen hinten im Hochregal-Lager." },
-      { id: 4, icon: "💶", text: "An der Kasse Geld annehmen und Bon drucken", target: "verkauf", info: "Richtig! Die Kasse steht vorne bei Lena im Laden." },
-      { id: 5, icon: "🔩", text: "Klingeln und Brems-Beläge im Kleinteile-Lager ordnen", target: "lager", info: "Super! Kleine Teile sortiert Jonas im Kleinteile-Lager." },
-      { id: 6, icon: "🏷️", text: "Preis-Schilder im Verkaufs-Raum anbringen", target: "verkauf", info: "Genau! Im Verkaufs-Raum brauchen alle Räder klare Preise." },
-      { id: 7, icon: "✉️", text: "Online-Bestellungen im Versand-Bereich verpacken", target: "lager", info: "Richtig! Der Versand-Bereich gehört hinten zum Lager." },
-      { id: 8, icon: "🚲", text: "Ein Kinder-Rad für eine Probe-Fahrt bereitstellen", target: "verkauf", info: "Stimmt! Probe-Fahrten betreut Lena vorne im Verkauf." }
+      { id: 1, icon: "🚚", text: "Pakete vom Lkw am Waren-Eingang zählen", target: "lager", tipp: "Lkw-Lieferungen kommen immer hinten an die Rampe.", info: "Richtig! Tim prüft am Waren-Eingang alle Pakete." },
+      { id: 2, icon: "🛒", text: "Kunden freundlich beim Helm-Kauf beraten", target: "verkauf", tipp: "Kunden suchen vorne im Laden einen passenden Helm.", info: "Genau! Lena berät die Kunden vorne im Verkaufs-Raum." },
+      { id: 3, icon: "📦", text: "Neue E-Bike-Kartons ins Hochregal stellen", target: "lager", tipp: "Große Kartons stehen in hohen Regalen hinten.", info: "Stimmt! Große Kartons stehen hinten im Hochregal-Lager." },
+      { id: 4, icon: "💶", text: "An der Kasse Geld annehmen und Bon drucken", target: "verkauf", tipp: "Kunden zahlen ihre Räder vorne an der Kasse.", info: "Richtig! Die Kasse steht vorne bei Lena im Laden." },
+      { id: 5, icon: "🔩", text: "Klingeln und Brems-Beläge im Kleinteile-Lager ordnen", target: "lager", tipp: "Ersatz-Teile in kleinen Boxen gehören ins Lager.", info: "Super! Kleine Teile sortiert Jonas im Kleinteile-Lager." },
+      { id: 6, icon: "🏷️", text: "Preis-Schilder im Verkaufs-Raum anbringen", target: "verkauf", tipp: "Kunden müssen die Preise im Laden lesen können.", info: "Genau! Im Verkaufs-Raum brauchen alle Räder klare Preise." },
+      { id: 7, icon: "✂️", text: "Pack-Messer und Klebeband am Pack-Tisch ordentlich zurücklegen", target: "lager", tipp: "Arbeits-Platz-Ordnung gilt am Pack-Tisch und im Fachraum.", info: "Richtig! Im Lager und Fachraum hat jedes Werkzeug seinen festen Platz." },
+      { id: 8, icon: "🧹", text: "Schaufenster und Fahrrad-Ständer vorne für Kunden sauber halten", target: "verkauf", tipp: "Vorne im Laden soll alles für Gäste einladend aussehen.", info: "Stimmt! Lena hält vorne den Verkaufs-Raum ordentlich für Kunden." }
     ];
 
+    const GLOSSARY = [
+      { term: "Arbeits-Platz", def: "Der feste Tisch oder Bereich, an dem du sauber und sicher arbeitest." },
+      { term: "Fachraum-Ordnung", def: "Regeln im Schul-Lager: feste Werkzeug-Plätze, freie Gänge, sauber aufräumen." },
+      { term: "Waren-Eingang", def: "Hier kommen neue Pakete vom Lkw im Lager an." },
+      { term: "Hochregal-Lager", def: "Hohe Regale im Lager für große Fahrrad-Kartons." },
+      { term: "Kleinteile-Lager", def: "Kleine Kästen für Klingeln, Schrauben und Brems-Beläge." },
+      { term: "Versand-Bereich", def: "Hier verpackt das Lager-Team Online-Bestellungen." },
+      { term: "Verkaufs-Raum", def: "Der Laden vorne für Kunden, Beratung und Kasse." }
+    ];
+
+    /* === UDL & Diklusion Modul === */
+    const PREFS_KEY = "bvj_udl_prefs_v1";
+    const defaultPrefs = {
+      fontScale: 1,
+      hc: Boolean(window.matchMedia && window.matchMedia("(prefers-contrast: more)").matches),
+      reducedMotion: Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches),
+      autoSpeak: false,
+      showHints: true
+    };
+    let prefs = { ...defaultPrefs };
+    try {
+      const saved = JSON.parse(localStorage.getItem(PREFS_KEY) || "null");
+      if (saved && typeof saved === "object") prefs = { ...defaultPrefs, ...saved };
+    } catch {}
+
+    function savePrefs() {
+      try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {}
+    }
+
+    function cleanForSpeech(text) {
+      if (!text) return "";
+      let t = String(text);
+      t = t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F✔✖➜➔●○►✕]/gu, " ");
+      t = t.replace(/&amp;/g, " und ");
+      t = t.replace(/\bE-Bikes?\b/g, (m) => m.replace("-", "___"))
+           .replace(/\bE-Mails?\b/g, (m) => m.replace("-", "___"))
+           .replace(/\bW-Fragen?\b/g, (m) => m.replace("-", "___"));
+      t = t.replace(/\bWin\s*\+\s*L\b/gi, "Windows plus L")
+           .replace(/\bPSA\b/g, "P S A")
+           .replace(/\bPDF\b/g, "P D F")
+           .replace(/\bLkw\b/gi, "L K W")
+           .replace(/\bPC\b/g, "P C")
+           .replace(/\b112\b/g, "eins eins zwei")
+           .replace(/\b110\b/g, "eins eins null")
+           .replace(/(\d+)\s*-\s*kg\b/gi, "$1 Kilogramm ")
+           .replace(/(\d+)\s*kg\b/gi, "$1 Kilogramm");
+      for (let i = 0; i < 4; i++) {
+        t = t.replace(/([A-Za-zÄÖÜäöüß]{2,})-([A-Za-zÄÖÜäöüß]+)/g, (_, a, b) => a + b.toLowerCase());
+      }
+      t = t.replace(/___/g, "-").replace(/[→➜]/g, " zu ").replace(/\s+/g, " ").trim();
+      return t;
+    }
+
+    function stopSpeech() {
+      try {
+        if ("speechSynthesis" in window && typeof window.speechSynthesis.cancel === "function") {
+          window.speechSynthesis.cancel();
+        }
+      } catch {}
+    }
+
+    function speakText(text) {
+      const cleaned = cleanForSpeech(text);
+      if (!cleaned) return;
+      try {
+        if (!("speechSynthesis" in window) || typeof window.SpeechSynthesisUtterance !== "function") return;
+        window.speechSynthesis.cancel();
+        const u = new window.SpeechSynthesisUtterance(cleaned);
+        u.lang = "de-DE";
+        u.rate = 0.94;
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    const btnAutoSpeak = document.getElementById("btnAutoSpeak");
+    const btnGlossary = document.getElementById("btnGlossary");
+    const btnSettings = document.getElementById("btnSettings");
+    const udlDrawer = document.getElementById("udlDrawer");
+    const btnHighContrast = document.getElementById("btnHighContrast");
+    const btnReducedMotion = document.getElementById("btnReducedMotion");
+    const btnHintsMode = document.getElementById("btnHintsMode");
+    const glossaryDialog = document.getElementById("glossaryDialog");
+    const btnCloseGlossary = document.getElementById("btnCloseGlossary");
+    const glossaryList = document.getElementById("glossaryList");
+
+    /* === Spiel-Variablen === */
+    let activeRoundTasks = [];
     let remaining = [];
     let selectedId = null;
     let score = 0;
     let sortedCount = 0;
-    let hadError = new Set();
+    let lagerCount = 0;
+    let verkaufCount = 0;
+    let hadErrorCurrentRound = new Set();
+    let missedIds = new Set();
+    let viewMode = "focus"; // 'focus' | 'all'
 
+    const btnModeFocus = document.getElementById("btnModeFocus");
+    const btnModeAll = document.getElementById("btnModeAll");
+    const modeBar = document.getElementById("modeBar");
+    const focusView = document.getElementById("focusView");
+    const allView = document.getElementById("allView");
+    const focusCounter = document.getElementById("focusCounter");
+    const focusIcon = document.getElementById("focusIcon");
+    const focusHeading = document.getElementById("focusHeading");
+    const btnFocusHint = document.getElementById("btnFocusHint");
+    const focusHintBox = document.getElementById("focusHintBox");
+    const btnAllHint = document.getElementById("btnAllHint");
+    const allHintBox = document.getElementById("allHintBox");
     const poolEl = document.getElementById("cardsPool");
+    const zonesWrap = document.getElementById("zonesWrap");
+    const countLager = document.getElementById("countLager");
+    const countVerkauf = document.getElementById("countVerkauf");
     const listLager = document.getElementById("listLager");
     const listVerkauf = document.getElementById("listVerkauf");
+    const sortedSummary = document.getElementById("sortedSummary");
     const feedbackBox = document.getElementById("feedbackBox");
     const scoreDisplay = document.getElementById("scoreDisplay");
     const progressLabel = document.getElementById("progressLabel");
+    const progressBar = document.getElementById("progressBar");
     const progressFill = document.getElementById("progressFill");
+    const gameBoard = document.getElementById("gameBoard");
     const endScreen = document.getElementById("endScreen");
+    const endHeading = document.getElementById("endHeading");
     const endSummary = document.getElementById("endSummary");
     const starsDisplay = document.getElementById("starsDisplay");
-    const poolSection = document.getElementById("poolSection");
+    const btnRetryMissed = document.getElementById("btnRetryMissed");
+
+    function syncHintVisibility() {
+      btnFocusHint.hidden = !prefs.showHints;
+      btnAllHint.hidden = !prefs.showHints;
+      if (!prefs.showHints) {
+        focusHintBox.classList.remove("show");
+        allHintBox.classList.remove("show");
+      }
+    }
+
+    function applyPrefs() {
+      document.documentElement.style.setProperty("--font-scale", String(prefs.fontScale || 1));
+      document.body.classList.toggle("hc-mode", Boolean(prefs.hc));
+      document.body.classList.toggle("reduced-motion", Boolean(prefs.reducedMotion));
+
+      btnAutoSpeak.setAttribute("aria-pressed", String(Boolean(prefs.autoSpeak)));
+      btnHighContrast.setAttribute("aria-pressed", String(Boolean(prefs.hc)));
+      btnReducedMotion.setAttribute("aria-pressed", String(Boolean(prefs.reducedMotion)));
+      btnHintsMode.setAttribute("aria-pressed", String(Boolean(prefs.showHints)));
+      document.querySelectorAll("[data-scale]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(Number(b.dataset.scale) === Number(prefs.fontScale)));
+      });
+      syncHintVisibility();
+    }
+
+    function speakCurrent() {
+      const item = remaining.find((t) => t.id === selectedId) || remaining[0];
+      if (!item) return;
+      speakText(`${item.text}. Wohin gehört das? Lager oder Verkauf?`);
+    }
+
+    btnAutoSpeak.addEventListener("click", () => {
+      prefs.autoSpeak = !prefs.autoSpeak;
+      savePrefs();
+      applyPrefs();
+      if (prefs.autoSpeak) speakCurrent();
+      else stopSpeech();
+    });
+
+    btnSettings.addEventListener("click", () => {
+      const open = udlDrawer.hidden;
+      udlDrawer.hidden = !open;
+      btnSettings.setAttribute("aria-expanded", String(open));
+    });
+
+    document.querySelectorAll("[data-scale]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        prefs.fontScale = Number(btn.dataset.scale);
+        savePrefs();
+        applyPrefs();
+      });
+    });
+
+    btnHighContrast.addEventListener("click", () => {
+      prefs.hc = !prefs.hc;
+      savePrefs();
+      applyPrefs();
+    });
+
+    btnReducedMotion.addEventListener("click", () => {
+      prefs.reducedMotion = !prefs.reducedMotion;
+      savePrefs();
+      applyPrefs();
+    });
+
+    btnHintsMode.addEventListener("click", () => {
+      prefs.showHints = !prefs.showHints;
+      savePrefs();
+      applyPrefs();
+    });
+
+    function buildGlossary() {
+      glossaryList.innerHTML = "";
+      GLOSSARY.forEach((entry) => {
+        const row = document.createElement("div");
+        row.className = "glossary-item";
+        const textWrap = document.createElement("div");
+        textWrap.style.minWidth = "0";
+        textWrap.innerHTML = `<div class="glossary-term">${entry.term}</div><div class="glossary-def">${entry.def}</div>`;
+        const spk = document.createElement("button");
+        spk.type = "button";
+        spk.className = "speak-btn";
+        spk.setAttribute("aria-label", `${cleanForSpeech(entry.term)} vorlesen`);
+        spk.innerHTML = `<span aria-hidden="true">🔊</span>`;
+        spk.addEventListener("click", () => speakText(`${entry.term}. ${entry.def}`));
+        row.appendChild(textWrap);
+        row.appendChild(spk);
+        glossaryList.appendChild(row);
+      });
+    }
+
+    function openGlossary() {
+      glossaryDialog.hidden = false;
+      btnCloseGlossary.focus();
+    }
+
+    function closeGlossary() {
+      glossaryDialog.hidden = true;
+      stopSpeech();
+      btnGlossary.focus();
+    }
+
+    btnGlossary.addEventListener("click", openGlossary);
+    btnCloseGlossary.addEventListener("click", closeGlossary);
+    glossaryDialog.addEventListener("click", (e) => {
+      if (e.target === glossaryDialog) closeGlossary();
+    });
 
     function shuffle(arr) {
       const copy = [...arr];
@@ -383,98 +1310,224 @@
     }
 
     function updateHeader() {
-      scoreDisplay.textContent = `Punkte: ${score} / ${TASKS.length}`;
-      progressLabel.textContent = `Sortiert: ${sortedCount} von ${TASKS.length} Karten`;
-      progressFill.style.width = `${(sortedCount / TASKS.length) * 100}%`;
+      const total = activeRoundTasks.length;
+      scoreDisplay.innerHTML = `<span aria-hidden="true">⭐</span> Punkte: ${score} / ${total}`;
+      progressLabel.textContent = `Sortiert: ${sortedCount} von ${total} Karten`;
+      progressBar.setAttribute("aria-valuemax", String(total));
+      progressBar.setAttribute("aria-valuenow", String(sortedCount));
+      progressBar.setAttribute("aria-valuetext", `${sortedCount} von ${total} Karten sortiert`);
+      progressFill.style.width = `${total ? (sortedCount / total) * 100 : 0}%`;
+      countLager.textContent = `${lagerCount} sortiert`;
+      countVerkauf.textContent = `${verkaufCount} sortiert`;
+      sortedSummary.textContent = `📋 Schon sortierte Karten ansehen (${sortedCount})`;
     }
 
-    function renderPool() {
-      poolEl.innerHTML = "";
-      remaining.forEach((item) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "task-card" + (item.id === selectedId ? " selected" : "");
-        btn.innerHTML = `<span style="font-size:22px;">${item.icon}</span><span>${item.text}</span>`;
-        btn.addEventListener("click", () => {
-          selectedId = item.id;
-          renderPool();
-          showFeedback("info", "Karte gewählt! Tippe jetzt unten auf Lager oder Verkauf.");
+    function setViewMode(mode) {
+      viewMode = mode;
+      btnModeFocus.setAttribute("aria-pressed", String(mode === "focus"));
+      btnModeAll.setAttribute("aria-pressed", String(mode === "all"));
+      focusView.hidden = mode !== "focus";
+      allView.hidden = mode !== "all";
+      zonesWrap.classList.toggle("sticky-bottom", mode === "all");
+
+      if (mode === "focus" && remaining.length > 0) {
+        selectedId = remaining[0].id;
+      }
+      renderCards();
+    }
+
+    function renderCards() {
+      focusHintBox.classList.remove("show");
+      focusHintBox.textContent = "";
+      allHintBox.classList.remove("show");
+      allHintBox.textContent = "";
+
+      if (remaining.length === 0) {
+        focusView.hidden = true;
+        allView.hidden = true;
+        return;
+      }
+
+      if (viewMode === "focus") {
+        focusView.hidden = false;
+        allView.hidden = true;
+        const current = remaining[0];
+        selectedId = current.id;
+        const cardNum = sortedCount + 1;
+        const total = activeRoundTasks.length;
+        focusCounter.textContent = `Karte ${cardNum} von ${total}`;
+        focusIcon.textContent = current.icon;
+        focusHeading.textContent = current.text;
+        if (prefs.autoSpeak) speakCurrent();
+      } else {
+        focusView.hidden = true;
+        allView.hidden = false;
+        poolEl.innerHTML = "";
+        remaining.forEach((item) => {
+          const isSelected = item.id === selectedId;
+          const row = document.createElement("div");
+          row.className = "card-row";
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "task-card";
+          btn.setAttribute("aria-pressed", String(isSelected));
+          btn.innerHTML = `<span style="font-size:1.35rem;" aria-hidden="true">${item.icon}</span><span style="min-width:0;">${item.text}${isSelected ? '<br><span class="selected-tag">👉 Gewählt</span>' : ''}</span>`;
+          btn.addEventListener("click", () => {
+            selectedId = item.id;
+            renderCards();
+            showFeedback("info", "👉 Karte gewählt! Tippe jetzt unten auf Lager oder Verkauf.");
+            if (prefs.autoSpeak) speakText(item.text);
+          });
+
+          const spk = document.createElement("button");
+          spk.type = "button";
+          spk.className = "speak-btn";
+          spk.setAttribute("aria-label", `Karte vorlesen: ${cleanForSpeech(item.text)}`);
+          spk.innerHTML = `<span aria-hidden="true">🔊</span>`;
+          spk.addEventListener("click", () => speakText(item.text));
+
+          row.appendChild(btn);
+          row.appendChild(spk);
+          poolEl.appendChild(row);
         });
-        poolEl.appendChild(btn);
-      });
-      poolSection.style.display = remaining.length > 0 ? "block" : "none";
+      }
     }
 
     function handleZoneClick(zoneName) {
       if (remaining.length === 0) return;
+      if (viewMode === "focus") {
+        selectedId = remaining[0].id;
+      }
       if (selectedId === null) {
-        showFeedback("info", "Tippe zuerst oben eine Aufgaben-Karte an!");
+        showFeedback("info", "👉 Tippe zuerst oben eine Aufgaben-Karte an!");
         return;
       }
       const item = remaining.find((t) => t.id === selectedId);
       if (!item) return;
 
       if (item.target === zoneName) {
-        if (!hadError.has(item.id)) {
+        if (!hadErrorCurrentRound.has(item.id)) {
           score += 1;
         }
         sortedCount += 1;
         remaining = remaining.filter((t) => t.id !== item.id);
-        selectedId = null;
+        selectedId = viewMode === "focus" && remaining.length > 0 ? remaining[0].id : null;
 
         const chip = document.createElement("div");
         chip.className = "sorted-chip";
-        chip.textContent = `✅ ${item.icon} ${item.text}`;
+        chip.textContent = `✔ ${item.icon} ${item.text}`;
         if (zoneName === "lager") {
+          lagerCount += 1;
           listLager.appendChild(chip);
         } else {
+          verkaufCount += 1;
           listVerkauf.appendChild(chip);
         }
 
-        showFeedback("ok", "✅ " + item.info);
+        showFeedback("ok", `✔ ${item.info}`);
         updateHeader();
-        renderPool();
+        renderCards();
 
         if (remaining.length === 0) {
           finishGame();
+        } else {
+          if (prefs.autoSpeak && viewMode === "all") speakText(item.info);
         }
       } else {
-        hadError.add(item.id);
+        hadErrorCurrentRound.add(item.id);
+        missedIds.add(item.id);
         const rightArea = item.target === "lager" ? "Lager (bei Tim)" : "Verkauf (bei Lena)";
-        showFeedback("err", `❌ Nicht ganz! Diese Aufgabe gehört in den Bereich: ${rightArea}. Versuche es nochmal!`);
+        const msg = `✖ Nicht ganz! Diese Aufgabe gehört in den Bereich: ${rightArea}. Versuche es nochmal!`;
+        showFeedback("err", msg);
+        if (prefs.autoSpeak) speakText(msg);
       }
     }
 
     function finishGame() {
+      const total = activeRoundTasks.length;
+      gameBoard.style.display = "none";
+      modeBar.style.display = "none";
       let stars = "⭐";
-      if (score >= 7) stars = "⭐⭐⭐";
-      else if (score >= 5) stars = "⭐⭐";
+      if (score >= Math.ceil(total * 0.85)) stars = "⭐⭐⭐";
+      else if (score >= Math.ceil(total * 0.55)) stars = "⭐⭐";
 
       starsDisplay.textContent = stars;
-      endSummary.textContent = `Du hast ${score} von ${TASKS.length} Punkten im ersten Versuch erreicht!`;
+      endSummary.textContent = `Du hast ${score} von ${total} Punkten im ersten Versuch erreicht!`;
+      if (missedIds.size > 0) {
+        btnRetryMissed.hidden = false;
+        btnRetryMissed.textContent = `🎯 Fehler nochmal üben (${missedIds.size})`;
+      } else {
+        btnRetryMissed.hidden = true;
+      }
       endScreen.classList.add("show");
+      endHeading.focus();
+      if (prefs.autoSpeak) speakText(`Super gemacht! ${endSummary.textContent}`);
     }
 
-    function startGame() {
-      remaining = shuffle(TASKS);
-      selectedId = null;
+    function startGame(customIds) {
+      activeRoundTasks = customIds ? TASKS.filter((t) => customIds.has(t.id)) : [...TASKS];
+      remaining = shuffle(activeRoundTasks);
+      selectedId = viewMode === "focus" && remaining.length > 0 ? remaining[0].id : null;
       score = 0;
       sortedCount = 0;
-      hadError = new Set();
+      lagerCount = 0;
+      verkaufCount = 0;
+      hadErrorCurrentRound = new Set();
+      missedIds = new Set();
       listLager.innerHTML = "";
       listVerkauf.innerHTML = "";
       feedbackBox.className = "feedback";
+      feedbackBox.textContent = "";
+      gameBoard.style.display = "block";
+      modeBar.style.display = "flex";
       endScreen.classList.remove("show");
       updateHeader();
-      renderPool();
+      renderCards();
     }
 
+    document.getElementById("btnSpeakActive").addEventListener("click", speakCurrent);
+
+    btnFocusHint.addEventListener("click", () => {
+      const item = remaining[0];
+      if (!item) return;
+      focusHintBox.textContent = `💡 Tipp: ${item.tipp}`;
+      focusHintBox.classList.add("show");
+      if (prefs.autoSpeak) speakText(focusHintBox.textContent);
+    });
+
+    btnAllHint.addEventListener("click", () => {
+      const item = remaining.find((t) => t.id === selectedId);
+      if (!item) {
+        allHintBox.textContent = "💡 Tipp: Wähle zuerst eine Karte aus.";
+      } else {
+        allHintBox.textContent = `💡 Tipp: ${item.tipp}`;
+      }
+      allHintBox.classList.add("show");
+      if (prefs.autoSpeak) speakText(allHintBox.textContent);
+    });
+
+    btnModeFocus.addEventListener("click", () => setViewMode("focus"));
+    btnModeAll.addEventListener("click", () => setViewMode("all"));
     document.getElementById("zoneLager").addEventListener("click", () => handleZoneClick("lager"));
     document.getElementById("zoneVerkauf").addEventListener("click", () => handleZoneClick("verkauf"));
-    document.getElementById("topRestartBtn").addEventListener("click", startGame);
-    document.getElementById("endRestartBtn").addEventListener("click", startGame);
+    btnRetryMissed.addEventListener("click", () => startGame(new Set(missedIds)));
+    document.getElementById("topRestartBtn").addEventListener("click", () => startGame(null));
+    document.getElementById("endRestartBtn").addEventListener("click", () => startGame(null));
 
-    startGame();
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !glossaryDialog.hidden) {
+        closeGlossary();
+        return;
+      }
+      if (!glossaryDialog.hidden || e.ctrlKey || e.metaKey || e.altKey || remaining.length === 0) return;
+      if (e.key === "1") handleZoneClick("lager");
+      else if (e.key === "2") handleZoneClick("verkauf");
+    });
+
+    buildGlossary();
+    applyPrefs();
+    startGame(null);
   </script>
 </body>
 </html>

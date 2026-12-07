@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#163252">
+  <title>Praktikums-Simulator – Speedbike GmbH (Bonus 01)</title>
+  <style>
+    :root {
+      --font-scale: 1;
+      --primary: #163252;
+      --primary-deep: #0f233b;
+      --primary-soft: #e0f2fe;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --focus: #d97706;
+      --ok: #14532d;
+      --ok-border: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #7f1d1d;
+      --err-border: #b91c1c;
+      --err-bg: #fee2e2;
+      --info: #713f12;
+      --info-border: #ca8a04;
+      --info-bg: #fef9c3;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --text: #0f172a;
+      --muted: #334155;
+      --border: #94a3b8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { overflow-x: clip; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: clip;
+    }
+
+    body.hc-mode {
+      --primary: #000000;
+      --primary-deep: #000000;
+      --primary-soft: #111827;
+      --accent: #facc15;
+      --accent-soft: #1e293b;
+      --focus: #facc15;
+      --ok: #ffffff;
+      --ok-border: #4ade80;
+      --ok-bg: #052e16;
+      --err: #ffffff;
+      --err-border: #f87171;
+      --err-bg: #450a0a;
+      --info: #ffffff;
+      --info-border: #facc15;
+      --info-bg: #1e1b08;
+      --bg: #000000;
+      --card: #0f172a;
+      --surface: #1e293b;
+      --text: #ffffff;
+      --muted: #f1f5f9;
+      --border: #facc15;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 12px;
+      z-index: 1000;
+      background: var(--primary);
+      color: #ffffff;
+      border: 3px solid var(--focus);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    .app { max-width: 880px; margin: 0 auto; }
+
+    .header-card {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+      color: #ffffff;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+    }
+
+    body.hc-mode .header-card { border-color: var(--border); }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .portal-back-link {
+      color: #ffffff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 8px 0 4px 0;
+      font-size: clamp(1.12rem, 3.6vw, 1.45rem);
+      line-height: 1.25;
+      overflow-wrap: break-word;
+    }
+
+    .sub { margin: 0; font-size: 0.9rem; color: #e2e8f0; }
+
+    /* Sticky HUD */
+    .sticky-hud {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+    }
+
+    .hud-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .score-pill {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1.5px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    body.hc-mode .score-pill { color: #facc15; }
+
+    .progress-wrap { flex: 1; min-width: 140px; }
+
+    .progress-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    body.hc-mode .progress-track { background: #000000; }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #16a34a;
+      transition: width 0.25s ease;
+    }
+
+    body.hc-mode .progress-fill { background: #facc15; }
+
+    .hud-toolbar { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tool-btn {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 46px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: clamp(13px, calc(13.5px * var(--font-scale)), 17px);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .tool-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    .tool-btn[aria-pressed="true"],
+    .tool-btn[aria-expanded="true"] {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    body.hc-mode .tool-btn[aria-pressed="true"],
+    body.hc-mode .tool-btn[aria-expanded="true"] {
+      background: #facc15;
+      color: #000000;
+      border-color: #facc15;
+    }
+
+    .udl-drawer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+
+    .udl-drawer[hidden] { display: none; }
+
+    .udl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .udl-label { font-size: 0.9rem; font-weight: 800; color: var(--text); }
+    .udl-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .udl-chip {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .udl-chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    body.hc-mode .udl-chip[aria-pressed="true"] {
+      background: #facc15;
+      color: #000000;
+      border-color: #facc15;
+    }
+
+    .udl-privacy { margin: 2px 0 0 0; font-size: 0.82rem; color: var(--muted); }
+
+    /* Simulator Card */
+    .sim-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      margin-bottom: 12px;
+    }
+
+    .scene-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    body.hc-mode .scene-box { border-left-color: #facc15; }
+
+    .scene-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .scene-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .scene-icon {
+      font-size: 1.55rem;
+      flex-shrink: 0;
+    }
+
+    .scene-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    body.hc-mode .scene-title { color: #facc15; }
+
+    .scene-text {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      overflow-wrap: break-word;
+    }
+
+    .speak-btn {
+      min-width: 46px;
+      min-height: 46px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .speak-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: var(--card);
+      border: 2.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-wrap: break-word;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .choice-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    body.hc-mode .choice-letter {
+      background: #facc15;
+      color: #000000;
+    }
+
+    .choice-text-wrap {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .state-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1.5px solid transparent;
+    }
+
+    .state-badge.ok { background: var(--card); color: var(--ok); border-color: var(--ok-border); }
+    .state-badge.err { background: var(--card); color: var(--err); border-color: var(--err-border); }
+
+    .choice-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      border-width: 3px;
+      color: var(--ok);
+    }
+
+    .choice-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      border-style: dashed;
+      border-width: 3px;
+      color: var(--err);
+    }
+
+    .hint-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-hint {
+      min-height: 46px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--info-border);
+      background: var(--info-bg);
+      color: var(--info);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .btn-hint[hidden] { display: none; }
+
+    .hint-box {
+      width: 100%;
+      background: var(--info-bg);
+      color: var(--info);
+      border: 2px solid var(--info-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: none;
+      overflow-wrap: break-word;
+    }
+
+    .hint-box.show { display: block; }
+
+    .feedback {
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: none;
+      overflow-wrap: break-word;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok); border: 3px solid var(--ok-border); }
+    .feedback.err { background: var(--err-bg); color: var(--err); border: 3px dashed var(--err-border); }
+
+    .btn-primary, .btn-secondary {
+      min-height: 52px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      border: 2px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    body.hc-mode .btn-primary { background: #facc15; color: #000000; }
+
+    .btn-next {
+      margin-top: 12px;
+      display: none;
+    }
+
+    .btn-next.show { display: inline-flex; }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .end-screen {
+      display: none;
+      background: var(--card);
+      border: 3px solid var(--ok-border);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .end-screen.show { display: block; }
+    .stars { font-size: 2.2rem; margin: 4px 0; }
+    .end-screen h2 { margin: 4px 0 8px 0; color: var(--ok); font-size: 1.35rem; }
+
+    .team-box {
+      background: var(--primary-soft);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      margin: 14px 0;
+      font-size: 0.95rem;
+    }
+
+    body.hc-mode .team-box { border-left-color: #facc15; }
+
+    .end-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.72);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop[hidden] { display: none; }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
+    }
+
+    .modal-sheet {
+      background: var(--card);
+      color: var(--text);
+      border: 3px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .modal-header h2 { margin: 0; font-size: 1.15rem; color: var(--primary); }
+    body.hc-mode .modal-header h2 { color: #facc15; }
+
+    .close-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .glossary-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .glossary-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .glossary-term { font-weight: 800; color: var(--primary); margin-bottom: 2px; }
+    body.hc-mode .glossary-term { color: #facc15; }
+    .glossary-def { font-size: 0.92rem; color: var(--text); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    body.reduced-motion *,
+    body.reduced-motion *::before,
+    body.reduced-motion *::after {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Zum Spiel springen</a>
+
+  <div class="app">
+    <header class="header-card">
+      <div class="header-top">
+        <a href="index.html" class="portal-back-link" aria-label="Zurück zur Übersicht aller BVJ-Spiele" style="color:#ffffff;text-decoration:none;background:rgba(255,255,255,0.22);border:1.5px solid rgba(255,255,255,0.45);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;min-height:38px;display:inline-flex;align-items:center;">&#8592; Alle BVJ-Spiele</a>
+        <span class="badge"><span aria-hidden="true">🚲</span> Speedbike GmbH Ansbach</span>
+        <span class="badge"><span aria-hidden="true">🚑</span> Praktikums-Simulator</span>
+      </div>
+      <h1>Praktikums-Simulator: Notfall, Flucht-Weg und Hygiene</h1>
+      <p class="sub">Hilf Jonas bei der Speedbike GmbH. Entscheide in 7 Situationen richtig!</p>
+    </header>
+
+    <nav class="sticky-hud" aria-label="Lern-Hilfen und Fortschritt">
+      <div class="hud-status">
+        <div class="score-pill" id="scoreDisplay"><span aria-hidden="true">⭐</span> Punkte: 0 / 7</div>
+        <div class="progress-wrap">
+          <div class="progress-label" id="progressLabel">Situation 1 von 7</div>
+          <div class="progress-track" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" aria-valuetext="0 von 7 Situationen gelöst">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-toolbar" role="toolbar" aria-label="Lern-Hilfen">
+        <button type="button" class="tool-btn" id="btnAutoSpeak" aria-pressed="false">
+          <span aria-hidden="true">🔊</span><span>Vorlesen</span>
+        </button>
+        <button type="button" class="tool-btn" id="btnGlossary" aria-haspopup="dialog" aria-controls="glossaryDialog">
+          <span aria-hidden="true">📖</span><span>Wörter</span>
+        </button>
+        <button type="button" class="tool-btn" id="btnSettings" aria-expanded="false" aria-controls="udlDrawer">
+          <span aria-hidden="true">⚙️</span><span>Hilfen</span>
+        </button>
+      </div>
+
+      <div class="udl-drawer" id="udlDrawer" hidden>
+        <div class="udl-row">
+          <span class="udl-label"><span aria-hidden="true">🔤</span> Schrift-Größe:</span>
+          <div class="udl-choices" role="group" aria-label="Schrift-Größe wählen">
+            <button type="button" class="udl-chip" data-scale="1" aria-pressed="true">Normal</button>
+            <button type="button" class="udl-chip" data-scale="1.16" aria-pressed="false">Groß</button>
+            <button type="button" class="udl-chip" data-scale="1.32" aria-pressed="false">Sehr groß</button>
+          </div>
+        </div>
+        <div class="udl-row">
+          <span class="udl-label"><span aria-hidden="true">◐</span> Anzeige:</span>
+          <div class="udl-choices">
+            <button type="button" class="udl-chip" id="btnHighContrast" aria-pressed="false">Hoher Kontrast</button>
+            <button type="button" class="udl-chip" id="btnReducedMotion" aria-pressed="false">Ruhige Ansicht</button>
+          </div>
+        </div>
+        <div class="udl-row">
+          <span class="udl-label"><span aria-hidden="true">💡</span> Lern-Weg:</span>
+          <div class="udl-choices">
+            <button type="button" class="udl-chip" id="btnHintsMode" aria-pressed="true">Mit Tipps üben</button>
+          </div>
+        </div>
+        <p class="udl-privacy"><span aria-hidden="true">🔒</span> Ohne Anmeldung · Läuft auch offline · Einstellungen bleiben auf diesem Gerät.</p>
+      </div>
+    </nav>
+
+    <main id="mainContent">
+      <section class="sim-card" id="simCard" aria-labelledby="sceneTitle">
+        <div class="scene-box">
+          <div class="scene-head">
+            <div class="scene-title-wrap">
+              <span class="scene-icon" id="sceneIcon" aria-hidden="true">🚪</span>
+              <h2 class="scene-title" id="sceneTitle" tabindex="-1"></h2>
+            </div>
+            <button type="button" class="speak-btn" id="btnSpeakScene" aria-label="Situation und Antworten vorlesen">
+              <span aria-hidden="true">🔊</span>
+            </button>
+          </div>
+          <p class="scene-text" id="sceneText"></p>
+        </div>
+
+        <div class="choices" id="choicesBox"></div>
+
+        <div class="hint-bar">
+          <button type="button" class="btn-hint" id="btnSceneHint"><span aria-hidden="true">💡</span> Tipp anzeigen</button>
+          <div class="hint-box" id="hintBox"></div>
+        </div>
+
+        <div class="feedback" id="feedbackBox" role="status" aria-live="polite" aria-atomic="true"></div>
+        <button type="button" class="btn-primary btn-next" id="nextBtn">Weiter ➜</button>
+      </section>
+
+      <section class="end-screen" id="endScreen" aria-labelledby="endHeading">
+        <div class="stars" id="starsDisplay" aria-hidden="true">⭐⭐⭐</div>
+        <h2 id="endHeading" tabindex="-1">Sehr gut entschieden!</h2>
+        <p id="endSummary" style="font-weight:700;"></p>
+        <div class="team-box">
+          <strong><span aria-hidden="true">💬</span> Team-Impuls &amp; Praxis-Tipp:</strong><br>
+          Merke dir im Praktikum am ersten Tag immer drei Dinge: Wo ist der nächste Not-Ausgang, wo hängt der Verband-Kasten und wie heißt die genaue Adresse?
+        </div>
+        <div class="end-actions">
+          <button type="button" class="btn-primary" id="btnRetryMissed" hidden>🎯 Fehler nochmal üben</button>
+          <button type="button" class="btn-secondary" id="endRestartBtn">🔄 Alle nochmal starten</button>
+        </div>
+      </section>
+
+      <div class="footer-actions">
+        <button type="button" class="btn-secondary" id="topRestartBtn">🔄 Neu starten</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Wort-Speicher Dialog -->
+  <div class="modal-backdrop" id="glossaryDialog" role="dialog" aria-modal="true" aria-labelledby="glossaryTitle" hidden>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="glossaryTitle"><span aria-hidden="true">📖</span> Wort-Speicher</h2>
+        <button type="button" class="close-btn" id="btnCloseGlossary">✕ Schließen</button>
+      </div>
+      <div class="glossary-list" id="glossaryList"></div>
+    </div>
+  </div>
+
+  <script>
+    const SCENES = [
+      {
+        id: 1,
+        icon: "🚪",
+        title: "Situation 1: Kartons vor dem Not-Ausgang",
+        text: "Ein Lkw-Fahrer stellt leere Paletten genau vor die grüne Not-Ausgangs-Tür. Was macht Jonas?",
+        tipp: "Im Notfall müssen alle schnell durch diese Tür raus.",
+        choices: [
+          { key: "A", text: "Er räumt die Paletten sofort weg.", ok: true, msg: "Richtig! Ein Flucht-Weg muss immer frei bleiben." },
+          { key: "B", text: "Er lässt sie stehen. Es passiert schon nichts.", ok: false, msg: "Falsch! Im Notfall versperren die Paletten den Weg nach draußen." },
+          { key: "C", text: "Er stellt noch einen Stuhl davor.", ok: false, msg: "Falsch! Flucht-Wege dürfen niemals blockiert sein." }
+        ]
+      },
+      {
+        id: 2,
+        icon: "🩹",
+        title: "Situation 2: Kleiner Schnitt am Finger",
+        text: "Jonas öffnet einen Karton und schneidet sich leicht am Finger. Er klebt ein Pflaster auf. Was kommt danach?",
+        tipp: "Jede kleine Wunde gehört in ein wichtiges Buch.",
+        choices: [
+          { key: "A", text: "Er sagt niemandem etwas und arbeitet weiter.", ok: false, msg: "Falsch! Melde jede Verletzung deinem Ausbilder Tim." },
+          { key: "B", text: "Er lässt die Wunde in das Verband-Buch eintragen.", ok: true, msg: "Super! Der Eintrag im Verband-Buch schützt bei der Unfall-Versicherung." },
+          { key: "C", text: "Er ruft sofort die Polizei 110 an.", ok: false, msg: "Falsch! Ein kleiner Schnitt braucht nur Pflaster und Verband-Buch." }
+        ]
+      },
+      {
+        id: 3,
+        icon: "🔥",
+        title: "Situation 3: Feuer-Alarm im Lager!",
+        text: "Der Feuer-Alarm schrillt laut durch die Halle. Rauch zieht durch den Gang. Wie reagiert Jonas?",
+        tipp: "Aufzüge bleiben bei Strom-Ausfall stecken!",
+        choices: [
+          { key: "A", text: "Er fährt schnell mit dem Lasten-Aufzug nach unten.", ok: false, msg: "Falsch! Nutze bei Feuer niemals den Aufzug!" },
+          { key: "B", text: "Er sucht erst lange sein Handy im Spind.", ok: false, msg: "Falsch! Menschen-Leben geht vor! Lass deine Sachen stehen." },
+          { key: "C", text: "Er geht ruhig über die Treppe zum Sammel-Platz draußen.", ok: true, msg: "Genau richtig! Ruhig bleiben und direkt zum grünen Sammel-Platz gehen." }
+        ]
+      },
+      {
+        id: 4,
+        icon: "💧",
+        title: "Situation 4: Wasser auf dem Laden-Boden",
+        text: "Im Verkaufs-Raum von Lena kippt ein Eimer Putz-Wasser um. Eine große Pfütze liegt vor dem Regal. Was tut Jonas?",
+        tipp: "Nasser Boden ist sehr glatt für Kunden.",
+        choices: [
+          { key: "A", text: "Er wischt das Wasser sofort trocken und warnt Kunden.", ok: true, msg: "Prima! So beseitigst du sofort die Rutsch-Gefahr." },
+          { key: "B", text: "Er geht schnell weg, damit niemand fragt.", ok: false, msg: "Falsch! Ein Kunde kann auf dem nassen Boden schwer stürzen." },
+          { key: "C", text: "Er legt Karton-Deckel lose auf die Pfütze.", ok: false, msg: "Falsch! Nasse Pappe rutscht weg und ist noch gefährlicher." }
+        ]
+      },
+      {
+        id: 5,
+        icon: "📞",
+        title: "Situation 5: Sturz von der Leiter!",
+        text: "Ein Kollege stürzt im Lager und hält sich das Bein. Tim wählt den Not-Ruf 112. Wann darf Tim auflegen?",
+        tipp: "Denke an die 5. W-Frage beim Not-Ruf.",
+        choices: [
+          { key: "A", text: "Sofort nach dem ersten Satz.", ok: false, msg: "Falsch! Die Leit-Stelle braucht alle 5 W-Antworten." },
+          { key: "B", text: "Erst wenn die Leit-Stelle sagt: Sie können auflegen.", ok: true, msg: "Richtig! Die 5. W-Frage heißt: Warten auf Rückfragen!" },
+          { key: "C", text: "Sobald er den Namen genannt hat.", ok: false, msg: "Falsch! Warte immer auf Rückfragen der Rettungs-Leitstelle." }
+        ]
+      },
+      {
+        id: 6,
+        icon: "🧼",
+        title: "Situation 6: Pause nach schmutziger Arbeit",
+        text: "Jonas hat alte Fahrrad-Reifen sortiert. Seine Hände sind schwarz. Jetzt beginnt die Frühstücks-Pause. Was ist Pflicht?",
+        tipp: "Schwarzes Fett schadet dem Magen und der Haut.",
+        choices: [
+          { key: "A", text: "Direkt mit den schmutzigen Händen das Brot essen.", ok: false, msg: "Falsch! Schmutz und Öl dürfen nicht in den Mund." },
+          { key: "B", text: "Hände nur kurz an der Hose abwischen.", ok: false, msg: "Falsch! An der Kleidung bleibt Schmutz haften." },
+          { key: "C", text: "Hände gründlich mit Seife waschen und eincremen.", ok: true, msg: "Richtig! So bleibt Jonas sauber und schützt seine Haut." }
+        ]
+      },
+      {
+        id: 7,
+        icon: "📍",
+        title: "Situation 7: Not-Ruf bei der Speedbike GmbH",
+        text: "Die Leit-Stelle am Not-Ruf 112 fragt: „Wo ist der Unfall passiert?“ Was sagt Jonas?",
+        tipp: "Der Kranken-Wagen kennt unsere Regale nicht, nur die Adresse.",
+        choices: [
+          { key: "A", text: "„Speedbike GmbH, Kanalstr. 12 in Ansbach.“", ok: true, msg: "Perfekt! Mit genauer Adresse findet der Rettungs-Wagen sofort her." },
+          { key: "B", text: "„Hier hinten neben dem blauen Regal!“", ok: false, msg: "Falsch! Der Rettungs-Wagen braucht die Firma, Straße und Stadt." },
+          { key: "C", text: "„Das weiß ich gerade nicht, tschüss!“", ok: false, msg: "Falsch! Lerne am ersten Tag immer die genaue Firmen-Adresse." }
+        ]
+      }
+    ];
+
+    const GLOSSARY = [
+      { term: "Flucht-Weg", def: "Sicherer, freier Weg nach draußen bei Feuer oder Gefahr." },
+      { term: "Sammel-Platz", def: "Fester Treff-Punkt draußen für alle Mitarbeiter im Notfall." },
+      { term: "Verband-Buch", def: "Heft für jeden kleinen Unfall wegen der Versicherung." },
+      { term: "Not-Ruf 112", def: "Telefon-Nummer für Feuerwehr und Kranken-Wagen." },
+      { term: "5 W-Fragen", def: "Wo, Was, Wie viele, Welche Verletzung, Warten auf Fragen." },
+      { term: "Haut-Schutz", def: "Hände gründlich waschen und nach der Arbeit eincremen." }
+    ];
+
+    /* === UDL & Diklusion Modul === */
+    const PREFS_KEY = "bvj_udl_prefs_v1";
+    const defaultPrefs = {
+      fontScale: 1,
+      hc: Boolean(window.matchMedia && window.matchMedia("(prefers-contrast: more)").matches),
+      reducedMotion: Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches),
+      autoSpeak: false,
+      showHints: true
+    };
+    let prefs = { ...defaultPrefs };
+    try {
+      const saved = JSON.parse(localStorage.getItem(PREFS_KEY) || "null");
+      if (saved && typeof saved === "object") prefs = { ...defaultPrefs, ...saved };
+    } catch {}
+
+    function savePrefs() {
+      try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {}
+    }
+
+    function cleanForSpeech(text) {
+      if (!text) return "";
+      let t = String(text);
+      t = t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F✔✖➜➔●○►✕]/gu, " ");
+      t = t.replace(/&amp;/g, " und ");
+      t = t.replace(/\bE-Bikes?\b/g, (m) => m.replace("-", "___"))
+           .replace(/\bE-Mails?\b/g, (m) => m.replace("-", "___"))
+           .replace(/\bW-Fragen?\b/g, (m) => m.replace("-", "___"));
+      t = t.replace(/\bWin\s*\+\s*L\b/gi, "Windows plus L")
+           .replace(/\bPSA\b/g, "P S A")
+           .replace(/\bPDF\b/g, "P D F")
+           .replace(/\bLkw\b/gi, "L K W")
+           .replace(/\bPC\b/g, "P C")
+           .replace(/\b112\b/g, "eins eins zwei")
+           .replace(/\b110\b/g, "eins eins null")
+           .replace(/\bKanalstr\.\b/g, "Kanalstraße")
+           .replace(/(\d+)\s*-\s*kg\b/gi, "$1 Kilogramm ")
+           .replace(/(\d+)\s*kg\b/gi, "$1 Kilogramm");
+      for (let i = 0; i < 4; i++) {
+        t = t.replace(/([A-Za-zÄÖÜäöüß]{2,})-([A-Za-zÄÖÜäöüß]+)/g, (_, a, b) => a + b.toLowerCase());
+      }
+      t = t.replace(/___/g, "-").replace(/[→➜]/g, " zu ").replace(/\s+/g, " ").trim();
+      return t;
+    }
+
+    function stopSpeech() {
+      try {
+        if ("speechSynthesis" in window && typeof window.speechSynthesis.cancel === "function") {
+          window.speechSynthesis.cancel();
+        }
+      } catch {}
+    }
+
+    function speakText(text) {
+      const cleaned = cleanForSpeech(text);
+      if (!cleaned) return;
+      try {
+        if (!("speechSynthesis" in window) || typeof window.SpeechSynthesisUtterance !== "function") return;
+        window.speechSynthesis.cancel();
+        const u = new window.SpeechSynthesisUtterance(cleaned);
+        u.lang = "de-DE";
+        u.rate = 0.94;
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    const btnAutoSpeak = document.getElementById("btnAutoSpeak");
+    const btnGlossary = document.getElementById("btnGlossary");
+    const btnSettings = document.getElementById("btnSettings");
+    const udlDrawer = document.getElementById("udlDrawer");
+    const btnHighContrast = document.getElementById("btnHighContrast");
+    const btnReducedMotion = document.getElementById("btnReducedMotion");
+    const btnHintsMode = document.getElementById("btnHintsMode");
+    const glossaryDialog = document.getElementById("glossaryDialog");
+    const btnCloseGlossary = document.getElementById("btnCloseGlossary");
+    const glossaryList = document.getElementById("glossaryList");
+
+    let activeScenes = [];
+    let idx = 0;
+    let score = 0;
+    let answered = false;
+    let hadError = false;
+    let missedIds = new Set();
+
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const progressLabel = document.getElementById("progressLabel");
+    const progressBar = document.getElementById("progressBar");
+    const progressFill = document.getElementById("progressFill");
+    const sceneIcon = document.getElementById("sceneIcon");
+    const sceneTitle = document.getElementById("sceneTitle");
+    const sceneText = document.getElementById("sceneText");
+    const choicesBox = document.getElementById("choicesBox");
+    const btnSceneHint = document.getElementById("btnSceneHint");
+    const hintBox = document.getElementById("hintBox");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const nextBtn = document.getElementById("nextBtn");
+    const simCard = document.getElementById("simCard");
+    const endScreen = document.getElementById("endScreen");
+    const endHeading = document.getElementById("endHeading");
+    const starsDisplay = document.getElementById("starsDisplay");
+    const endSummary = document.getElementById("endSummary");
+    const btnRetryMissed = document.getElementById("btnRetryMissed");
+
+    function syncHintVisibility() {
+      btnSceneHint.hidden = !prefs.showHints;
+      if (!prefs.showHints) hintBox.classList.remove("show");
+    }
+
+    function applyPrefs() {
+      document.documentElement.style.setProperty("--font-scale", String(prefs.fontScale || 1));
+      document.body.classList.toggle("hc-mode", Boolean(prefs.hc));
+      document.body.classList.toggle("reduced-motion", Boolean(prefs.reducedMotion));
+
+      btnAutoSpeak.setAttribute("aria-pressed", String(Boolean(prefs.autoSpeak)));
+      btnHighContrast.setAttribute("aria-pressed", String(Boolean(prefs.hc)));
+      btnReducedMotion.setAttribute("aria-pressed", String(Boolean(prefs.reducedMotion)));
+      btnHintsMode.setAttribute("aria-pressed", String(Boolean(prefs.showHints)));
+      document.querySelectorAll("[data-scale]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(Number(b.dataset.scale) === Number(prefs.fontScale)));
+      });
+      syncHintVisibility();
+    }
+
+    function speakCurrentScene() {
+      const s = activeScenes[idx];
+      if (!s) return;
+      const optsText = s.choices.map((ch) => `Antwort ${ch.key}: ${ch.text}`).join(". ");
+      speakText(`${s.title}. ${s.text} ${optsText}`);
+    }
+
+    btnAutoSpeak.addEventListener("click", () => {
+      prefs.autoSpeak = !prefs.autoSpeak;
+      savePrefs();
+      applyPrefs();
+      if (prefs.autoSpeak) speakCurrentScene();
+      else stopSpeech();
+    });
+
+    btnSettings.addEventListener("click", () => {
+      const open = udlDrawer.hidden;
+      udlDrawer.hidden = !open;
+      btnSettings.setAttribute("aria-expanded", String(open));
+    });
+
+    document.querySelectorAll("[data-scale]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        prefs.fontScale = Number(btn.dataset.scale);
+        savePrefs();
+        applyPrefs();
+      });
+    });
+
+    btnHighContrast.addEventListener("click", () => {
+      prefs.hc = !prefs.hc;
+      savePrefs();
+      applyPrefs();
+    });
+
+    btnReducedMotion.addEventListener("click", () => {
+      prefs.reducedMotion = !prefs.reducedMotion;
+      savePrefs();
+      applyPrefs();
+    });
+
+    btnHintsMode.addEventListener("click", () => {
+      prefs.showHints = !prefs.showHints;
+      savePrefs();
+      applyPrefs();
+    });
+
+    function buildGlossary() {
+      glossaryList.innerHTML = "";
+      GLOSSARY.forEach((entry) => {
+        const row = document.createElement("div");
+        row.className = "glossary-item";
+        const textWrap = document.createElement("div");
+        textWrap.style.minWidth = "0";
+        textWrap.innerHTML = `<div class="glossary-term">${entry.term}</div><div class="glossary-def">${entry.def}</div>`;
+        const spk = document.createElement("button");
+        spk.type = "button";
+        spk.className = "speak-btn";
+        spk.setAttribute("aria-label", `${cleanForSpeech(entry.term)} vorlesen`);
+        spk.innerHTML = `<span aria-hidden="true">🔊</span>`;
+        spk.addEventListener("click", () => speakText(`${entry.term}. ${entry.def}`));
+        row.appendChild(textWrap);
+        row.appendChild(spk);
+        glossaryList.appendChild(row);
+      });
+    }
+
+    function openGlossary() {
+      glossaryDialog.hidden = false;
+      btnCloseGlossary.focus();
+    }
+
+    function closeGlossary() {
+      glossaryDialog.hidden = true;
+      stopSpeech();
+      btnGlossary.focus();
+    }
+
+    btnGlossary.addEventListener("click", openGlossary);
+    btnCloseGlossary.addEventListener("click", closeGlossary);
+    glossaryDialog.addEventListener("click", (e) => {
+      if (e.target === glossaryDialog) closeGlossary();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !glossaryDialog.hidden) closeGlossary();
+    });
+
+    function updateStatus(doneCount) {
+      const total = activeScenes.length;
+      const done = typeof doneCount === "number" ? doneCount : idx;
+      scoreDisplay.innerHTML = `<span aria-hidden="true">⭐</span> Punkte: ${score} / ${total}`;
+      progressLabel.textContent = `Situation ${Math.min(idx + 1, total)} von ${total}`;
+      progressBar.setAttribute("aria-valuemax", String(total));
+      progressBar.setAttribute("aria-valuenow", String(done));
+      progressBar.setAttribute("aria-valuetext", `${done} von ${total} Situationen gelöst`);
+      progressFill.style.width = `${total ? (done / total) * 100 : 0}%`;
+    }
+
+    function renderScene() {
+      const s = activeScenes[idx];
+      answered = false;
+      hadError = false;
+      sceneIcon.textContent = s.icon;
+      sceneTitle.textContent = s.title;
+      sceneText.textContent = s.text;
+      feedbackBox.className = "feedback";
+      feedbackBox.textContent = "";
+      hintBox.className = "hint-box";
+      hintBox.textContent = "";
+      nextBtn.classList.remove("show");
+      choicesBox.innerHTML = "";
+
+      s.choices.forEach((ch) => {
+        const row = document.createElement("div");
+        row.className = "choice-row";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.innerHTML = `<span class="choice-letter">${ch.key}</span><span class="choice-text-wrap"><span>${ch.text}</span></span>`;
+        btn.addEventListener("click", () => handleChoice(btn, ch, s));
+
+        const spk = document.createElement("button");
+        spk.type = "button";
+        spk.className = "speak-btn";
+        spk.setAttribute("aria-label", `Antwort ${ch.key} vorlesen`);
+        spk.innerHTML = `<span aria-hidden="true">🔊</span>`;
+        spk.addEventListener("click", () => speakText(`Antwort ${ch.key}: ${ch.text}`));
+
+        row.appendChild(btn);
+        row.appendChild(spk);
+        choicesBox.appendChild(row);
+      });
+
+      syncHintVisibility();
+      updateStatus(idx);
+      if (prefs.autoSpeak) speakCurrentScene();
+    }
+
+    function handleChoice(btn, ch, s) {
+      if (answered) return;
+      const textWrap = btn.querySelector(".choice-text-wrap");
+      if (ch.ok) {
+        answered = true;
+        if (!hadError) score += 1;
+        btn.classList.add("correct");
+        const badge = document.createElement("span");
+        badge.className = "state-badge ok";
+        badge.textContent = "✔ Richtige Lösung";
+        textWrap.appendChild(badge);
+
+        choicesBox.querySelectorAll(".choice-btn").forEach((b) => { b.disabled = true; });
+        feedbackBox.className = "feedback show ok";
+        feedbackBox.textContent = `✔ ${ch.msg}`;
+        nextBtn.textContent = idx === activeScenes.length - 1 ? "Auswertung zeigen ➜" : "Weiter ➜";
+        nextBtn.classList.add("show");
+        updateStatus(idx + 1);
+        if (prefs.autoSpeak) speakText(ch.msg);
+      } else {
+        hadError = true;
+        missedIds.add(s.id);
+        btn.classList.add("wrong");
+        btn.disabled = true;
+        const badge = document.createElement("span");
+        badge.className = "state-badge err";
+        badge.textContent = "✖ Unsicher";
+        textWrap.appendChild(badge);
+
+        feedbackBox.className = "feedback show err";
+        feedbackBox.textContent = `✖ ${ch.msg} Wähle eine bessere Lösung!`;
+        if (prefs.autoSpeak) speakText(feedbackBox.textContent);
+      }
+    }
+
+    document.getElementById("btnSpeakScene").addEventListener("click", speakCurrentScene);
+    btnSceneHint.addEventListener("click", () => {
+      const s = activeScenes[idx];
+      if (!s) return;
+      hintBox.textContent = `💡 Tipp: ${s.tipp}`;
+      hintBox.classList.add("show");
+      if (prefs.autoSpeak) speakText(hintBox.textContent);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      idx += 1;
+      if (idx < activeScenes.length) {
+        renderScene();
+        sceneTitle.focus();
+      } else {
+        const total = activeScenes.length;
+        simCard.style.display = "none";
+        let stars = "⭐";
+        if (score >= Math.ceil(total * 0.85)) stars = "⭐⭐⭐";
+        else if (score >= Math.ceil(total * 0.55)) stars = "⭐⭐";
+        starsDisplay.textContent = stars;
+        endSummary.textContent = `Du hast ${score} von ${total} Situationen beim ersten Versuch richtig gelöst!`;
+        if (missedIds.size > 0) {
+          btnRetryMissed.hidden = false;
+          btnRetryMissed.textContent = `🎯 Fehler nochmal üben (${missedIds.size})`;
+        } else {
+          btnRetryMissed.hidden = true;
+        }
+        endScreen.classList.add("show");
+        endHeading.focus();
+        if (prefs.autoSpeak) speakText(`Sehr gut entschieden! ${endSummary.textContent}`);
+      }
+    });
+
+    function startGame(customIds) {
+      activeScenes = customIds ? SCENES.filter((s) => customIds.has(s.id)) : [...SCENES];
+      idx = 0;
+      score = 0;
+      missedIds = new Set();
+      simCard.style.display = "block";
+      endScreen.classList.remove("show");
+      renderScene();
+    }
+
+    btnRetryMissed.addEventListener("click", () => startGame(new Set(missedIds)));
+    document.getElementById("topRestartBtn").addEventListener("click", () => startGame(null));
+    document.getElementById("endRestartBtn").addEventListener("click", () => startGame(null));
+
+    buildGlossary();
+    applyPrefs();
+    startGame(null);
+  </script>
+</body>
+</html>

@@ -2,31 +2,67 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#163252">
   <title>Bereich BVJ – Lernspiele (Robert-Limpert-Berufsschule Ansbach)</title>
   <style>
     :root {
-      --primary: #1e3a5f;
+      --font-scale: 1;
+      --primary: #163252;
       --primary-soft: #eef4fa;
       --accent: #d97706;
+      --focus: #d97706;
       --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #334155;
+      --border: #94a3b8;
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: clip; }
     body {
       margin: 0;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.5;
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body.hc-mode {
+      --primary: #000000;
+      --primary-soft: #111827;
+      --accent: #facc15;
+      --focus: #facc15;
+      --bg: #000000;
+      --card: #0f172a;
+      --text: #ffffff;
+      --muted: #f1f5f9;
+      --border: #facc15;
+    }
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 12px;
+      z-index: 1000;
+      background: var(--primary);
+      color: #ffffff;
+      border: 3px solid var(--focus);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
     }
     header {
-      background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #163252 0%, #0f172a 100%);
       color: #ffffff;
-      padding: 20px 16px 22px;
+      padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 20px max(14px, env(safe-area-inset-left));
       text-align: center;
       border-bottom: 4px solid var(--accent);
     }
@@ -45,28 +81,34 @@
       gap: 8px;
     }
     .nav-pill {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.18);
       color: #ffffff;
       text-decoration: none;
-      padding: 6px 12px;
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      touch-action: manipulation;
     }
     .nav-pill:hover {
-      background: rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.28);
     }
     .school-tag {
-      font-size: 0.85rem;
-      color: #cbd5e1;
+      font-size: 0.86rem;
+      color: #e2e8f0;
       letter-spacing: 0.02em;
       margin-bottom: 6px;
     }
     h1 {
       margin: 0 0 6px 0;
-      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      font-size: clamp(1.25rem, 3.5vw, 1.85rem);
       line-height: 1.2;
+      overflow-wrap: break-word;
     }
     .subtitle {
       margin: 0 auto;
@@ -76,23 +118,22 @@
     }
     main {
       max-width: 960px;
-      margin: 22px auto 36px;
-      padding: 0 14px;
+      margin: 18px auto 32px;
+      padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
     }
     .info-banner {
-      background: #ffffff;
-      border: 1px solid #bfdbfe;
-      border-left: 5px solid var(--primary);
-      border-radius: 8px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--primary);
+      border-radius: 10px;
       padding: 12px 15px;
-      margin-bottom: 22px;
-      font-size: 0.95rem;
+      margin-bottom: 20px;
+      font-size: 0.96rem;
     }
-    .tk-section {
-      margin-bottom: 26px;
-    }
+    body.hc-mode .info-banner { border-left-color: #facc15; }
+    .tk-section { margin-bottom: 26px; }
     .tk-section h2 {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--primary);
       margin: 0 0 12px 0;
       display: flex;
@@ -100,14 +141,16 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+    body.hc-mode .tk-section h2 { color: #facc15; }
     .tk-badge {
       background: var(--primary);
       color: #ffffff;
-      padding: 2px 9px;
-      border-radius: 5px;
+      padding: 3px 9px;
+      border-radius: 6px;
       font-size: 0.88rem;
-      font-weight: 700;
+      font-weight: 800;
     }
+    body.hc-mode .tk-badge { background: #facc15; color: #000000; }
     .tk-meta {
       font-size: 0.88rem;
       color: var(--muted);
@@ -115,28 +158,34 @@
     }
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 580px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
     .game-card {
       display: flex;
       flex-direction: column;
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
       padding: 14px 15px;
       text-decoration: none;
       color: inherit;
-      min-height: 155px;
+      min-height: 150px;
+      min-width: 0;
+      overflow-wrap: break-word;
       touch-action: manipulation;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
       transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
     }
     .game-card:hover, .game-card:focus-visible {
       transform: translateY(-2px);
-      border-color: var(--primary);
-      box-shadow: 0 6px 16px rgba(30, 58, 95, 0.14);
-      outline: none;
+      border-color: var(--focus);
+      box-shadow: 0 6px 16px rgba(22, 50, 82, 0.16);
     }
     .card-top {
       display: flex;
@@ -149,102 +198,162 @@
     .ue-badge {
       background: var(--primary-soft);
       color: var(--primary);
-      font-weight: 700;
-      font-size: 0.8rem;
-      padding: 2px 8px;
-      border-radius: 4px;
-      border: 1px solid #bfdbfe;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
     }
+    body.hc-mode .ue-badge { color: #facc15; }
     .type-badge {
       background: #fef3c7;
-      color: #92400e;
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 2px 8px;
-      border-radius: 4px;
-      border: 1px solid #fde68a;
+      color: #78350f;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1.5px solid #f59e0b;
     }
+    body.hc-mode .type-badge { background: #1e1b08; color: #facc15; border-color: #facc15; }
     .game-card h3 {
       margin: 0 0 12px 0;
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       color: var(--primary);
       line-height: 1.3;
       flex: 1;
     }
+    body.hc-mode .game-card h3 { color: #ffffff; }
     .play-btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
       align-self: flex-start;
       background: var(--primary);
       color: #ffffff;
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 10px;
     }
+    body.hc-mode .play-btn { background: #facc15; color: #000000; }
     footer {
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       color: var(--muted);
       padding: 16px 12px 24px;
-      border-top: 1px solid var(--border);
-      background: #ffffff;
+      border-top: 2px solid var(--border);
+      background: var(--card);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">Zum Inhalt springen</a>
   <header>
-    <div class="nav-row">
+    <nav class="nav-row" aria-label="Portal-Navigation">
       <div class="nav-links">
         <a class="nav-pill" href="../index.html">&#8592; Startseite (BVJ &amp; Ausbildung)</a>
-        <a class="nav-pill" href="../ausbildung/">📦 Bereich Ausbildung</a>
+        <a class="nav-pill" href="../ausbildung/"><span aria-hidden="true">📦</span> Bereich Ausbildung</a>
       </div>
-      <span class="nav-pill">🎮 4 BVJ-Spiele online</span>
-    </div>
+      <span class="nav-pill"><span aria-hidden="true">🎮</span> 8 BVJ-Spiele online</span>
+    </nav>
     <div class="school-tag">Robert-Limpert-Berufsschule Ansbach &middot; Berufsvorbereitungsjahr (BVJ)</div>
-    <h1>🚲 Speedbike GmbH – Bereich BVJ (Lager &amp; Verkauf)</h1>
-    <p class="subtitle">Kurze Sätze, klare Aufgaben und Sofort-Hilfe: Trainiere mit Jonas, Tim und Lena direkt auf iPad, Handy oder PC.</p>
+    <h1><span aria-hidden="true">🚲</span> Speedbike GmbH – Bereich BVJ (Lager &amp; Verkauf)</h1>
+    <p class="subtitle">Kurze Sätze, Vorlesen, Wort-Speicher und Kontrast-Hilfe: Trainiere mit Jonas, Tim und Lena direkt auf Smartphone, iPad oder PC.</p>
   </header>
 
-  <main>
+  <main id="mainContent">
     <div class="info-banner">
-      <strong>So geht’s:</strong> Tippe auf ein Spiel. Lies die kurzen Aufgaben in Ruhe. Du brauchst keine Anmeldung und keinen Account.
+      <strong>So geht’s:</strong> Tippe auf ein Spiel. Alle Spiele laufen ohne Anmeldung und ohne Zeit-Druck. In jedem Spiel kannst du oben <strong>Vorlesen</strong>, <strong>Wörter</strong>, <strong>Schrift-Größe</strong> und <strong>Hohen Kontrast</strong> einschalten.
     </div>
 
-    <section class="tk-section">
-      <h2>
+    <section class="tk-section" aria-labelledby="sec-TK01">
+      <h2 id="sec-TK01">
         <span class="tk-badge">TK01</span>
-        <span>Berufsfeld Lager &amp; Verkauf, Arbeitssicherheit und Digitaler Start</span>
-        <span class="tk-meta">(September – Oktober)</span>
+        <span>Logistischer Arbeitsplatz, Transportmittel und MDE</span>
+        <span class="tk-meta">(September – Oktober (KW 40–42))</span>
       </h2>
       <div class="cards-grid">
         <a class="game-card" href="./tk01-ue01.html">
           <div class="card-top">
             <span class="ue-badge">TK01 &bull; UE01</span>
-            <span class="type-badge">📦 Lager-Sorter</span>
+            <span class="type-badge"><span aria-hidden="true">📦</span> Lager-Sorter</span>
           </div>
-          <h3>Berufe und Arbeitsbereiche im Lager und Verkauf</h3>
+          <h3>Orientierung im Berufsfeld – Der logistische Arbeitsplatz und Fachraumordnung</h3>
           <span class="play-btn">Jetzt spielen &#8594;</span>
         </a>
         <a class="game-card" href="./tk01-ue02.html">
           <div class="card-top">
             <span class="ue-badge">TK01 &bull; UE02</span>
-            <span class="type-badge">🔍 Fehler-Detektiv</span>
+            <span class="type-badge"><span aria-hidden="true">🔍</span> Fehler-Detektiv</span>
           </div>
-          <h3>Arbeitssicherheit, PSA und Sicherheits-Kennzeichen</h3>
+          <h3>Handgeführte Transportmittel und Fördermittel im Lager</h3>
           <span class="play-btn">Jetzt spielen &#8594;</span>
         </a>
         <a class="game-card" href="./tk01-ue03.html">
           <div class="card-top">
             <span class="ue-badge">TK01 &bull; UE03</span>
-            <span class="type-badge">🚑 Praktikums-Simulator</span>
+            <span class="type-badge"><span aria-hidden="true">🧩</span> Ablauf-Puzzle</span>
+          </div>
+          <h3>Digitale Arbeitsgeräte: Barcode-Scanner und MDE-Geräte</h3>
+          <span class="play-btn">Jetzt spielen &#8594;</span>
+        </a>
+      </div>
+    </section>
+    <section class="tk-section" aria-labelledby="sec-TK02">
+      <h2 id="sec-TK02">
+        <span class="tk-badge">TK02</span>
+        <span>Arbeitssicherheit, Ergonomie und Werterhaltung im Lager</span>
+        <span class="tk-meta">(Oktober – November (KW 43–46, vor 1. Schulaufgabe KW 47 &amp; Praktikum KW 48–49))</span>
+      </h2>
+      <div class="cards-grid">
+        <a class="game-card" href="./tk02-ue01.html">
+          <div class="card-top">
+            <span class="ue-badge">TK02 &bull; UE01</span>
+            <span class="type-badge"><span aria-hidden="true">🔍</span> Fehler-Detektiv</span>
+          </div>
+          <h3>Arbeitssicherheit, PSA und Gefahrenkennzeichnung im Lager</h3>
+          <span class="play-btn">Jetzt spielen &#8594;</span>
+        </a>
+        <a class="game-card" href="./tk02-ue02.html">
+          <div class="card-top">
+            <span class="ue-badge">TK02 &bull; UE02</span>
+            <span class="type-badge"><span aria-hidden="true">🚑</span> Praktikums-Simulator</span>
+          </div>
+          <h3>Ergonomie beim Heben, Tragen und Absetzen von Lasten</h3>
+          <span class="play-btn">Jetzt spielen &#8594;</span>
+        </a>
+        <a class="game-card" href="./tk02-ue03.html">
+          <div class="card-top">
+            <span class="ue-badge">TK02 &bull; UE03</span>
+            <span class="type-badge"><span aria-hidden="true">📦</span> Lager-Sorter</span>
+          </div>
+          <h3>Pflege von Gerätschaften, Werterhaltung und Abfallentsorgung im Lager</h3>
+          <span class="play-btn">Jetzt spielen &#8594;</span>
+        </a>
+      </div>
+    </section>
+    <section class="tk-section" aria-labelledby="sec-BONUS">
+      <h2 id="sec-BONUS">
+        <span class="tk-badge">BONUS</span>
+        <span>Bonus &amp; Vertiefung (Praktikum, Notfall &amp; Digitales)</span>
+        <span class="tk-meta">(Zusatzmaterial)</span>
+      </h2>
+      <div class="cards-grid">
+        <a class="game-card" href="./bonus-01.html">
+          <div class="card-top">
+            <span class="ue-badge">BONUS01</span>
+            <span class="type-badge"><span aria-hidden="true">🚑</span> Praktikums-Simulator</span>
           </div>
           <h3>Fluchtwege, Erste Hilfe und Hygiene am Arbeitsplatz</h3>
           <span class="play-btn">Jetzt spielen &#8594;</span>
         </a>
-        <a class="game-card" href="./tk01-ue04.html">
+        <a class="game-card" href="./bonus-02.html">
           <div class="card-top">
-            <span class="ue-badge">TK01 &bull; UE04</span>
-            <span class="type-badge">🧩 Ablauf-Puzzle</span>
+            <span class="ue-badge">BONUS02</span>
+            <span class="type-badge"><span aria-hidden="true">🧩</span> Ablauf-Puzzle</span>
           </div>
           <h3>Digitaler Werkzeugkasten und Datenschutz im Betrieb</h3>
           <span class="play-btn">Jetzt spielen &#8594;</span>
@@ -254,7 +363,18 @@
   </main>
 
   <footer>
-    Weitere Themenkomplexe (aktuell 1 von 8 freigeschaltet) folgen im Schuljahr 2026/2027. &middot; Adresse: spiele.robert-limpert-berufsschule.de/bvj/
+    Weitere Themenkomplexe (aktuell 2 von 9 freigeschaltet) folgen im Schuljahr 2026/2027. &middot; Adresse: spiele.robert-limpert-berufsschule.de/bvj/
   </footer>
+  <script>
+    try {
+      var p = JSON.parse(localStorage.getItem("bvj_udl_prefs_v1") || "null");
+      if (p) {
+        if (p.fontScale) document.documentElement.style.setProperty("--font-scale", String(p.fontScale));
+        if (p.hc) document.body.classList.add("hc-mode");
+      } else if (window.matchMedia && window.matchMedia("(prefers-contrast: more)").matches) {
+        document.body.classList.add("hc-mode");
+      }
+    } catch (e) {}
+  </script>
 </body>
 </html>

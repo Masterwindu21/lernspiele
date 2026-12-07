@@ -12,11 +12,19 @@ Dieses öffentliche Repository stellt die interaktiven HTML5-Lernspiele der **Ro
 
 * **Übersichtsseite:** [`https://spiele.robert-limpert-berufsschule.de/bvj/`](https://spiele.robert-limpert-berufsschule.de/bvj/)
 
-### Themenkomplex TK01: Berufsfeld Lager & Verkauf, Arbeitssicherheit und Digitaler Start
-- **TK01 / UE01**: [Lager-Sorter – Berufe und Arbeitsbereiche im Lager und Verkauf](https://spiele.robert-limpert-berufsschule.de/bvj/tk01-ue01.html) (`bvj/tk01-ue01.html`)
-- **TK01 / UE02**: [Fehler-Detektiv – Arbeitssicherheit, PSA und Sicherheits-Kennzeichen](https://spiele.robert-limpert-berufsschule.de/bvj/tk01-ue02.html) (`bvj/tk01-ue02.html`)
-- **TK01 / UE03**: [Praktikums-Simulator – Fluchtwege, Erste Hilfe und Hygiene am Arbeitsplatz](https://spiele.robert-limpert-berufsschule.de/bvj/tk01-ue03.html) (`bvj/tk01-ue03.html`)
-- **TK01 / UE04**: [Ablauf-Puzzle – Digitaler Werkzeugkasten und Datenschutz im Betrieb](https://spiele.robert-limpert-berufsschule.de/bvj/tk01-ue04.html) (`bvj/tk01-ue04.html`)
+### TK01: Logistischer Arbeitsplatz, Transportmittel und MDE
+- **TK01 / UE01**: [Lager-Sorter – Der logistische Arbeitsplatz und Fachraumordnung](https://spiele.robert-limpert-berufsschule.de/bvj/tk01-ue01.html) (`bvj/tk01-ue01.html`)
+- **TK01 / UE02**: [Fehler-Detektiv – Handgeführte Transportmittel und Fördermittel](https://spiele.robert-limpert-berufsschule.de/bvj/tk01-ue02.html) (`bvj/tk01-ue02.html`)
+- **TK01 / UE03**: [Ablauf-Puzzle – Digitale Arbeitsgeräte: Barcode-Scanner und MDE](https://spiele.robert-limpert-berufsschule.de/bvj/tk01-ue03.html) (`bvj/tk01-ue03.html`)
+
+### TK02: Arbeitssicherheit, Ergonomie und Werterhaltung im Lager
+- **TK02 / UE01**: [Fehler-Detektiv – Arbeitssicherheit, PSA und Gefahrenkennzeichnung (GHS)](https://spiele.robert-limpert-berufsschule.de/bvj/tk02-ue01.html) (`bvj/tk02-ue01.html`)
+- **TK02 / UE02**: [Praktikums-Simulator – Ergonomie beim Heben, Tragen und Absetzen](https://spiele.robert-limpert-berufsschule.de/bvj/tk02-ue02.html) (`bvj/tk02-ue02.html`)
+- **TK02 / UE03**: [Lager-Sorter – Pflege von Gerätschaften, Werterhaltung und Abfallentsorgung](https://spiele.robert-limpert-berufsschule.de/bvj/tk02-ue03.html) (`bvj/tk02-ue03.html`)
+
+### Bonus & Vertiefung
+- **Bonus 01**: [Praktikums-Simulator – Fluchtwege, Erste Hilfe und Hygiene](https://spiele.robert-limpert-berufsschule.de/bvj/bonus-01.html) (`bvj/bonus-01.html`)
+- **Bonus 02**: [Ablauf-Puzzle – Digitaler Werkzeugkasten und Datenschutz](https://spiele.robert-limpert-berufsschule.de/bvj/bonus-02.html) (`bvj/bonus-02.html`)
 
 ---
 
