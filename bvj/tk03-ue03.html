@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#163252">
+  <title>Fehler-Detektiv – Bestands-Grenzen bei Speedbike (TK03 UE03)</title>
+  <style>
+    :root {
+      --font-scale: 1;
+      --primary: #163252;
+      --primary-deep: #0f233b;
+      --primary-soft: #e0f2fe;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --focus: #d97706;
+      --ok: #14532d;
+      --ok-border: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #7f1d1d;
+      --err-border: #b91c1c;
+      --err-bg: #fee2e2;
+      --info: #713f12;
+      --info-border: #ca8a04;
+      --info-bg: #fef9c3;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --text: #0f172a;
+      --muted: #334155;
+      --border: #94a3b8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { overflow-x: clip; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: clip;
+    }
+
+    body.hc-mode {
+      --primary: #000000;
+      --primary-deep: #000000;
+      --primary-soft: #111827;
+      --accent: #facc15;
+      --accent-soft: #1e293b;
+      --focus: #facc15;
+      --ok: #ffffff;
+      --ok-border: #4ade80;
+      --ok-bg: #052e16;
+      --err: #ffffff;
+      --err-border: #f87171;
+      --err-bg: #450a0a;
+      --info: #ffffff;
+      --info-border: #facc15;
+      --info-bg: #1e1b08;
+      --bg: #000000;
+      --card: #0f172a;
+      --surface: #1e293b;
+      --text: #ffffff;
+      --muted: #f1f5f9;
+      --border: #facc15;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 12px;
+      z-index: 1000;
+      background: var(--primary);
+      color: #ffffff;
+      border: 3px solid var(--focus);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    .app { max-width: 920px; margin: 0 auto; }
+
+    .header-card {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+      color: #ffffff;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+    }
+
+    body.hc-mode .header-card { border-color: var(--border); }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .portal-back-link {
+      color: #ffffff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 8px 0 4px 0;
+      font-size: clamp(1.12rem, 3.6vw, 1.45rem);
+      line-height: 1.25;
+      overflow-wrap: break-word;
+    }
+
+    .sub { margin: 0; font-size: 0.9rem; color: #e2e8f0; }
+
+    /* Sticky HUD */
+    .sticky-hud {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+    }
+
+    .hud-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .score-pill {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1.5px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    body.hc-mode .score-pill { color: #facc15; }
+
+    .progress-wrap { flex: 1; min-width: 140px; }
+
+    .progress-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    body.hc-mode .progress-track { background: #000000; }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #16a34a;
+      transition: width 0.25s ease;
+    }
+
+    body.hc-mode .progress-fill { background: #facc15; }
+
+    .hud-toolbar { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tool-btn {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 46px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: clamp(13px, calc(13.5px * var(--font-scale)), 17px);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .tool-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    .tool-btn[aria-pressed="true"],
+    .tool-btn[aria-expanded="true"] {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    body.hc-mode .tool-btn[aria-pressed="true"],
+    body.hc-mode .tool-btn[aria-expanded="true"] {
+      background: #facc15;
+      color: #000000;
+      border-color: #facc15;
+    }
+
+    .udl-drawer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+
+    .udl-drawer[hidden] { display: none; }
+
+    .udl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .udl-label { font-size: 0.9rem; font-weight: 800; color: var(--text); }
+    .udl-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .udl-chip {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .udl-chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    body.hc-mode .udl-chip[aria-pressed="true"] {
+      background: #facc15;
+      color: #000000;
+      border-color: #facc15;
+    }
+
+    .udl-privacy { margin: 2px 0 0 0; font-size: 0.82rem; color: var(--muted); }
+
+    /* Station Card */
+    .station-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      margin-bottom: 12px;
+    }
+
+    .station-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .station-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    body.hc-mode .station-title { color: #facc15; }
+
+    .station-prompt {
+      margin: 0 0 12px 0;
+      font-size: 0.98rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .speak-btn {
+      min-width: 46px;
+      min-height: 46px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .speak-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* Smartphone-first Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .opt-item {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .opt-card {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: left;
+      min-height: 66px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      overflow-wrap: break-word;
+    }
+
+    .opt-visual {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+    }
+
+    .opt-text-wrap {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .state-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1.5px solid transparent;
+    }
+
+    .state-badge.ok {
+      background: var(--card);
+      color: var(--ok);
+      border-color: var(--ok-border);
+    }
+
+    .state-badge.safe {
+      background: var(--card);
+      color: var(--err);
+      border-color: var(--err-border);
+    }
+
+    @media (min-width: 680px) {
+      .options-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .opt-item {
+        flex-direction: column;
+      }
+      .opt-card {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+        min-height: 145px;
+      }
+      .state-badge { align-self: center; }
+      .opt-item .speak-btn { width: 100%; }
+    }
+
+    .opt-card:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .opt-card.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      border-width: 3px;
+      color: var(--ok);
+    }
+
+    .opt-card.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      border-style: dashed;
+      border-width: 3px;
+      color: var(--err);
+    }
+
+    .hint-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-hint {
+      min-height: 46px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--info-border);
+      background: var(--info-bg);
+      color: var(--info);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .btn-hint[hidden] { display: none; }
+
+    .hint-box {
+      width: 100%;
+      background: var(--info-bg);
+      color: var(--info);
+      border: 2px solid var(--info-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: none;
+      overflow-wrap: break-word;
+    }
+
+    .hint-box.show { display: block; }
+
+    .feedback {
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: none;
+      overflow-wrap: break-word;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok); border: 3px solid var(--ok-border); }
+    .feedback.err { background: var(--err-bg); color: var(--err); border: 3px dashed var(--err-border); }
+
+    .btn-primary, .btn-secondary {
+      min-height: 52px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      border: 2px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    body.hc-mode .btn-primary { background: #facc15; color: #000000; }
+
+    .btn-next {
+      margin-top: 12px;
+      display: none;
+    }
+
+    .btn-next.show { display: inline-flex; }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .end-screen {
+      display: none;
+      background: var(--card);
+      border: 3px solid var(--ok-border);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .end-screen.show { display: block; }
+    .stars { font-size: 2.2rem; margin: 4px 0; }
+    .end-screen h2 { margin: 4px 0 8px 0; color: var(--ok); font-size: 1.35rem; }
+
+    .team-box {
+      background: var(--primary-soft);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      margin: 14px 0;
+      font-size: 0.95rem;
+    }
+
+    body.hc-mode .team-box { border-left-color: #facc15; }
+
+    .end-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.72);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop[hidden] { display: none; }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
+    }
+
+    .modal-sheet {
+      background: var(--card);
+      color: var(--text);
+      border: 3px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .modal-header h2 { margin: 0; font-size: 1.15rem; color: var(--primary); }
+    body.hc-mode .modal-header h2 { color: #facc15; }
+
+    .close-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .glossary-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .glossary-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .glossary-term { font-weight: 800; color: var(--primary); margin-bottom: 2px; }
+    body.hc-mode .glossary-term { color: #facc15; }
+    .glossary-def { font-size: 0.92rem; color: var(--text); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    body.reduced-motion *,
+    body.reduced-motion *::before,
+    body.reduced-motion *::after {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Zum Spiel springen</a>
+
+  <div class="app">
+    <header class="header-card">
+      <div class="header-top">
+        <a href="index.html" class="portal-back-link" aria-label="Zurück zur Übersicht aller BVJ-Spiele" style="color:#ffffff;text-decoration:none;background:rgba(255,255,255,0.22);border:1.5px solid rgba(255,255,255,0.45);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;min-height:38px;display:inline-flex;align-items:center;">&#8592; Alle BVJ-Spiele</a>
+        <span class="badge"><span aria-hidden="true">🚲</span> Speedbike GmbH Ansbach</span>
+        <span class="badge"><span aria-hidden="true">🔍</span> Fehler-Detektiv</span>
+      </div>
+      <h1>Fehler-Detektiv: Bestands-Fehler im Lager aufdecken!</h1>
+      <p class="sub">Tim prüft mit Jonas die Lager-Regale und Bestands-Listen. Tippe bei jeder Station auf den <strong>Fehler</strong>!</p>
+    </header>
+
+    <nav class="sticky-hud" aria-label="Lern-Hilfen und Fortschritt">
+      <div class="hud-status">
+        <div class="score-pill" id="scoreDisplay"><span aria-hidden="true">⭐</span> Punkte: 0 / 8</div>
+        <div class="progress-wrap">
+          <div class="progress-label" id="progressLabel">Station 1 von 8</div>
+          <div class="progress-track" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-valuetext="0 von 8 Stationen gelöst">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-toolbar" role="toolbar" aria-label="Lern-Hilfen">
+        <button type="button" class="tool-btn" id="btnAutoSpeak" aria-pressed="false">
+          <span aria-hidden="true">🔊</span><span>Vorlesen</span>
+        </button>
+        <button type="button" class="tool-btn" id="btnGlossary" aria-haspopup="dialog" aria-controls="glossaryDialog">
+          <span aria-hidden="true">📖</span><span>Wörter</span>
+        </button>
+        <button type="button" class="tool-btn" id="btnSettings" aria-expanded="false" aria-controls="udlDrawer">
+          <span aria-hidden="true">⚙️</span><span>Hilfen</span>
+        </button>
+      </div>
+
+      <div class="udl-drawer" id="udlDrawer" hidden>
+        <div class="udl-row">
+          <span class="udl-label"><span aria-hidden="true">🔤</span> Schrift-Größe:</span>
+          <div class="udl-choices" role="group" aria-label="Schrift-Größe wählen">
+            <button type="button" class="udl-chip" data-scale="1" aria-pressed="true">Normal</button>
+            <button type="button" class="udl-chip" data-scale="1.16" aria-pressed="false">Groß</button>
+            <button type="button" class="udl-chip" data-scale="1.32" aria-pressed="false">Sehr groß</button>
+          </div>
+        </div>
+        <div class="udl-row">
+          <span class="udl-label"><span aria-hidden="true">◐</span> Anzeige:</span>
+          <div class="udl-choices">
+            <button type="button" class="udl-chip" id="btnHighContrast" aria-pressed="false">Hoher Kontrast</button>
+            <button type="button" class="udl-chip" id="btnReducedMotion" aria-pressed="false">Ruhige Ansicht</button>
+          </div>
+        </div>
+        <div class="udl-row">
+          <span class="udl-label"><span aria-hidden="true">💡</span> Lern-Weg:</span>
+          <div class="udl-choices">
+            <button type="button" class="udl-chip" id="btnHintsMode" aria-pressed="true">Mit Tipps üben</button>
+          </div>
+        </div>
+        <p class="udl-privacy"><span aria-hidden="true">🔒</span> Ohne Anmeldung · Läuft auch offline · Einstellungen bleiben auf diesem Gerät.</p>
+      </div>
+    </nav>
+
+    <main id="mainContent">
+      <section class="station-card" id="gameCard" aria-labelledby="stationTitle">
+        <div class="station-head">
+          <h2 class="station-title" id="stationTitle" tabindex="-1"></h2>
+          <button type="button" class="speak-btn" id="btnSpeakStation" aria-label="Station und Antworten vorlesen">
+            <span aria-hidden="true">🔊</span>
+          </button>
+        </div>
+        <p class="station-prompt" id="stationPrompt"></p>
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <div class="hint-bar">
+          <button type="button" class="btn-hint" id="btnStationHint"><span aria-hidden="true">💡</span> Tipp anzeigen</button>
+          <div class="hint-box" id="hintBox"></div>
+        </div>
+
+        <div class="feedback" id="feedbackBox" role="status" aria-live="polite" aria-atomic="true"></div>
+        <button type="button" class="btn-primary btn-next" id="nextBtn">Nächste Station ➜</button>
+      </section>
+
+      <section class="end-screen" id="endScreen" aria-labelledby="endHeading">
+        <div class="stars" id="starsDisplay" aria-hidden="true">⭐⭐⭐</div>
+        <h2 id="endHeading" tabindex="-1">Klasse aufgepasst!</h2>
+        <p id="endSummary" style="font-weight:700;"></p>
+        <div class="team-box">
+          <strong><span aria-hidden="true">💬</span> Team-Impuls &amp; Praxis-Tipp:</strong><br>
+          Vergleiche bei Speedbike immer Ist-Bestand mit dem Melde-Bestand. Warum ist die eiserne Not-Reserve so wichtig?
+        </div>
+        <div class="end-actions">
+          <button type="button" class="btn-primary" id="btnRetryMissed" hidden>🎯 Fehler nochmal üben</button>
+          <button type="button" class="btn-secondary" id="endRestartBtn">🔄 Alle nochmal starten</button>
+        </div>
+      </section>
+
+      <div class="footer-actions">
+        <button type="button" class="btn-secondary" id="topRestartBtn">🔄 Neu starten</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Wort-Speicher Dialog -->
+  <div class="modal-backdrop" id="glossaryDialog" role="dialog" aria-modal="true" aria-labelledby="glossaryTitle" hidden>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="glossaryTitle"><span aria-hidden="true">📖</span> Wort-Speicher</h2>
+        <button type="button" class="close-btn" id="btnCloseGlossary">✕ Schließen</button>
+      </div>
+      <div class="glossary-list" id="glossaryList"></div>
+    </div>
+  </div>
+
+  <script>
+    const SVG_OK = '<svg width="56" height="44" viewBox="0 0 80 60" role="img" aria-label="Regal grün im Soll-Bereich"><rect x="14" y="6" width="52" height="48" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><rect x="20" y="18" width="40" height="30" rx="3" fill="#22c55e"/><text x="40" y="38" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">OK</text></svg>';
+    const SVG_ALARM = '<svg width="56" height="44" viewBox="0 0 80 60" role="img" aria-label="Regal unter Melde-Bestand"><rect x="14" y="6" width="52" height="48" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><rect x="20" y="36" width="40" height="12" rx="3" fill="#dc2626"/><text x="40" y="26" text-anchor="middle" fill="#92400e" font-size="18" font-weight="900">🔔</text></svg>';
+    const SVG_MAX = '<svg width="56" height="44" viewBox="0 0 80 60" role="img" aria-label="Regal über Höchst-Bestand voll"><rect x="14" y="6" width="52" height="48" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/><rect x="10" y="10" width="60" height="40" rx="3" fill="#ef4444" fill-opacity="0.35"/><text x="40" y="36" text-anchor="middle" fill="#991b1b" font-size="14" font-weight="900">VOLL!</text></svg>';
+
+    const STATIONS = [
+      {
+        id: 1,
+        title: "Station 1: Fachwörter richtig verstehen",
+        prompt: "Welcher Kollege verwechselt die Begriffe?",
+        tipp: "Eiserner Vorrat ist NICHT die Bestell-Warnung.",
+        options: [
+          { svg: SVG_OK, label: "Tim: „Der Ist-Bestand ist genau das, was wirklich im Regal liegt.“", isError: false },
+          { svg: SVG_ALARM, label: "Ein Kollege: „Der Höchst-Bestand ist unsere kleinste Not-Reserve.“", isError: true },
+          { svg: SVG_OK, label: "Lena: „Beim Melde-Bestand lösen wir sofort die Bestellung aus.“", isError: false }
+        ],
+        explanation: "Falsch herum! Die kleinste Not-Reserve ist der Mindest-Bestand. Der Höchst-Bestand ist die Obergrenze!"
+      },
+      {
+        id: 2,
+        title: "Station 2: Blick ins Klingel-Regal",
+        prompt: "Regal B-04 hat Ist-Bestand 16 Stück. Der Melde-Bestand ist 20 Stück. Wer macht den Fehler?",
+        tipp: "Vergleiche 16 mit 20: Ist 16 kleiner oder gleich 20?",
+        options: [
+          { svg: SVG_ALARM, label: "Jonas meldet Tim sofort: „16 ist unter 20 – wir müssen bestellen!“", isError: false },
+          { icon: "😎", label: "Ein Kollege winkt ab: „16 sind noch da, wir warten bis 0 Stück!“", isError: true },
+          { svg: SVG_OK, label: "Tim prüft zusätzlich noch einmal die Lieferschein-Termine.", isError: false }
+        ],
+        explanation: "Fehler! 16 ≤ 20 heißt: Melde-Bestand unterschritten! Wer bis 0 wartet, lässt die Werkstatt stillstehen."
+      },
+      {
+        id: 3,
+        title: "Station 3: Überfüllung im Gang",
+        prompt: "Der Höchst-Bestand für Helme liegt bei 60 Stück. Was läuft hier falsch?",
+        tipp: "Mehr als Höchst-Bestand darf nicht eingelagert werden.",
+        options: [
+          { svg: SVG_OK, label: "Tim bestellt bei Ist 18 so viele Helme nach, bis maximal 60 im Fach sind.", isError: false },
+          { svg: SVG_MAX, label: "Ein Kollege kauft 90 Helme ein – jetzt stehen 30 Kartons mitten im Flucht-Weg!", isError: true },
+          { icon: "📊", label: "Lena trägt den genauen Höchst-Bestand (60 Stück) im System ein.", isError: false }
+        ],
+        explanation: "90 Stück sprengen den Höchst-Bestand von 60! Das kostet zu viel Geld und blockiert Wege."
+      },
+      {
+        id: 4,
+        title: "Station 4: Genau zählen statt raten",
+        prompt: "Im Fach liegen 2 Kartons mit je 8 Klingeln. Wer macht beim Ist-Bestand einen Fehler?",
+        tipp: "Rechne 2 Kartons mal 8 Stück.",
+        options: [
+          { icon: "🧮", label: "Jonas zählt genau nach: 2 × 8 = 16 Klingeln sind im Fach.", isError: false },
+          { icon: "👀", label: "Ein Kollege schaut nur kurz hoch und schätzt blind: „Sind bestimmt 40!“", isError: true },
+          { icon: "📋", label: "Tim vergleicht die gezählte Stück-Zahl mit dem Bestand im PC.", isError: false }
+        ],
+        explanation: "Nie nur grob schätzen! Wer blind schätzt, übersieht fehlende Ware und vergisst die Bestellung."
+      },
+      {
+        id: 5,
+        title: "Station 5: Wenn Ist genau gleich Melde ist",
+        prompt: "Bei den Ketten steht: Ist = 22 Stück, Melde = 22 Stück, Mindest = 10 Stück. Wo steckt der Fehler?",
+        tipp: "Auch bei genau Gleichstand (22 = 22) greift der Melde-Bestand!",
+        options: [
+          { svg: SVG_ALARM, label: "Jonas sagt: „22 = 22! Melde-Bestand erreicht – wir bestellen heute!“", isError: false },
+          { icon: "⏳", label: "Ein Kollege meint: „Bei genau 22 brauchen wir erst nächste Woche bestellen.“", isError: true },
+          { icon: "✅", label: "Tim prüft den Lieferanten und bereitet die Bestellung sofort vor.", isError: false }
+        ],
+        explanation: "Sobald Ist ≤ Melde (kleiner ODER gleich!), musst du sofort bestellen, sonst zehrst du den Puffer auf!"
+      },
+      {
+        id: 6,
+        title: "Station 6: Schutz durch den Mindest-Bestand",
+        prompt: "Der Lkw mit Brems-Belägen steckt im Schnee fest (1 Tag Verspätung). Was hilft falsch / gar nicht?",
+        tipp: "Wofür war der eiserne Vorrat gedacht?",
+        options: [
+          { icon: "🛡️", label: "Jonas nimmt vorübergehend Teile aus dem eisernen Mindest-Bestand.", isError: false },
+          { icon: "🗑️", label: "Ein Kollege hat gestern auch den kompletten Mindest-Bestand ohne Meldung verschenkt.", isError: true },
+          { icon: "📞", label: "Tim ruft beim Lieferanten an und fragt nach der neuen Ankunfts-Zeit.", isError: false }
+        ],
+        explanation: "Genau für Liefer-Verspätungen ist der Mindest-Bestand da! Ohne Reserve steht alles still."
+      },
+      {
+        id: 7,
+        title: "Station 7: Brems-Beläge prüfen",
+        prompt: "Im Fach liegen 55 Paar Brems-Beläge. Melde-Bestand ist 47, Höchst-Bestand ist 70. Wer irrt sich?",
+        tipp: "55 liegt sicher über 47 und unter 70.",
+        options: [
+          { svg: SVG_OK, label: "Lena erklärt: „55 ist über 47 – hier reicht der Vorrat noch gut aus.“", isError: false },
+          { svg: SVG_MAX, label: "Ein Kollege löst panisch noch einmal 50 neue Paar als Eil-Bestellung aus.", isError: true },
+          { icon: "📋", label: "Tim vermerkt in der Tabelle: Kein Handlungs-Bedarf, noch warten.", isError: false }
+        ],
+        explanation: "55 > 47 bedeutet genug Vorrat! Eine Zusatz-Bestellung von 50 würde den Höchst-Bestand sprengen."
+      },
+      {
+        id: 8,
+        title: "Station 8: Folgen von leerem Regal",
+        prompt: "Schläuche sind komplett ausverkauft. Welche Aussage dazu ist FALSCH?",
+        tipp: "Überlege: Ist ein leeres Lager wirklich gut für Speedbike?",
+        options: [
+          { icon: "🔧", label: "Tim warnt: „Ohne Schläuche kann die Werkstatt keine Kunden-Räder reparieren.“", isError: false },
+          { icon: "😊", label: "Ein Kollege lacht: „Super! Ein leeres Fach spart uns doch Geld, Kunden warten gern!“", isError: true },
+          { icon: "📉", label: "Lena erklärt: „Unzufriedene Kunden wechseln leider zur Konkurrenz.“", isError: false }
+        ],
+        explanation: "Falsch gedacht! Leere Fächer verärgern Kunden und kosten die Speedbike GmbH Aufträge und Umsatz."
+      }
+    ];
+
+    const GLOSSARY = [
+      { term: "Ist-Bestand", def: "Tatsächliche Stück-Zahl, die gerade im Lager-Regal liegt." },
+      { term: "Mindest-Bestand", def: "Eiserner Vorrat (Not-Reserve), der fast immer im Fach bleibt." },
+      { term: "Melde-Bestand", def: "Bestell-Signal: Wird er erreicht oder unterschritten, sofort bestellen!" },
+      { term: "Höchst-Bestand", def: "Obergrenze an Ware im Fach – schützt vor Platzmangel und hohen Kosten." },
+      { term: "Leer-Stand", def: "Das Regal ist komplett leer – die Werkstatt steht still." },
+      { term: "Überfüllung", def: "Zu viel Ware gekauft: mehr als der Höchst-Bestand erlaubt." }
+    ];
+
+    /* === UDL & Diklusion Modul === */
+    const PREFS_KEY = "bvj_udl_prefs_v1";
+    const defaultPrefs = {
+      fontScale: 1,
+      hc: Boolean(window.matchMedia && window.matchMedia("(prefers-contrast: more)").matches),
+      reducedMotion: Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches),
+      autoSpeak: false,
+      showHints: true
+    };
+    let prefs = { ...defaultPrefs };
+    try {
+      const saved = JSON.parse(localStorage.getItem(PREFS_KEY) || "null");
+      if (saved && typeof saved === "object") prefs = { ...defaultPrefs, ...saved };
+    } catch {}
+
+    function savePrefs() {
+      try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {}
+    }
+
+    function cleanForSpeech(text) {
+      if (!text) return "";
+      let t = String(text);
+      t = t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F✔✖➜➔●○►✕🛡️]/gu, " ");
+      t = t.replace(/&amp;/g, " und ");
+      t = t.replace(/\bE-Bikes?\b/g, (m) => m.replace("-", "___"))
+           .replace(/\bE-Mails?\b/g, (m) => m.replace("-", "___"))
+           .replace(/\bW-Fragen?\b/g, (m) => m.replace("-", "___"));
+      t = t.replace(/\bWin\s*\+\s*L\b/gi, "Windows plus L")
+           .replace(/\bPSA\b/g, "P S A")
+           .replace(/\bPDF\b/g, "P D F")
+           .replace(/\bLkw\b/gi, "L K W")
+           .replace(/\bPC\b/g, "P C")
+           .replace(/\bWC\b/g, "W C")
+           .replace(/\b112\b/g, "eins eins zwei")
+           .replace(/\b110\b/g, "eins eins null")
+           .replace(/(\d+)\s*-\s*kg\b/gi, "$1 Kilogramm ")
+           .replace(/(\d+)\s*kg\b/gi, "$1 Kilogramm");
+      for (let i = 0; i < 4; i++) {
+        t = t.replace(/([A-Za-zÄÖÜäöüß]{2,})-([A-Za-zÄÖÜäöüß]+)/g, (_, a, b) => a + b.toLowerCase());
+      }
+      t = t.replace(/___/g, "-").replace(/[→➜]/g, " zu ").replace(/\s+/g, " ").trim();
+      return t;
+    }
+
+    function stopSpeech() {
+      try {
+        if ("speechSynthesis" in window && typeof window.speechSynthesis.cancel === "function") {
+          window.speechSynthesis.cancel();
+        }
+      } catch {}
+    }
+
+    function speakText(text) {
+      const cleaned = cleanForSpeech(text);
+      if (!cleaned) return;
+      try {
+        if (!("speechSynthesis" in window) || typeof window.SpeechSynthesisUtterance !== "function") return;
+        window.speechSynthesis.cancel();
+        const u = new window.SpeechSynthesisUtterance(cleaned);
+        u.lang = "de-DE";
+        u.rate = 0.94;
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    const btnAutoSpeak = document.getElementById("btnAutoSpeak");
+    const btnGlossary = document.getElementById("btnGlossary");
+    const btnSettings = document.getElementById("btnSettings");
+    const udlDrawer = document.getElementById("udlDrawer");
+    const btnHighContrast = document.getElementById("btnHighContrast");
+    const btnReducedMotion = document.getElementById("btnReducedMotion");
+    const btnHintsMode = document.getElementById("btnHintsMode");
+    const glossaryDialog = document.getElementById("glossaryDialog");
+    const btnCloseGlossary = document.getElementById("btnCloseGlossary");
+    const glossaryList = document.getElementById("glossaryList");
+
+    let activeStations = [];
+    let currentIdx = 0;
+    let score = 0;
+    let solvedCurrent = false;
+    let hadErrorCurrent = false;
+    let missedIds = new Set();
+
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const progressLabel = document.getElementById("progressLabel");
+    const progressBar = document.getElementById("progressBar");
+    const progressFill = document.getElementById("progressFill");
+    const stationTitle = document.getElementById("stationTitle");
+    const stationPrompt = document.getElementById("stationPrompt");
+    const optionsGrid = document.getElementById("optionsGrid");
+    const btnStationHint = document.getElementById("btnStationHint");
+    const hintBox = document.getElementById("hintBox");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const nextBtn = document.getElementById("nextBtn");
+    const gameCard = document.getElementById("gameCard");
+    const endScreen = document.getElementById("endScreen");
+    const endHeading = document.getElementById("endHeading");
+    const endSummary = document.getElementById("endSummary");
+    const starsDisplay = document.getElementById("starsDisplay");
+    const btnRetryMissed = document.getElementById("btnRetryMissed");
+
+    function syncHintVisibility() {
+      btnStationHint.hidden = !prefs.showHints;
+      if (!prefs.showHints) hintBox.classList.remove("show");
+    }
+
+    function applyPrefs() {
+      document.documentElement.style.setProperty("--font-scale", String(prefs.fontScale || 1));
+      document.body.classList.toggle("hc-mode", Boolean(prefs.hc));
+      document.body.classList.toggle("reduced-motion", Boolean(prefs.reducedMotion));
+
+      btnAutoSpeak.setAttribute("aria-pressed", String(Boolean(prefs.autoSpeak)));
+      btnHighContrast.setAttribute("aria-pressed", String(Boolean(prefs.hc)));
+      btnReducedMotion.setAttribute("aria-pressed", String(Boolean(prefs.reducedMotion)));
+      btnHintsMode.setAttribute("aria-pressed", String(Boolean(prefs.showHints)));
+      document.querySelectorAll("[data-scale]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(Number(b.dataset.scale) === Number(prefs.fontScale)));
+      });
+      syncHintVisibility();
+    }
+
+    function speakCurrentStation() {
+      const st = activeStations[currentIdx];
+      if (!st) return;
+      const optsText = st.options.map((o, i) => `Karte ${i + 1}: ${o.label}`).join(". ");
+      speakText(`${st.title}. ${st.prompt} ${optsText}`);
+    }
+
+    btnAutoSpeak.addEventListener("click", () => {
+      prefs.autoSpeak = !prefs.autoSpeak;
+      savePrefs();
+      applyPrefs();
+      if (prefs.autoSpeak) speakCurrentStation();
+      else stopSpeech();
+    });
+
+    btnSettings.addEventListener("click", () => {
+      const open = udlDrawer.hidden;
+      udlDrawer.hidden = !open;
+      btnSettings.setAttribute("aria-expanded", String(open));
+    });
+
+    document.querySelectorAll("[data-scale]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        prefs.fontScale = Number(btn.dataset.scale);
+        savePrefs();
+        applyPrefs();
+      });
+    });
+
+    btnHighContrast.addEventListener("click", () => {
+      prefs.hc = !prefs.hc;
+      savePrefs();
+      applyPrefs();
+    });
+
+    btnReducedMotion.addEventListener("click", () => {
+      prefs.reducedMotion = !prefs.reducedMotion;
+      savePrefs();
+      applyPrefs();
+    });
+
+    btnHintsMode.addEventListener("click", () => {
+      prefs.showHints = !prefs.showHints;
+      savePrefs();
+      applyPrefs();
+    });
+
+    function buildGlossary() {
+      glossaryList.innerHTML = "";
+      GLOSSARY.forEach((entry) => {
+        const row = document.createElement("div");
+        row.className = "glossary-item";
+        const textWrap = document.createElement("div");
+        textWrap.style.minWidth = "0";
+        textWrap.innerHTML = `<div class="glossary-term">${entry.term}</div><div class="glossary-def">${entry.def}</div>`;
+        const spk = document.createElement("button");
+        spk.type = "button";
+        spk.className = "speak-btn";
+        spk.setAttribute("aria-label", `${cleanForSpeech(entry.term)} vorlesen`);
+        spk.innerHTML = `<span aria-hidden="true">🔊</span>`;
+        spk.addEventListener("click", () => speakText(`${entry.term}. ${entry.def}`));
+        row.appendChild(textWrap);
+        row.appendChild(spk);
+        glossaryList.appendChild(row);
+      });
+    }
+
+    function openGlossary() {
+      glossaryDialog.hidden = false;
+      btnCloseGlossary.focus();
+    }
+
+    function closeGlossary() {
+      glossaryDialog.hidden = true;
+      stopSpeech();
+      btnGlossary.focus();
+    }
+
+    btnGlossary.addEventListener("click", openGlossary);
+    btnCloseGlossary.addEventListener("click", closeGlossary);
+    glossaryDialog.addEventListener("click", (e) => {
+      if (e.target === glossaryDialog) closeGlossary();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !glossaryDialog.hidden) closeGlossary();
+    });
+
+    function updateStatus(doneCount) {
+      const total = activeStations.length;
+      const done = typeof doneCount === "number" ? doneCount : currentIdx;
+      scoreDisplay.innerHTML = `<span aria-hidden="true">⭐</span> Punkte: ${score} / ${total}`;
+      progressLabel.textContent = `Station ${Math.min(currentIdx + 1, total)} von ${total}`;
+      progressBar.setAttribute("aria-valuemax", String(total));
+      progressBar.setAttribute("aria-valuenow", String(done));
+      progressBar.setAttribute("aria-valuetext", `${done} von ${total} Stationen gelöst`);
+      progressFill.style.width = `${total ? (done / total) * 100 : 0}%`;
+    }
+
+    function renderStation() {
+      const st = activeStations[currentIdx];
+      solvedCurrent = false;
+      hadErrorCurrent = false;
+      stationTitle.textContent = st.title;
+      stationPrompt.textContent = st.prompt;
+      feedbackBox.className = "feedback";
+      feedbackBox.textContent = "";
+      hintBox.className = "hint-box";
+      hintBox.textContent = "";
+      nextBtn.classList.remove("show");
+      optionsGrid.innerHTML = "";
+
+      st.options.forEach((opt) => {
+        const itemWrap = document.createElement("div");
+        itemWrap.className = "opt-item";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-card";
+        const visual = opt.svg ? opt.svg : `<span style="font-size:2rem;" aria-hidden="true">${opt.icon}</span>`;
+        btn.innerHTML = `<span class="opt-visual">${visual}</span><span class="opt-text-wrap"><span>${opt.label}</span></span>`;
+        btn.addEventListener("click", () => handlePick(btn, opt, st));
+
+        const spk = document.createElement("button");
+        spk.type = "button";
+        spk.className = "speak-btn";
+        spk.setAttribute("aria-label", `Antwort vorlesen: ${cleanForSpeech(opt.label)}`);
+        spk.innerHTML = `<span aria-hidden="true">🔊</span>`;
+        spk.addEventListener("click", () => speakText(opt.label));
+
+        itemWrap.appendChild(btn);
+        itemWrap.appendChild(spk);
+        optionsGrid.appendChild(itemWrap);
+      });
+
+      syncHintVisibility();
+      updateStatus(currentIdx);
+      if (prefs.autoSpeak) speakCurrentStation();
+    }
+
+    function handlePick(btn, opt, st) {
+      if (solvedCurrent) return;
+      const textWrap = btn.querySelector(".opt-text-wrap");
+      if (opt.isError) {
+        solvedCurrent = true;
+        if (!hadErrorCurrent) {
+          score += 1;
+        }
+        btn.classList.add("correct");
+        const badge = document.createElement("span");
+        badge.className = "state-badge ok";
+        badge.textContent = "✔ Fehler gefunden";
+        textWrap.appendChild(badge);
+
+        optionsGrid.querySelectorAll(".opt-card").forEach((b) => { b.disabled = true; });
+        feedbackBox.className = "feedback show ok";
+        feedbackBox.textContent = `✔ Fehler gefunden! ${st.explanation}`;
+        nextBtn.textContent = currentIdx === activeStations.length - 1 ? "Ergebnis anzeigen ➜" : "Nächste Station ➜";
+        nextBtn.classList.add("show");
+        updateStatus(currentIdx + 1);
+        if (prefs.autoSpeak) speakText(`Fehler gefunden! ${st.explanation}`);
+      } else {
+        hadErrorCurrent = true;
+        missedIds.add(st.id);
+        btn.classList.add("wrong");
+        btn.disabled = true;
+        const badge = document.createElement("span");
+        badge.className = "state-badge safe";
+        badge.textContent = "🛡️ Sicher (kein Fehler)";
+        textWrap.appendChild(badge);
+
+        feedbackBox.className = "feedback show err";
+        feedbackBox.textContent = "🛡️ Das ist richtig und sicher! Suche die Karte mit dem Fehler.";
+        if (prefs.autoSpeak) speakText(feedbackBox.textContent);
+      }
+    }
+
+    document.getElementById("btnSpeakStation").addEventListener("click", speakCurrentStation);
+    btnStationHint.addEventListener("click", () => {
+      const st = activeStations[currentIdx];
+      if (!st) return;
+      hintBox.textContent = `💡 Tipp: ${st.tipp}`;
+      hintBox.classList.add("show");
+      if (prefs.autoSpeak) speakText(hintBox.textContent);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      currentIdx += 1;
+      if (currentIdx < activeStations.length) {
+        renderStation();
+        stationTitle.focus();
+      } else {
+        const total = activeStations.length;
+        gameCard.style.display = "none";
+        let stars = "⭐";
+        if (score >= Math.ceil(total * 0.85)) stars = "⭐⭐⭐";
+        else if (score >= Math.ceil(total * 0.55)) stars = "⭐⭐";
+        starsDisplay.textContent = stars;
+        endSummary.textContent = `Du hast ${score} von ${total} Bestands-Fehlern sofort entdeckt!`;
+        if (missedIds.size > 0) {
+          btnRetryMissed.hidden = false;
+          btnRetryMissed.textContent = `🎯 Fehler nochmal üben (${missedIds.size})`;
+        } else {
+          btnRetryMissed.hidden = true;
+        }
+        endScreen.classList.add("show");
+        endHeading.focus();
+        if (prefs.autoSpeak) speakText(`Klasse aufgepasst! ${endSummary.textContent}`);
+      }
+    });
+
+    function startGame(customIds) {
+      activeStations = customIds ? STATIONS.filter((s) => customIds.has(s.id)) : [...STATIONS];
+      currentIdx = 0;
+      score = 0;
+      missedIds = new Set();
+      gameCard.style.display = "block";
+      endScreen.classList.remove("show");
+      renderStation();
+    }
+
+    btnRetryMissed.addEventListener("click", () => startGame(new Set(missedIds)));
+    document.getElementById("topRestartBtn").addEventListener("click", () => startGame(null));
+    document.getElementById("endRestartBtn").addEventListener("click", () => startGame(null));
+
+    buildGlossary();
+    applyPrefs();
+    startGame(null);
+  </script>
+</body>
+</html>

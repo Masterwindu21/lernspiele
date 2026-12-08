@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#163252">
+  <title>Fehler-Detektiv – Angebots-Vergleich bei Speedbike (TK04 UE02)</title>
+  <style>
+    :root {
+      --font-scale: 1;
+      --primary: #163252;
+      --primary-deep: #0f233b;
+      --primary-soft: #e0f2fe;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --focus: #d97706;
+      --ok: #14532d;
+      --ok-border: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #7f1d1d;
+      --err-border: #b91c1c;
+      --err-bg: #fee2e2;
+      --info: #713f12;
+      --info-border: #ca8a04;
+      --info-bg: #fef9c3;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --text: #0f172a;
+      --muted: #334155;
+      --border: #94a3b8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { overflow-x: clip; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: clip;
+    }
+
+    body.hc-mode {
+      --primary: #000000;
+      --primary-deep: #000000;
+      --primary-soft: #111827;
+      --accent: #facc15;
+      --accent-soft: #1e293b;
+      --focus: #facc15;
+      --ok: #ffffff;
+      --ok-border: #4ade80;
+      --ok-bg: #052e16;
+      --err: #ffffff;
+      --err-border: #f87171;
+      --err-bg: #450a0a;
+      --info: #ffffff;
+      --info-border: #facc15;
+      --info-bg: #1e1b08;
+      --bg: #000000;
+      --card: #0f172a;
+      --surface: #1e293b;
+      --text: #ffffff;
+      --muted: #f1f5f9;
+      --border: #facc15;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 12px;
+      z-index: 1000;
+      background: var(--primary);
+      color: #ffffff;
+      border: 3px solid var(--focus);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    .app { max-width: 920px; margin: 0 auto; }
+
+    .header-card {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+      color: #ffffff;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+    }
+
+    body.hc-mode .header-card { border-color: var(--border); }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .portal-back-link {
+      color: #ffffff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 8px 0 4px 0;
+      font-size: clamp(1.12rem, 3.6vw, 1.45rem);
+      line-height: 1.25;
+      overflow-wrap: break-word;
+    }
+
+    .sub { margin: 0; font-size: 0.9rem; color: #e2e8f0; }
+
+    /* Sticky HUD */
+    .sticky-hud {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+    }
+
+    .hud-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .score-pill {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1.5px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    body.hc-mode .score-pill { color: #facc15; }
+
+    .progress-wrap { flex: 1; min-width: 140px; }
+
+    .progress-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    body.hc-mode .progress-track { background: #000000; }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #16a34a;
+      transition: width 0.25s ease;
+    }
+
+    body.hc-mode .progress-fill { background: #facc15; }
+
+    .hud-toolbar { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tool-btn {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 46px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: clamp(13px, calc(13.5px * var(--font-scale)), 17px);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .tool-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    .tool-btn[aria-pressed="true"],
+    .tool-btn[aria-expanded="true"] {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    body.hc-mode .tool-btn[aria-pressed="true"],
+    body.hc-mode .tool-btn[aria-expanded="true"] {
+      background: #facc15;
+      color: #000000;
+      border-color: #facc15;
+    }
+
+    .udl-drawer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+
+    .udl-drawer[hidden] { display: none; }
+
+    .udl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .udl-label { font-size: 0.9rem; font-weight: 800; color: var(--text); }
+    .udl-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .udl-chip {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .udl-chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    body.hc-mode .udl-chip[aria-pressed="true"] {
+      background: #facc15;
+      color: #000000;
+      border-color: #facc15;
+    }
+
+    .udl-privacy { margin: 2px 0 0 0; font-size: 0.82rem; color: var(--muted); }
+
+    /* Station Card */
+    .station-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      margin-bottom: 12px;
+    }
+
+    .station-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .station-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    body.hc-mode .station-title { color: #facc15; }
+
+    .station-prompt {
+      margin: 0 0 12px 0;
+      font-size: 0.98rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .speak-btn {
+      min-width: 46px;
+      min-height: 46px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .speak-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* Smartphone-first Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .opt-item {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .opt-card {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: left;
+      min-height: 66px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      overflow-wrap: break-word;
+    }
+
+    .opt-visual {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+    }
+
+    .opt-text-wrap {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .state-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1.5px solid transparent;
+    }
+
+    .state-badge.ok {
+      background: var(--card);
+      color: var(--ok);
+      border-color: var(--ok-border);
+    }
+
+    .state-badge.safe {
+      background: var(--card);
+      color: var(--err);
+      border-color: var(--err-border);
+    }
+
+    @media (min-width: 680px) {
+      .options-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .opt-item {
+        flex-direction: column;
+      }
+      .opt-card {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+        min-height: 145px;
+      }
+      .state-badge { align-self: center; }
+      .opt-item .speak-btn { width: 100%; }
+    }
+
+    .opt-card:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .opt-card.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      border-width: 3px;
+      color: var(--ok);
+    }
+
+    .opt-card.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      border-style: dashed;
+      border-width: 3px;
+      color: var(--err);
+    }
+
+    .hint-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-hint {
+      min-height: 46px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--info-border);
+      background: var(--info-bg);
+      color: var(--info);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .btn-hint[hidden] { display: none; }
+
+    .hint-box {
+      width: 100%;
+      background: var(--info-bg);
+      color: var(--info);
+      border: 2px solid var(--info-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: none;
+      overflow-wrap: break-word;
+    }
+
+    .hint-box.show { display: block; }
+
+    .feedback {
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: none;
+      overflow-wrap: break-word;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok); border: 3px solid var(--ok-border); }
+    .feedback.err { background: var(--err-bg); color: var(--err); border: 3px dashed var(--err-border); }
+
+    .btn-primary, .btn-secondary {
+      min-height: 52px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      border: 2px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    body.hc-mode .btn-primary { background: #facc15; color: #000000; }
+
+    .btn-next {
+      margin-top: 12px;
+      display: none;
+    }
+
+    .btn-next.show { display: inline-flex; }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .end-screen {
+      display: none;
+      background: var(--card);
+      border: 3px solid var(--ok-border);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .end-screen.show { display: block; }
+    .stars { font-size: 2.2rem; margin: 4px 0; }
+    .end-screen h2 { margin: 4px 0 8px 0; color: var(--ok); font-size: 1.35rem; }
+
+    .team-box {
+      background: var(--primary-soft);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      margin: 14px 0;
+      font-size: 0.95rem;
+    }
+
+    body.hc-mode .team-box { border-left-color: #facc15; }
+
+    .end-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.72);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop[hidden] { display: none; }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
+    }
+
+    .modal-sheet {
+      background: var(--card);
+      color: var(--text);
+      border: 3px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .modal-header h2 { margin: 0; font-size: 1.15rem; color: var(--primary); }
+    body.hc-mode .modal-header h2 { color: #facc15; }
+
+    .close-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .glossary-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .glossary-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .glossary-term { font-weight: 800; color: var(--primary); margin-bottom: 2px; }
+    body.hc-mode .glossary-term { color: #facc15; }
+    .glossary-def { font-size: 0.92rem; color: var(--text); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    body.reduced-motion *,
+    body.reduced-motion *::before,
+    body.reduced-motion *::after {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Zum Spiel springen</a>
+
+  <div class="app">
+    <header class="header-card">
+      <div class="header-top">
+        <a href="index.html" class="portal-back-link" aria-label="Zurück zur Übersicht aller BVJ-Spiele" style="color:#ffffff;text-decoration:none;background:rgba(255,255,255,0.22);border:1.5px solid rgba(255,255,255,0.45);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;min-height:38px;display:inline-flex;align-items:center;">&#8592; Alle BVJ-Spiele</a>
+        <span class="badge"><span aria-hidden="true">🚲</span> Speedbike GmbH Ansbach</span>
+        <span class="badge"><span aria-hidden="true">🔍</span> Fehler-Detektiv</span>
+      </div>
+      <h1>Fehler-Detektiv: Rechen- &amp; Angebots-Fehler finden!</h1>
+      <p class="sub">Tim und Jonas prüfen neue Lieferanten-Angebote für Speedbike. Tippe bei jeder Station auf den <strong>Fehler</strong>!</p>
+    </header>
+
+    <nav class="sticky-hud" aria-label="Lern-Hilfen und Fortschritt">
+      <div class="hud-status">
+        <div class="score-pill" id="scoreDisplay"><span aria-hidden="true">⭐</span> Punkte: 0 / 8</div>
+        <div class="progress-wrap">
+          <div class="progress-label" id="progressLabel">Station 1 von 8</div>
+          <div class="progress-track" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-valuetext="0 von 8 Stationen gelöst">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-toolbar" role="toolbar" aria-label="Lern-Hilfen">
+        <button type="button" class="tool-btn" id="btnAutoSpeak" aria-pressed="false">
+          <span aria-hidden="true">🔊</span><span>Vorlesen</span>
+        </button>
+        <button type="button" class="tool-btn" id="btnGlossary" aria-haspopup="dialog" aria-controls="glossaryDialog">
+          <span aria-hidden="true">📖</span><span>Wörter</span>
+        </button>
+        <button type="button" class="tool-btn" id="btnSettings" aria-expanded="false" aria-controls="udlDrawer">
+          <span aria-hidden="true">⚙️</span><span>Hilfen</span>
+        </button>
+      </div>
+
+      <div class="udl-drawer" id="udlDrawer" hidden>
+        <div class="udl-row">
+          <span class="udl-label"><span aria-hidden="true">🔤</span> Schrift-Größe:</span>
+          <div class="udl-choices" role="group" aria-label="Schrift-Größe wählen">
+            <button type="button" class="udl-chip" data-scale="1" aria-pressed="true">Normal</button>
+            <button type="button" class="udl-chip" data-scale="1.16" aria-pressed="false">Groß</button>
+            <button type="button" class="udl-chip" data-scale="1.32" aria-pressed="false">Sehr groß</button>
+          </div>
+        </div>
+        <div class="udl-row">
+          <span class="udl-label"><span aria-hidden="true">◐</span> Anzeige:</span>
+          <div class="udl-choices">
+            <button type="button" class="udl-chip" id="btnHighContrast" aria-pressed="false">Hoher Kontrast</button>
+            <button type="button" class="udl-chip" id="btnReducedMotion" aria-pressed="false">Ruhige Ansicht</button>
+          </div>
+        </div>
+        <div class="udl-row">
+          <span class="udl-label"><span aria-hidden="true">💡</span> Lern-Weg:</span>
+          <div class="udl-choices">
+            <button type="button" class="udl-chip" id="btnHintsMode" aria-pressed="true">Mit Tipps üben</button>
+          </div>
+        </div>
+        <p class="udl-privacy"><span aria-hidden="true">🔒</span> Ohne Anmeldung · Läuft auch offline · Einstellungen bleiben auf diesem Gerät.</p>
+      </div>
+    </nav>
+
+    <main id="mainContent">
+      <section class="station-card" id="gameCard" aria-labelledby="stationTitle">
+        <div class="station-head">
+          <h2 class="station-title" id="stationTitle" tabindex="-1"></h2>
+          <button type="button" class="speak-btn" id="btnSpeakStation" aria-label="Station und Antworten vorlesen">
+            <span aria-hidden="true">🔊</span>
+          </button>
+        </div>
+        <p class="station-prompt" id="stationPrompt"></p>
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <div class="hint-bar">
+          <button type="button" class="btn-hint" id="btnStationHint"><span aria-hidden="true">💡</span> Tipp anzeigen</button>
+          <div class="hint-box" id="hintBox"></div>
+        </div>
+
+        <div class="feedback" id="feedbackBox" role="status" aria-live="polite" aria-atomic="true"></div>
+        <button type="button" class="btn-primary btn-next" id="nextBtn">Nächste Station ➜</button>
+      </section>
+
+      <section class="end-screen" id="endScreen" aria-labelledby="endHeading">
+        <div class="stars" id="starsDisplay" aria-hidden="true">⭐⭐⭐</div>
+        <h2 id="endHeading" tabindex="-1">Klasse aufgepasst!</h2>
+        <p id="endSummary" style="font-weight:700;"></p>
+        <div class="team-box">
+          <strong><span aria-hidden="true">💬</span> Team-Impuls &amp; Praxis-Tipp:</strong><br>
+          Rechne bei Angeboten immer Listen-Preis minus Rabatt minus Skonto plus Fracht – und achte auf die Liefer-Zeit!
+        </div>
+        <div class="end-actions">
+          <button type="button" class="btn-primary" id="btnRetryMissed" hidden>🎯 Fehler nochmal üben</button>
+          <button type="button" class="btn-secondary" id="endRestartBtn">🔄 Alle nochmal starten</button>
+        </div>
+      </section>
+
+      <div class="footer-actions">
+        <button type="button" class="btn-secondary" id="topRestartBtn">🔄 Neu starten</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Wort-Speicher Dialog -->
+  <div class="modal-backdrop" id="glossaryDialog" role="dialog" aria-modal="true" aria-labelledby="glossaryTitle" hidden>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="glossaryTitle"><span aria-hidden="true">📖</span> Wort-Speicher</h2>
+        <button type="button" class="close-btn" id="btnCloseGlossary">✕ Schließen</button>
+      </div>
+      <div class="glossary-list" id="glossaryList"></div>
+    </div>
+  </div>
+
+  <script>
+    const SVG_OK = '<svg width="56" height="44" viewBox="0 0 80 60" role="img" aria-label="Rechnung korrekt"><rect x="12" y="6" width="56" height="48" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><text x="40" y="37" text-anchor="middle" fill="#14532d" font-size="16" font-weight="900">✔ €</text></svg>';
+    const SVG_ERR = '<svg width="56" height="44" viewBox="0 0 80 60" role="img" aria-label="Fehlerhafte Rechnung"><rect x="12" y="6" width="56" height="48" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/><text x="40" y="37" text-anchor="middle" fill="#991b1b" font-size="16" font-weight="900">! €</text></svg>';
+    const SVG_ZEIT = '<svg width="56" height="44" viewBox="0 0 80 60" role="img" aria-label="Liefer-Zeit Symbol"><rect x="12" y="6" width="56" height="48" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><text x="40" y="38" text-anchor="middle" fill="#92400e" font-size="22" font-weight="900">⏱</text></svg>';
+
+    const STATIONS = [
+      {
+        id: 1,
+        title: "Station 1: Fachwörter beim Einkauf",
+        prompt: "Welcher Kollege verwechselt Skonto und Fracht-Kosten?",
+        tipp: "Skonto belohnt schnelle Zahlung; Fracht ist der Transport.",
+        options: [
+          { svg: SVG_OK, label: "Tim: „Ein Mengen-Rabatt senkt den Listen-Preis für unsere Firma.“", isError: false },
+          { svg: SVG_ERR, label: "Ein Kollege: „Skonto sind die teuren Lkw-Versandkosten für eine Palette.“", isError: true },
+          { svg: SVG_OK, label: "Lena: „Der Bezugs-Preis ist der echte End-Preis bis zu uns nach Ansbach.“", isError: false }
+        ],
+        explanation: "Skonto ist ein Extra-Abzug für schnelle Zahlung! Die Transport-Kosten heißen Fracht-Kosten."
+      },
+      {
+        id: 2,
+        title: "Station 2: Vorzeichen bei der Fracht!",
+        prompt: "Listen-Preis 50 €, Rabatt 5 €, Fracht 4 €. Wer rechnet falsch?",
+        tipp: "Fracht kostet Geld – sie wird PLUS gerechnet, niemals minus!",
+        options: [
+          { svg: SVG_OK, label: "Lena rechnet: 50 − 5 + 4 = 49,00 € Bezugs-Preis.", isError: false },
+          { svg: SVG_ERR, label: "Ein Kollege rechnet: 50 − 5 − 4 = 41,00 € Bezugs-Preis.", isError: true },
+          { svg: SVG_OK, label: "Tim notiert: „Erst Rabatt abziehen, danach 4 € Fracht addieren.“", isError: false }
+        ],
+        explanation: "Fehler! Fracht-Kosten kommen beim Bezugs-Preis immer DAZU (+), sie werden nie abgezogen!"
+      },
+      {
+        id: 3,
+        title: "Station 3: Rabatt richtig einsetzen",
+        prompt: "Helm-Preis: 40 € Listen-Preis, 4 € Rabatt, 5 € Versand. Wer macht einen Fehler?",
+        tipp: "Rabatt ist ein Preis-Nachlass und senkt die Rechnung.",
+        options: [
+          { svg: SVG_ERR, label: "Ein Kollege rechnet den Rabatt als PLUS: 40 + 4 + 5 = 49 €.", isError: true },
+          { svg: SVG_OK, label: "Jonas rechnet richtig: 40 − 4 + 5 = 41,00 € End-Preis.", isError: false },
+          { svg: SVG_OK, label: "Tim prüft den 10-%-Rabatt nochmal auf dem Angebot nach.", isError: false }
+        ],
+        explanation: "Ein Lieferanten-Rabatt spart Geld! Er wird immer abgezogen (−), niemals dazugezählt."
+      },
+      {
+        id: 4,
+        title: "Station 4: Wann darf man Skonto abziehen?",
+        prompt: "Auf der Rechnung steht: „2 % Skonto bei Zahlung in 7 Tagen“. Wo liegt der Fehler?",
+        tipp: "Skonto gilt nur, wenn wirklich schnell bezahlt wird.",
+        options: [
+          { svg: SVG_OK, label: "Lena überweist schon nach 3 Tagen und zieht die 2 % Skonto sauber ab.", isError: false },
+          { svg: SVG_ERR, label: "Ein Kollege zahlt erst nach 4 Wochen – zieht aber trotzdem 2 % Skonto ab!", isError: true },
+          { svg: SVG_OK, label: "Tim fragt nach, ob 7 Tage Zahlungs-Frist mit der Buchhaltung klappen.", isError: false }
+        ],
+        explanation: "Wer die Skonto-Frist verpasst, muss den vollen Betrag zahlen und darf kein Skonto abziehen!"
+      },
+      {
+        id: 5,
+        title: "Station 5: Katalog-Preis gegen End-Preis",
+        prompt: "Anbieter A: 40 € − 4 € + 5 € Fracht = 41 €. Anbieter B: 38 € + 8 € Fracht = 46 €. Wer entscheidet falsch?",
+        tipp: "Nicht auf den kleineren Katalog-Preis (38 €) hereinfallen!",
+        options: [
+          { svg: SVG_OK, label: "Jonas vergleicht 41 € gegen 46 € und wählt Anbieter A.", isError: false },
+          { svg: SVG_ERR, label: "Ein Kollege nimmt blind B, weil „38 € im Katalog kleiner ist als 40 €“!", isError: true },
+          { svg: SVG_OK, label: "Tim zeigt, dass 8 € teure Fracht das Angebot B teurer machen.", isError: false }
+        ],
+        explanation: "Falle! Der reine Listen-Preis täuscht oft. Entscheidend ist am Ende nur der Bezugs-Preis (41 € < 46 €)."
+      },
+      {
+        id: 6,
+        title: "Station 6: Tabellen-Vergleich für Schläuche",
+        prompt: "10 Schläuche kosten bei Firma A genau 32 € und bei Firma B genau 28 € (gleiche Qualität). Wer macht den Fehler?",
+        tipp: "Vergleiche 32 € und 28 €: Welche Firma ist teurer?",
+        options: [
+          { svg: SVG_ERR, label: "Ein Kollege kauft für 32 € bei A ein und nennt das „besonders günstig“.", isError: true },
+          { svg: SVG_OK, label: "Lena kauft bei Firma B für 28 € ein und spart 4 € pro Karton.", isError: false },
+          { svg: SVG_OK, label: "Jonas markiert in seiner Tabelle grün das Angebot von Firma B.", isError: false }
+        ],
+        explanation: "32 € ist teurer als 28 €! Bei gleicher Ware und Lieferzeit wählen wir natürlich 28 €."
+      },
+      {
+        id: 7,
+        title: "Station 7: Schnelle Lieferung für die Werkstatt!",
+        prompt: "Tim braucht dringend Ketten für Kundenräder. Firma X (19 €) liefert in 14 Tagen, Firma Y (21 €) in 2 Tagen. Wer patzt?",
+        tipp: "Zwei Euro sparen nützt nichts, wenn die Werkstatt zwei Wochen steht!",
+        options: [
+          { svg: SVG_ZEIT, label: "Ein Kollege bestellt bei X wegen 2 € – obwohl Kunden 2 Wochen warten müssten!", isError: true },
+          { svg: SVG_OK, label: "Jonas wählt Firma Y mit 2 Tagen Liefer-Zeit, damit Räder fertig werden.", isError: false },
+          { svg: SVG_OK, label: "Lena erklärt: „Liefer-Zeit ist oft wichtiger als der letzte Euro.“", isError: false }
+        ],
+        explanation: "Fehler! Bei dringendem Bedarf gewinnt schnelle Liefer-Zeit gegen 2 € Ersparnis."
+      },
+      {
+        id: 8,
+        title: "Station 8: Qualitäts-Check nicht vergessen",
+        prompt: "Ein Billig-Händler verkauft Helme für die Hälfte – aber ohne TÜV-Prüfzeichen. Wer macht den Fehler?",
+        tipp: "Billig ohne Sicherheit darf bei Helmen niemals gekauft werden!",
+        options: [
+          { svg: SVG_OK, label: "Tim lehnt das Angebot sofort ab: „Ohne Sicherheit kein Verkauf!“", isError: false },
+          { svg: SVG_OK, label: "Lena sucht in der Kartei nach einem geprüften Qualitäts-Anbieter.", isError: false },
+          { svg: SVG_ERR, label: "Ein Kollege jubelt: „Egal ob unsicher – Hauptsache der Helm war billig!“", isError: true }
+        ],
+        explanation: "Gefährlicher Fehler! Beim Angebots-Vergleich zählen neben dem Preis immer Qualität und Sicherheit!"
+      }
+    ];
+
+    const GLOSSARY = [
+      { term: "Listen-Preis", def: "Der normale Katalog-Preis ohne Rabatt, Skonto oder Versand-Kosten." },
+      { term: "Lieferanten-Rabatt", def: "Preis-Nachlass für große Mengen oder gute Kunden (wird abgezogen −)." },
+      { term: "Skonto", def: "Kleiner Preis-Abzug, wenn der Betrieb sehr schnell bezahlt (wird abgezogen −)." },
+      { term: "Fracht-Kosten", def: "Geld für Lkw-Transport, Paket-Versand oder Verpackung (kommt dazu +)." },
+      { term: "Bezugs-Preis", def: "Listen-Preis minus Rabatt/Skonto plus Fracht = echter End-Preis." },
+      { term: "Qualitativer Vergleich", def: "Prüfung von Liefer-Zeit, Qualität, Verpackung und Zuverlässigkeit." }
+    ];
+
+    /* === UDL & Diklusion Modul === */
+    const PREFS_KEY = "bvj_udl_prefs_v1";
+    const defaultPrefs = {
+      fontScale: 1,
+      hc: Boolean(window.matchMedia && window.matchMedia("(prefers-contrast: more)").matches),
+      reducedMotion: Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches),
+      autoSpeak: false,
+      showHints: true
+    };
+    let prefs = { ...defaultPrefs };
+    try {
+      const saved = JSON.parse(localStorage.getItem(PREFS_KEY) || "null");
+      if (saved && typeof saved === "object") prefs = { ...defaultPrefs, ...saved };
+    } catch {}
+
+    function savePrefs() {
+      try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {}
+    }
+
+    function cleanForSpeech(text) {
+      if (!text) return "";
+      let t = String(text);
+      t = t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F✔✖➜➔●○►✕🛡️]/gu, " ");
+      t = t.replace(/&amp;/g, " und ");
+      t = t.replace(/\bE-Bikes?\b/g, (m) => m.replace("-", "___"))
+           .replace(/\bE-Mails?\b/g, (m) => m.replace("-", "___"))
+           .replace(/\bW-Fragen?\b/g, (m) => m.replace("-", "___"));
+      t = t.replace(/\bWin\s*\+\s*L\b/gi, "Windows plus L")
+           .replace(/\bPSA\b/g, "P S A")
+           .replace(/\bPDF\b/g, "P D F")
+           .replace(/\bLkw\b/gi, "L K W")
+           .replace(/\bPC\b/g, "P C")
+           .replace(/\bWC\b/g, "W C")
+           .replace(/\b112\b/g, "eins eins zwei")
+           .replace(/\b110\b/g, "eins eins null")
+           .replace(/(\d+)\s*-\s*kg\b/gi, "$1 Kilogramm ")
+           .replace(/(\d+)\s*kg\b/gi, "$1 Kilogramm");
+      for (let i = 0; i < 4; i++) {
+        t = t.replace(/([A-Za-zÄÖÜäöüß]{2,})-([A-Za-zÄÖÜäöüß]+)/g, (_, a, b) => a + b.toLowerCase());
+      }
+      t = t.replace(/___/g, "-").replace(/[→➜]/g, " zu ").replace(/\s+/g, " ").trim();
+      return t;
+    }
+
+    function stopSpeech() {
+      try {
+        if ("speechSynthesis" in window && typeof window.speechSynthesis.cancel === "function") {
+          window.speechSynthesis.cancel();
+        }
+      } catch {}
+    }
+
+    function speakText(text) {
+      const cleaned = cleanForSpeech(text);
+      if (!cleaned) return;
+      try {
+        if (!("speechSynthesis" in window) || typeof window.SpeechSynthesisUtterance !== "function") return;
+        window.speechSynthesis.cancel();
+        const u = new window.SpeechSynthesisUtterance(cleaned);
+        u.lang = "de-DE";
+        u.rate = 0.94;
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    const btnAutoSpeak = document.getElementById("btnAutoSpeak");
+    const btnGlossary = document.getElementById("btnGlossary");
+    const btnSettings = document.getElementById("btnSettings");
+    const udlDrawer = document.getElementById("udlDrawer");
+    const btnHighContrast = document.getElementById("btnHighContrast");
+    const btnReducedMotion = document.getElementById("btnReducedMotion");
+    const btnHintsMode = document.getElementById("btnHintsMode");
+    const glossaryDialog = document.getElementById("glossaryDialog");
+    const btnCloseGlossary = document.getElementById("btnCloseGlossary");
+    const glossaryList = document.getElementById("glossaryList");
+
+    let activeStations = [];
+    let currentIdx = 0;
+    let score = 0;
+    let solvedCurrent = false;
+    let hadErrorCurrent = false;
+    let missedIds = new Set();
+
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const progressLabel = document.getElementById("progressLabel");
+    const progressBar = document.getElementById("progressBar");
+    const progressFill = document.getElementById("progressFill");
+    const stationTitle = document.getElementById("stationTitle");
+    const stationPrompt = document.getElementById("stationPrompt");
+    const optionsGrid = document.getElementById("optionsGrid");
+    const btnStationHint = document.getElementById("btnStationHint");
+    const hintBox = document.getElementById("hintBox");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const nextBtn = document.getElementById("nextBtn");
+    const gameCard = document.getElementById("gameCard");
+    const endScreen = document.getElementById("endScreen");
+    const endHeading = document.getElementById("endHeading");
+    const endSummary = document.getElementById("endSummary");
+    const starsDisplay = document.getElementById("starsDisplay");
+    const btnRetryMissed = document.getElementById("btnRetryMissed");
+
+    function syncHintVisibility() {
+      btnStationHint.hidden = !prefs.showHints;
+      if (!prefs.showHints) hintBox.classList.remove("show");
+    }
+
+    function applyPrefs() {
+      document.documentElement.style.setProperty("--font-scale", String(prefs.fontScale || 1));
+      document.body.classList.toggle("hc-mode", Boolean(prefs.hc));
+      document.body.classList.toggle("reduced-motion", Boolean(prefs.reducedMotion));
+
+      btnAutoSpeak.setAttribute("aria-pressed", String(Boolean(prefs.autoSpeak)));
+      btnHighContrast.setAttribute("aria-pressed", String(Boolean(prefs.hc)));
+      btnReducedMotion.setAttribute("aria-pressed", String(Boolean(prefs.reducedMotion)));
+      btnHintsMode.setAttribute("aria-pressed", String(Boolean(prefs.showHints)));
+      document.querySelectorAll("[data-scale]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(Number(b.dataset.scale) === Number(prefs.fontScale)));
+      });
+      syncHintVisibility();
+    }
+
+    function speakCurrentStation() {
+      const st = activeStations[currentIdx];
+      if (!st) return;
+      const optsText = st.options.map((o, i) => `Karte ${i + 1}: ${o.label}`).join(". ");
+      speakText(`${st.title}. ${st.prompt} ${optsText}`);
+    }
+
+    btnAutoSpeak.addEventListener("click", () => {
+      prefs.autoSpeak = !prefs.autoSpeak;
+      savePrefs();
+      applyPrefs();
+      if (prefs.autoSpeak) speakCurrentStation();
+      else stopSpeech();
+    });
+
+    btnSettings.addEventListener("click", () => {
+      const open = udlDrawer.hidden;
+      udlDrawer.hidden = !open;
+      btnSettings.setAttribute("aria-expanded", String(open));
+    });
+
+    document.querySelectorAll("[data-scale]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        prefs.fontScale = Number(btn.dataset.scale);
+        savePrefs();
+        applyPrefs();
+      });
+    });
+
+    btnHighContrast.addEventListener("click", () => {
+      prefs.hc = !prefs.hc;
+      savePrefs();
+      applyPrefs();
+    });
+
+    btnReducedMotion.addEventListener("click", () => {
+      prefs.reducedMotion = !prefs.reducedMotion;
+      savePrefs();
+      applyPrefs();
+    });
+
+    btnHintsMode.addEventListener("click", () => {
+      prefs.showHints = !prefs.showHints;
+      savePrefs();
+      applyPrefs();
+    });
+
+    function buildGlossary() {
+      glossaryList.innerHTML = "";
+      GLOSSARY.forEach((entry) => {
+        const row = document.createElement("div");
+        row.className = "glossary-item";
+        const textWrap = document.createElement("div");
+        textWrap.style.minWidth = "0";
+        textWrap.innerHTML = `<div class="glossary-term">${entry.term}</div><div class="glossary-def">${entry.def}</div>`;
+        const spk = document.createElement("button");
+        spk.type = "button";
+        spk.className = "speak-btn";
+        spk.setAttribute("aria-label", `${cleanForSpeech(entry.term)} vorlesen`);
+        spk.innerHTML = `<span aria-hidden="true">🔊</span>`;
+        spk.addEventListener("click", () => speakText(`${entry.term}. ${entry.def}`));
+        row.appendChild(textWrap);
+        row.appendChild(spk);
+        glossaryList.appendChild(row);
+      });
+    }
+
+    function openGlossary() {
+      glossaryDialog.hidden = false;
+      btnCloseGlossary.focus();
+    }
+
+    function closeGlossary() {
+      glossaryDialog.hidden = true;
+      stopSpeech();
+      btnGlossary.focus();
+    }
+
+    btnGlossary.addEventListener("click", openGlossary);
+    btnCloseGlossary.addEventListener("click", closeGlossary);
+    glossaryDialog.addEventListener("click", (e) => {
+      if (e.target === glossaryDialog) closeGlossary();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !glossaryDialog.hidden) closeGlossary();
+    });
+
+    function updateStatus(doneCount) {
+      const total = activeStations.length;
+      const done = typeof doneCount === "number" ? doneCount : currentIdx;
+      scoreDisplay.innerHTML = `<span aria-hidden="true">⭐</span> Punkte: ${score} / ${total}`;
+      progressLabel.textContent = `Station ${Math.min(currentIdx + 1, total)} von ${total}`;
+      progressBar.setAttribute("aria-valuemax", String(total));
+      progressBar.setAttribute("aria-valuenow", String(done));
+      progressBar.setAttribute("aria-valuetext", `${done} von ${total} Stationen gelöst`);
+      progressFill.style.width = `${total ? (done / total) * 100 : 0}%`;
+    }
+
+    function renderStation() {
+      const st = activeStations[currentIdx];
+      solvedCurrent = false;
+      hadErrorCurrent = false;
+      stationTitle.textContent = st.title;
+      stationPrompt.textContent = st.prompt;
+      feedbackBox.className = "feedback";
+      feedbackBox.textContent = "";
+      hintBox.className = "hint-box";
+      hintBox.textContent = "";
+      nextBtn.classList.remove("show");
+      optionsGrid.innerHTML = "";
+
+      st.options.forEach((opt) => {
+        const itemWrap = document.createElement("div");
+        itemWrap.className = "opt-item";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-card";
+        const visual = opt.svg ? opt.svg : `<span style="font-size:2rem;" aria-hidden="true">${opt.icon}</span>`;
+        btn.innerHTML = `<span class="opt-visual">${visual}</span><span class="opt-text-wrap"><span>${opt.label}</span></span>`;
+        btn.addEventListener("click", () => handlePick(btn, opt, st));
+
+        const spk = document.createElement("button");
+        spk.type = "button";
+        spk.className = "speak-btn";
+        spk.setAttribute("aria-label", `Antwort vorlesen: ${cleanForSpeech(opt.label)}`);
+        spk.innerHTML = `<span aria-hidden="true">🔊</span>`;
+        spk.addEventListener("click", () => speakText(opt.label));
+
+        itemWrap.appendChild(btn);
+        itemWrap.appendChild(spk);
+        optionsGrid.appendChild(itemWrap);
+      });
+
+      syncHintVisibility();
+      updateStatus(currentIdx);
+      if (prefs.autoSpeak) speakCurrentStation();
+    }
+
+    function handlePick(btn, opt, st) {
+      if (solvedCurrent) return;
+      const textWrap = btn.querySelector(".opt-text-wrap");
+      if (opt.isError) {
+        solvedCurrent = true;
+        if (!hadErrorCurrent) {
+          score += 1;
+        }
+        btn.classList.add("correct");
+        const badge = document.createElement("span");
+        badge.className = "state-badge ok";
+        badge.textContent = "✔ Fehler gefunden";
+        textWrap.appendChild(badge);
+
+        optionsGrid.querySelectorAll(".opt-card").forEach((b) => { b.disabled = true; });
+        feedbackBox.className = "feedback show ok";
+        feedbackBox.textContent = `✔ Fehler gefunden! ${st.explanation}`;
+        nextBtn.textContent = currentIdx === activeStations.length - 1 ? "Ergebnis anzeigen ➜" : "Nächste Station ➜";
+        nextBtn.classList.add("show");
+        updateStatus(currentIdx + 1);
+        if (prefs.autoSpeak) speakText(`Fehler gefunden! ${st.explanation}`);
+      } else {
+        hadErrorCurrent = true;
+        missedIds.add(st.id);
+        btn.classList.add("wrong");
+        btn.disabled = true;
+        const badge = document.createElement("span");
+        badge.className = "state-badge safe";
+        badge.textContent = "🛡️ Sicher (kein Fehler)";
+        textWrap.appendChild(badge);
+
+        feedbackBox.className = "feedback show err";
+        feedbackBox.textContent = "🛡️ Das ist richtig und sicher! Suche die Karte mit dem Fehler.";
+        if (prefs.autoSpeak) speakText(feedbackBox.textContent);
+      }
+    }
+
+    document.getElementById("btnSpeakStation").addEventListener("click", speakCurrentStation);
+    btnStationHint.addEventListener("click", () => {
+      const st = activeStations[currentIdx];
+      if (!st) return;
+      hintBox.textContent = `💡 Tipp: ${st.tipp}`;
+      hintBox.classList.add("show");
+      if (prefs.autoSpeak) speakText(hintBox.textContent);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      currentIdx += 1;
+      if (currentIdx < activeStations.length) {
+        renderStation();
+        stationTitle.focus();
+      } else {
+        const total = activeStations.length;
+        gameCard.style.display = "none";
+        let stars = "⭐";
+        if (score >= Math.ceil(total * 0.85)) stars = "⭐⭐⭐";
+        else if (score >= Math.ceil(total * 0.55)) stars = "⭐⭐";
+        starsDisplay.textContent = stars;
+        endSummary.textContent = `Du hast ${score} von ${total} Angebots-Fehlern sofort entdeckt!`;
+        if (missedIds.size > 0) {
+          btnRetryMissed.hidden = false;
+          btnRetryMissed.textContent = `🎯 Fehler nochmal üben (${missedIds.size})`;
+        } else {
+          btnRetryMissed.hidden = true;
+        }
+        endScreen.classList.add("show");
+        endHeading.focus();
+        if (prefs.autoSpeak) speakText(`Klasse aufgepasst! ${endSummary.textContent}`);
+      }
+    });
+
+    function startGame(customIds) {
+      activeStations = customIds ? STATIONS.filter((s) => customIds.has(s.id)) : [...STATIONS];
+      currentIdx = 0;
+      score = 0;
+      missedIds = new Set();
+      gameCard.style.display = "block";
+      endScreen.classList.remove("show");
+      renderStation();
+    }
+
+    btnRetryMissed.addEventListener("click", () => startGame(new Set(missedIds)));
+    document.getElementById("topRestartBtn").addEventListener("click", () => startGame(null));
+    document.getElementById("endRestartBtn").addEventListener("click", () => startGame(null));
+
+    buildGlossary();
+    applyPrefs();
+    startGame(null);
+  </script>
+</body>
+</html>
