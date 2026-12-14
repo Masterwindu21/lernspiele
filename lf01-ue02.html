@@ -1312,6 +1312,187 @@ html.udl-contrast *:focus-visible {
   display: block;
 }
 
+      /* BROWSER-EDIT-CSS-START */
+    .teacher-edit-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+      padding: 0 4px;
+    }
+    .teacher-edit-trigger {
+      background: rgba(255, 255, 255, 0.9);
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .teacher-edit-trigger:hover {
+      background: #ffffff;
+      border-color: #0284c7;
+      color: #0f4c81;
+    }
+    html.udl-contrast .teacher-edit-trigger {
+      background: #000000;
+      color: #ffe600;
+      border: 2px solid #ffe600;
+    }
+    .ge-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .ge-modal {
+      width: min(920px, 100%);
+      max-height: 90vh;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .ge-header {
+      background: #0f3b66;
+      color: #ffffff;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 3px solid #f59e0b;
+    }
+    .ge-header h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    .ge-close-x {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ge-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+      background: #f8fafc;
+    }
+    .ge-section-title {
+      margin: 14px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #cbd5e1;
+      color: #0f3b66;
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+    .ge-section-title:first-child { margin-top: 0; }
+    .ge-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .ge-card-head {
+      font-weight: 800;
+      color: #0f4c81;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+    .ge-field {
+      margin-bottom: 8px;
+    }
+    .ge-field:last-child { margin-bottom: 0; }
+    .ge-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 3px;
+    }
+    .ge-field input[type="text"],
+    .ge-field input[type="number"],
+    .ge-field select,
+    .ge-field textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .ge-field textarea {
+      min-height: 54px;
+      resize: vertical;
+    }
+    .ge-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 640px) {
+      .ge-row-2 { grid-template-columns: 1fr; }
+    }
+    .ge-opts-list {
+      display: grid;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+    .ge-footer {
+      background: #ffffff;
+      border-top: 1px solid #cbd5e1;
+      padding: 11px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .ge-footer-note {
+      font-size: 0.8rem;
+      color: #475569;
+    }
+    .ge-footer-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ge-btn-cancel, .ge-btn-apply, .ge-btn-save {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ge-btn-cancel { background: #e2e8f0; color: #1e293b; }
+    .ge-btn-apply { background: #0284c7; color: #ffffff; }
+    .ge-btn-save { background: #15803d; color: #ffffff; }
+    @media print {
+      .teacher-edit-bar, .ge-overlay { display: none !important; }
+    }
+    /* BROWSER-EDIT-CSS-END */
   </style>
 </head>
 <body>
@@ -1362,6 +1543,28 @@ html.udl-contrast *:focus-visible {
 
       <main class="content" id="gameContainer" tabindex="-1"></main>
     </div>
+  <!-- BROWSER-EDIT-UI-START -->
+    <div class="teacher-edit-bar">
+      <button type="button" id="openGameEditorBtn" class="teacher-edit-trigger" title="Aufgaben, Antworten, Tipps & Eselsbrücken im Browser anpassen (Strg+Umschalt+E)">&#9998; Spiel im Browser bearbeiten</button>
+    </div>
+    <div id="gameEditorOverlay" class="ge-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="geModalTitle">
+      <div class="ge-modal">
+        <div class="ge-header">
+          <h2 id="geModalTitle">&#9998; Lernspiel direkt im Browser bearbeiten</h2>
+          <button type="button" id="geCloseX" class="ge-close-x" aria-label="Editor schließen">&times;</button>
+        </div>
+        <div class="ge-body" id="geBody"></div>
+        <div class="ge-footer">
+          <span class="ge-footer-note">Tipp: Mit <strong>Geänderte HTML speichern</strong> lädst du das komplette Spiel als offline-fähige Datei herunter.</span>
+          <div class="ge-footer-btns">
+            <button type="button" id="geCancelBtn" class="ge-btn-cancel">Abbrechen</button>
+            <button type="button" id="geApplyBtn" class="ge-btn-apply">&#10003; Übernehmen &amp; testen</button>
+            <button type="button" id="geSaveBtn" class="ge-btn-save">&#128190; Geänderte HTML speichern</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- BROWSER-EDIT-UI-END -->
   </div>
   <div id="srAnnounce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <script>
@@ -2165,5 +2368,414 @@ window.onUdlModeChange = function () {
 startGame();
 
   </script>
+  <!-- BROWSER-EDIT-JS-START -->
+  <script>
+  (function () {
+    var openBtn = document.getElementById('openGameEditorBtn');
+    var overlay = document.getElementById('gameEditorOverlay');
+    var bodyEl = document.getElementById('geBody');
+    var closeX = document.getElementById('geCloseX');
+    var cancelBtn = document.getElementById('geCancelBtn');
+    var applyBtn = document.getElementById('geApplyBtn');
+    var saveBtn = document.getElementById('geSaveBtn');
+    if (!openBtn || !overlay || !bodyEl) return;
+
+    function el(tag, attrs, children) {
+      var node = document.createElement(tag);
+      if (attrs) {
+        Object.keys(attrs).forEach(function (k) {
+          if (k === 'className') node.className = attrs[k];
+          else if (k === 'textContent') node.textContent = attrs[k];
+          else node.setAttribute(k, attrs[k]);
+        });
+      }
+      if (children) {
+        children.forEach(function (ch) {
+          if (typeof ch === 'string') node.appendChild(document.createTextNode(ch));
+          else if (ch) node.appendChild(ch);
+        });
+      }
+      return node;
+    }
+
+    function makeField(labelText, inputEl) {
+      return el('div', { className: 'ge-field' }, [
+        el('label', { textContent: labelText }),
+        inputEl
+      ]);
+    }
+
+    function makeTextInput(val, dataAttr) {
+      var inp = el('input', { type: 'text' });
+      inp.value = val == null ? '' : String(val);
+      if (dataAttr) Object.keys(dataAttr).forEach(function (k) { inp.dataset[k] = dataAttr[k]; });
+      return inp;
+    }
+
+    function makeTextarea(val, dataAttr) {
+      var ta = el('textarea');
+      ta.value = val == null ? '' : String(val);
+      if (dataAttr) Object.keys(dataAttr).forEach(function (k) { ta.dataset[k] = dataAttr[k]; });
+      return ta;
+    }
+
+    function makeCorrectSelect(opts, currentIdx, scopeAttr) {
+      var sel = el('select');
+      opts.forEach(function (optText, idx) {
+        var o = el('option', { value: String(idx), textContent: '[' + (idx + 1) + '] ' + optText });
+        if (Number(currentIdx) === idx) o.selected = true;
+        sel.appendChild(o);
+      });
+      if (scopeAttr) Object.keys(scopeAttr).forEach(function (k) { sel.dataset[k] = scopeAttr[k]; });
+      return sel;
+    }
+
+    function addOptionsEditor(card, optsArray, correctIdx, groupKey) {
+      var wrap = el('div', { className: 'ge-field' }, [el('label', { textContent: 'Antwort-Optionen' })]);
+      var list = el('div', { className: 'ge-opts-list' });
+      var sel = makeCorrectSelect(optsArray, correctIdx, { role: groupKey + '-correct' });
+      optsArray.forEach(function (optText, idx) {
+        var inp = makeTextInput(optText, { role: groupKey + '-opt', optIdx: String(idx) });
+        inp.addEventListener('input', function () {
+          if (sel.options[idx]) sel.options[idx].textContent = '[' + (idx + 1) + '] ' + inp.value;
+        });
+        list.appendChild(inp);
+      });
+      wrap.appendChild(list);
+      card.appendChild(wrap);
+      card.appendChild(makeField('Richtige Antwort', sel));
+    }
+
+    function buildEditorForm() {
+      bodyEl.innerHTML = '';
+
+      // 1. Titel & Kopfzeile
+      var subEl = document.querySelector('.topbar .sub');
+      var h1El = document.querySelector('.topbar h1.title');
+      bodyEl.appendChild(el('h3', { className: 'ge-section-title', textContent: 'Titel & Kopfzeile' }));
+      var headCard = el('div', { className: 'ge-card' });
+      headCard.appendChild(makeField('Browser-Seitentitel', makeTextInput(document.title, { field: 'docTitle' })));
+      if (subEl) headCard.appendChild(makeField('Untertitel (Lernfeld / Einheit)', makeTextInput(subEl.textContent, { field: 'topSub' })));
+      if (h1El) headCard.appendChild(makeField('Hauptüberschrift im Spiel', makeTextInput(h1El.textContent, { field: 'topH1' })));
+      bodyEl.appendChild(headCard);
+
+      // 2. LF01 UE01: STEPS_TARGET
+      if (Array.isArray(window.STEPS_TARGET)) {
+        bodyEl.appendChild(el('h3', { className: 'ge-section-title', textContent: 'Phase 1: Ablauf-Schritte (STEPS_TARGET)' }));
+        window.STEPS_TARGET.forEach(function (step, idx) {
+          var card = el('div', { className: 'ge-card', 'data-array': 'STEPS_TARGET', 'data-idx': String(idx) });
+          card.appendChild(makeField('Schritt ' + (idx + 1), makeTextInput(step.text, { prop: 'text' })));
+          bodyEl.appendChild(card);
+        });
+      }
+
+      // 3. LF01 UE01: BELEG_CASES
+      if (Array.isArray(window.BELEG_CASES)) {
+        bodyEl.appendChild(el('h3', { className: 'ge-section-title', textContent: 'Phase 2: Beleg-Fälle (BELEG_CASES)' }));
+        window.BELEG_CASES.forEach(function (item, idx) {
+          var card = el('div', { className: 'ge-card', 'data-array': 'BELEG_CASES', 'data-idx': String(idx) });
+          card.appendChild(el('div', { className: 'ge-card-head', textContent: 'Fall ' + (idx + 1) + ': ' + (item.title || '') }));
+          card.appendChild(makeField('Fall-Titel', makeTextInput(item.title, { prop: 'title' })));
+          card.appendChild(el('div', { className: 'ge-row-2' }, [
+            makeField('Bestellung Soll (1 Zeile je Eintrag)', makeTextarea((item.soll || []).join('\n'), { prop: 'sollLines' })),
+            makeField('Lieferung Ist (1 Zeile je Eintrag)', makeTextarea((item.ist || []).join('\n'), { prop: 'istLines' }))
+          ]));
+          card.appendChild(makeField('Tipp-Hilfe', makeTextInput(item.tip, { prop: 'tip' })));
+          addOptionsEditor(card, item.options || [], item.correct || 0, 'main');
+          card.appendChild(makeField('Erklärung nach Lösung', makeTextarea(item.explain, { prop: 'explain' })));
+          bodyEl.appendChild(card);
+        });
+      }
+
+      // 4. LF01 UE02: ROUNDS
+      if (Array.isArray(window.ROUNDS)) {
+        bodyEl.appendChild(el('h3', { className: 'ge-section-title', textContent: 'Aufgaben-Runden (ROUNDS)' }));
+        window.ROUNDS.forEach(function (item, idx) {
+          var card = el('div', { className: 'ge-card', 'data-array': 'ROUNDS', 'data-idx': String(idx) });
+          card.appendChild(el('div', { className: 'ge-card-head', textContent: 'Runde ' + (idx + 1) + ' (' + (item.cat || '') + ')' }));
+          card.appendChild(makeField('Kategorie', makeTextInput(item.cat, { prop: 'cat' })));
+          card.appendChild(makeField('Frage / Situation', makeTextarea(item.q, { prop: 'q' })));
+          card.appendChild(makeField('Tipp-Hilfe', makeTextInput(item.tip, { prop: 'tip' })));
+          addOptionsEditor(card, item.options || [], item.correct || 0, 'main');
+          card.appendChild(makeField('Erklärung', makeTextarea(item.explain, { prop: 'explain' })));
+          bodyEl.appendChild(card);
+        });
+      }
+
+      // 5. LF01 UE03: TASKS
+      if (Array.isArray(window.TASKS)) {
+        bodyEl.appendChild(el('h3', { className: 'ge-section-title', textContent: 'Aufgaben (TASKS)' }));
+        window.TASKS.forEach(function (item, idx) {
+          var card = el('div', { className: 'ge-card', 'data-array': 'TASKS', 'data-idx': String(idx) });
+          card.appendChild(el('div', { className: 'ge-card-head', textContent: 'Aufgabe ' + (idx + 1) + ' (' + (item.type || 'mc') + ' · ' + (item.cat || '') + ')' }));
+          card.appendChild(makeField('Kategorie', makeTextInput(item.cat, { prop: 'cat' })));
+          card.appendChild(makeField('Frage', makeTextarea(item.q, { prop: 'q' })));
+          card.appendChild(makeField('Tipp-Hilfe', makeTextInput(item.tip, { prop: 'tip' })));
+          if (Array.isArray(item.options)) {
+            addOptionsEditor(card, item.options, item.correct || 0, 'main');
+          } else if (item.type === 'calc' || typeof item.answer === 'number') {
+            card.appendChild(el('div', { className: 'ge-row-2' }, [
+              makeField('Zahlen-Lösung', makeTextInput(String(item.answer), { prop: 'answer' })),
+              makeField('Einheit (z. B. kg, t)', makeTextInput(item.unit || '', { prop: 'unit' }))
+            ]));
+          }
+          card.appendChild(makeField('Erklärung', makeTextarea(item.explain, { prop: 'explain' })));
+          bodyEl.appendChild(card);
+        });
+      }
+
+      // 6. LF01 UE04: CASES
+      if (Array.isArray(window.CASES)) {
+        bodyEl.appendChild(el('h3', { className: 'ge-section-title', textContent: 'Reklamations-Fälle (CASES)' }));
+        window.CASES.forEach(function (item, idx) {
+          var card = el('div', { className: 'ge-card', 'data-array': 'CASES', 'data-idx': String(idx) });
+          card.appendChild(el('div', { className: 'ge-card-head', textContent: 'Fall ' + (idx + 1) + ': ' + (item.title || '') }));
+          card.appendChild(makeField('Titel', makeTextInput(item.title, { prop: 'title' })));
+          card.appendChild(makeField('Situation / Story', makeTextarea(item.story, { prop: 'story' })));
+          if (item.stepA) {
+            card.appendChild(makeField('Schritt A – Frage', makeTextInput(item.stepA.q, { prop: 'stepA_q' })));
+            card.appendChild(makeField('Schritt A – Tipp', makeTextInput(item.stepA.tip, { prop: 'stepA_tip' })));
+            addOptionsEditor(card, item.stepA.opts || [], item.stepA.correct || 0, 'stepA');
+          }
+          if (item.stepB) {
+            card.appendChild(makeField('Schritt B – Frage', makeTextInput(item.stepB.q, { prop: 'stepB_q' })));
+            card.appendChild(makeField('Schritt B – Tipp', makeTextInput(item.stepB.tip, { prop: 'stepB_tip' })));
+            addOptionsEditor(card, item.stepB.opts || [], item.stepB.correct || 0, 'stepB');
+          }
+          card.appendChild(makeField('Merksatz', makeTextarea(item.merksatz, { prop: 'merksatz' })));
+          bodyEl.appendChild(card);
+        });
+      }
+
+      // 7. LF02 UE01–10: ROUND_CASES
+      if (Array.isArray(window.ROUND_CASES)) {
+        bodyEl.appendChild(el('h3', { className: 'ge-section-title', textContent: 'Aufgaben-Runden (ROUND_CASES)' }));
+        window.ROUND_CASES.forEach(function (item, idx) {
+          var card = el('div', { className: 'ge-card', 'data-array': 'ROUND_CASES', 'data-idx': String(idx) });
+          card.appendChild(el('div', { className: 'ge-card-head', textContent: 'Runde ' + (idx + 1) + ': ' + (item.title || '') }));
+          card.appendChild(el('div', { className: 'ge-row-2' }, [
+            makeField('Badge / Label', makeTextInput(item.badge, { prop: 'badge' })),
+            makeField('Titel', makeTextInput(item.title, { prop: 'title' }))
+          ]));
+          card.appendChild(makeField('Aufgabentext / Frage', makeTextarea(item.text, { prop: 'text' })));
+          if (typeof item.offerA === 'string') {
+            card.appendChild(makeField('Vergleich A', makeTextInput(item.offerA, { prop: 'offerA' })));
+          }
+          if (typeof item.offerB === 'string') {
+            card.appendChild(makeField('Vergleich B', makeTextInput(item.offerB, { prop: 'offerB' })));
+          }
+          card.appendChild(makeField('Tipp-Hilfe', makeTextInput(item.tip, { prop: 'tip' })));
+          addOptionsEditor(card, item.options || [], item.correct || 0, 'main');
+          card.appendChild(makeField('Erklärung', makeTextarea(item.explain, { prop: 'explain' })));
+          bodyEl.appendChild(card);
+        });
+      }
+
+      // 8. AREAS (Eselsbrücken & Lerntipps)
+      if (Array.isArray(window.AREAS)) {
+        bodyEl.appendChild(el('h3', { className: 'ge-section-title', textContent: 'Auswertung: Kompetenzbereiche, Eselsbrücken & Lerntipps (AREAS)' }));
+        window.AREAS.forEach(function (area, idx) {
+          var card = el('div', { className: 'ge-card', 'data-array': 'AREAS', 'data-idx': String(idx) });
+          card.appendChild(el('div', { className: 'ge-card-head', textContent: 'Bereich ' + (idx + 1) + ' (' + (area.key || '') + ')' }));
+          card.appendChild(makeField('Bereichs-Name', makeTextInput(area.label, { prop: 'label' })));
+          card.appendChild(makeField('Eselsbrücke / Merkhilfe', makeTextarea(area.mnemonic, { prop: 'mnemonic' })));
+          card.appendChild(makeField('Lerntipp', makeTextarea(area.studyTip, { prop: 'studyTip' })));
+          bodyEl.appendChild(card);
+        });
+      }
+    }
+
+    function clonePlain(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function applyChanges() {
+      var docTitleInp = bodyEl.querySelector('[data-field="docTitle"]');
+      var topSubInp = bodyEl.querySelector('[data-field="topSub"]');
+      var topH1Inp = bodyEl.querySelector('[data-field="topH1"]');
+      if (docTitleInp) document.title = docTitleInp.value;
+      if (topSubInp) {
+        var s = document.querySelector('.topbar .sub');
+        if (s) s.textContent = topSubInp.value;
+      }
+      if (topH1Inp) {
+        var h = document.querySelector('.topbar h1.title');
+        if (h) h.textContent = topH1Inp.value;
+      }
+
+      var arrayNames = ['STEPS_TARGET', 'BELEG_CASES', 'ROUNDS', 'TASKS', 'CASES', 'ROUND_CASES', 'AREAS'];
+      arrayNames.forEach(function (arrName) {
+        var liveArr = window[arrName];
+        if (!Array.isArray(liveArr)) return;
+        var updated = liveArr.map(function (orig, idx) {
+          var card = bodyEl.querySelector('.ge-card[data-array="' + arrName + '"][data-idx="' + idx + '"]');
+          if (!card) return orig;
+          var copy = clonePlain(orig);
+
+          var simpleFields = card.querySelectorAll('[data-prop]');
+          for (var i = 0; i < simpleFields.length; i++) {
+            var f = simpleFields[i];
+            var p = f.dataset.prop;
+            if (p === 'sollLines') {
+              copy.soll = f.value.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+            } else if (p === 'istLines') {
+              copy.ist = f.value.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+            } else if (p === 'answer') {
+              var num = parseFloat(String(f.value).replace(',', '.').trim());
+              if (!isNaN(num)) copy.answer = num;
+            } else if (p === 'stepA_q' && copy.stepA) {
+              copy.stepA.q = f.value;
+            } else if (p === 'stepA_tip' && copy.stepA) {
+              copy.stepA.tip = f.value;
+            } else if (p === 'stepB_q' && copy.stepB) {
+              copy.stepB.q = f.value;
+            } else if (p === 'stepB_tip' && copy.stepB) {
+              copy.stepB.tip = f.value;
+            } else {
+              copy[p] = f.value;
+            }
+          }
+
+          if (Array.isArray(copy.options)) {
+            var optInps = card.querySelectorAll('[data-role="main-opt"]');
+            if (optInps.length) {
+              copy.options = Array.prototype.map.call(optInps, function (elInp) { return elInp.value; });
+            }
+            var corrSel = card.querySelector('[data-role="main-correct"]');
+            if (corrSel) copy.correct = Number(corrSel.value);
+          }
+
+          if (copy.stepA) {
+            var aOpts = card.querySelectorAll('[data-role="stepA-opt"]');
+            if (aOpts.length) copy.stepA.opts = Array.prototype.map.call(aOpts, function (elInp) { return elInp.value; });
+            var aSel = card.querySelector('[data-role="stepA-correct"]');
+            if (aSel) copy.stepA.correct = Number(aSel.value);
+          }
+
+          if (copy.stepB) {
+            var bOpts = card.querySelectorAll('[data-role="stepB-opt"]');
+            if (bOpts.length) copy.stepB.opts = Array.prototype.map.call(bOpts, function (elInp) { return elInp.value; });
+            var bSel = card.querySelector('[data-role="stepB-correct"]');
+            if (bSel) copy.stepB.correct = Number(bSel.value);
+          }
+
+          return copy;
+        });
+
+        liveArr.splice.apply(liveArr, [0, liveArr.length].concat(updated));
+      });
+
+      overlay.hidden = true;
+      if (typeof window.startGame === 'function') window.startGame();
+    }
+
+    function saveStandaloneHtml() {
+      applyChanges();
+      var docClone = document.documentElement.cloneNode(true);
+      docClone.classList.remove('udl-contrast', 'udl-reading');
+      docClone.style.fontSize = '';
+      if (!docClone.getAttribute('class')) docClone.removeAttribute('class');
+      if (!docClone.getAttribute('style')) docClone.removeAttribute('style');
+
+      var gc = docClone.querySelector('#gameContainer');
+      if (gc) gc.innerHTML = '';
+      var sr = docClone.querySelector('#srAnnounce');
+      if (sr) sr.textContent = '';
+      var gb = docClone.querySelector('#geBody');
+      if (gb) gb.innerHTML = '';
+      var ov = docClone.querySelector('#gameEditorOverlay');
+      if (ov) ov.setAttribute('hidden', '');
+      var pb = docClone.querySelector('#progressBar');
+      if (pb) pb.removeAttribute('style');
+      var pw = docClone.querySelector('#progressWrap');
+      if (pw) pw.setAttribute('aria-valuenow', '0');
+
+      var scripts = docClone.querySelectorAll('script');
+      var keyList = ['STEPS_TARGET', 'BELEG_CASES', 'ROUNDS', 'TASKS', 'CASES', 'ROUND_CASES', 'AREAS'];
+      var markerRe = /\bvar\s+(STEPS_TARGET|BELEG_CASES|ROUNDS|TASKS|CASES|ROUND_CASES|AREAS)\s*=/;
+      var scriptTagRe = new RegExp('<' + '/script', 'gi');
+
+      for (var i = 0; i < scripts.length; i++) {
+        var s = scripts[i];
+        var txt = s.textContent || '';
+        if (!markerRe.test(txt)) continue;
+        keyList.forEach(function (key) {
+          if (!Array.isArray(window[key])) return;
+          var safeJson = JSON.stringify(window[key]).replace(scriptTagRe, '<' + '\\/script');
+          var assignRe = new RegExp('(^|\\r?\\n)([ \t]*var[ \t]+' + key + '[ \t]*=[ \t]*)[^\\r\\n]*;', 'm');
+          txt = txt.replace(assignRe, function (_m, br, prefix) {
+            return br + prefix + safeJson + ';';
+          });
+        });
+        s.textContent = txt;
+      }
+
+      var htmlOut = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      var blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+      var rawName = (window.location.pathname.split('/').pop() || 'lernspiel.html').split('?')[0];
+      var fileName = 'lernspiel.html';
+      try { fileName = decodeURIComponent(rawName) || 'lernspiel.html'; } catch (e) { fileName = rawName || 'lernspiel.html'; }
+      if (!fileName.toLowerCase().endsWith('.html')) fileName += '.html';
+
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      a.setAttribute('contenteditable', 'false');
+      var host = (saveBtn && saveBtn.parentNode) ? saveBtn.parentNode : document.documentElement;
+      host.appendChild(a);
+      a.click();
+      host.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    }
+
+    function openEditor() {
+      buildEditorForm();
+      overlay.hidden = false;
+      var firstInp = bodyEl.querySelector('input, textarea, select');
+      if (firstInp) firstInp.focus();
+    }
+
+    function closeEditor() {
+      overlay.hidden = true;
+      openBtn.focus();
+    }
+
+    openBtn.addEventListener('click', openEditor);
+    closeX.addEventListener('click', closeEditor);
+    cancelBtn.addEventListener('click', closeEditor);
+    applyBtn.addEventListener('click', applyChanges);
+    saveBtn.addEventListener('click', saveStandaloneHtml);
+
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closeEditor();
+    });
+
+    overlay.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        closeEditor();
+        return;
+      }
+      e.stopPropagation();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'e') {
+        e.preventDefault();
+        if (overlay.hidden) openEditor();
+        else closeEditor();
+      }
+    });
+
+    try {
+      if (new URLSearchParams(window.location.search).get('edit') === '1') {
+        openEditor();
+      }
+    } catch (err) {}
+  })();
+  </script>
+  <!-- BROWSER-EDIT-JS-END -->
 </body>
 </html>
