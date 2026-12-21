@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fachbegriffe: Güter versenden & Außenwirtschaft – Speedbike GmbH</title>
+<style>
+/* Speedbike GmbH – Fachbegriff-Karteikarten (Scanner-Look + A4-Faltdruck) */
+:root {
+  --ink: #1d2327;
+  --steel: #2c3338;
+  --concrete: #e6e2d8;
+  --paper: #fffdf8;
+  --hv: #f2b705;
+  --hv2: #c98f00;
+  --petrol: #264653;
+  --ok: #2b7a47;
+  --okbg: #e2f1e6;
+  --bad: #b3261e;
+  --badbg: #f8e3e0;
+  --mid: #565a5e;
+  --line: #b6c5c9;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--concrete);
+  color: var(--ink);
+  font: 17px/1.45 'Segoe UI', 'Carlito', 'Liberation Sans', Arial, sans-serif;
+  min-height: 100vh;
+  background-image:
+    linear-gradient(rgba(0,0,0,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+a.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 6px;
+  background: var(--hv);
+  color: var(--ink);
+  padding: 8px 14px;
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  z-index: 100;
+  text-decoration: none;
+}
+a.skip-link:focus { left: 10px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mde {
+  background: var(--steel);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 18px;
+  flex-wrap: wrap;
+}
+.mde .brand {
+  font: 700 12px/1 'Liberation Sans Narrow', 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--hv);
+}
+.mde .title {
+  font-weight: 700;
+  font-size: 17px;
+  flex: 1;
+  min-width: 180px;
+}
+.udl-bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.udl-btn {
+  font: 700 12px/1 'Liberation Sans Narrow', 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  background: #1a2024;
+  color: #eef2f5;
+  border: 1px solid #6b747c;
+  padding: 7px 10px;
+  cursor: pointer;
+  min-height: 36px;
+}
+.udl-btn:hover { background: #3a434a; }
+.udl-btn[aria-pressed="true"] {
+  background: var(--hv);
+  color: var(--ink);
+  border-color: var(--hv);
+}
+.mde .score {
+  font-family: 'Liberation Mono', 'Consolas', monospace;
+  background: #0f1316;
+  color: #9dff9d;
+  padding: 5px 10px;
+  border: 1px solid #556;
+  letter-spacing: .06em;
+  font-size: 15px;
+}
+.hazard {
+  height: 8px;
+  background: repeating-linear-gradient(-45deg, var(--hv) 0 10px, var(--ink) 10px 20px);
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 18px 48px;
+}
+
+h1, h2, h3 {
+  font-family: 'Liberation Sans Narrow', 'Arial Narrow', 'Segoe UI', Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  margin: 0 0 8px;
+  line-height: 1.14;
+}
+h1 { font-size: 28px; }
+h2 { font-size: 22px; }
+h3 { font-size: 17px; }
+
+.card {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 rgba(29,35,39,.85);
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+.intro-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tag {
+  display: inline-block;
+  font: 700 12px/1 'Liberation Sans Narrow', 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--hv);
+  padding: 5px 8px;
+  margin-bottom: 6px;
+}
+.subtitle {
+  margin: 2px 0 0;
+  color: var(--mid);
+  font-size: 15px;
+}
+
+.ctrl-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin-top: 10px;
+}
+.seg {
+  display: inline-flex;
+  border: 2px solid var(--ink);
+  flex-wrap: wrap;
+}
+.seg button {
+  font: 600 14px 'Segoe UI', 'Carlito', Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  border: 0;
+  border-right: 2px solid var(--ink);
+  padding: 8px 12px;
+  cursor: pointer;
+  min-height: 40px;
+}
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--hv);
+}
+
+.btn {
+  font: 700 14px/1 'Liberation Sans Narrow', 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  background: var(--hv);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 10px 15px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  min-height: 44px;
+}
+.btn:hover { background: #ffc928; }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn.sec { background: #fff; }
+.btn.ok-btn { background: var(--ok); color: #fff; }
+.btn.ok-btn:hover { background: #23683b; }
+.btn.bad-btn { background: var(--badbg); color: var(--bad); border-color: var(--bad); }
+.btn.bad-btn:hover { background: #f2cfca; }
+.btn.sm { padding: 7px 11px; font-size: 12.5px; min-height: 36px; box-shadow: 2px 2px 0 var(--ink); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+.btn:focus-visible, .udl-btn:focus-visible, .seg button:focus-visible, .flashcard:focus-visible, .refl-btn:focus-visible {
+  outline: 3px solid var(--petrol);
+  outline-offset: 2px;
+}
+
+.prog-track {
+  height: 9px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  overflow: hidden;
+  margin: 10px 0 8px;
+}
+.prog-fill {
+  height: 100%;
+  background: var(--hv);
+  width: 0%;
+  transition: width .25s ease;
+}
+
+.box-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 6px;
+}
+.box-pill {
+  background: #fff;
+  border: 2px solid var(--ink);
+  padding: 6px 10px;
+  font-size: 13.5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.box-pill strong {
+  font-family: 'Liberation Mono', monospace;
+  font-size: 16px;
+}
+.box-pill.b0 { border-left: 6px solid var(--bad); }
+.box-pill.b1 { border-left: 6px solid var(--hv2); }
+.box-pill.b2 { border-left: 6px solid var(--ok); }
+
+/* 3D-Flip Flashcard */
+.card-scene {
+  perspective: 1100px;
+  margin: 14px 0 12px;
+}
+.flashcard {
+  position: relative;
+  width: 100%;
+  min-height: 290px;
+  transform-style: preserve-3d;
+  transition: transform .42s cubic-bezier(.22, .61, .36, 1);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+
+.fc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 rgba(29,35,39,.9);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.fc-face.fc-back {
+  transform: rotateY(180deg);
+  background: #f5f9fa;
+  border-color: var(--petrol);
+}
+.fc-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fc-cat {
+  font: 700 12px/1 'Liberation Sans Narrow', 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--petrol);
+  background: #e6eff2;
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+}
+.fc-lvl {
+  font: 700 12px/1 'Liberation Sans Narrow', 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: .06em;
+  padding: 4px 8px;
+  border: 1px solid var(--ink);
+  background: #fff4cc;
+  color: var(--ink);
+}
+.fc-lvl.fal { background: var(--ink); color: var(--hv); }
+
+.fc-main {
+  text-align: center;
+  margin: auto 0;
+  padding: 14px 6px;
+}
+.fc-term {
+  font-size: clamp(24px, 3.8vw, 34px);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.fc-side-note {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--mid);
+}
+.fc-def {
+  font-size: clamp(17px, 2.2vw, 20px);
+  line-height: 1.45;
+  color: var(--ink);
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.fc-extra {
+  text-align: left;
+  font-size: 14.5px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--petrol);
+  padding: 7px 10px;
+  margin-top: 6px;
+}
+.fc-extra.merk {
+  border-left-color: var(--hv2);
+  background: #fff8dc;
+}
+.fc-hint-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--mid);
+  border-top: 1px dashed #b6c5c9;
+  padding-top: 8px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tip-box {
+  background: #fff4cc;
+  border: 2px solid var(--hv2);
+  padding: 10px 14px;
+  margin: 8px 0;
+  font-size: 15.5px;
+}
+
+.action-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.refl-btn {
+  font: 700 14px/1.2 'Segoe UI', 'Carlito', Arial, sans-serif;
+  background: #fff;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 10px 14px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.refl-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--hv);
+}
+
+.done-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 12px 0;
+}
+.done-kpi {
+  background: #fff;
+  border: 2px solid var(--ink);
+  padding: 10px 12px;
+  text-align: center;
+}
+.done-kpi b {
+  display: block;
+  font-size: 26px;
+  font-family: 'Liberation Mono', monospace;
+}
+
+.print-note {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--mid);
+}
+
+/* UDL: Hoher Kontrast */
+body.udl-contrast {
+  background: #000000 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+}
+body.udl-contrast .mde {
+  background: #000000;
+  border-bottom: 2px solid #ffff00;
+}
+body.udl-contrast .card,
+body.udl-contrast .fc-face,
+body.udl-contrast .fc-face.fc-back,
+body.udl-contrast .box-pill,
+body.udl-contrast .done-kpi,
+body.udl-contrast .fc-extra,
+body.udl-contrast .tip-box,
+body.udl-contrast .seg button,
+body.udl-contrast .btn.sec,
+body.udl-contrast .refl-btn {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffff00 !important;
+  box-shadow: none !important;
+}
+body.udl-contrast .fc-term,
+body.udl-contrast .fc-def,
+body.udl-contrast .fc-side-note,
+body.udl-contrast .fc-hint-bar,
+body.udl-contrast .subtitle,
+body.udl-contrast .print-note {
+  color: #ffffff !important;
+}
+body.udl-contrast .fc-cat,
+body.udl-contrast .fc-lvl {
+  background: #222200 !important;
+  color: #ffff00 !important;
+  border-color: #ffff00 !important;
+}
+body.udl-contrast .btn,
+body.udl-contrast .udl-btn[aria-pressed="true"],
+body.udl-contrast .seg button[aria-pressed="true"],
+body.udl-contrast .refl-btn[aria-pressed="true"] {
+  background: #ffff00 !important;
+  color: #000000 !important;
+  border-color: #ffff00 !important;
+}
+body.udl-contrast .btn.ok-btn {
+  background: #00ff88 !important;
+  color: #000000 !important;
+}
+body.udl-contrast .btn.bad-btn {
+  background: #ff6666 !important;
+  color: #000000 !important;
+}
+
+/* UDL: Größere Schrift & Lese-Abstand */
+body.udl-reading {
+  font-size: 20px;
+  line-height: 1.68;
+  letter-spacing: .04em;
+  word-spacing: .1em;
+}
+body.udl-reading .fc-def { font-size: 22px; }
+body.udl-reading .fc-extra { font-size: 16.5px; }
+body.udl-reading .flashcard { min-height: 340px; }
+
+/* Druckansicht: nur A4-Falt-Karteikarten (8 pro Seite) */
+.print-sheets { display: none; }
+
+@media (max-width: 640px) {
+  main { padding: 10px 10px 36px; }
+  .box-strip, .done-grid { grid-template-columns: 1fr; }
+  .flashcard { min-height: 320px; }
+  .fc-face { padding: 14px 14px; }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 9mm 11mm;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111827 !important;
+    font-size: 9pt !important;
+    line-height: 1.25 !important;
+    letter-spacing: normal !important;
+    word-spacing: normal !important;
+    min-height: auto !important;
+  }
+  .skip-link,
+  .sr-only,
+  header.mde,
+  .hazard,
+  main#appScreen {
+    display: none !important;
+  }
+  .print-sheets {
+    display: block !important;
+    margin: 0;
+    padding: 0;
+  }
+  .print-page {
+    width: 100%;
+    page-break-after: always;
+    break-after: page;
+  }
+  .print-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .pp-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1.5px solid #264653;
+    padding-bottom: 2mm;
+    margin-bottom: 2.5mm;
+    font-size: 7.8pt;
+    color: #264653;
+  }
+  .pp-head strong {
+    font-size: 8.8pt;
+    color: #111827;
+  }
+  .pp-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2mm;
+  }
+  .pp-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px dashed #6b7280;
+    height: 31mm;
+    overflow: hidden;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    background: #ffffff;
+  }
+  .pp-front {
+    border-right: 1.2px dashed #374151;
+    padding: 2.4mm 3.2mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .pp-back {
+    padding: 2.2mm 3.2mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #f8fafc;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .pp-kicker {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 6.4pt;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #4b5563;
+  }
+  .pp-lvl {
+    font-weight: 700;
+    padding: 0.4mm 1.5mm;
+    border: 0.6px solid #264653;
+    color: #264653;
+  }
+  .pp-lvl.fal {
+    background: #264653;
+    color: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .pp-term {
+    font-size: 10.8pt;
+    font-weight: 800;
+    color: #111827;
+    text-align: center;
+    line-height: 1.18;
+    margin: auto 0;
+  }
+  .pp-side {
+    font-size: 6pt;
+    color: #6b7280;
+    display: flex;
+    justify-content: space-between;
+  }
+  .pp-def {
+    font-size: 7.4pt;
+    line-height: 1.24;
+    color: #111827;
+    font-weight: 600;
+  }
+  .pp-ex {
+    font-size: 6.6pt;
+    line-height: 1.2;
+    color: #374151;
+    border-left: 1.8px solid #264653;
+    padding-left: 1.8mm;
+  }
+  .pp-tip {
+    font-size: 6.4pt;
+    line-height: 1.18;
+    color: #7c4a00;
+    font-style: italic;
+  }
+  .pp-foot {
+    margin-top: 2mm;
+    text-align: center;
+    font-size: 6.8pt;
+    color: #6b7280;
+  }
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#appScreen">Direkt zu den Karteikarten springen</a>
+<header class="mde">
+  <span class="brand">Speedbike GmbH · Karteikarten LF09 SA01</span>
+  <span class="title">Fachbegriffe: Güter versenden & Außenwirtschaft</span>
+  <nav class="udl-bar" aria-label="Barrierefreiheit">
+    <button type="button" class="udl-btn" id="btnRead" aria-pressed="false" title="Vorlesen (Taste V)">Vorlesen</button>
+    <button type="button" class="udl-btn" id="btnContrast" aria-pressed="false" title="Hoher Kontrast">Kontrast</button>
+    <button type="button" class="udl-btn" id="btnReading" aria-pressed="false" title="Größere Schrift und Lese-Abstand">Schrift+</button>
+  </nav>
+  <span class="score" id="scoreDisplay" aria-live="polite">Punkte: 0 / 24</span>
+</header>
+<div class="hazard" aria-hidden="true"></div>
+<main id="appScreen" tabindex="-1">
+  <section class="card">
+    <span class="tag">LF09 · Vorbereitung 1. Schulaufgabe (UE01–UE19)</span>
+    <h1>Fachbegriffe: Güter versenden & Außenwirtschaft</h1>
+    <p class="subtitle">24 Karten für die 1. Schulaufgabe (SW 37) – digital üben oder auf 3 DIN-A4-Seiten als Faltkarten drucken. (Übungs-Modus mit Tipp &amp; Prüfungs-Check)</p>
+    <div class="prog-track" role="progressbar" aria-label="Lernfortschritt" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><div class="prog-fill"></div></div>
+  </section>
+</main>
+<div id="printSheets" class="print-sheets" aria-label="Druckansicht DIN A4 Falt-Karteikarten"></div>
+<div id="srAnnounce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<script>window.CARDS_DATA={"key":"lf09_sa01","lf":"LF09","ln":"SA01","path":"LF09_Gueter_versenden/Vorbereitung/Spiel_Karten_LF09_SA01.html","tag":"LF09 · Vorbereitung 1. Schulaufgabe (UE01–UE19)","title":"Fachbegriffe: Güter versenden & Außenwirtschaft","subtitle":"24 Karten für die 1. Schulaufgabe (SW 37) – digital üben oder auf 3 DIN-A4-Seiten als Faltkarten drucken.","cards":[{"id":"1","lvl":"fpl","cat":"HGB-Recht","term":"Frachtführer (§ 407 HGB)","def":"Das Unternehmen, das Güter gegen Bezahlung selbst von A nach B befördert und dort an den Empfänger abliefert.","ex":"Franken-Trans holt 10 Paletten E-Bikes in Ansbach ab und fährt sie nach München.","tip":"Frachtführer = fährt selbst."},{"id":"2","lvl":"fpl","cat":"HGB-Recht","term":"Spediteur (§ 453 HGB)","def":"Der Organisator des Transports: Er besorgt die Versendung, wählt Verkehrsträger aus und schließt Frachtverträge ab.","ex":"Speedbike beauftragt eine Spedition für den Versand von 40 Bikes nach Rotterdam.","tip":"Spediteur = organisiert den Transport."},{"id":"3","lvl":"fpl","cat":"HGB-Recht","term":"Verladen & Entladen (§ 412 HGB)","def":"Ohne andere Absprache muss der Absender beförderungssicher verladen und entladen; der Frachtführer sichert betriebssicher.","ex":"Jonas lädt und staut die Fahrrad-Kartons sicher in den Lkw-Auflieger.","tip":"Absender = beförderungssicher; Fahrer = betriebssicher."},{"id":"4","lvl":"fpl","cat":"Dokumente","term":"CMR-Frachtbrief","def":"Internationaler Frachtbrief für den grenzüberschreitenden Güterkraftverkehr mit 3 Ausfertigungen (Absender, Begleitstück, Frachtführer).","ex":"Für den Lkw-Transport nach Wien füllt Lena einen CMR-Frachtbrief aus.","tip":"CMR = Straße über die Grenze (3 Exemplare)."},{"id":"5","lvl":"fpl","cat":"Straße","term":"StVZO-Höchstmaße Lkw","def":"Einzelfahrzeug max. 12,00 m (bis 32 t), Sattelzug 16,50 m (40 t), Gliederzug 18,75 m (40 t), Breite 2,55 m, Höhe 4,00 m.","ex":"Ein 18,45 m langer Gliederzug darf fahren – im KV gelten sogar 44 t.","tip":"Merken: 12 / 16,50 / 18,75 m · 2,55 × 4,00 m."},{"id":"6","lvl":"fpl","cat":"KEP","term":"KEP-Dienste","def":"Kurier- (Direktfahrt), Express- (feste Lieferzeit, z. B. nächster Morgen) und Paketdienste (standardisierte Pakete bis ca. 31,5 kg).","ex":"Ein fehlender Brems-Zug geht per Express noch vor 9:00 Uhr raus.","tip":"K = Kurier · E = Express · P = Paket."},{"id":"7","lvl":"fpl","cat":"KEP","term":"Gurtmaß-Formel","def":"Maßgrenze im Paketversand: Länge + 2 × Breite + 2 × Höhe (Standardgrenze meist max. 300 cm).","ex":"Paket 80 × 50 × 40 cm: 80 + 100 + 80 = 260 cm → passt unter 300 cm!","tip":"Nur die längste Seite zählt einmal."},{"id":"8","lvl":"fpl","cat":"KEP","term":"Track & Trace","def":"Lückenlose Sendungsverfolgung per Barcode-Scan an jedem Umschlagpunkt (Abholung, Hub, Zustellung) in Echtzeit.","ex":"Kunde prüft per Sendungs-Nummer, wann sein E-Bike-Akku eintrifft.","tip":"Track = Status sehen · Trace = Verlauf prüfen."},{"id":"9","lvl":"fpl","cat":"Schiene","term":"Einzelwagenverkehr","def":"Einzelne Güterwagen werden am Gleisanschluss abgeholt, im Rangierbahnhof neu zusammengestellt und verteilt.","ex":"Drei Waggons Fahrrad-Rohre fahren über den Rangierbahnhof Nürnberg.","tip":"Einzelwagen = flexibel, aber Rangierzeit."},{"id":"10","lvl":"fpl","cat":"Schiene","term":"Ganzzugverkehr","def":"Ein geschlossener Zug fährt direkt von einem Absender zu einem Empfänger – ohne Zwischenstopp im Rangierbahnhof.","ex":"Ein ganzer Zug mit Stahl-Coils fährt direkt ins Werk.","tip":"Ganzzug = schnell, günstig bei Großmengen."},{"id":"11","lvl":"fpl","cat":"KV","term":"Kombinierter Verkehr (KV)","def":"Kombination mehrerer Verkehrsträger: kurzer Lkw-Vorlauf, langer Bahn-/Schiffs-Hauptlauf (Nachtsprung) und kurzer Lkw-Nachlauf.","ex":"Container per Lkw zum Terminal, nachts per Bahn nach Hamburg.","tip":"Kurzstraße + lange Schiene/Schiff."},{"id":"12","lvl":"fpl","cat":"Schiff","term":"TEU & FEU","def":"Standardmaß für See-Container: 1 TEU = 20-Fuß-Container (ca. 6,1 m), 1 FEU = 40-Fuß-Container (= 2 TEU).","ex":"Ein Schiff mit 18.000 TEU lädt 9.000 große 40-Fuß-Container.","tip":"TEU = Twenty · FEU = Forty (= 2 TEU)."},{"id":"13","lvl":"fpl","cat":"Luft","term":"IATA-Code","def":"Drei-Buchstaben-Kürzel der International Air Transport Association für Flughäfen (z. B. FRA, LEJ, CGN, MUC, NUE).","ex":"Die Eil-Sendung startet ab Nürnberg (NUE) über Frankfurt (FRA).","tip":"3 Buchstaben = eindeutiger Flughafen."},{"id":"14","lvl":"fpl","cat":"Preise","term":"Frankatur (frei Haus / unfrei)","def":"Regelt, wer die Frachtkosten zahlt: „frei Haus“ = Absender zahlt komplett; „unfrei“ = Empfänger zahlt bei Ankunft.","ex":"Speedbike liefert frei Haus an den Stamm-Händler in Augsburg.","tip":"Frei Haus = Absender zahlt · unfrei = Empfänger."},{"id":"15","lvl":"fal","cat":"HGB-Recht","term":"Beweiskraft Frachtbrief (§ 409 HGB)","def":"Ein von beiden Seiten unterschriebener Frachtbrief beweist Abschluss des Frachtvertrags, Inhalt und äußeren Zustand bei Übernahme.","ex":"Ohne Vermerk auf dem CMR gilt die Sendung als heil übernommen.","tip":"Unterschrift sichert den Beweiswert!"},{"id":"16","lvl":"fal","cat":"HGB-Recht","term":"Selbsteintritt (§ 458 HGB)","def":"Der Spediteur darf den Transport selbst mit eigenen Fahrzeugen durchführen. Dann hat er Rechte und Pflichten eines Frachtführers.","ex":"Spedition Franken-Trans fährt den Auftrag selbst statt einen Sub-Unternehmer zu buchen.","tip":"Selbsteintritt = Spediteur wird Frachtführer."},{"id":"17","lvl":"fal","cat":"HGB-Recht","term":"Haftung & Meldefristen HGB","def":"Regelhaftung 8,33 SZR je kg Rohgewicht (Verspätung max. 3× Fracht). Fristen: sichtbar sofort, verdeckt 7 Tage, Verspätung 21 Tage.","ex":"Am 5. Tag nach Anlieferung meldet Lena den verdeckten Rahmen-Schaden schriftlich.","tip":"0 Tage offen · 7 Tage verdeckt · 21 Tage Frist."},{"id":"18","lvl":"fal","cat":"KV","term":"Huckepackverfahren (RoLa)","def":"Begleitet: ganzer Lkw inkl. Fahrer fährt auf Spezialwaggon (Rollende Landstraße). Unbegleitet: nur Trailer/Container wird verladen.","ex":"Auf der Alpen-Strecke Wörgl–Triest nutzt der Lkw die Rollende Landstraße.","tip":"Begleitet = mit Zugmaschine & Fahrer."},{"id":"19","lvl":"fal","cat":"Schiff","term":"Ladeschein (§ 443 HGB)","def":"Wertpapier der Binnenschifffahrt: Nur wer den Original-Ladeschein vorlegt, hat Anspruch auf Herausgabe der Ladung.","ex":"Ohne Original-Ladeschein darf der Kapitän die Rohre nicht abliefern.","tip":"Ladeschein = Binnenschiff · Traditions-Papier."},{"id":"20","lvl":"fal","cat":"Schiff","term":"Konnossement (Bill of Lading)","def":"Seefracht-Urkunde und Wertpapier (B/L). Dient als Frachtvertrag, Übernahmequittung und beweist das Recht auf die Ware.","ex":"Speedbike versendet 2 Container E-Bikes nach New York gegen Bill of Lading.","tip":"B/L = Konnossement = Seeschiff."},{"id":"21","lvl":"fal","cat":"Luft","term":"Air Waybill (AWB)","def":"Luftfrachtbrief (meist in Englisch) mit 11-stelliger AWB-Nummer (3-stelliger Airline-Präfix + 8 Ziffern). Kein Wertpapier!","ex":"020-8452 1931: 020 steht für Lufthansa Cargo; Prepaid = Absender zahlt.","tip":"AWB = Luftfracht · Shipper/Consignee/Gross Weight."},{"id":"22","lvl":"fal","cat":"Zoll","term":"Einheitspapier & MRN","def":"Einheitliches EU-Zollformular für die Ausfuhranmeldung in Drittländer. Nach digitaler Abgabe erhält man die MRN-Nummer.","ex":"Beim Export von E-Bikes in die USA ist die Ausfuhr-MRN Pflicht.","tip":"Drittland-Export = Einheitspapier + MRN."},{"id":"23","lvl":"fal","cat":"Zoll","term":"Wertzoll vs. Präferenzzoll","def":"Wertzoll bemisst sich am Warenwert (inkl. Fracht/Versicherung). Präferenzzoll ist ein ermäßigter Zollsatz mit Ursprungsnachweis (z. B. EUR.1).","ex":"Mit EUR.1 aus der Schweiz spart Speedbike beim Import Zollgebühren.","tip":"Präferenz = Bevorzugung dank Ursprung."},{"id":"24","lvl":"fal","cat":"Kalkulation","term":"Gebundenes Kapital & Zinskosten","def":"Während Ware auf See unterwegs ist, arbeitet das Geld nicht. Zinsen = (Warenwert × Zinssatz × Tage) ÷ (100 × 360).","ex":"Bei 1.200.000 € Wert, 6 % und 30 Tagen Seeweg entstehen 6.000 € Zinskosten.","tip":"Schneller Transport spart Kapitalbindungs-Kosten!"}]};</script>
+<script>
+/* Speedbike GmbH – Interaktive Fachbegriff-Karteikarten (offline, UDL, Leitner) */
+(function () {
+  'use strict';
+
+  var DATA = window.CARDS_DATA;
+  if (!DATA || !Array.isArray(DATA.cards)) return;
+
+  var STORAGE_KEY = 'sb_cards_' + DATA.key;
+  var UDL_KEY = 'speedbike_udl_prefs';
+
+  var state = {
+    level: 'all',      // all | fpl | fal
+    mode: 'practice',  // practice | check
+    flipped: false,
+    tipShown: false,
+    order: [],
+    idx: 0,
+    boxes: {},         // cardId -> 0 (neu/nochmal), 1 (einmal gewusst), 2 (sicher)
+    points: 0,
+    answered: 0,
+    roundMode: 'all',  // all | retry
+    finished: false,
+    refl: ''
+  };
+
+  function el(tag, attrs) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (k === 'class') node.className = attrs[k];
+        else if (k === 'text') node.textContent = attrs[k];
+        else if (k.indexOf('on') === 0 && typeof attrs[k] === 'function') {
+          node.addEventListener(k.slice(2), attrs[k]);
+        } else if (attrs[k] !== null && attrs[k] !== undefined && attrs[k] !== false) {
+          node.setAttribute(k, String(attrs[k]));
+        }
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var child = arguments[i];
+      if (child === null || child === undefined || child === false) continue;
+      if (typeof child === 'string' || typeof child === 'number') {
+        node.appendChild(document.createTextNode(String(child)));
+      } else {
+        node.appendChild(child);
+      }
+    }
+    return node;
+  }
+
+  function announce(msg) {
+    var sr = document.getElementById('srAnnounce');
+    if (sr) {
+      sr.textContent = '';
+      setTimeout(function () { sr.textContent = msg; }, 20);
+    }
+  }
+
+  function loadStorage() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && parsed.boxes) {
+          state.boxes = parsed.boxes;
+        }
+      }
+    } catch (_e) {}
+    DATA.cards.forEach(function (c) {
+      if (typeof state.boxes[c.id] !== 'number') state.boxes[c.id] = 0;
+    });
+  }
+
+  function saveStorage() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ boxes: state.boxes }));
+    } catch (_e) {}
+  }
+
+  function loadUdl() {
+    try {
+      var raw = localStorage.getItem(UDL_KEY);
+      if (!raw) return;
+      var p = JSON.parse(raw);
+      if (p && p.contrast) document.body.classList.add('udl-contrast');
+      if (p && p.reading) document.body.classList.add('udl-reading');
+    } catch (_e) {}
+  }
+
+  function saveUdl() {
+    try {
+      var cur = {};
+      try { cur = JSON.parse(localStorage.getItem(UDL_KEY) || '{}') || {}; } catch (_e) {}
+      cur.contrast = document.body.classList.contains('udl-contrast');
+      cur.reading = document.body.classList.contains('udl-reading');
+      localStorage.setItem(UDL_KEY, JSON.stringify(cur));
+    } catch (_e) {}
+  }
+
+  function stopSpeech() {
+    try {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    } catch (_e) {}
+    var b = document.getElementById('btnRead');
+    if (b) b.setAttribute('aria-pressed', 'false');
+  }
+
+  function speakText(text) {
+    try {
+      if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') {
+        announce('Vorlesen wird in diesem Browser nicht unterstützt.');
+        return;
+      }
+      var btn = document.getElementById('btnRead');
+      if (window.speechSynthesis.speaking) {
+        stopSpeech();
+        return;
+      }
+      var utt = new SpeechSynthesisUtterance(text);
+      utt.lang = 'de-DE';
+      utt.rate = 0.96;
+      utt.onend = function () { if (btn) btn.setAttribute('aria-pressed', 'false'); };
+      utt.onerror = function () { if (btn) btn.setAttribute('aria-pressed', 'false'); };
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+      window.speechSynthesis.speak(utt);
+    } catch (_e) {
+      announce('Vorlesen aktuell nicht verfügbar.');
+    }
+  }
+
+  function filteredCards() {
+    return DATA.cards.filter(function (c) {
+      if (state.level === 'fpl') return c.lvl === 'fpl';
+      if (state.level === 'fal') return c.lvl === 'fal';
+      return true;
+    });
+  }
+
+  function cardById(id) {
+    for (var i = 0; i < DATA.cards.length; i++) {
+      if (DATA.cards[i].id === id) return DATA.cards[i];
+    }
+    return null;
+  }
+
+  function buildQueue(shuffle, onlyRetry) {
+    var list = filteredCards();
+    if (onlyRetry) {
+      list = list.filter(function (c) { return (state.boxes[c.id] || 0) < 2; });
+    }
+    var ids = list.map(function (c) { return c.id; });
+    if (shuffle) {
+      for (var i = ids.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = ids[i]; ids[i] = ids[j]; ids[j] = t;
+      }
+    }
+    state.order = ids;
+    state.idx = 0;
+    state.flipped = false;
+    state.tipShown = false;
+    state.finished = ids.length === 0;
+    state.roundMode = onlyRetry ? 'retry' : 'all';
+  }
+
+  function updateHeader() {
+    var scoreEl = document.getElementById('scoreDisplay');
+    var list = filteredCards();
+    var known = list.filter(function (c) { return (state.boxes[c.id] || 0) >= 2; }).length;
+    if (scoreEl) scoreEl.textContent = 'Punkte: ' + known + ' / ' + list.length;
+
+    var cBtn = document.getElementById('btnContrast');
+    if (cBtn) cBtn.setAttribute('aria-pressed', String(document.body.classList.contains('udl-contrast')));
+    var rBtn = document.getElementById('btnReading');
+    if (rBtn) rBtn.setAttribute('aria-pressed', String(document.body.classList.contains('udl-reading')));
+  }
+
+  function currentCard() {
+    if (state.finished || state.idx >= state.order.length) return null;
+    return cardById(state.order[state.idx]);
+  }
+
+  function flipCard() {
+    if (state.finished) return;
+    stopSpeech();
+    state.flipped = !state.flipped;
+    var fc = document.getElementById('activeFlashcard');
+    if (fc) {
+      fc.classList.toggle('flipped', state.flipped);
+      fc.setAttribute('aria-pressed', String(state.flipped));
+    }
+    var rateRow = document.getElementById('rateRow');
+    if (rateRow) rateRow.style.display = state.flipped ? 'flex' : 'none';
+    var card = currentCard();
+    if (card) {
+      announce(state.flipped ? ('Rückseite: ' + card.def) : ('Vorderseite: ' + card.term));
+    }
+  }
+
+  function rateCard(knewIt) {
+    var card = currentCard();
+    if (!card) return;
+    stopSpeech();
+    state.answered += 1;
+    var cur = state.boxes[card.id] || 0;
+    if (knewIt) {
+      if (state.mode === 'check' || cur >= 1) {
+        state.boxes[card.id] = 2;
+      } else {
+        state.boxes[card.id] = 2;
+      }
+      state.points += 1;
+      announce('Sicher gewusst: ' + card.term);
+    } else {
+      state.boxes[card.id] = 1;
+      announce('Nochmal üben vorgemerkt: ' + card.term);
+    }
+    saveStorage();
+    state.idx += 1;
+    state.flipped = false;
+    state.tipShown = false;
+    if (state.idx >= state.order.length) {
+      state.finished = true;
+    }
+    render();
+  }
+
+  function resetAll() {
+    stopSpeech();
+    filteredCards().forEach(function (c) { state.boxes[c.id] = 0; });
+    state.points = 0;
+    state.answered = 0;
+    state.refl = '';
+    saveStorage();
+    buildQueue(false, false);
+    announce('Karteikarten neu gestartet.');
+    render();
+  }
+
+  function render() {
+    updateHeader();
+    var root = document.getElementById('appScreen');
+    if (!root) return;
+    root.innerHTML = '';
+
+    var list = filteredCards();
+    var b0 = 0, b1 = 0, b2 = 0;
+    list.forEach(function (c) {
+      var bx = state.boxes[c.id] || 0;
+      if (bx === 0) b0++;
+      else if (bx === 1) b1++;
+      else b2++;
+    });
+
+    var pct = list.length ? Math.round((b2 / list.length) * 100) : 0;
+
+    // Top control card
+    var lvlGroup = el('div', { class: 'seg', role: 'group', 'aria-label': 'Schwierigkeitsgrad filtern' },
+      el('button', { type: 'button', 'aria-pressed': String(state.level === 'all'), onclick: function () { state.level = 'all'; buildQueue(false, false); render(); } }, 'Alle (' + DATA.cards.length + ')'),
+      el('button', { type: 'button', 'aria-pressed': String(state.level === 'fpl'), onclick: function () { state.level = 'fpl'; buildQueue(false, false); render(); } }, '★ Basis / FPL'),
+      el('button', { type: 'button', 'aria-pressed': String(state.level === 'fal'), onclick: function () { state.level = 'fal'; buildQueue(false, false); render(); } }, '★★ Plus / FAL')
+    );
+
+    var modeGroup = el('div', { class: 'seg', role: 'group', 'aria-label': 'Lernmodus wählen' },
+      el('button', { type: 'button', 'aria-pressed': String(state.mode === 'practice'), onclick: function () { state.mode = 'practice'; state.tipShown = false; render(); } }, 'Übungs-Modus (mit Tipp)'),
+      el('button', { type: 'button', 'aria-pressed': String(state.mode === 'check'), onclick: function () { state.mode = 'check'; state.tipShown = false; render(); } }, 'Prüfungs-Check')
+    );
+
+    var utilRow = el('div', { class: 'ctrl-row' },
+      lvlGroup,
+      modeGroup,
+      el('button', { type: 'button', class: 'btn sec sm', onclick: function () { buildQueue(true, false); announce('Karten wurden gemischt.'); render(); } }, 'Mischen'),
+      el('button', { type: 'button', class: 'btn sm', onclick: function () { window.print(); } }, 'A4-Karten drucken'),
+      el('button', { type: 'button', class: 'btn sec sm', onclick: resetAll }, 'Neu starten')
+    );
+
+    var progBar = el('div', {
+      class: 'prog-track',
+      role: 'progressbar',
+      'aria-label': 'Lernfortschritt sicher gekonnte Begriffe',
+      'aria-valuemin': '0',
+      'aria-valuemax': String(list.length),
+      'aria-valuenow': String(b2)
+    }, el('div', { class: 'prog-fill', style: 'width:' + pct + '%' }));
+
+    var boxStrip = el('div', { class: 'box-strip' },
+      el('div', { class: 'box-pill b0' }, el('span', { text: 'Stapel 1: Neu' }), el('strong', { text: String(b0) })),
+      el('div', { class: 'box-pill b1' }, el('span', { text: 'Stapel 2: Nochmal üben' }), el('strong', { text: String(b1) })),
+      el('div', { class: 'box-pill b2' }, el('span', { text: 'Stapel 3: Sicher gewusst' }), el('strong', { text: String(b2) }))
+    );
+
+    root.appendChild(el('section', { class: 'card' },
+      el('div', { class: 'intro-bar' },
+        el('div', {},
+          el('span', { class: 'tag', text: DATA.tag }),
+          el('h1', { text: DATA.title }),
+          el('p', { class: 'subtitle', text: DATA.subtitle })
+        )
+      ),
+      utilRow,
+      progBar,
+      boxStrip
+    ));
+
+    if (state.finished) {
+      var retryCount = list.filter(function (c) { return (state.boxes[c.id] || 0) < 2; }).length;
+      var reflMsgs = {
+        'unsicher': 'Kein Problem! Nutze „Nochmal üben“ oder drucke die Karten zum Lernen auf Papier aus.',
+        'gut': 'Gute Basis! Wiederhole die noch offenen Plus-Karten direkt vor dem Leistungsnachweis.',
+        'reif': 'Stark! Die Fachbegriffe für die Speedbike GmbH sitzen sicher.'
+      };
+      var finishCard = el('section', { class: 'card' },
+        el('span', { class: 'tag', text: 'Durchgang abgeschlossen' }),
+        el('h2', { text: 'Auswertung deiner Fachbegriffe' }),
+        el('div', { class: 'done-grid' },
+          el('div', { class: 'done-kpi' }, el('b', { text: b2 + ' / ' + list.length }), el('span', { text: 'Sicher gewusst' })),
+          el('div', { class: 'done-kpi' }, el('b', { text: String(retryCount) }), el('span', { text: 'Nochmal üben' })),
+          el('div', { class: 'done-kpi' }, el('b', { text: pct + ' %' }), el('span', { text: 'Lernstand' }))
+        ),
+        el('div', { class: 'ctrl-row' },
+          retryCount > 0 ? el('button', { type: 'button', class: 'btn', onclick: function () { buildQueue(true, true); render(); } }, 'Unsichere Karten nochmal üben (' + retryCount + ')') : null,
+          el('button', { type: 'button', class: 'btn sec', onclick: function () { buildQueue(true, false); render(); } }, 'Alle Karten nochmal mischen'),
+          el('button', { type: 'button', class: 'btn sec', onclick: resetAll }, 'Neu starten')
+        ),
+        el('div', { class: 'card', style: 'box-shadow:none;margin-top:14px;' },
+          el('h3', { text: 'Selbst-Check: Wie sicher bist du jetzt?' }),
+          el('div', { class: 'ctrl-row' },
+            el('button', { type: 'button', class: 'refl-btn', 'aria-pressed': String(state.refl === 'unsicher'), onclick: function () { state.refl = 'unsicher'; render(); } }, 'Noch unsicher'),
+            el('button', { type: 'button', class: 'refl-btn', 'aria-pressed': String(state.refl === 'gut'), onclick: function () { state.refl = 'gut'; render(); } }, 'Geht schon gut'),
+            el('button', { type: 'button', class: 'refl-btn', 'aria-pressed': String(state.refl === 'reif'), onclick: function () { state.refl = 'reif'; render(); } }, 'Prüfungsreif!')
+          ),
+          state.refl ? el('p', { style: 'margin:8px 0 0;font-weight:600;', text: reflMsgs[state.refl] }) : null
+        )
+      );
+      root.appendChild(finishCard);
+      return;
+    }
+
+    var card = currentCard();
+    var posLabel = 'Karte ' + (state.idx + 1) + ' von ' + state.order.length;
+    var lvlLabel = card.lvl === 'fal' ? '★★ Plus / FAL' : '★ Basis / FPL';
+
+    var frontFace = el('div', { class: 'fc-face fc-front' },
+      el('div', { class: 'fc-meta' },
+        el('span', { class: 'fc-cat', text: card.cat }),
+        el('span', { class: 'fc-lvl ' + (card.lvl === 'fal' ? 'fal' : ''), text: lvlLabel })
+      ),
+      el('div', { class: 'fc-main' },
+        el('div', { class: 'fc-term', text: card.term }),
+        el('div', { class: 'fc-side-note', text: posLabel + ' · Überlege zuerst die Erklärung!' })
+      ),
+      el('div', { class: 'fc-hint-bar' },
+        el('span', { text: 'Vorderseite' }),
+        el('span', { text: 'Tippen oder Leertaste zum Umdrehen' })
+      )
+    );
+
+    var backFace = el('div', { class: 'fc-face fc-back' },
+      el('div', { class: 'fc-meta' },
+        el('span', { class: 'fc-cat', text: card.cat + ' · Lösung' }),
+        el('span', { class: 'fc-lvl ' + (card.lvl === 'fal' ? 'fal' : ''), text: lvlLabel })
+      ),
+      el('div', {},
+        el('div', { class: 'fc-def', text: card.def }),
+        card.ex ? el('div', { class: 'fc-extra' }, el('strong', { text: 'Speedbike-Beispiel: ' }), card.ex) : null,
+        card.tip ? el('div', { class: 'fc-extra merk' }, el('strong', { text: 'Eselsbrücke: ' }), card.tip) : null
+      ),
+      el('div', { class: 'fc-hint-bar' },
+        el('span', { text: 'Rückseite' }),
+        el('span', { text: 'Bewerte dich unten ehrlich (Nochmal / Sicher).' })
+      )
+    );
+
+    var fcBtn = el('button', {
+      type: 'button',
+      id: 'activeFlashcard',
+      class: 'flashcard' + (state.flipped ? ' flipped' : ''),
+      'aria-pressed': String(state.flipped),
+      'aria-label': 'Karteikarte ' + card.term + ' umdrehen',
+      onclick: flipCard
+    }, frontFace, backFace);
+
+    var tipRow = null;
+    if (state.mode === 'practice' && !state.flipped && card.tip) {
+      if (state.tipShown) {
+        tipRow = el('div', { class: 'tip-box' }, el('strong', { text: 'Tipp: ' }), card.tip);
+      } else {
+        tipRow = el('div', { class: 'action-row' },
+          el('button', { type: 'button', class: 'btn sec sm', onclick: function () { state.tipShown = true; render(); } }, 'Tipp anzeigen (Taste T)')
+        );
+      }
+    }
+
+    var rateRow = el('div', { id: 'rateRow', class: 'action-row', style: state.flipped ? 'display:flex' : 'display:none' },
+      el('button', { type: 'button', class: 'btn bad-btn', onclick: function () { rateCard(false); } }, '[1] Noch unsicher (Nochmal)'),
+      el('button', { type: 'button', class: 'btn ok-btn', onclick: function () { rateCard(true); } }, '[2] Sicher gewusst (+1 Pkt)')
+    );
+
+    var navRow = el('div', { class: 'action-row' },
+      el('button', { type: 'button', class: 'btn sec sm', disabled: state.idx <= 0 ? 'disabled' : null, onclick: function () { if (state.idx > 0) { state.idx--; state.flipped = false; state.tipShown = false; render(); } } }, '← Zurück'),
+      el('button', { type: 'button', class: 'btn sm', onclick: flipCard }, state.flipped ? 'Vorderseite zeigen' : 'Karte umdrehen'),
+      el('button', { type: 'button', class: 'btn sec sm', disabled: state.idx >= state.order.length - 1 ? 'disabled' : null, onclick: function () { if (state.idx < state.order.length - 1) { state.idx++; state.flipped = false; state.tipShown = false; render(); } } }, 'Überspringen →')
+    );
+
+    var printHint = el('p', { class: 'print-note', text: 'Tipp zum Papier-Lernen: Mit „A4-Karten drucken“ bekommst du exakt ' + Math.ceil(DATA.cards.length / 8) + ' DIN-A4-Seiten mit gestrichelten Schnitt- und Faltlinien (8 Karten pro Seite, einseitig drucken & falten).' });
+
+    root.appendChild(el('div', { class: 'card-scene' }, fcBtn));
+    if (tipRow) root.appendChild(tipRow);
+    root.appendChild(rateRow);
+    root.appendChild(navRow);
+    root.appendChild(printHint);
+  }
+
+  function renderPrintSheets() {
+    var container = document.getElementById('printSheets');
+    if (!container) return;
+    container.innerHTML = '';
+    var perPage = 8;
+    var pages = Math.ceil(DATA.cards.length / perPage);
+    for (var p = 0; p < pages; p++) {
+      var chunk = DATA.cards.slice(p * perPage, (p + 1) * perPage);
+      var grid = el('div', { class: 'pp-grid' });
+      chunk.forEach(function (c, idx) {
+        var nr = p * perPage + idx + 1;
+        var front = el('div', { class: 'pp-front' },
+          el('div', { class: 'pp-kicker' },
+            el('span', { text: nr + '. ' + c.cat }),
+            el('span', { class: 'pp-lvl ' + (c.lvl === 'fal' ? 'fal' : ''), text: c.lvl === 'fal' ? 'Plus (FAL)' : 'Basis (FPL)' })
+          ),
+          el('div', { class: 'pp-term', text: c.term }),
+          el('div', { class: 'pp-side' },
+            el('span', { text: 'Vorderseite' }),
+            el('span', { text: 'Mittellinie falten →' })
+          )
+        );
+        var back = el('div', { class: 'pp-back' },
+          el('div', { class: 'pp-def', text: c.def }),
+          c.ex ? el('div', { class: 'pp-ex' }, el('strong', { text: 'Beispiel: ' }), c.ex) : null,
+          c.tip ? el('div', { class: 'pp-tip' }, 'Merke: ' + c.tip) : null
+        );
+        grid.appendChild(el('div', { class: 'pp-card' }, front, back));
+      });
+      var head = el('div', { class: 'pp-head' },
+        el('div', {}, el('strong', { text: DATA.title }), ' · ' + DATA.tag),
+        el('div', { text: 'Speedbike GmbH · Seite ' + (p + 1) + ' von ' + pages })
+      );
+      var foot = el('div', { class: 'pp-foot', text: 'An der äußeren gestrichelten Linie ausschneiden · In der Mitte falten und zusammenkleben · ' + DATA.cards.length + ' Fachbegriffe' });
+      container.appendChild(el('section', { class: 'print-page' }, head, grid, foot));
+    }
+  }
+
+  function wireHeader() {
+    var bRead = document.getElementById('btnRead');
+    if (bRead) {
+      bRead.addEventListener('click', function () {
+        var card = currentCard();
+        if (!card) {
+          speakText(DATA.title + '. Alle Karten dieses Durchgangs sind abgeschlossen.');
+        } else if (!state.flipped) {
+          speakText(card.term + '. ' + card.cat + '.');
+        } else {
+          speakText(card.term + '. ' + card.def + (card.ex ? ' Beispiel: ' + card.ex : ''));
+        }
+      });
+    }
+    var bCon = document.getElementById('btnContrast');
+    if (bCon) {
+      bCon.addEventListener('click', function () {
+        document.body.classList.toggle('udl-contrast');
+        saveUdl();
+        updateHeader();
+      });
+    }
+    var bRd = document.getElementById('btnReading');
+    if (bRd) {
+      bRd.addEventListener('click', function () {
+        document.body.classList.toggle('udl-reading');
+        saveUdl();
+        updateHeader();
+      });
+    }
+    document.addEventListener('keydown', function (ev) {
+      var tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (ev.key === ' ' && tag !== 'button') {
+        ev.preventDefault();
+        flipCard();
+      } else if (ev.key === '1' && state.flipped && !state.finished) {
+        rateCard(false);
+      } else if (ev.key === '2' && state.flipped && !state.finished) {
+        rateCard(true);
+      } else if (ev.key.toLowerCase() === 't' && state.mode === 'practice' && !state.flipped && !state.finished) {
+        state.tipShown = true;
+        render();
+      } else if (ev.key.toLowerCase() === 'v') {
+        if (bRead) bRead.click();
+      }
+    });
+  }
+
+  loadUdl();
+  loadStorage();
+  buildQueue(false, false);
+  wireHeader();
+  renderPrintSheets();
+  render();
+})();
+
+</script>
+</body>
+</html>

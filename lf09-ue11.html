@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binnenschifffahrt &amp; Ladeschein – Speedbike GmbH</title>
+  <style>:root{--ink:#1d2327;--steel:#2c3338;--concrete:#e6e2d8;--paper:#fffdf8;--hv:#f2b705;--hv2:#c98f00;--ok:#2b7a47;--okbg:#e2f1e6;--bad:#b3261e;--badbg:#f8e3e0;--mid:#565a5e;--kraft:#c9a574}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--concrete);color:var(--ink);font:17px/1.45 'Segoe UI','Carlito','Liberation Sans',Arial,sans-serif;min-height:100vh;background-image:linear-gradient(rgba(0,0,0,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.035) 1px,transparent 1px);background-size:28px 28px}
+a.skip-link{position:absolute;left:-9999px;top:6px;background:var(--hv);color:var(--ink);padding:8px 14px;font-weight:700;border:2px solid var(--ink);z-index:100;text-decoration:none}
+a.skip-link:focus{left:10px}
+.mde{background:var(--steel);color:#fff;display:flex;align-items:center;gap:10px 14px;padding:10px 18px;flex-wrap:wrap}
+.mde .brand{font:700 12px/1 'Liberation Sans Narrow','Arial Narrow',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--hv)}
+.mde .title{font-weight:700;font-size:17px;flex:1;min-width:180px}
+.udl-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.udl-btn{font:700 12px/1 'Liberation Sans Narrow','Arial Narrow',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:#1a2024;color:#eef2f5;border:1px solid #6b747c;padding:7px 10px;cursor:pointer;min-height:36px}
+.udl-btn:hover{background:#3a434a}
+.udl-btn[aria-pressed=true]{background:var(--hv);color:var(--ink);border-color:var(--hv)}
+.mde .score{font-family:'Liberation Mono','Consolas',monospace;background:#0f1316;color:#9dff9d;padding:5px 10px;border:1px solid #556;letter-spacing:.06em;font-size:15px}
+.hazard{height:8px;background:repeating-linear-gradient(-45deg,var(--hv) 0 10px,var(--ink) 10px 20px)}
+.prog-wrap{max-width:1000px;margin:10px auto 0;padding:0 18px}
+.prog-track{height:7px;background:var(--paper);border:2px solid var(--ink);overflow:hidden;margin-bottom:8px}
+.prog-fill{height:100%;background:var(--hv);width:0%;transition:width .25s ease}
+.tracker{display:flex;gap:6px;flex-wrap:wrap}
+.tracker span{font:700 12px/1 'Liberation Sans Narrow','Arial Narrow',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border:2px solid var(--ink);background:var(--paper);color:var(--mid)}
+.tracker span.on{background:var(--hv);color:var(--ink)}
+.tracker span.done{background:var(--ink);color:#fff}
+.timerbar{max-width:1000px;margin:8px auto 0;padding:0 18px}
+.timerbar div{height:10px;border:2px solid var(--ink);background:var(--paper);position:relative}
+.timerbar i{display:block;height:100%;width:100%;background:var(--ok);transition:width .1s linear}
+.timerbar i.low{background:var(--bad)}
+.timerbar b{position:absolute;right:6px;top:-22px;font:700 13px 'Liberation Mono',monospace}
+.timerbar[hidden]{display:none}
+main{max-width:1000px;margin:0 auto;padding:12px 18px 48px}
+h1,h2,h3{font-family:'Liberation Sans Narrow','Arial Narrow','Segoe UI',Arial,sans-serif;text-transform:uppercase;letter-spacing:.03em;margin:0 0 8px;line-height:1.12}
+h1{font-size:32px}h2{font-size:24px}h3{font-size:18px}
+.card{background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(29,35,39,.85);padding:16px 18px;margin:12px 0}
+.card.flat{box-shadow:none}
+.tag{display:inline-block;font:700 12px/1 'Liberation Sans Narrow','Arial Narrow',Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--hv);padding:5px 8px;margin-bottom:8px}
+.btn{font:700 15px/1 'Liberation Sans Narrow','Arial Narrow',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--hv);color:var(--ink);border:2px solid var(--ink);padding:12px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);min-height:44px}
+.btn:hover{background:#ffc928}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.sec{background:var(--paper)}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:8px 12px;font-size:13px;min-height:36px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:2px solid var(--ink);flex-wrap:wrap}
+.seg button{font:600 15px 'Segoe UI','Carlito',Arial,sans-serif;background:var(--paper);border:0;border-right:2px solid var(--ink);padding:10px 14px;cursor:pointer;min-height:44px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--hv)}
+.who{display:flex;gap:12px;align-items:flex-start}
+.who .av{flex:none;width:40px;height:40px;background:var(--hv);border:2px solid var(--ink);display:grid;place-items:center;font:800 20px 'Liberation Sans Narrow',Arial,sans-serif;color:var(--ink)}
+.who .av.j{background:#fff}
+.who .av.l{background:#e8eff1}
+.who .bubble{background:#fff;border:2px solid var(--ink);padding:9px 12px;position:relative;flex:1}
+.fb{border:2px solid var(--ink);padding:10px 14px;margin:10px 0;font-size:16px}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}.fb.bad{background:var(--badbg);border-color:var(--bad)}.fb.info{background:#fff4cc;border-color:var(--hv2)}
+.modal{position:fixed;inset:0;background:rgba(20,24,27,.72);display:grid;place-items:center;z-index:50;padding:16px}
+.modal .card{max-width:560px;width:100%;margin:0}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--ink);padding:11px 14px;margin:8px 0;font:inherit;cursor:pointer;min-height:44px}
+.opt:hover{background:#fff4cc}.opt.sel{background:#fff4cc;border-color:var(--hv2)}.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.shake{animation:shake .35s}
+.bar{height:16px;border:2px solid var(--ink);background:#fff;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--ok)}.bar i.w{background:var(--bad)}.bar i.m{background:var(--hv)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}.kv b{font-weight:700;color:var(--mid)}
+.doc{background:#fff;border:2px solid var(--ink);padding:12px 14px;font-size:15px;position:relative}
+.doc h3{font-size:15px;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:8px}
+.doc .ln{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px dashed #bbb;padding:6px 4px;font:inherit;cursor:pointer;min-height:36px}
+.doc .ln:hover{background:#fff4cc}
+.doc .ln.found{background:var(--badbg);outline:2px solid var(--bad);outline-offset:-2px}
+.doc .ln.wrong{background:#eee;color:var(--mid)}
+.doc .ln.hl,.doc .stat.hl{background:#fff4cc;outline:2px dashed var(--hv2)}
+.karo{background-color:#fff;background-image:linear-gradient(#9ec3e6 1px,transparent 1px),linear-gradient(90deg,#9ec3e6 1px,transparent 1px);background-size:19px 19px;border:2px solid var(--ink);width:100%;min-height:140px;font:18px/19px 'Liberation Mono',monospace;color:#1a3d8f;padding:2px 4px;resize:vertical}
+.calc{background:#2c3338;border:2px solid var(--ink);padding:8px;width:214px;flex:none}
+.calc output{display:block;background:#bfd4b0;color:#12200d;font:22px 'Liberation Mono',monospace;text-align:right;padding:6px 8px;min-height:38px;overflow:hidden;border:2px inset #667;word-break:break-all}
+.calc .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:6px}
+.calc button{font:700 17px 'Liberation Mono',monospace;padding:9px 0;background:#e9e6df;border:1px solid #111;cursor:pointer;min-height:40px}
+.calc button:hover{background:#fff}
+.calc button.op{background:var(--hv)}.calc button.eq{background:#8fd18f}
+.in{font:19px 'Liberation Mono',monospace;border:2px solid var(--ink);padding:8px 10px;width:150px;background:#fff;min-height:44px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.step{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--ink);padding:10px 12px;margin:6px 0;font:inherit;cursor:pointer;min-height:44px}
+.step:hover{background:#fff4cc}.step[disabled]{opacity:.35;cursor:default}
+.slot{display:flex;gap:10px;align-items:center;border:2px dashed var(--mid);padding:8px 10px;margin:6px 0;min-height:48px;background:rgba(255,255,255,.5)}
+.slot .n{flex:none;width:30px;height:30px;background:var(--ink);color:var(--hv);display:grid;place-items:center;font:700 16px 'Liberation Mono',monospace}
+.slot.filled{border-style:solid;background:#fff;cursor:pointer}.slot.okk{border-color:var(--ok);background:var(--okbg)}.slot.nok{border-color:var(--bad);background:var(--badbg)}
+.phase{font:700 12px 'Liberation Sans Narrow','Arial Narrow',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);margin:12px 0 4px}
+.meter{display:grid;grid-template-columns:150px 1fr 48px;gap:8px;align-items:center;font-size:14px}
+.rank{font:800 28px 'Liberation Sans Narrow','Arial Narrow',Arial,sans-serif;text-transform:uppercase;background:var(--ink);color:var(--hv);display:inline-block;padding:6px 14px;margin:4px 0 10px}
+/* Triage / Entscheidungsrennen */
+.triage-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px}
+.triage-btn{background:#fff;border:2px solid var(--ink);padding:12px;font-weight:700;cursor:pointer;min-height:50px;text-align:center;box-shadow:2px 2px 0 var(--ink)}
+.triage-btn:hover{background:#fff4cc}
+.triage-btn.ok{background:var(--okbg);border-color:var(--ok)}
+.triage-btn.bad{background:var(--badbg);border-color:var(--bad)}
+/* Matrix & Zuordnung */
+.match-pool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.match-chip{background:#fff;border:2px solid var(--ink);padding:8px 12px;cursor:pointer;font-weight:600;min-height:42px;display:inline-flex;align-items:center;gap:8px}
+.match-chip[aria-pressed=true]{background:var(--hv);outline:2px solid var(--ink)}
+.match-chip.used{opacity:.42;cursor:default}
+.match-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.match-box{background:#fff;border:2px solid var(--ink);padding:10px;min-height:74px;cursor:pointer;text-align:left;width:100%}
+.match-box:hover{background:#fff4cc}
+.match-box.filled{background:#f7f4ec}
+.match-box.ok{background:var(--okbg);border-color:var(--ok)}
+.match-box.bad{background:var(--badbg);border-color:var(--bad)}
+table.mx{width:100%;border-collapse:collapse;background:#fff;margin:10px 0;font-size:15px}
+table.mx th,table.mx td{border:2px solid var(--ink);padding:8px 10px;text-align:center}
+table.mx th{background:#ece8dc;text-align:left}
+.mx-btn{min-width:110px;padding:7px 10px;border:2px solid var(--ink);background:#fff;font:700 14px 'Segoe UI',Arial,sans-serif;cursor:pointer;min-height:38px}
+.mx-btn[data-val="0"]{background:#e2f1e6;color:#1b5e32}
+.mx-btn[data-val="1"]{background:#fff4cc;color:#7a5200}
+.mx-btn[data-val="2"]{background:#f8e3e0;color:#8c1d18}
+/* MDE Handscanner Konsole */
+.mde-console{background:#1b2226;color:#e8f5e9;border:3px solid var(--ink);padding:14px;font-family:'Liberation Mono',monospace;margin:10px 0}
+.mde-screen{background:#112316;border:2px inset #385240;padding:12px;color:#9dff9d;margin-bottom:10px;font-size:15px;line-height:1.45}
+.mde-screen .mde-hl{color:#f2b705;font-weight:700}
+.mde-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}
+.mde-fields label{display:block;font-size:12px;text-transform:uppercase;color:var(--hv);margin-bottom:3px}
+.mde-fields input,.mde-fields select{width:100%;padding:9px;border:2px solid #9dff9d;background:#0d1710;color:#fff;font:16px 'Liberation Mono',monospace;min-height:42px}
+/* Notfall / Alarm */
+.alarm-head{background:var(--bad);color:#fff;padding:10px 14px;border:2px solid var(--ink);font:700 14px 'Liberation Sans Narrow',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+/* Ampel */
+.ampel{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.ampel button{border:2px solid var(--ink);padding:8px 12px;font-weight:700;cursor:pointer;background:#fff;min-height:42px}
+.ampel button[data-c="g"].on{background:#2b7a47;color:#fff}
+.ampel button[data-c="y"].on{background:#f2b705;color:#111}
+.ampel button[data-c="r"].on{background:#b3261e;color:#fff}
+/* Selbst-Check */
+.refl-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.refl-btn{background:#fff;border:2px solid var(--ink);padding:9px 14px;font-weight:700;cursor:pointer;min-height:42px}
+.refl-btn[aria-pressed=true]{background:var(--ink);color:var(--hv)}
+/* UDL Hochkontrast */
+body.udl-contrast{background:#000 !important;color:#fff !important;background-image:none !important}
+body.udl-contrast .card,body.udl-contrast .doc,body.udl-contrast .opt,body.udl-contrast .step,body.udl-contrast .match-box,body.udl-contrast .match-chip,body.udl-contrast .triage-btn,body.udl-contrast .who .bubble,body.udl-contrast .slot.filled,body.udl-contrast table.mx,body.udl-contrast table.mx th,body.udl-contrast table.mx td,body.udl-contrast .refl-btn{background:#000 !important;color:#fff !important;border-color:#ffd600 !important}
+body.udl-contrast .btn.sec,body.udl-contrast .seg button{background:#000;color:#fff;border-color:#ffd600}
+body.udl-contrast .btn,body.udl-contrast .seg button[aria-pressed=true],body.udl-contrast .tracker span.on{background:#ffd600 !important;color:#000 !important}
+body.udl-contrast .fb.ok{background:#003314;color:#fff;border-color:#5eff8f}
+body.udl-contrast .fb.bad{background:#400000;color:#fff;border-color:#ff7b7b}
+body.udl-contrast .fb.info{background:#332b00;color:#fff;border-color:#ffd600}
+body.udl-contrast .in,body.udl-contrast .karo{background:#000;color:#ffd600;border-color:#ffd600}
+/* UDL Lesemodus */
+body.udl-reading{font-size:20px;line-height:1.68;letter-spacing:.025em;word-spacing:.06em}
+body.udl-reading .kv,body.udl-reading .doc,body.udl-reading .fb{font-size:19px}
+body.udl-reading .opt,body.udl-reading .step,body.udl-reading .btn{font-size:18px;padding:13px 16px}
+svg text{font-family:'Liberation Sans','Segoe UI',Arial,sans-serif}
+.sr{position:absolute;left:-9999px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}h1{font-size:25px}main{padding:10px 10px 40px}.calc{width:100%}.meter{grid-template-columns:120px 1fr 44px}}
+@media print{.mde,.hazard,.prog-wrap,.timerbar,.btn,.udl-bar{display:none}}
+</style>
+</head>
+<body>
+  <div id="app">
+    <a class="skip-link" href="#stage">Direkt zum Spiel</a>
+    <header class="mde">
+      <div class="brand">Speedbike GmbH · Azubi-Trainer</div>
+      <h1 class="title" style="font-size:18px;margin:0;text-transform:none">Binnenschifffahrt &amp; Ladeschein</h1>
+      <div class="score" aria-label="Punktestand">Punkte: 0</div>
+    </header>
+    <div class="prog-wrap">
+      <div class="prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="prog-fill"></div>
+      </div>
+    </div>
+    <main id="stage" tabindex="-1">
+      <div id="live" class="sr" aria-live="polite"></div>
+      <div class="card">
+        <h2>Binnenschifffahrt &amp; Ladeschein</h2>
+        <p>Azubi-Lernspiel der Speedbike GmbH im Übungs-Modus (mit Tipp) und Profi-Modus (IHK-Check).</p>
+        <button type="button" class="btn">Neu starten</button>
+      </div>
+    </main>
+  </div>
+  <script>(function(){
+'use strict';
+function cleanHtml(s){
+  return String(s==null?'':s).replace(/<(?![a-zA-Z\/!])/g,'&lt;');
+}
+function h(tag,attrs){
+  var e=document.createElement(tag);attrs=attrs||{};
+  for(var k in attrs){var v=attrs[k];
+    if(k==='class')e.className=v;
+    else if(k==='html')e.innerHTML=cleanHtml(v);
+    else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);
+    else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v);}
+  for(var i=2;i<arguments.length;i++){var c=arguments[i];
+    (Array.isArray(c)?c:[c]).forEach(function(x){if(x!=null&&x!==false)e.append(x.nodeType?x:document.createTextNode(x));});}
+  return e;}
+function $(s,r){return (r||document).querySelector(s);}
+
+var S={mode:'azubi',niveau:'fpl',cats:{},pts:0,max:0,idx:0,stop:null,cfg:null,stations:[],speaking:false};
+window.h=h;window.$=$;window.S=S;window.cleanHtml=cleanHtml;
+
+/* ---------- UDL-Einstellungen (Vorlesen, Kontrast, Schrift+) ---------- */
+var PREFS_KEY='sb_udl_v3';
+function loadPrefs(){try{return JSON.parse(localStorage.getItem(PREFS_KEY)||'{}');}catch(e){return {};}}
+function savePrefs(p){try{localStorage.setItem(PREFS_KEY,JSON.stringify(p));}catch(e){}}
+var prefs=loadPrefs();
+function applyPrefs(){
+  document.body.classList.toggle('udl-contrast',!!prefs.contrast);
+  document.body.classList.toggle('udl-reading',!!prefs.reading);
+  var bc=$('#udlContrast'),br=$('#udlReading');
+  if(bc)bc.setAttribute('aria-pressed',String(!!prefs.contrast));
+  if(br)br.setAttribute('aria-pressed',String(!!prefs.reading));
+}
+function stopSpeak(){
+  S.speaking=false;
+  var b=$('#udlSpeak');if(b)b.setAttribute('aria-pressed','false');
+  try{if('speechSynthesis' in window&&window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
+}
+function toggleSpeak(){
+  if(S.speaking){stopSpeak();return;}
+  if(!('speechSynthesis' in window)||!window.speechSynthesis){
+    S.announce('Vorlesen wird von diesem Browser nicht unterstützt.');return;
+  }
+  stopSpeak();
+  var st=$('#stage');if(!st)return;
+  var txt=(st.innerText||'').replace(/\s+/g,' ').trim();
+  if(!txt)return;
+  try{
+    var u=new SpeechSynthesisUtterance(txt);
+    u.lang='de-DE';u.rate=0.98;
+    u.onend=function(){S.speaking=false;var b=$('#udlSpeak');if(b)b.setAttribute('aria-pressed','false');};
+    u.onerror=function(){S.speaking=false;var b=$('#udlSpeak');if(b)b.setAttribute('aria-pressed','false');};
+    S.speaking=true;
+    var b=$('#udlSpeak');if(b)b.setAttribute('aria-pressed','true');
+    window.speechSynthesis.speak(u);
+  }catch(e){stopSpeak();}
+}
+S.announce=function(msg){
+  var l=$('#live');if(l)l.textContent=msg;
+};
+
+/* ---------- Sichere Arithmetik ohne eval() / Function() ---------- */
+function safeEvalExpr(expr){
+  var s=String(expr||'').replace(/,/g,'.').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/\s+/g,'');
+  if(!s||!/^[0-9.+\-*\/()]+$/.test(s))return null;
+  var tokens=[],i=0;
+  while(i<s.length){
+    var ch=s[i];
+    if((ch>='0'&&ch<='9')||ch==='.'){
+      var j=i,dots=0;
+      while(j<s.length&&((s[j]>='0'&&s[j]<='9')||s[j]==='.')){if(s[j]==='.')dots++;j++;}
+      if(dots>1)return null;
+      var numStr=s.slice(i,j);
+      if(numStr==='.')return null;
+      var num=Number(numStr);
+      if(!isFinite(num))return null;
+      tokens.push({t:'n',v:num});i=j;
+    }else if('+-*/()'.indexOf(ch)>-1){
+      tokens.push({t:ch});i++;
+    }else return null;
+  }
+  var pos=0;
+  function peek(){return tokens[pos];}
+  function parseExpr(){
+    var left=parseTerm();
+    while(peek()&&(peek().t==='+'||peek().t==='-')){
+      var op=tokens[pos++].t;
+      var right=parseTerm();
+      left=op==='+'?left+right:left-right;
+    }
+    return left;
+  }
+  function parseTerm(){
+    var left=parseUnary();
+    while(peek()&&(peek().t==='*'||peek().t==='/')){
+      var op=tokens[pos++].t;
+      var right=parseUnary();
+      if(op==='/'){if(right===0)throw new Error('DIV0');left=left/right;}
+      else left=left*right;
+    }
+    return left;
+  }
+  function parseUnary(){
+    if(peek()&&peek().t==='+'){pos++;return parseUnary();}
+    if(peek()&&peek().t==='-'){pos++;return -parseUnary();}
+    return parsePrimary();
+  }
+  function parsePrimary(){
+    var tk=peek();
+    if(!tk)throw new Error('EOF');
+    if(tk.t==='n'){pos++;return tk.v;}
+    if(tk.t==='('){
+      pos++;
+      var val=parseExpr();
+      if(!peek()||peek().t!==')')throw new Error('PAREN');
+      pos++;
+      return val;
+    }
+    throw new Error('TOK');
+  }
+  try{
+    var res=parseExpr();
+    if(pos!==tokens.length||!isFinite(res))return null;
+    return Math.round(res*1e9)/1e9;
+  }catch(e){return null;}
+}
+window.safeEvalExpr=safeEvalExpr;
+
+S.fmt=function(v,d){
+  if(d!=null)return (Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toString().replace('.',',');
+  return String(v).replace('.',',');
+};
+S.parseNum=function(s){
+  s=String(s==null?'':s).trim().replace(/\s/g,'');
+  if(!s)return null;
+  if(s.indexOf(',')>-1)s=s.replace(/\./g,'').replace(',','.');
+  var v=Number(s);
+  return (s!==''&&isFinite(v))?v:null;
+};
+
+S.add=function(cat,pts,max){
+  var c=S.cats[cat]=S.cats[cat]||{p:0,m:0};
+  pts=Math.max(0,Math.min(max,pts));
+  c.p+=pts;c.m+=max;S.pts+=pts;S.max+=max;
+  var sc=$('.score');
+  if(sc)sc.textContent='Punkte: '+S.fmt(Math.round(S.pts*10)/10)+' / '+S.max;
+};
+S.say=function(who,text){
+  var cls='av'+(who==='J'?' j':who==='L'?' l':'');
+  return h('div',{class:'who'},h('div',{class:cls,'aria-hidden':'true'},who),h('div',{class:'bubble',html:text}));
+};
+S.fb=function(kind,htmlText){
+  var d=h('div',{class:'fb '+kind,role:'status',html:htmlText});
+  S.announce(d.textContent||'');
+  return d;
+};
+S.timer=function(sec,cb){
+  var wrap=$('.timerbar'),bar=$('.timerbar i'),lab=$('.timerbar b');
+  if(!wrap||!bar||!lab)return function(){};
+  wrap.hidden=false;var t0=Date.now(),dead=false;
+  function stop(){dead=true;clearInterval(iv);wrap.hidden=true;S.stop=null;}
+  var iv=setInterval(function(){
+    var el=(Date.now()-t0)/1000,r=Math.max(0,1-el/sec);
+    bar.style.width=(r*100)+'%';bar.className=r<.25?'low':'';lab.textContent=Math.ceil(sec-el)+' s';
+    if(r<=0&&!dead){stop();cb();}
+  },100);
+  S.stop=stop;return stop;
+};
+S.ask=function(q,opts,correct,expl){
+  return new Promise(function(res){
+    var done=false;
+    var m=h('div',{class:'modal',role:'dialog','aria-modal':'true'});
+    var box=h('div',{class:'card'},h('span',{class:'tag'},'Rückfrage'),h('h3',{html:q}));
+    var fb=h('div');
+    var btns=opts.map(function(o,i){
+      return h('button',{class:'opt',type:'button',html:o,onclick:function(){
+        if(done)return;done=true;
+        btns.forEach(function(b,j){b.disabled=true;if(j===correct)b.classList.add('ok');});
+        var ok=i===correct;if(!ok)btns[i].classList.add('bad');
+        fb.append(S.fb(ok?'ok':'bad',(ok?'<b>Richtig.</b> ':'<b>Nicht ganz.</b> ')+(expl||'')));
+        fb.append(h('button',{class:'btn sm',type:'button',onclick:function(){m.remove();res(ok);}},'Weiter'));
+      }});
+    });
+    btns.forEach(function(b){box.append(b);});box.append(fb);m.append(box);document.body.append(m);
+    if(btns[0])btns[0].focus();
+  });
+};
+
+S.calc=function(){
+  var out=h('output',{'aria-label':'Taschenrechner-Anzeige'},'0');
+  var expr='',justEq=false;
+  function upd(){
+    if(expr==='Fehler'){out.textContent='Fehler';return;}
+    out.textContent=expr===''?'0':expr.replace(/\*/g,'×').replace(/\//g,'÷').replace(/-/g,'−').replace(/\./g,',');
+  }
+  function press(v){
+    if(v==='C'){expr='';justEq=false;upd();return;}
+    if(v==='<'){
+      if(expr==='Fehler'){expr='';}else{expr=expr.slice(0,-1);}
+      justEq=false;upd();return;
+    }
+    if(v==='='){
+      if(!expr||expr==='Fehler'){expr='';justEq=false;upd();return;}
+      var r=safeEvalExpr(expr);
+      if(r===null){expr='Fehler';justEq=true;}
+      else{expr=String(r);justEq=true;}
+      upd();return;
+    }
+    var isOp='+-*/'.indexOf(v)>-1;
+    if(expr==='Fehler'){expr='';justEq=false;}
+    if(justEq){
+      if(!isOp&&v!==')'){expr='';}
+      justEq=false;
+    }
+    if(v==='.'){
+      var lastSeg=expr.split(/[+\-*\/()]/).pop()||'';
+      if(lastSeg.indexOf('.')>-1)return;
+      if(lastSeg==='')expr+='0';
+    }
+    expr+=v;upd();
+  }
+  function key(l,v,cls,al){
+    return h('button',{type:'button',class:cls||'','aria-label':al||l,onclick:function(){press(v);}},l);
+  }
+  var k=h('div',{class:'keys'});
+  [['7','7'],['8','8'],['9','9'],['÷','/','op','geteilt'],
+   ['4','4'],['5','5'],['6','6'],['×','*','op','mal'],
+   ['1','1'],['2','2'],['3','3'],['−','-','op','minus'],
+   ['0','0'],[',','.','','Komma'],['⌫','<','','Löschen'],['+','+','op','plus'],
+   ['C','C','','Zurücksetzen'],['(','(','','Klammer auf'],[')',')','','Klammer zu'],['=','=','eq','gleich']]
+   .forEach(function(a){k.append(key(a[0],a[1],a[2],a[3]));});
+  return h('div',{class:'calc'},out,k);
+};
+
+function best(){try{return JSON.parse(localStorage.getItem(S.cfg.key)||'{}');}catch(e){return {};}}
+function saveBest(pct){try{var b=best(),k=S.niveau+'_'+S.mode;if(!b[k]||pct>b[k]){b[k]=pct;localStorage.setItem(S.cfg.key,JSON.stringify(b));}}catch(e){}}
+
+function chrome(showNav){
+  stopSpeak();
+  var app=$('#app');app.innerHTML='';
+  var header=h('header',{class:'mde'},
+    h('div',{class:'brand'},'Speedbike GmbH · Azubi-Trainer'),
+    h('h1',{class:'title',style:'font-size:18px;margin:0;text-transform:none'},S.cfg.title),
+    h('div',{class:'udl-bar',role:'group','aria-label':'Barrierefreiheits-Werkzeuge'},
+      h('button',{type:'button',id:'udlSpeak',class:'udl-btn','aria-pressed':'false',onclick:toggleSpeak},'Vorlesen'),
+      h('button',{type:'button',id:'udlContrast',class:'udl-btn','aria-pressed':String(!!prefs.contrast),onclick:function(){prefs.contrast=!prefs.contrast;savePrefs(prefs);applyPrefs();}},'Kontrast'),
+      h('button',{type:'button',id:'udlReading',class:'udl-btn','aria-pressed':String(!!prefs.reading),onclick:function(){prefs.reading=!prefs.reading;savePrefs(prefs);applyPrefs();}},'Schrift+')),
+    h('div',{class:'score','aria-label':'Punktestand'},'Punkte: 0'));
+  var nodes=[
+    h('a',{class:'skip-link',href:'#stage'},'Direkt zum Spiel'),
+    header,
+    h('div',{class:'hazard'})
+  ];
+  if(showNav){
+    nodes.push(h('div',{class:'prog-wrap'},
+      h('div',{class:'prog-track',role:'progressbar','aria-valuemin':'0','aria-valuemax':'100','aria-valuenow':'0','aria-label':'Fortschritt'},h('div',{class:'prog-fill'})),
+      h('nav',{class:'tracker','aria-label':'Stationen'})));
+    nodes.push(h('div',{class:'timerbar',hidden:true},h('div',{},h('b'),h('i'))));
+  }
+  nodes.push(h('main',{id:'stage',tabindex:'-1'},h('div',{id:'live',class:'sr','aria-live':'polite'})));
+  nodes.forEach(function(n){app.append(n);});
+  applyPrefs();
+}
+function tracker(){
+  var t=$('.tracker');if(!t)return;
+  t.innerHTML='';
+  S.stations.forEach(function(s,i){t.append(h('span',{class:i<S.idx?'done':i===S.idx?'on':''},(i+1)+' '+s.name));});
+  var pct=S.stations.length?Math.round(Math.min(S.idx,S.stations.length)/S.stations.length*100):0;
+  var pt=$('.prog-track'),pf=$('.prog-fill');
+  if(pt)pt.setAttribute('aria-valuenow',String(pct));
+  if(pf)pf.style.width=pct+'%';
+}
+S.next=function(){
+  if(S.stop)S.stop();
+  stopSpeak();
+  S.idx++;window.scrollTo(0,0);
+  if(S.idx>=S.stations.length)end();else run();
+};
+function run(){
+  tracker();
+  var st=$('#stage');st.innerHTML='';
+  st.append(h('div',{id:'live',class:'sr','aria-live':'polite'}));
+  var spec=S.stations[S.idx];
+  if(spec.run){spec.run(st);}
+  else if(window.Mechanics&&window.Mechanics[spec.type]){window.Mechanics[spec.type](st,spec);}
+}
+function start(){
+  S.cats={};S.pts=0;S.max=0;S.idx=0;
+  S.stations=S.cfg.buildStations(S.niveau,S.mode);
+  chrome(true);run();
+}
+function end(){
+  tracker();
+  var st=$('#stage');st.innerHTML='';
+  st.append(h('div',{id:'live',class:'sr','aria-live':'polite'}));
+  var pct=S.max?Math.round(S.pts/S.max*100):0;saveBest(pct);
+  var rank=pct>=92?'Schichtleiter/in':pct>=81?'Lagerprofi':pct>=67?'Fachkraft im Einsatz':pct>=50?'Solide Basis':'Noch Übungsbedarf';
+  var card=h('div',{class:'card'},h('span',{class:'tag'},'Schichtzeugnis'),h('h2',{},S.cfg.endTitle||'Schicht beendet'),
+    h('div',{class:'rank'},rank),
+    h('p',{html:'Ergebnis: <b>'+S.fmt(Math.round(S.pts*10)/10)+' von '+S.max+' Punkten ('+pct+' %)</b> · '+(S.niveau==='fpl'?'Fachpraktiker/-in':'Fachlagerist/-in')+' · '+(S.mode==='azubi'?'Übungs-Modus':'Profi-Modus (IHK-Check)')}));
+  var str=[],weak=[];
+  Object.keys(S.cfg.cats).forEach(function(k){
+    var c=S.cats[k]||{p:0,m:0};if(!c.m)return;
+    var p=Math.round(c.p/c.m*100);
+    card.append(h('div',{class:'meter'},h('span',{},S.cfg.cats[k]),h('div',{class:'bar'},h('i',{class:p>=80?'':p>=60?'m':'w',style:'width:'+p+'%'})),h('b',{},p+' %')));
+    if(p>=80)str.push(S.cfg.cats[k]);else if(p<65)weak.push(k);
+  });
+  st.append(card);
+  st.append(h('div',{class:'card flat'},h('h3',{},'Deine Stärken'),h('p',{},str.length?str.join(' · '):'Noch keine Station über 80 % – im nächsten Durchgang klappt das besser.')));
+  if(weak.length){
+    var w=h('div',{class:'card flat'},h('h3',{},'Hier lohnt sich Wiederholung'));
+    weak.forEach(function(k){w.append(h('p',{html:'<b>'+S.cfg.cats[k]+':</b> '+(S.cfg.tips[k]||'')}));});
+    st.append(w);
+  }
+  st.append(h('div',{class:'card',style:'background:#fff4cc'},h('h3',{},'Merksatz (Eselsbrücke)'),h('p',{style:'font-size:18px;margin:0',html:S.cfg.merk})));
+
+  var reflMsg=h('p',{style:'margin:8px 0 0;font-weight:600'});
+  var rRow=h('div',{class:'refl-row',role:'group','aria-label':'Selbst-Check'});
+  [['Noch unsicher','Tipp: Spiele die Schicht noch einmal im Übungs-Modus und nutze die Hinweise.'],
+   ['Geht schon gut','Prima – teste dein Tempo jetzt im Profi-Modus (IHK-Check).'],
+   ['Prüfungsreif!','Sehr stark – die Aufgaben der IHK sitzen sicher.']].forEach(function(o){
+    var b=h('button',{type:'button',class:'refl-btn','aria-pressed':'false',onclick:function(){
+      [].forEach.call(rRow.children,function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      reflMsg.textContent=o[1];S.announce(o[1]);
+    }},o[0]);
+    rRow.append(b);
+  });
+  st.append(h('div',{class:'card flat'},h('h3',{},'Selbst-Check: Wie sicher bist du jetzt?'),rRow,reflMsg));
+
+  var b=best(),bs=Object.keys(b).map(function(k){return k.replace('fpl','FPL').replace('fal','FAL').replace('azubi','Übung').replace('profi','IHK-Check').replace('_',' / ')+': '+b[k]+' %';}).join(' · ');
+  if(bs)st.append(h('p',{style:'font-size:14px;color:#555'},'Bestwerte auf diesem Gerät – '+bs));
+  st.append(h('div',{class:'row'},
+    h('button',{type:'button',class:'btn',onclick:start},'Neu starten (Schicht wiederholen)'),
+    h('button',{type:'button',class:'btn sec',onclick:menu},'Modus / Niveau wechseln')));
+}
+function menu(){
+  chrome(false);
+  var st=$('#stage');st.innerHTML='';
+  st.append(h('div',{id:'live',class:'sr','aria-live':'polite'}));
+  function seg(label,opts,key){
+    var g=h('div',{class:'seg',role:'group','aria-label':label});
+    opts.forEach(function(o){
+      var b=h('button',{type:'button','aria-pressed':String(S[key]===o[0]),onclick:function(){
+        S[key]=o[0];
+        [].forEach.call(g.children,function(x){x.setAttribute('aria-pressed','false');});
+        b.setAttribute('aria-pressed','true');
+      }},o[1]);
+      g.append(b);
+    });
+    return h('div',{style:'margin:12px 0'},h('div',{class:'phase'},label),g);
+  }
+  st.append(h('div',{class:'card'},
+    h('span',{class:'tag'},S.cfg.tag),
+    h('h2',{},S.cfg.title),
+    h('p',{html:S.cfg.story}),
+    h('div',{class:'grid2'},
+      seg('Modus',[['azubi','Übungs-Modus · mit Tipp & Hinweisen'],['profi','Profi-Modus · IHK-Check (Zeitdruck)']],'mode'),
+      seg('Niveau',[['fpl','Fachpraktiker/-in'],['fal','Fachlagerist/-in']],'niveau')),
+    h('p',{style:'font-size:15px;color:#444',html:S.cfg.how}),
+    h('button',{type:'button',class:'btn',onclick:start},'Schicht starten')));
+}
+window.Game={init:function(cfg){S.cfg=cfg;menu();}};
+})();
+</script>
+  <script>(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+function se(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+function stext(x,y,txt,a){var t=se('text',Object.assign({x:x,y:y},a||{}));t.textContent=txt;return t;}
+
+/* ---------- Mini-SVGs (GHS-Rauten & Sicherheitszeichen) ---------- */
+function ghsSvg(code,size){
+  var z=size||54,s=se('svg',{viewBox:'0 0 60 60',width:z,height:z,role:'img','aria-label':'GHS-Piktogramm '+code});
+  s.append(se('polygon',{points:'30,3 57,30 30,57 3,30',fill:'#fff',stroke:'#c62828','stroke-width':4.5}));
+  var g=se('g',{stroke:'#111','stroke-width':2.2,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'});
+  if(code==='GHS01'){// Explodierende Bombe
+    g.append(se('circle',{cx:27,cy:34,r:5,fill:'#111'}));
+    g.append(se('path',{d:'M30,29 L38,21 M31,34 L43,34 M27,27 L27,17 M21,29 L16,23 M33,38 L40,44'}));
+  }else if(code==='GHS02'){// Flamme
+    g.append(se('path',{d:'M30,42 C22,42 20,34 24,27 C25,30 27,31 28,26 C30,19 34,17 33,24 C36,21 39,25 38,31 C40,35 37,42 30,42 Z',fill:'#111'}));
+    g.append(se('line',{x1:20,y1:44,x2:40,y2:44}));
+  }else if(code==='GHS03'){// Flamme über Kreis
+    g.append(se('circle',{cx:30,cy:37,r:6}));
+    g.append(se('path',{d:'M30,31 C25,29 25,23 28,18 C29,21 31,21 32,16 C35,20 35,27 30,31 Z',fill:'#111'}));
+  }else if(code==='GHS04'){// Gasflasche
+    g.append(se('rect',{x:25,y:21,width:10,height:22,rx:4,fill:'#111'}));
+    g.append(se('rect',{x:28,y:17,width:4,height:4,fill:'#111'}));
+  }else if(code==='GHS05'){// Ätzwirkung
+    g.append(se('path',{d:'M16,22 L24,22 L26,27 L18,27 Z',fill:'#111'}));
+    g.append(se('path',{d:'M44,22 L36,22 L34,27 L42,27 Z',fill:'#111'}));
+    g.append(se('path',{d:'M22,29 L22,34 M38,29 L38,34'}));
+    g.append(se('rect',{x:16,y:38,width:12,height:5,fill:'#111'}));
+    g.append(se('path',{d:'M33,40 L44,40 L44,43 L33,43 Z',fill:'#111'}));
+  }else if(code==='GHS06'){// Totenkopf
+    g.append(se('circle',{cx:30,cy:26,r:8,fill:'#fff'}));
+    g.append(se('circle',{cx:27,cy:25,r:1.7,fill:'#111'}));
+    g.append(se('circle',{cx:33,cy:25,r:1.7,fill:'#111'}));
+    g.append(se('path',{d:'M19,42 L41,34 M19,34 L41,42'}));
+  }else if(code==='GHS07'){// Ausrufezeichen
+    g.append(se('path',{d:'M30,17 L30,33','stroke-width':4}));
+    g.append(se('circle',{cx:30,cy:41,r:2.3,fill:'#111'}));
+  }else if(code==='GHS08'){// Gesundheitsgefahr
+    g.append(se('circle',{cx:30,cy:21,r:4.5,fill:'#111'}));
+    g.append(se('path',{d:'M21,42 C21,32 25,27 30,27 C35,27 39,32 39,42',fill:'#111'}));
+    g.append(se('polygon',{points:'30,28 32,33 36,33 33,36 35,40 30,37 25,40 27,36 24,33 28,33',fill:'#fff',stroke:'#fff','stroke-width':1}));
+  }else if(code==='GHS09'){// Umwelt
+    g.append(se('path',{d:'M24,42 L24,25 M24,30 L18,24 M24,28 L30,22 M31,39 C35,36 40,36 43,39 C40,42 35,42 31,39 Z',fill:'#111'}));
+  }
+  s.append(g);return s;
+}
+window.ghsSvg=ghsSvg;
+
+function asrSvg(kind,size){
+  var z=size||48,s=se('svg',{viewBox:'0 0 60 60',width:z,height:z,role:'img','aria-label':'Sicherheitszeichen '+kind});
+  if(kind==='gebot'){
+    s.append(se('circle',{cx:30,cy:30,r:26,fill:'#1565c0',stroke:'#111','stroke-width':2}));
+    s.append(stext(30,37,'!',{'text-anchor':'middle',fill:'#fff','font-size':28,'font-weight':800}));
+  }else if(kind==='warn'){
+    s.append(se('polygon',{points:'30,5 56,52 4,52',fill:'#f2b705',stroke:'#111','stroke-width':3}));
+    s.append(stext(30,45,'!',{'text-anchor':'middle',fill:'#111','font-size':26,'font-weight':800}));
+  }else if(kind==='verbot'){
+    s.append(se('circle',{cx:30,cy:30,r:25,fill:'#fff',stroke:'#c62828','stroke-width':6}));
+    s.append(se('line',{x1:14,y1:14,x2:46,y2:46,stroke:'#c62828','stroke-width':6}));
+  }else{// rettung / brand
+    var col=kind==='brand'?'#c62828':'#2b7a47';
+    s.append(se('rect',{x:5,y:5,width:50,height:50,fill:col,stroke:'#111','stroke-width':2}));
+    s.append(se('path',{d:'M30,15 V45 M15,30 H45',stroke:'#fff','stroke-width':6}));
+  }
+  return s;
+}
+
+/* ---------- 1. doc_diff (Dokumentenvergleich / Fehlersuche) ---------- */
+function docDiff(root,spec){
+  var profi=S.mode==='profi';
+  var lines=spec.rightLines||[];
+  var total=lines.filter(function(x){return x.bad;}).length;
+  var found=0,pts=0,finished=false,max=total*(spec.falClassify?2:2);
+  var head=h('div',{class:'card'},h('span',{class:'tag'},spec.tag),h('h2',{html:spec.title}),
+    S.say(spec.speaker||'T',spec.intro),
+    h('p',{class:'phase'},'Auftrag: '+total+' Abweichungen finden'+(spec.falClassify?' und richtig einordnen':'')));
+  root.append(head);
+
+  var info=h('div'),cnt=h('b',{},'0 / '+total);
+  var ld=h('div',{class:'doc'},h('h3',{html:spec.leftTitle||'Referenz'}));
+  (spec.leftRows||[]).forEach(function(r){
+    ld.append(h('div',{class:'kv stat',id:r[2]||'',style:'padding:6px 4px;border-bottom:1px dashed #bbb'},h('b',{html:r[0]}),h('span',{html:r[1]})));
+  });
+  var rd=h('div',{class:'doc'},h('h3',{html:spec.rightTitle||'Prüfdokument (Abweichungen antippen)'}));
+  var btns=lines.map(function(x){
+    var b=h('button',{class:'ln',type:'button',html:x.t,onclick:function(){
+      if(finished||b.classList.contains('found')||b.classList.contains('wrong'))return;
+      if(x.bad){
+        b.classList.add('found');found++;cnt.textContent=found+' / '+total;
+        if(spec.falClassify&&x.kindOpts){
+          S.ask(x.ask||'Wie ordnest du diese Abweichung ein?',x.kindOpts,x.kind,x.why).then(function(ok){
+            pts+=1+(ok?1:0);info.append(S.fb(ok?'ok':'info','<b>Gefunden:</b> '+x.why));
+            if(found===total)fin();
+          });
+        }else{
+          pts+=2;info.append(S.fb('ok','<b>Gefunden:</b> '+x.why));
+          if(found===total)fin();
+        }
+      }else{
+        b.classList.add('wrong');pts-=1;
+        rd.classList.remove('shake');void rd.offsetWidth;rd.classList.add('shake');
+        info.append(S.fb('bad','<b>Kein Fehler:</b> '+x.why+' (−1 Punkt)'));
+      }
+    }});
+    rd.append(b);return b;
+  });
+  root.append(h('div',{class:'grid2'},ld,rd),h('div',{class:'row',style:'margin-top:8px'},h('span',{},'Gefunden: '),cnt));
+
+  var hint=null;
+  if(!profi){
+    hint=h('button',{type:'button',class:'btn sec sm',onclick:function(){
+      var idx=lines.findIndex(function(x,i){return x.bad&&!btns[i].classList.contains('found');});
+      if(idx<0)return;
+      var cmp=lines[idx].cmp;
+      if(cmp){var el=document.getElementById(cmp);if(el)el.classList.add('hl');}
+      else{btns[idx].classList.add('hl');}
+      pts-=0.5;hint.textContent='Hinweis aktiv: gelb markierte Zeile vergleichen (−0,5)';
+    }},'Tipp anfordern');
+    root.append(h('div',{class:'row',style:'margin-top:6px'},hint));
+  }
+  var bt=h('div',{class:'row'});
+  var closeBtn=h('button',{type:'button',class:'btn sec',onclick:function(){if(!finished)fin();}},'Prüfung abschließen');
+  bt.append(closeBtn);
+  root.append(info,bt);
+
+  function fin(){
+    if(finished)return;finished=true;if(S.stop)S.stop();closeBtn.disabled=true;if(hint)hint.disabled=true;
+    var sc=Math.max(0,Math.min(max,pts));
+    S.add(spec.cat,sc,max);
+    lines.forEach(function(x,i){if(x.bad&&!btns[i].classList.contains('found'))info.append(S.fb('bad','<b>Übersehen:</b> '+x.why));});
+    info.append(S.fb('info','<b>Ergebnis:</b> '+S.fmt(Math.round(sc*10)/10)+' von '+max+' Punkten. '+(spec.note||'')));
+    bt.innerHTML='';bt.append(h('button',{type:'button',class:'btn',onclick:S.next},'Weiter zur nächsten Station'));
+  }
+  if(profi)S.timer(spec.timer||55,function(){info.append(S.fb('bad','<b>Zeit abgelaufen.</b>'));fin();});
+}
+
+/* ---------- 2. sequence (Ablauf-Puzzle) ---------- */
+function sequenceMod(root,spec){
+  var profi=S.mode==='profi';
+  var steps=spec.steps||[],decoy=spec.decoy||[];
+  var pool=steps.map(function(t,i){return {t:t,i:i};}).concat(decoy.map(function(d){return {t:d[0],d:d[1],i:-1};}));
+  var order=spec.order;
+  if(!order||order.length!==pool.length){
+    order=pool.map(function(_,i){return i;});
+    for(var k=order.length-1;k>0;k--){var j=(k*7+3)%(k+1);var tmp=order[k];order[k]=order[j];order[j]=tmp;}
+  }
+  pool=order.map(function(k){return pool[k];});
+  var N=steps.length,arr=new Array(N).fill(null),lock=new Array(N).fill(false),tries=0,pen=0,locked=false;
+  var max=N+(decoy.length?2:0);
+  root.append(h('div',{class:'card'},h('span',{class:'tag'},spec.tag),h('h2',{html:spec.title}),S.say(spec.speaker||'T',spec.intro)));
+  var left=h('div'),right=h('div'),info=h('div'),bt=h('div',{class:'row'});
+  var chk=h('button',{type:'button',class:'btn',onclick:check},'Reihenfolge prüfen');
+  function used(){var u={};arr.forEach(function(k){if(k!=null)u[k]=1;});return u;}
+  function draw(){
+    var u=used();left.innerHTML='';right.innerHTML='';
+    left.append(h('div',{class:'phase'},'Kartenstapel'));
+    pool.forEach(function(c,k){
+      left.append(h('button',{type:'button',class:'step',disabled:!!u[k]||locked,html:c.t,onclick:function(){
+        if(c.d){pen++;info.innerHTML='';info.append(S.fb('bad','<b>Gehört nicht dazu:</b> '+c.d+' (−1 Punkt)'));left.classList.remove('shake');void left.offsetWidth;left.classList.add('shake');return;}
+        var f=arr.indexOf(null);if(f<0)return;arr[f]=k;draw();
+      }}));
+    });
+    right.append(h('div',{class:'phase'},'Dein Ablauf'));
+    arr.forEach(function(k,n){
+      var s=h('div',{class:'slot'+(k!=null?' filled':'')+(lock[n]?' okk':''),onclick:function(){if(locked||lock[n]||k==null)return;arr[n]=null;draw();}},
+        h('span',{class:'n'},n+1),k!=null?h('span',{html:pool[k].t}):'');
+      right.append(s);
+    });
+    chk.disabled=locked||arr.indexOf(null)>-1;
+  }
+  function finish(msg,kind,sc){
+    locked=true;if(S.stop)S.stop();
+    S.add(spec.cat,Math.max(0,sc-pen),max);
+    info.innerHTML='';info.append(S.fb(kind,msg));
+    bt.innerHTML='';bt.append(h('button',{type:'button',class:'btn',onclick:S.next},'Weiter'));draw();
+  }
+  var solHtml=steps.map(function(t,i){return (i+1)+'. '+t;}).join('<br>');
+  function check(){
+    tries++;var ok=0;
+    arr.forEach(function(k,n){if(k!=null&&pool[k].i===n){ok++;lock[n]=true;}});
+    if(ok===N){finish('<b>Richtig!</b> Alle '+N+' Schritte stimmen'+(tries>1?' (Versuch '+tries+')':'')+'.<br>'+(spec.rule||''),'ok',(tries===1?N:tries===2?Math.max(2,N-2):2)+(decoy.length?2:0));return;}
+    if(profi||tries>=3){finish('<b>'+ok+' von '+N+' Schritten stimmen.</b> Richtige Reihenfolge:<br>'+solHtml+(spec.rule?'<br>'+spec.rule:''),'bad',ok>=Math.ceil(N*0.6)?2:0);return;}
+    arr.forEach(function(k,n){if(!lock[n])arr[n]=null;});
+    info.innerHTML='';info.append(S.fb('bad','<b>'+ok+' von '+N+' Schritten stimmen</b> – richtige sind grün gesperrt. Ordne die übrigen neu.'+(tries===2&&spec.tip2?' Tipp: '+spec.tip2:'')));
+    draw();
+  }
+  root.append(h('div',{class:'grid2'},left,right),h('div',{class:'row',style:'margin-top:8px'},chk),info,bt);
+  draw();
+  if(profi)S.timer(spec.timer||50,function(){if(!locked)finish('<b>Zeit abgelaufen.</b> Richtige Reihenfolge:<br>'+solHtml,'bad',0);});
+}
+
+/* ---------- 3. dialog (Entscheidungen mit Live-Balken) ---------- */
+function dialogMod(root,spec){
+  var profi=S.mode==='profi';
+  var mCfg=spec.meters||[['r','Rechtssicherheit'],['t','Tempo'],['k','Wirtschaftlichkeit']];
+  var m={};mCfg.forEach(function(a){m[a[0]]=50;});
+  var scenes=spec.scenes||[],i=0,pts=0,max=scenes.length*3;
+  var meter=h('div',{class:'card flat'});
+  function meters(){
+    meter.innerHTML='';
+    mCfg.forEach(function(a){
+      var v=Math.max(0,Math.min(100,m[a[0]]));
+      meter.append(h('div',{class:'meter'},h('span',{},a[1]),h('div',{class:'bar'},h('i',{class:v>=60?'':v>=35?'m':'w',style:'width:'+v+'%'})),h('b',{},v)));
+    });
+  }
+  root.append(h('div',{class:'card'},h('span',{class:'tag'},spec.tag),h('h2',{html:spec.title}),h('p',{html:spec.intro})),meter);
+  var area=h('div');root.append(area);meters();
+  function scene(){
+    area.innerHTML='';var sc=scenes[i];
+    var card=h('div',{class:'card'},h('div',{class:'phase'},'Situation '+(i+1)+' von '+scenes.length),S.say(sc.who||'J',sc.s));
+    var res=h('div');
+    var perms=[[0,1,2],[1,2,0],[2,0,1],[1,0,2]];
+    var perm=sc.o.length===3?perms[i%4]:sc.o.map(function(_,k){return k;});
+    perm.forEach(function(pi){
+      var o=sc.o[pi];
+      var b=h('button',{type:'button',class:'opt',html:o[0],onclick:function(){
+        card.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});
+        b.classList.add(o[1]===3?'ok':o[1]===0?'bad':'');
+        pts+=o[1];
+        if(o[2])mCfg.forEach(function(a){if(o[2][a[0]])m[a[0]]+=o[2][a[0]]*4;});
+        meters();
+        res.append(S.fb(o[1]===3?'ok':o[1]===0?'bad':'info','<b>'+(o[1]===3?'Beste Lösung. ':o[1]===0?'Riskant. ':'Vertretbar, aber besser möglich. ')+'</b>'+o[3]));
+        res.append(h('button',{type:'button',class:'btn',onclick:function(){if(S.stop)S.stop();i++;if(i<scenes.length)scene();else fin();}},i<scenes.length-1?'Nächste Situation':'Station abschließen'));
+      }});
+      card.append(b);
+    });
+    card.append(res);area.append(card);
+    if(profi)S.timer(spec.timerEach||25,function(){var opt=card.querySelector('.opt:not([disabled])');if(opt)opt.click();});
+  }
+  function fin(){
+    if(S.stop)S.stop();S.add(spec.cat,pts,max);area.innerHTML='';
+    area.append(h('div',{class:'card'},h('p',{html:'<b>Station abgeschlossen:</b> '+pts+' von '+max+' Punkten.'}),h('button',{type:'button',class:'btn',onclick:S.next},'Weiter')));
+  }
+  scene();
+}
+
+/* ---------- 4. svg_inspect (Szenen-Scan mit Hotspots) ---------- */
+function drawSceneBg(svg,scene,data){
+  svg.append(se('rect',{x:0,y:0,width:540,height:240,fill:'#f9f7f2'}));
+  if(scene==='pallets_ramp'){
+    svg.append(se('rect',{x:0,y:202,width:540,height:38,fill:'#d6d1c4'}));
+    var W=84,H=42,gap=4;
+    [{x:34,n:[2,2,2]},{x:304,n:[2]}].forEach(function(p,pi){
+      var bw=2*W+gap;
+      svg.append(se('rect',{x:p.x-6,y:188,width:bw+12,height:14,fill:'#a9825a',stroke:'#1d2327','stroke-width':2}));
+      for(var li=0;li<p.n.length;li++)for(var c=0;c<p.n[li];c++){
+        var bx=p.x+c*(W+gap),by=188-(li+1)*(H+gap)+gap;
+        svg.append(se('rect',{x:bx,y:by,width:W,height:H,fill:'#c9a574',stroke:'#1d2327','stroke-width':2}));
+        svg.append(se('rect',{x:bx+W/2-6,y:by,width:12,height:H,fill:'#e6d3a8',opacity:.7}));
+        if(pi===0&&li===1&&c===1){
+          svg.append(se('polyline',{points:(bx+5)+','+(by+6)+' '+(bx+17)+','+(by+16)+' '+(bx+11)+','+(by+24)+' '+(bx+24)+','+(by+34),fill:'none',stroke:'#3a2412','stroke-width':2.5}));
+        }
+      }
+      svg.append(stext(p.x+bw/2,226,'Palette '+(pi+1),{'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#1d2327'}));
+    });
+  }else if(scene==='rack_damage'){
+    svg.append(se('rect',{x:0,y:208,width:540,height:32,fill:'#d6d1c4'}));
+    svg.append(se('rect',{x:90,y:26,width:16,height:182,fill:'#455a64',stroke:'#1d2327','stroke-width':2}));
+    svg.append(se('rect',{x:410,y:26,width:16,height:182,fill:'#455a64',stroke:'#1d2327','stroke-width':2}));
+    [60,126,184].forEach(function(y){svg.append(se('rect',{x:106,y:y,width:304,height:10,fill:'#f2b705',stroke:'#1d2327','stroke-width':1.5}));});
+    // Delle an Stütze links unten + verbogener Balken + Lastenschild + Anfahrschutz fehlt
+    svg.append(se('path',{d:'M90,145 Q102,160 90,175',fill:'#b3261e',stroke:'#111','stroke-width':2}));
+    svg.append(se('path',{d:'M106,126 Q258,142 410,126',fill:'none',stroke:'#b3261e','stroke-width':4}));
+    svg.append(se('rect',{x:150,y:86,width:70,height:38,fill:'#c9a574',stroke:'#111','stroke-width':1.5}));
+    svg.append(se('rect',{x:280,y:86,width:70,height:38,fill:'#c9a574',stroke:'#111','stroke-width':1.5}));
+    svg.append(se('rect',{x:150,y:145,width:70,height:38,fill:'#c9a574',stroke:'#111','stroke-width':1.5}));
+    svg.append(se('rect',{x:428,y:40,width:48,height:32,fill:'#fff',stroke:'#111','stroke-width':1.5}));
+    svg.append(stext(452,59,'500 kg',{'text-anchor':'middle','font-size':10,'font-weight':700,fill:'#111'}));
+  }else if(scene==='hall_zones'||scene==='theft_plan'){
+    svg.append(se('rect',{x:20,y:20,width:500,height:200,fill:'#fff',stroke:'#1d2327','stroke-width':3}));
+    [{x:26,y:26,w:115,h:88,c:'#e2f1e6',t:'Wareneingang / Prüffeld'},
+     {x:26,y:124,w:115,h:88,c:'#fff4cc',t:'Nebenfläche (Büro/Lade)'},
+     {x:155,y:26,w:235,h:65,c:'#dce7f2',t:'Netto-Lagerfläche (Regale)'},
+     {x:155,y:100,w:235,h:40,c:'#f2f2f2',t:'Verkehrsfläche (Gang)'},
+     {x:155,y:148,w:235,h:64,c:'#dce7f2',t:'Hochwert-Regal / Block'},
+     {x:402,y:26,w:112,h:186,c:'#fde8e4',t:'Ausgang / Tor 2'}].forEach(function(z){
+      svg.append(se('rect',{x:z.x,y:z.y,width:z.w,height:z.h,fill:z.c,stroke:'#1d2327','stroke-width':1.5}));
+      svg.append(stext(z.x+z.w/2,z.y+z.h/2+4,z.t,{'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#1d2327'}));
+    });
+  }else if(scene==='ramp_hazards'){
+    svg.append(se('rect',{x:0,y:186,width:540,height:54,fill:'#cfcabd'}));
+    svg.append(se('rect',{x:20,y:44,width:185,height:122,fill:'#455a64',stroke:'#111','stroke-width':2}));
+    svg.append(stext(112,102,'LKW-Ladefläche',{'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#fff'}));
+    svg.append(se('circle',{cx:70,cy:176,r:20,fill:'#222'}));svg.append(se('circle',{cx:165,cy:176,r:20,fill:'#222'}));
+    svg.append(se('polygon',{points:'205,166 270,186 205,186',fill:'#f2b705',stroke:'#111','stroke-width':2}));
+    svg.append(stext(236,154,'Überladebrücke',{'text-anchor':'middle','font-size':10,'font-weight':700,fill:'#111'}));
+    svg.append(se('ellipse',{cx:345,cy:204,rx:42,ry:11,fill:'#5aa9e6',opacity:.75,stroke:'#1565c0','stroke-width':1.5}));
+    svg.append(stext(345,226,'Öl-/Nässefleck',{'text-anchor':'middle','font-size':10,fill:'#1565c0'}));
+    svg.append(se('rect',{x:435,y:126,width:68,height:60,fill:'#c9a574',stroke:'#111','stroke-width':2}));
+    svg.append(stext(469,160,'Fluchtweg',{'text-anchor':'middle','font-size':10,'font-weight':700,fill:'#111'}));
+    svg.append(stext(115,222,'Rad ohne Bremskeil',{'text-anchor':'middle','font-size':10,'font-weight':700,fill:'#b3261e'}));
+  }else if(scene==='euro_pallet_defects'){
+    svg.append(se('rect',{x:70,y:40,width:400,height:165,fill:'#d7b98e',stroke:'#1d2327','stroke-width':2.5}));
+    [48,88,128,168].forEach(function(y){svg.append(se('rect',{x:70,y:y,width:400,height:26,fill:'#c59d67',stroke:'#1d2327','stroke-width':1.5}));});
+    [76,256,424].forEach(function(x){svg.append(se('rect',{x:x,y:42,width:40,height:160,fill:'none',stroke:'#6d4c2f','stroke-width':2,'stroke-dasharray':'4 3'}));});
+    svg.append(se('polygon',{points:'120,48 165,48 150,74 115,74',fill:'#f8e3e0',stroke:'#b3261e','stroke-width':2}));
+    svg.append(stext(140,65,'Splitter',{'text-anchor':'middle','font-size':10,'font-weight':700,fill:'#b3261e'}));
+    svg.append(se('circle',{cx:310,cy:101,r:4,fill:'#b3261e'}));svg.append(se('circle',{cx:322,cy:101,r:4,fill:'#b3261e'}));
+    svg.append(stext(316,120,'Nagel',{'text-anchor':'middle','font-size':10,'font-weight':700,fill:'#b3261e'}));
+    svg.append(se('rect',{x:424,y:168,width:46,height:34,fill:'#5d4037',stroke:'#111','stroke-width':2}));
+    svg.append(stext(447,189,'Klotz verdreht',{'text-anchor':'middle','font-size':8.5,'font-weight':700,fill:'#fff'}));
+    svg.append(stext(256,144,'EPAL',{'text-anchor':'middle','font-size':12,'font-weight':800,fill:'#1d2327'}));
+  }else if(scene==='hazmat_shelf'){
+    svg.append(se('rect',{x:40,y:25,width:460,height:190,fill:'#f2f5f6',stroke:'#264653','stroke-width':2.5}));
+    svg.append(se('rect',{x:50,y:150,width:440,height:54,fill:'#d5dfe2',stroke:'#264653','stroke-width':2}));
+    svg.append(stext(270,196,'Auffangwanne (Durchrostung links!)',{'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#264653'}));
+    svg.append(se('path',{d:'M65,196 L95,180 L110,202',fill:'none',stroke:'#b3261e','stroke-width':3}));
+    svg.append(se('rect',{x:110,y:86,width:56,height:60,fill:'#f2b705',stroke:'#111','stroke-width':1.5}));svg.append(stext(138,120,'Spray',{'text-anchor':'middle','font-size':10,'font-weight':700}));
+    svg.append(se('rect',{x:176,y:86,width:56,height:60,fill:'#e8f5e9',stroke:'#111','stroke-width':1.5}));svg.append(stext(204,120,'O2-Ox.',{'text-anchor':'middle','font-size':10,'font-weight':700}));
+    svg.append(se('rect',{x:340,y:76,width:72,height:70,fill:'#dce7f2',stroke:'#111','stroke-width':1.5}));svg.append(stext(376,115,'60-L-Ölfass',{'text-anchor':'middle','font-size':10,'font-weight':700}));
+  }else if(scene==='forklift_check'){
+    svg.append(se('rect',{x:0,y:198,width:540,height:42,fill:'#d6d1c4'}));
+    svg.append(se('rect',{x:140,y:118,width:140,height:72,rx:6,fill:'#f2b705',stroke:'#111','stroke-width':2.5}));
+    svg.append(se('rect',{x:170,y:44,width:90,height:74,fill:'none',stroke:'#111','stroke-width':4}));
+    svg.append(se('rect',{x:284,y:34,width:16,height:158,fill:'#455a64',stroke:'#111','stroke-width':2}));
+    svg.append(se('path',{d:'M300,180 H396 V188 H300 Z',fill:'#455a64',stroke:'#111','stroke-width':1.5}));
+    svg.append(se('circle',{cx:165,cy:192,r:18,fill:'#222'}));svg.append(se('circle',{cx:265,cy:192,r:18,fill:'#222'}));
+    svg.append(se('ellipse',{cx:215,cy:218,rx:38,ry:10,fill:'#2c1e12',opacity:.85}));
+    svg.append(stext(215,235,'Ölfleck am Boden',{'text-anchor':'middle','font-size':10,'font-weight':700,fill:'#b3261e'}));
+    svg.append(se('rect',{x:55,y:135,width:68,height:44,fill:'#fff',stroke:'#b3261e','stroke-width':2}));
+    svg.append(stext(89,155,'UVV-Plakette',{'text-anchor':'middle','font-size':9,'font-weight':700,fill:'#b3261e'}));
+    svg.append(stext(89,169,'abgelaufen',{'text-anchor':'middle','font-size':9,fill:'#b3261e'}));
+    svg.append(se('rect',{x:420,y:70,width:96,height:46,fill:'#fff',stroke:'#111','stroke-width':1.5}));
+    svg.append(stext(468,90,'Fahrauftrag:',{'text-anchor':'middle','font-size':10,'font-weight':700}));
+    svg.append(stext(468,106,'FEHLT',{'text-anchor':'middle','font-size':11,'font-weight':800,fill:'#b3261e'}));
+  }else if(scene==='fire_hazards'){
+    svg.append(se('rect',{x:20,y:20,width:500,height:200,fill:'#fff',stroke:'#1d2327','stroke-width':2.5}));
+    svg.append(se('rect',{x:42,y:50,width:125,height:74,fill:'#fde8e4',stroke:'#b3261e','stroke-width':2}));
+    svg.append(stext(104,84,'Akku-Ladestation',{'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#b3261e'}));
+    svg.append(stext(104,100,'(auf Papp-Resten)',{'text-anchor':'middle','font-size':9.5,fill:'#111'}));
+    svg.append(se('rect',{x:210,y:40,width:110,height:60,fill:'#f2f5f6',stroke:'#111','stroke-width':1.5}));
+    svg.append(stext(265,74,'Sprinkler-Düse (frei)',{'text-anchor':'middle','font-size':10,'font-weight':700,fill:'#2b7a47'}));
+    svg.append(se('rect',{x:365,y:135,width:130,height:70,fill:'#fff4cc',stroke:'#b3261e','stroke-width':2}));
+    svg.append(stext(430,165,'T90-Brandschutztür',{'text-anchor':'middle','font-size':10.5,'font-weight':700,fill:'#b3261e'}));
+    svg.append(stext(430,182,'mit Holzkeil blockiert!',{'text-anchor':'middle','font-size':9.5,fill:'#111'}));
+  }else{
+    // generisches Hallen-/Objektraster mit beschrifteten Zonen aus data
+    svg.append(se('rect',{x:16,y:16,width:508,height:208,fill:'#fff',stroke:'#1d2327','stroke-width':2}));
+    if(data&&data.bgBoxes){
+      data.bgBoxes.forEach(function(b){
+        svg.append(se('rect',{x:b.x,y:b.y,width:b.w,height:b.h,fill:b.c||'#e9e6df',stroke:'#1d2327','stroke-width':1.5}));
+        if(b.t)svg.append(stext(b.x+b.w/2,b.y+b.h/2+4,b.t,{'text-anchor':'middle','font-size':b.fs||12,'font-weight':700,fill:'#1d2327'}));
+      });
+    }
+  }
+}
+
+function svgInspect(root,spec){
+  var profi=S.mode==='profi';
+  var spots=spec.hotspots||[],badTotal=spots.filter(function(x){return x.bad;}).length;
+  var svg=se('svg',{viewBox:'0 0 540 240',width:'100%',role:'img','aria-label':spec.svgLabel||'Prüfszene',style:'background:#fff;border:2px solid #1d2327;max-width:740px;display:block;margin:8px 0'});
+  drawSceneBg(svg,spec.scene||'custom',spec.sceneData||{});
+
+  var info=h('div'),bt=h('div',{class:'row'}),done=false,pen=0,found=0;
+  var rects=[];
+  spots.forEach(function(sp,idx){
+    var g=se('g',{tabindex:0,role:'button','aria-label':sp.label,style:'cursor:pointer'});
+    var r=se('rect',{x:sp.x,y:sp.y,width:sp.w,height:sp.h,fill:'transparent',stroke:sp.showBox?'#2c3338':'transparent','stroke-width':2,'stroke-dasharray':sp.showBox?'4 3':'none'});
+    g.append(r);
+    if(sp.badge){
+      g.append(se('rect',{x:sp.x+2,y:sp.y+2,width:sp.w-4,height:20,fill:'rgba(255,253,248,0.9)',stroke:'#1d2327','stroke-width':1}));
+      g.append(stext(sp.x+sp.w/2,sp.y+15,sp.badge,{'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#1d2327'}));
+    }
+    var tapped=false;
+    var act=function(){
+      if(done||tapped)return;tapped=true;
+      if(sp.bad){
+        found++;r.setAttribute('fill','rgba(179,38,30,0.28)');r.setAttribute('stroke','#b3261e');r.setAttribute('stroke-width','3');
+        info.append(S.fb('ok','<b>Treffer ('+found+'/'+badTotal+'):</b> '+sp.why));
+      }else{
+        pen++;r.setAttribute('fill','rgba(100,100,100,0.18)');r.setAttribute('stroke','#666');
+        info.append(S.fb('bad','<b>Unauffällig:</b> '+sp.why+' (−1 Punkt)'));
+      }
+    };
+    g.addEventListener('click',act);
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();act();}});
+    svg.append(g);rects.push({sp:sp,r:r,getTapped:function(){return tapped;}});
+  });
+
+  root.append(h('div',{class:'card'},h('span',{class:'tag'},spec.tag),h('h2',{html:spec.title}),S.say(spec.speaker||'T',spec.intro),svg,
+    h('p',{class:'phase'},'Gesuchte Stellen: '+badTotal+(spec.countQ?' · danach Zahl eintragen':'')+(spec.choiceQ?' · Auswahl treffen':''))));
+
+  var countInp=null;
+  if(spec.countQ){
+    countInp=h('input',{id:'cntIn',class:'in',type:'text',inputmode:'decimal','aria-label':spec.countQ.label});
+    root.append(h('div',{class:'card flat'},h('div',{class:'row'},h('label',{for:'cntIn'},h('b',{},spec.countQ.label)),countInp,spec.countQ.u?h('span',{},spec.countQ.u):null)));
+  }
+
+  var selChoice=null;
+  if(spec.choiceQ){
+    var cCard=h('div',{class:'card flat'},h('h3',{html:spec.choiceQ.title}));
+    spec.choiceQ.opts.forEach(function(o,k){
+      cCard.append(h('button',{type:'button',class:'opt',html:o,onclick:function(){
+        if(done)return;selChoice=k;
+        cCard.querySelectorAll('.opt').forEach(function(b,j){b.classList.toggle('sel',j===k);});
+      }}));
+    });
+    root.append(cCard);
+  }
+
+  var finBtn=h('button',{type:'button',class:'btn',onclick:fin},'Prüfung abschließen');
+  bt.append(finBtn);
+  root.append(info,bt);
+
+  var max=badTotal*2+(spec.countQ?2:0)+(spec.choiceQ?2:0)+(spec.followUp?2:0);
+  async function fin(){
+    if(done)return;done=true;if(S.stop)S.stop();finBtn.disabled=true;
+    var pts=found*2;
+    rects.forEach(function(x){if(x.sp.bad&&!x.getTapped()){x.r.setAttribute('stroke','#c98f00');x.r.setAttribute('stroke-width','3');info.append(S.fb('bad','<b>Übersehen:</b> '+x.sp.why));}});
+    if(spec.countQ){
+      var v=S.parseNum(countInp.value);
+      if(v!==null&&Math.abs(v-spec.countQ.answer)<=(spec.countQ.tol||0.01)){pts+=2;info.append(S.fb('ok','<b>Richtig gezählt:</b> '+spec.countQ.expl));}
+      else info.append(S.fb('bad','<b>Zahl nicht korrekt.</b> '+spec.countQ.expl));
+    }
+    if(spec.choiceQ){
+      if(selChoice===spec.choiceQ.correct){pts+=2;info.append(S.fb('ok','<b>Auswahl richtig:</b> '+spec.choiceQ.expl));}
+      else info.append(S.fb('bad','<b>Auswahl falsch.</b> '+spec.choiceQ.expl));
+    }
+    pts=Math.max(0,pts-pen);
+    if(spec.followUp){
+      var okf=await S.ask(spec.followUp.q,spec.followUp.opts,spec.followUp.correct,spec.followUp.expl);
+      if(okf)pts+=2;
+    }
+    pts=Math.min(max,pts);
+    S.add(spec.cat,pts,max);
+    info.append(S.fb('info','<b>Station abgeschlossen:</b> '+S.fmt(Math.round(pts*10)/10)+' von '+max+' Punkten.'));
+    bt.innerHTML='';bt.append(h('button',{type:'button',class:'btn',onclick:S.next},'Weiter'));
+  }
+  if(profi)S.timer(spec.timer||55,function(){if(!done)fin();});
+}
+
+/* ---------- 5. pack_puzzle (Drag & Drop Pack-/Flächen-Puzzle) ---------- */
+function packPuzzle(root,spec){
+  var profi=S.mode==='profi';
+  var C=spec.cellPx||24,PW=spec.boardW||12,PH=spec.boardH||8;
+  var wide=window.innerWidth>=760;
+  var OX=16,OY=16,TX=wide?(OX+PW*C+28):16,TY=wide?16:(OY+PH*C+50);
+  var VW=wide?(TX+310):Math.max(320,OX+PW*C+16);
+  var svg=se('svg',{viewBox:'0 0 '+VW+' 260',width:'100%',style:'touch-action:none;background:#fff;border:2px solid #1d2327;max-width:'+(wide?'860px':'440px')+';display:block;margin:8px auto','aria-label':spec.boardLabel||'Packfläche'});
+  svg.append(se('rect',{x:OX-8,y:OY-8,width:PW*C+16,height:PH*C+16,fill:'#b98f5f',stroke:'#1d2327','stroke-width':2}));
+  svg.append(se('rect',{x:OX,y:OY,width:PW*C,height:PH*C,fill:'#e9dcc3',stroke:'#1d2327','stroke-width':1}));
+  for(var i=1;i<PW;i++)svg.append(se('line',{x1:OX+i*C,y1:OY,x2:OX+i*C,y2:OY+PH*C,stroke:'#cdbb97','stroke-width':.8}));
+  for(var j=1;j<PH;j++)svg.append(se('line',{x1:OX,y1:OY+j*C,x2:OX+PW*C,y2:OY+j*C,stroke:'#cdbb97','stroke-width':.8}));
+  var fixed=spec.fixed||[];
+  fixed.forEach(function(f){
+    svg.append(se('rect',{x:OX+f.x*C,y:OY+f.y*C,width:f.w*C,height:f.h*C,fill:f.color||'#455a64',stroke:'#1d2327','stroke-width':2}));
+    if(f.label)svg.append(stext(OX+(f.x+f.w/2)*C,OY+(f.y+f.h/2)*C+4,f.label,{'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#fff'}));
+  });
+  svg.append(stext(OX+PW*C/2,OY+PH*C+22,spec.boardLabel||'Euro-Palette 120 × 80 cm',{'text-anchor':'middle','font-size':12,fill:'#555'}));
+  if(!wide)svg.append(stext(OX,TY-6,'Ablage',{'font-size':12,fill:'#555'}));
+
+  var ghost=se('g',{}),layer=se('g',{});svg.append(ghost,layer);
+  var cx=TX,cy=TY,rowH=0,maxX=VW-8;
+  var items=(spec.items||[]).map(function(s,k){
+    var w=s.w*C,hh=s.h*C;
+    if(cx+w>maxX){cx=TX;cy+=rowH+8;rowH=0;}
+    var it={id:k,n:s.n,w:s.w,h:s.h,sub:s.sub||'',color:s.color||'#c9a574',hx:cx,hy:cy,x:cx,y:cy,placed:false,cx:0,cy:0};
+    cx+=w+8;rowH=Math.max(rowH,hh);return it;
+  });
+  var VH=Math.max(OY+PH*C+34,Math.max.apply(null,items.map(function(i){return i.hy+Math.max(i.w,i.h)*C;}))+16);
+  svg.setAttribute('viewBox','0 0 '+VW+' '+VH);
+
+  var sel=null,drag=null,drops=0,hintUsed=false,finished=false;
+  var info=h('div'),bt=h('div',{class:'row'}),cov=h('b',{},'0 %');
+  var fixedArea=fixed.reduce(function(s,f){return s+f.w*f.h;},0);
+  var freeCells=PW*PH-fixedArea;
+
+  function fits(it,cxx,cyy){
+    if(cxx<0||cyy<0||cxx+it.w>PW||cyy+it.h>PH)return 'Überstand: Ragt über die Fläche hinaus.';
+    for(var f=0;f<fixed.length;f++){var fx=fixed[f];if(cxx<fx.x+fx.w&&cxx+it.w>fx.x&&cyy<fx.y+fx.h&&cyy+it.h>fx.y)return 'Blockiert: Hier liegt '+fx.label+'.';}
+    for(var k=0;k<items.length;k++){var o=items[k];if(o===it||!o.placed)continue;
+      if(cxx<o.cx+o.w&&cxx+it.w>o.cx&&cyy<o.cy+o.h&&cyy+it.h>o.cy)return 'Überlappung: Hier steht schon ein Block.';}
+    return '';
+  }
+  function pt(e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+  function render(){
+    layer.innerHTML='';
+    items.slice().sort(function(a,b){return (a===sel)-(b===sel);}).forEach(function(it){
+      var w=it.w*C,hh=it.h*C;
+      var g=se('g',{tabindex:0,role:'button','aria-label':it.n+', '+(it.placed?'platziert':'in der Ablage'),style:'cursor:grab'});
+      g.append(se('rect',{x:it.x,y:it.y,width:w,height:hh,fill:it.color,stroke:it===sel?'#c98f00':'#1d2327','stroke-width':it===sel?4:2}));
+      g.append(stext(it.x+w/2,it.y+hh/2-(it.sub?3:-4),it.n,{'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#1d2327','pointer-events':'none'}));
+      if(it.sub)g.append(stext(it.x+w/2,it.y+hh/2+11,it.sub,{'text-anchor':'middle','font-size':10,fill:'#2c3338','pointer-events':'none'}));
+      g.addEventListener('pointerdown',function(e){
+        if(finished)return;e.preventDefault();
+        var p=pt(e);drag={it:it,dx:p.x-it.x,dy:p.y-it.y,sx:p.x,sy:p.y,moved:false,prev:{placed:it.placed,x:it.x,y:it.y}};
+        sel=it;it.placed=false;
+        window.addEventListener('pointermove',move);window.addEventListener('pointerup',up,{once:true});render();
+      });
+      g.addEventListener('keydown',function(e){if(e.key==='r'||e.key==='R'){sel=it;rotate();}else if(e.key==='Enter'||e.key===' '){e.preventDefault();sel=it;render();}});
+      layer.append(g);
+    });
+    var area=items.filter(function(i){return i.placed;}).reduce(function(s,i){return s+i.w*i.h;},0);
+    cov.textContent=Math.round(area/freeCells*100)+' %';
+    if(!finished&&items.every(function(i){return i.placed;}))win();
+  }
+  function move(e){
+    if(!drag)return;var p=pt(e);
+    if(Math.abs(p.x-drag.sx)+Math.abs(p.y-drag.sy)>4)drag.moved=true;
+    if(drag.moved){drag.it.x=p.x-drag.dx;drag.it.y=p.y-drag.dy;render();}
+  }
+  function up(){
+    window.removeEventListener('pointermove',move);
+    if(!drag)return;var it=drag.it,d=drag;drag=null;
+    if(!d.moved){it.placed=d.prev.placed;it.x=d.prev.x;it.y=d.prev.y;render();return;}
+    var cxx=Math.round((it.x-OX)/C),cyy=Math.round((it.y-OY)/C);
+    var near=it.x>OX-C*2&&it.x<OX+PW*C+C&&it.y>OY-C*2&&it.y<OY+PH*C+C;
+    if(!near){it.placed=false;it.x=it.hx;it.y=it.hy;render();return;}
+    var err=fits(it,cxx,cyy);
+    if(err){drops++;info.innerHTML='';info.append(S.fb('bad','<b>'+err+'</b>'+(profi?'':' Tipp: Mit „Drehen (R)“ kannst du das Paket drehen.')));it.placed=false;it.x=it.hx;it.y=it.hy;svg.classList.remove('shake');void svg.getBoundingClientRect();svg.classList.add('shake');}
+    else{it.placed=true;it.cx=cxx;it.cy=cyy;it.x=OX+cxx*C;it.y=OY+cyy*C;info.innerHTML='';}
+    render();
+  }
+  function rotate(){
+    if(!sel||finished)return;var it=sel,nw=it.h,nh=it.w;
+    if(it.placed){var ow=it.w,oh=it.h;it.w=nw;it.h=nh;var err=fits(it,it.cx,it.cy);if(err){it.w=ow;it.h=oh;info.innerHTML='';info.append(S.fb('bad','<b>Drehen geht hier nicht:</b> '+err));return;}
+      it.x=OX+it.cx*C;it.y=OY+it.cy*C;}
+    else{it.w=nw;it.h=nh;}
+    render();
+  }
+  function showHint(){
+    if(hintUsed||finished||!spec.sol)return;hintUsed=true;
+    spec.sol.forEach(function(s){ghost.append(se('rect',{x:OX+s[0]*C+2,y:OY+s[1]*C+2,width:s[2]*C-4,height:s[3]*C-4,fill:'none',stroke:'#c98f00','stroke-width':2.5,'stroke-dasharray':'6 4'}));});
+    info.innerHTML='';info.append(S.fb('info','<b>Lösungsvorschlag eingeblendet</b> (−2 Punkte).'));
+  }
+  function win(){
+    finished=true;if(S.stop)S.stop();ghost.innerHTML='';
+    var sc=Math.max(0,4-(hintUsed?2:0)-Math.min(2,Math.floor(drops/3)));
+    S.add(spec.cat,sc,4);
+    info.innerHTML='';info.append(S.fb('ok','<b>Alles platziert!</b> '+(spec.winMsg||'')));
+    bt.innerHTML='';bt.append(h('button',{type:'button',class:'btn',onclick:S.next},'Weiter'));
+    render();
+  }
+  root.append(h('div',{class:'card'},h('span',{class:'tag'},spec.tag),h('h2',{html:spec.title}),S.say(spec.speaker||'T',spec.intro),
+    h('div',{class:'row',style:'margin-top:8px'},
+      h('button',{type:'button',class:'btn sm',onclick:rotate},'Drehen (R)'),
+      !profi&&spec.sol?h('button',{type:'button',class:'btn sec sm',onclick:showHint},'Tipp einblenden (−2 Pkt)'):null,
+      h('span',{},'Belegt: ',cov))),svg,info,bt);
+  render();
+  if(profi)S.timer(spec.timer||90,function(){if(finished)return;finished=true;
+    var area=items.filter(function(i){return i.placed;}).reduce(function(s,i){return s+i.w*i.h;},0);
+    S.add(spec.cat,Math.round(area/freeCells*3*10)/10,4);
+    info.innerHTML='';info.append(S.fb('bad','<b>Zeit abgelaufen.</b> Belegt: '+Math.round(area/freeCells*100)+' %.'));
+    bt.append(h('button',{type:'button',class:'btn',onclick:S.next},'Weiter'));});
+}
+
+/* ---------- 6. calc_lab (IHK-Rechen-Challenge mit Karo & Parser-Rechner) ---------- */
+function calcLab(root,spec){
+  var profi=S.mode==='profi',qs=spec.tasks||[],i=0,pts=0,max=qs.length*2,tries=0,done=false;
+  var area=h('div');
+  root.append(h('div',{class:'card'},h('span',{class:'tag'},spec.tag),h('h2',{html:spec.title}),S.say(spec.speaker||'T',spec.intro)),area);
+  function show(){
+    area.innerHTML='';tries=0;var info=h('div');
+    var q=qs[i],inp=h('input',{class:'in',type:'text',inputmode:'decimal','aria-label':'Ergebnis in '+(q.u||'')});
+    var btn=h('button',{type:'button',class:'btn',onclick:check},'Prüfen');
+    area.append(h('div',{class:'card'},h('div',{class:'phase'},'Rechenaufgabe '+(i+1)+' von '+qs.length),h('p',{html:q.q}),
+      h('div',{class:'row',style:'align-items:flex-start'},
+        h('div',{style:'flex:1;min-width:230px'},
+          h('div',{class:'phase'},'Karo-Notizblock (Nebenrechnung)'),
+          h('textarea',{class:'karo',spellcheck:'false','aria-label':'Karo-Block für Nebenrechnung'}),
+          h('div',{class:'row',style:'margin-top:10px'},h('b',{},'Ergebnis:'),inp,h('span',{},q.u||''),btn)),
+        S.calc()),info));
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+    function check(){
+      if(done)return;
+      var v=S.parseNum(inp.value);if(v===null){info.innerHTML='';info.append(S.fb('info','Bitte eine gültige Zahl eingeben (z. B. mit Komma).'));return;}
+      tries++;var tol=q.tol!=null?q.tol:0.05;
+      var ok=Math.abs(v-q.a)<=tol;info.innerHTML='';
+      if(ok){var p=tries===1?2:1;pts+=p;btn.disabled=true;inp.disabled=true;
+        info.append(S.fb('ok','<b>Richtig!</b> '+q.w));
+        info.append(h('button',{type:'button',class:'btn',onclick:nextStep},i<qs.length-1?'Nächste Aufgabe':'Station abschließen'));
+      }else if(!profi&&tries<2){
+        info.append(S.fb('bad','<b>Nicht ganz.</b> '+(q.hint||'Prüfe Einheiten und Formel!')+' Noch 1 Versuch (1 Punkt).'));
+      }else{btn.disabled=true;inp.disabled=true;
+        info.append(S.fb('bad','<b>Leider falsch.</b> '+q.w));
+        info.append(h('button',{type:'button',class:'btn',onclick:nextStep},i<qs.length-1?'Nächste Aufgabe':'Station abschließen'));
+      }
+    }
+    function nextStep(){i++;if(i<qs.length)show();else fin();}
+  }
+  function fin(){
+    if(done)return;done=true;if(S.stop)S.stop();S.add(spec.cat,pts,max);area.innerHTML='';
+    area.append(h('div',{class:'card'},h('p',{html:'<b>Rechen-Challenge abgeschlossen:</b> '+pts+' von '+max+' Punkten.'}),h('button',{type:'button',class:'btn',onclick:S.next},'Weiter')));
+  }
+  show();
+  if(profi)S.timer(spec.timer||120,fin);
+}
+
+/* ---------- 7. triage (Entscheidungsrennen / Sortierband) ---------- */
+function triageMod(root,spec){
+  var profi=S.mode==='profi',cards=spec.cards||[],cats=spec.cats||[],i=0,pts=0,max=cards.length,done=false;
+  var area=h('div');
+  root.append(h('div',{class:'card'},h('span',{class:'tag'},spec.tag),h('h2',{html:spec.title}),S.say(spec.speaker||'T',spec.intro)),area);
+  function show(){
+    area.innerHTML='';var c=cards[i],info=h('div');
+    var body=h('div',{class:'card'},h('div',{class:'phase'},'Fall '+(i+1)+' von '+cards.length));
+    if(c.ghs)body.append(h('div',{style:'margin:6px 0'},ghsSvg(c.ghs,64)));
+    if(c.asr)body.append(h('div',{style:'margin:6px 0'},asrSvg(c.asr,56)));
+    body.append(h('h3',{html:c.d}));
+    if(c.sub)body.append(h('p',{html:c.sub}));
+    if(spec.withCalc)body.append(h('div',{style:'margin:8px 0'},S.calc()));
+    var grid=h('div',{class:'triage-cats'});
+    var btns=cats.map(function(catLbl,k){
+      return h('button',{type:'button',class:'triage-btn',html:catLbl,onclick:function(){
+        btns.forEach(function(b,j){b.disabled=true;if(j===c.c)b.classList.add('ok');});
+        var ok=k===c.c;if(!ok)btns[k].classList.add('bad');else pts++;
+        info.append(S.fb(ok?'ok':'bad','<b>'+(ok?'Richtig! ':'Nicht ganz. ')+'</b>'+(c.expl||'')));
+        info.append(h('button',{type:'button',class:'btn',onclick:function(){i++;if(i<cards.length)show();else fin();}},i<cards.length-1?'Nächster Fall':'Station abschließen'));
+      }});
+    });
+    btns.forEach(function(b){grid.append(b);});
+    body.append(grid,info);area.append(body);
+  }
+  function fin(){
+    if(done)return;done=true;if(S.stop)S.stop();S.add(spec.cat,pts,max);area.innerHTML='';
+    area.append(h('div',{class:'card'},h('p',{html:'<b>Entscheidungsrennen beendet:</b> '+pts+' von '+max+' Punkten.'}),h('button',{type:'button',class:'btn',onclick:S.next},'Weiter')));
+  }
+  show();
+  if(profi)S.timer(spec.timer||80,fin);
+}
+
+/* ---------- 8. matrix_match (Zuordnung oder Kompatibilitäts-Matrix) ---------- */
+function matrixMatch(root,spec){
+  var profi=S.mode==='profi';
+  root.append(h('div',{class:'card'},h('span',{class:'tag'},spec.tag),h('h2',{html:spec.title}),S.say(spec.speaker||'T',spec.intro)));
+  var info=h('div'),bt=h('div',{class:'row'}),locked=false;
+
+  if(spec.submode==='matrix'){
+    // Verträglichkeits-Matrix (z. B. TRGS 510)
+    var rows=spec.rows||[],states=spec.states||['Erlaubt','Separat','Verboten'];
+    var vals=rows.map(function(){return 0;});
+    var tbl=h('table',{class:'mx'});
+    tbl.append(h('tr',{},h('th',{},spec.colA||'Stoff-Kombination'),h('th',{},spec.colB||'Regel (antippen zum Wechseln)')));
+    var mBtns=rows.map(function(r,idx){
+      var b=h('button',{type:'button',class:'mx-btn','data-val':'0',onclick:function(){
+        if(locked)return;vals[idx]=(vals[idx]+1)%states.length;b.setAttribute('data-val',String(vals[idx]));b.textContent=states[vals[idx]];
+      }},states[0]);
+      tbl.append(h('tr',{},h('th',{style:'background:#fff;font-weight:600',html:r.label}),h('td',{},b)));
+      return b;
+    });
+    var chk=h('button',{type:'button',class:'btn',onclick:checkMx},'Matrix prüfen');
+    bt.append(chk);root.append(tbl,info,bt);
+    function checkMx(){
+      if(locked)return;locked=true;if(S.stop)S.stop();chk.disabled=true;
+      var ok=0;
+      rows.forEach(function(r,i){
+        mBtns[i].disabled=true;
+        if(vals[i]===r.ans){ok++;info.append(S.fb('ok','<b>'+r.label+':</b> '+states[r.ans]+' – '+r.expl));}
+        else info.append(S.fb('bad','<b>'+r.label+':</b> Richtig wäre <b>'+states[r.ans]+'</b> – '+r.expl));
+      });
+      S.add(spec.cat,ok,rows.length);
+      bt.innerHTML='';bt.append(h('button',{type:'button',class:'btn',onclick:S.next},'Weiter'));
+    }
+    if(profi)S.timer(spec.timer||75,checkMx);
+    return;
+  }
+
+  // Standard submode 'pairs': Chips -> Zielboxen
+  var chips=spec.chips||[],targets=spec.targets||[];
+  var sel=null,assign={},poolEl=h('div',{class:'match-pool'}),gridEl=h('div',{class:'match-grid'});
+  var chkBtn=h('button',{type:'button',class:'btn',onclick:checkPairs},'Zuordnung prüfen');
+  bt.append(chkBtn);
+  root.append(h('div',{class:'phase'},'1. Baustein antippen · 2. Passendes Feld antippen (Antippen im Feld löst wieder)'),poolEl,gridEl,info,bt);
+
+  function usedChip(id){return Object.keys(assign).some(function(k){return assign[k]===id;});}
+  function draw(){
+    poolEl.innerHTML='';gridEl.innerHTML='';
+    chips.forEach(function(c){
+      var u=usedChip(c.id);
+      var ch=h('button',{type:'button',class:'match-chip'+(u?' used':''),'aria-pressed':String(sel===c.id),disabled:u||locked,onclick:function(){
+        sel=(sel===c.id)?null:c.id;draw();
+      }});
+      if(c.ghs)ch.append(ghsSvg(c.ghs,34));
+      if(c.asr)ch.append(asrSvg(c.asr,32));
+      ch.append(h('span',{html:c.label}));
+      poolEl.append(ch);
+    });
+    targets.forEach(function(t){
+      var cid=assign[t.id],cObj=chips.find(function(x){return x.id===cid;});
+      var box=h('button',{type:'button',class:'match-box'+(cObj?' filled':''),disabled:locked,onclick:function(){
+        if(locked)return;
+        if(sel){assign[t.id]=sel;sel=null;draw();}
+        else if(cid){delete assign[t.id];draw();}
+      }},h('div',{style:'font-weight:700;margin-bottom:4px',html:t.title}),
+        cObj?h('div',{style:'padding:4px 6px;background:#fff4cc;border:1px solid #1d2327;font-weight:600',html:cObj.label}):h('div',{style:'color:#666;font-size:14px'},'Hier ablegen'));
+      gridEl.append(box);
+    });
+    chkBtn.disabled=locked||Object.keys(assign).length<targets.length;
+  }
+  function checkPairs(){
+    if(locked)return;locked=true;if(S.stop)S.stop();chkBtn.disabled=true;
+    var ok=0;
+    targets.forEach(function(t,idx){
+      var box=gridEl.children[idx];
+      var isOk=assign[t.id]===t.accept;
+      box.classList.add(isOk?'ok':'bad');
+      if(isOk){ok++;info.append(S.fb('ok','<b>'+t.title+':</b> '+(t.expl||'Richtig zugeordnet.')));}
+      else{var rightChip=chips.find(function(c){return c.id===t.accept;});info.append(S.fb('bad','<b>'+t.title+':</b> Passend ist <b>'+(rightChip?rightChip.label:t.accept)+'</b>. '+(t.expl||'')));}
+    });
+    S.add(spec.cat,ok,targets.length);
+    bt.innerHTML='';bt.append(h('button',{type:'button',class:'btn',onclick:S.next},'Weiter'));
+    draw();
+  }
+  draw();
+  if(profi)S.timer(spec.timer||80,checkPairs);
+}
+
+/* ---------- 9. mde_scanner (MDE-Handscanner & LVS-Konsole) ---------- */
+function mdeScanner(root,spec){
+  var profi=S.mode==='profi',jobs=spec.jobs||[],i=0,pts=0,max=0,done=false;
+  jobs.forEach(function(j){max+=(j.fields||[]).length;});
+  var area=h('div');
+  root.append(h('div',{class:'card'},h('span',{class:'tag'},spec.tag),h('h2',{html:spec.title}),S.say(spec.speaker||'T',spec.intro)),area);
+  function show(){
+    area.innerHTML='';var j=jobs[i],info=h('div');
+    var scr=h('div',{class:'mde-screen',html:'<div>MDE-AUFTRAG '+(i+1)+'/'+jobs.length+'</div>'+j.screenHtml});
+    var fwrap=h('div',{class:'mde-fields'});
+    var inputs=[];
+    (j.fields||[]).forEach(function(f,fi){
+      var id='mde_'+i+'_'+fi,ctrl;
+      if(f.type==='select'){
+        ctrl=h('select',{id:id});ctrl.append(h('option',{value:''},'– wählen –'));
+        (f.opts||[]).forEach(function(o){ctrl.append(h('option',{value:o},o));});
+      }else{
+        ctrl=h('input',{id:id,type:'text',placeholder:f.placeholder||'',autocomplete:'off'});
+      }
+      fwrap.append(h('div',{},h('label',{for:id},f.label),ctrl));
+      inputs.push({f:f,ctrl:ctrl});
+    });
+    var btn=h('button',{type:'button',class:'btn',onclick:book},'Im LVS buchen');
+    area.append(h('div',{class:'mde-console'},scr,fwrap),btn,info);
+    function book(){
+      if(done)return;btn.disabled=true;
+      var okAll=0;
+      inputs.forEach(function(x){
+        x.ctrl.disabled=true;
+        var val=String(x.ctrl.value||'').trim().toUpperCase().replace(/\s+/g,'');
+        var acc=(x.f.accept||[x.f.answer]).map(function(a){return String(a).trim().toUpperCase().replace(/\s+/g,'');});
+        if(acc.indexOf(val)>-1){okAll++;pts++;x.ctrl.style.borderColor='#2b7a47';}
+        else{x.ctrl.style.borderColor='#e57373';}
+      });
+      var n=inputs.length;
+      info.append(S.fb(okAll===n?'ok':'bad','<b>'+(okAll===n?'Buchung bestätigt! ':okAll+'/'+n+' Felder korrekt. ')+'</b>'+(j.expl||'')));
+      info.append(h('button',{type:'button',class:'btn',onclick:function(){i++;if(i<jobs.length)show();else fin();}},i<jobs.length-1?'Nächster Scan':'Station abschließen'));
+    }
+  }
+  function fin(){
+    if(done)return;done=true;if(S.stop)S.stop();S.add(spec.cat,pts,max);area.innerHTML='';
+    area.append(h('div',{class:'card'},h('p',{html:'<b>MDE-Schicht beendet:</b> '+pts+' von '+max+' Buchungsfeldern korrekt.'}),h('button',{type:'button',class:'btn',onclick:S.next},'Weiter')));
+  }
+  show();
+  if(profi)S.timer(spec.timer||95,fin);
+}
+
+/* ---------- 10. emergency (Notfall-/Alarm-Entscheidungsbaum) ---------- */
+function emergencyMod(root,spec){
+  var profi=S.mode==='profi',steps=spec.steps||[],i=0,pts=0,max=0,done=false;
+  steps.forEach(function(st){max+=(st.maxPts||2);});
+  var area=h('div');
+  root.append(h('div',{class:'card'},h('div',{class:'alarm-head'},spec.alarmLabel||'BETRIEBS-NOTFALL · SOFORT REAGIEREN'),
+    h('h2',{html:spec.title}),h('p',{html:spec.intro})),area);
+  function show(){
+    area.innerHTML='';var st=steps[i],info=h('div');
+    var card=h('div',{class:'card'},h('div',{class:'phase'},'Notfall-Schritt '+(i+1)+' von '+steps.length),
+      S.say(st.who||'L',st.situation));
+    var btns=st.opts.map(function(o){
+      return h('button',{type:'button',class:'opt',html:o[0],onclick:function(){
+        if(S.stop)S.stop();
+        btns.forEach(function(b){b.disabled=true;});
+        var sc=o[3]!=null?o[3]:(o[1]?2:0);pts+=sc;
+        var thisBtn=this;thisBtn.classList.add(o[1]?'ok':'bad');
+        info.append(S.fb(o[1]?'ok':'bad','<b>'+(o[1]?'Richtige Reaktion! ':'Gefährliche Fehlentscheidung! ')+'</b>'+o[2]));
+        info.append(h('button',{type:'button',class:'btn',onclick:function(){i++;if(i<steps.length)show();else fin();}},i<steps.length-1?'Nächste Lage':'Lage abschließen'));
+      }});
+    });
+    btns.forEach(function(b){card.append(b);});card.append(info);area.append(card);
+    if(profi)S.timer(st.timerSec||18,function(){var first=btns[0];if(first&&!first.disabled)first.click();});
+  }
+  function fin(){
+    if(done)return;done=true;if(S.stop)S.stop();S.add(spec.cat,pts,max);area.innerHTML='';
+    area.append(h('div',{class:'card'},h('p',{html:'<b>Notfall-Einsatz abgeschlossen:</b> '+pts+' von '+max+' Punkten.'}),h('button',{type:'button',class:'btn',onclick:S.next},'Weiter')));
+  }
+  show();
+}
+
+window.Mechanics={
+  doc_diff:docDiff,
+  sequence:sequenceMod,
+  dialog:dialogMod,
+  svg_inspect:svgInspect,
+  pack_puzzle:packPuzzle,
+  calc_lab:calcLab,
+  triage:triageMod,
+  matrix_match:matrixMatch,
+  mde_scanner:mdeScanner,
+  emergency:emergencyMod
+};
+})();
+</script>
+  <script>
+  (function(){
+    var D={"key": "sb_lf09_ue11", "title": "Binnenschifffahrt & Ladeschein", "tag": "LF09 · UE11 · Binnenschifffahrt", "endTitle": "Schleusen-Schicht Binnenschifffahrt beendet", "story": "Vor der Haustür von Ansbach liegt der Main-Donau-Kanal! Lerne die wichtigsten Bundeswasserstraßen und Schiffstypen kennen, prüfe einen Ladeschein (§ 443 HGB) und vergleiche das Binnenschiff fair mit dem Lkw.", "how": "Übungs-Modus: ohne Zeitdruck, mit Tipp und zweiter Chance. Profi-Modus (IHK-Check): Zeitdruck und nur ein Versuch.", "cats": {"netz": "Wasserstraßen & Schiffe", "wahl": "Lkw vs. Binnenschiff", "dok": "Ladeschein prüfen", "praxis": "Risiken & Recht"}, "tips": {"netz": "Wichtige Wasserstraßen: Rhein (wichtigste Achse), Main-Donau-Kanal (verbindet Nordsee über Rhein/Main mit Donau/Schwarzem Meer), Mittellandkanal (West-Ost), Elbe.", "wahl": "Binnenschiff = sehr günstig/tkm, umweltfreundlich, große Masse — aber langsam, geringe Netzdichte und abhängig vom Pegelstand.", "dok": "Der Ladeschein (§ 443 HGB) ist ein Traditionspapier (Wertpapier): Nur der rechtmäßige Inhaber darf die Herausgabe der Ware verlangen!", "praxis": "Niedrigwasser (Kleinwasserzuschlag), Hochwasser und Eisgang sind die größten betrieblichen Risiken."}, "merk": "Der Ladeschein (§ 443 HGB) vertritt die schwimmende Ware als Wertpapier (Traditionspapier). Der Main-Donau-Kanal verbindet das Rhein-Main-Gebiet über Nürnberg mit der Donau.", "stations": {"fpl": [{"type": "matrix_match", "name": "Wasserstraßen & Schiffe", "cat": "netz", "tag": "Station 1 · Zuordnung", "title": "Ordne Bundeswasserstraßen und Schiffstypen zu", "speaker": "T", "intro": "Verbinde jeden Begriff mit der passenden Beschreibung.", "chips": [{"id": "rhein", "label": "Wichtigste europäische Binnenwasserstraße (Rotterdam–Basel)"}, {"id": "mdk", "label": "Kanal bei Nürnberg zwischen Main und Donau"}, {"id": "mlk", "label": "Längster Kanal Deutschlands (West-Ost-Achse)"}, {"id": "gms", "label": "Selbstfahrendes Schiff mit eigenem Motor und Laderaum"}, {"id": "schub", "label": "Schubboot bewegt mehrere antriebslose Schubleichter"}, {"id": "roro", "label": "Schiff, auf das Lkw und Trailer direkt über Rampen rollen"}], "targets": [{"id": "t1", "title": "Rhein", "accept": "rhein", "expl": "Der Rhein trägt den größten Teil der deutschen Binnenschiffs-Tonnage."}, {"id": "t2", "title": "Main-Donau-Kanal", "accept": "mdk", "expl": "Durchgängige Wasserstraße von der Nordsee bis zum Schwarzen Meer."}, {"id": "t3", "title": "Mittellandkanal", "accept": "mlk", "expl": "Verbindet Rhein/Dortmund-Ems-Kanal über Hannover mit Elbe/Oder."}, {"id": "t4", "title": "Motorgüterschiff (GMS)", "accept": "gms", "expl": "Standard-Binnenschiff für Massengut und Stückgut."}, {"id": "t5", "title": "Schubverband", "accept": "schub", "expl": "Sehr flexibel: Leichter können an Häfen abgekoppelt werden."}, {"id": "t6", "title": "RoRo-Schiff", "accept": "roro", "expl": "Roll-on/Roll-off — schnelles Be- und Entladen ohne Kran."}], "timer": 150}, {"type": "triage", "name": "Binnenschiff vs. Lkw", "cat": "wahl", "tag": "Station 2 · Verkehrsträger-Test", "title": "Wähle Binnenschiff oder Lkw", "speaker": "L", "intro": "Entscheide anhand von Menge, Zeitdruck und Wasseranbindung.", "cats": ["Binnenschiff", "Lkw"], "cards": [{"d": "1.600 t Kies von einer Kiesgrube am Rhein nach Düsseldorf (kein Zeitdruck)", "sub": "Massengut, direkter Kai", "c": 0, "expl": "Sehr niedrige Frachtkosten/tkm und direkte Wasserlage sprechen klar für das Binnenschiff."}, {"d": "15 E-Bikes in Kartons morgen um 08:00 Uhr in Bamberg (Innenstadt)", "sub": "Eilig, kein Hafen", "c": 1, "expl": "Haus-zu-Haus-Zustellung unter Zeitdruck gelingt nur per Lkw."}, {"d": "40 ISO-Container ab Duisburg nach Rotterdam (geplante Wochenrelation)", "sub": "Regelmäßiger Flusslauf", "c": 0, "expl": "Container-Binnenschiffe entlasten die Autobahn und sparen CO2."}, {"d": "8 Paletten Fahrradhelme nach Ansbach bei starkem Niedrigwasser am Main", "sub": "Termin fix", "c": 1, "expl": "Kleine Menge + Termin + Niedrigwasser -> Lkw."}, {"d": "2.200 t Getreide von Regensburg Richtung Donauhafen Wien", "sub": "Trocken im Laderaum", "c": 0, "expl": "Ideales Massengut für die Donau-Binnenschifffahrt."}], "timer": 100}, {"type": "doc_diff", "name": "Ladeschein prüfen", "cat": "dok", "tag": "Station 3 · Ladeschein (§ 443 HGB)", "title": "Finde 3 Fehler im Ladeschein", "speaker": "J", "intro": "Vergleiche den Versandauftrag mit dem ausgestellten Ladeschein und tippe die 3 Abweichungen an.", "leftTitle": "Versandauftrag Speedbike", "leftRows": [["Absender", "Speedbike GmbH, Ansbach (Übergabe Hafen Nürnberg)", "b_abs"], ["Empfänger", "RheinBike B.V., Waalhaven 14, Rotterdam (NL)", "b_emp"], ["Gut / Menge", "4 Container (40 ft), 84.000 kg brutto", "b_gut"], ["Schiff", "GMS Mainstern", "b_sch"], ["Papierart", "Order-Ladeschein (übertragbar durch Indossament)", "b_pap"]], "rightTitle": "Ladeschein (Prüfung)", "rightLines": [{"t": "Absender: Speedbike GmbH, Ansbach", "bad": false, "why": "Absender stimmt."}, {"t": "Empfänger: RheinBike B.V., Waalhaven 14, Antwerpen (BE)", "bad": true, "cmp": "b_emp", "why": "Falscher Zielhafen! Auftrag lautet Rotterdam (NL), nicht Antwerpen (BE)."}, {"t": "Ladehafen: Staatshafen Nürnberg (Main-Donau-Kanal)", "bad": false, "why": "Ladehafen stimmt."}, {"t": "Ladung: 4 Container (20 ft), 84.000 kg brutto", "bad": true, "cmp": "b_gut", "why": "Falsche Containergröße: 40 ft statt 20 ft!"}, {"t": "Schiffsname: GMS Mainstern", "bad": false, "why": "Schiffsname ist korrekt."}, {"t": "Vermerk: Nicht übertragbare Packliste ohne Wertpapiercharakter", "bad": true, "cmp": "b_pap", "why": "Falsch! Es wurde ein Order-Ladeschein (Traditionspapier nach § 443 HGB) gefordert."}], "note": "Der Ladeschein muss exakt stimmen, da er im Handel die Herausgabe der schwimmenden Ware steuert.", "timer": 60}, {"type": "dialog", "name": "Risiken & Recht", "cat": "praxis", "tag": "Station 4 · Binnenschifffahrt-Praxis", "title": "Niedrigwasser und Ladeschein-Funktion", "intro": "Beurteile zwei wichtige Praxisfragen.", "meters": [["r", "Rechtssicherheit"], ["u", "Umwelt & Kosten"]], "scenes": [{"who": "T", "s": "Warum heißt der Ladeschein im HGB ein Traditionspapier?", "o": [["Wer den Ladeschein rechtmäßig besitzt, gilt rechtlich als Besitzer der schwimmenden Ware und kann sie am Ziel herausverlangen.", 3, {"r": 3, "u": 1}, "Richtig! Durch Übergabe des Papiers (bzw. Indossament) wird das Eigentum an der Ware übertragen."], ["Weil er schon seit dem Mittelalter aus Holz geschnitzt wird.", 0, {"r": -2, "u": 0}, "Falsch."], ["Weil der Kapitän ihn immer im Hafen ins Wasser wirft.", 0, {"r": -3, "u": -2}, "Völlig falsch."]]}, {"who": "J", "s": "Welcher natürliche Einfluss schränkt Binnenschiffe im Sommer besonders stark ein?", "o": [["Niedrigwasser — die Schiffe dürfen dann weniger tief eintauchen und weniger Tonnen laden.", 3, {"r": 2, "u": 3}, "Korrekt! Dadurch sinkt die Kapazität und es fällt oft ein Kleinwasserzuschlag (KWZ) an."], ["Vollmond.", 0, {"r": -1, "u": -1}, "Falsch."], ["Starker Straßenverkehr auf der Autobahn A9.", 0, {"r": -1, "u": -1}, "Falsch."]]}]}], "fal": [{"type": "matrix_match", "name": "Flüsse, Kanäle, Schiffe", "cat": "netz", "tag": "Station 1 · IHK-Zuordnung", "title": "Wasserstraßennetz und Schiffstypen exakt zuordnen", "speaker": "T", "intro": "Ordne sechs Karten richtig zu — zwei Ablenker bleiben übrig.", "chips": [{"id": "rhein", "label": "Hohe Fahrwassertiefe, wichtigste Binnenschiff-Route Europas"}, {"id": "mdk", "label": "171 km Kanal mit 16 Schleusen zwischen Bamberg und Kelheim"}, {"id": "elbe", "label": "Verbindet Tschechien und Dresden/Magdeburg mit Hafen Hamburg"}, {"id": "mlk", "label": "Wichtige West-Ost-Kanalverbindung in Norddeutschland"}, {"id": "tms", "label": "Tankmotorschiff für Kraftstoffe und Chemikalien"}, {"id": "schub", "label": "Trennt Antrieb (Schubboot) und Laderaum (Schubleichter)"}, {"id": "abl1", "label": "Container-Schiff mit 24.000 TEU für Asien-Europa"}, {"id": "abl2", "label": "Kesselwagen der Gattung Z auf Schienen"}], "targets": [{"id": "t1", "title": "Rhein", "accept": "rhein", "expl": "Rückgrat der westeuropäischen Binnenschifffahrt."}, {"id": "t2", "title": "Main-Donau-Kanal", "accept": "mdk", "expl": "Nächste große Wasserstraße für Ansbach (Umschlag über Nürnberg)."}, {"id": "t3", "title": "Elbe", "accept": "elbe", "expl": "Stark von schwankenden Pegeln betroffen, führt nach Hamburg."}, {"id": "t4", "title": "Mittellandkanal", "accept": "mlk", "expl": "Zentrale Kanalachse zwischen West- und Ostdeutschland."}, {"id": "t5", "title": "Tankmotorschiff (TMS)", "accept": "tms", "expl": "Gefahrgut-/Flüssigkeitstransport auf Binnenwasserstraßen (ADN)."}, {"id": "t6", "title": "Schubverband", "accept": "schub", "expl": "Hohe Wirtschaftlichkeit durch Kopplung mehrerer Leichter."}], "timer": 130}, {"type": "triage", "name": "Vor-/Nachteil-Check", "cat": "wahl", "tag": "Station 2 · Verkehrsträgervergleich (WS 2024/25)", "title": "Welche Eigenschaft trifft auf Binnenschiff, Lkw oder beide zu?", "speaker": "L", "intro": "Prüfe sechs prüfungsnahe Aussagen.", "cats": ["Stärke Binnenschiff", "Stärke Lkw", "Risiko Binnenschiff"], "cards": [{"d": "Sehr hoher Laderaum pro Einheit (1 Schiff ersetzt 50–100 Lkw)", "sub": "Massenleistungsfähigkeit", "c": 0, "expl": "Enorme Kapazität pro Fahrt."}, {"d": "Sehr geringe Kosten pro Tonnenkilometer und niedriger CO2-Wert", "sub": "Ökologie & Ökonomie", "c": 0, "expl": "Ideal für Massengüter ohne Zeitdruck."}, {"d": "Direkte Haus-zu-Haus-Belieferung fast jedes Betriebs", "sub": "Dichtes Netz", "c": 1, "expl": "Einzigartiger Vorteil des Straßennetzes."}, {"d": "Kleinwasserzuschlag (KWZ) bei anhaltender Trockenheit", "sub": "Pegel-Risiko", "c": 2, "expl": "Geringe Abladetiefe treibt die Kosten pro Tonne hoch."}, {"d": "Kurze Lieferzeit und hohe Flexibilität bei Routenänderungen", "sub": "Tempo", "c": 1, "expl": "Stärke des Lkw."}, {"d": "Schleusensperre oder Eisgang blockiert die gesamte Route", "sub": "Engpassrisiko", "c": 2, "expl": "Schiffe können nicht einfach über Nebenstraßen ausweichen."}], "timer": 110}, {"type": "doc_diff", "name": "Ladeschein (IHK)", "cat": "dok", "tag": "Station 3 · Detailprüfung § 443 HGB", "title": "Finde und klassifiziere 3 Fehler im Ladeschein", "speaker": "J", "intro": "Vergleiche den Ladeschein exakt mit dem Frachtauftrag.", "falClassify": true, "leftTitle": "Auftragsdaten Speedbike", "leftRows": [["Ladehafen", "Nürnberg Hafen (DE NUE)", "b_lh"], ["Löschhafen", "Rotterdam (NL RTM)", "b_lo"], ["Gut", "120 t Fahrradrahmen in 6 x 40-ft-Containern", "b_gu"], ["Frachtklausel", "Fracht vorausbezahlt (Prepaid)", "b_fr"]], "rightTitle": "Ausgestellter Ladeschein", "rightLines": [{"t": "Ladehafen: Regensburg Hafen", "bad": true, "cmp": "b_lh", "kind": 0, "kindOpts": ["Falscher Ladehafen", "Gewichts-/Mengenfehler", "Frachtzahlungsfehler"], "why": "Regensburg liegt an der Donau; geladen wurde in Nürnberg am Main-Donau-Kanal!"}, {"t": "Löschhafen: Rotterdam (NL RTM)", "bad": false, "why": "Löschhafen stimmt."}, {"t": "Gut: 120 t Fahrradrahmen in 6 x 20-ft-Containern", "bad": true, "cmp": "b_gu", "kind": 1, "kindOpts": ["Falscher Ladehafen", "Gewichts-/Mengenfehler", "Frachtzahlungsfehler"], "why": "Es waren 6 x 40-ft-Container, nicht 20-ft!"}, {"t": "Frachtzahlung: Zahlbar bei Ablieferung (Collect)", "bad": true, "cmp": "b_fr", "kind": 2, "kindOpts": ["Falscher Ladehafen", "Gewichts-/Mengenfehler", "Frachtzahlungsfehler"], "why": "Vereinbart war Prepaid (vorausbezahlt), nicht Collect!"}, {"t": "Ausgestellt in: 1 Original (Order-Ladeschein)", "bad": false, "why": "Ladeschein-Original ist für die Wertpapierfunktion erforderlich."}], "note": "Auf Binnenwasserstraßen gilt bei Gefahrgut zudem das ADN (nicht ADR).", "timer": 75}, {"type": "dialog", "name": "Ladeschein & ADN", "cat": "praxis", "tag": "Station 4 · Rechtliche Feinheiten", "title": "Abgrenzung Frachtbrief vs. Ladeschein", "intro": "Entscheide präzise nach HGB.", "meters": [["r", "Rechtssicherheit"], ["k", "Kostensicherheit"]], "scenes": [{"who": "T", "s": "Wie lautet das Gefahrgut-Regelwerk für die europäische Binnenschifffahrt?", "o": [["ADN (statt ADR auf der Straße und RID auf der Schiene).", 3, {"r": 3, "k": 2}, "Richtig! Straße = ADR, Schiene = RID, Binnenschiff = ADN, Seeschiff = IMDG, Luft = IATA-DGR."], ["StVZO.", 0, {"r": -2, "k": -1}, "Falsch."], ["BGB.", 0, {"r": -2, "k": -1}, "Falsch."]]}, {"who": "L", "s": "Darf der Frachtführer die Ware am Zielhafen ohne Rückgabe des ausgestellten Order-Ladescheins herausgeben?", "o": [["Nein! Nur gegen Rückgabe des quittierten Ladescheins durch den legitimierten Inhaber (§ 445 HGB).", 3, {"r": 3, "k": 3}, "Korrekt — sonst haftet der Frachtführer dem wahren Berechtigten voll!"], ["Ja, wenn der Fahrer es eilig hat.", 0, {"r": -3, "k": -3}, "Schwerer Fehler mit hohem Schadensrisiko."], ["Ja, auf mündlichen Zuruf.", 0, {"r": -3, "k": -3}, "Unzulässig."]]}]}]}};
+    Game.init({
+      key:D.key,title:D.title,tag:D.tag,endTitle:D.endTitle,
+      story:D.story,how:D.how,cats:D.cats,tips:D.tips,merk:D.merk,
+      buildStations:function(niveau){return D.stations[niveau]||D.stations.fpl||[];}
+    });
+  })();
+  </script>
+</body>
+</html>
